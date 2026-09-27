@@ -16,9 +16,11 @@
   registered report must not have its confirmatory data yet, so this session trained
   nothing. See §6.
 
-**To reconcile:** on `D:\actreg_rr`, run `git fetch origin claude/funny-thompson-tox3m6`
-and then merge it into `main`. It adds only `stage1/` and does not overlap your commits.
-After that, push `main`.
+**To reconcile:** on `D:\actreg_rr`, run
+`git fetch origin claude/funny-thompson-tox3m6` and then
+`git merge --allow-unrelated-histories origin/claude/funny-thompson-tox3m6`. The branch
+started from an empty remote, so it shares no ancestor with your local `main`. It adds only
+`stage1/` and `.gitignore` and does not overlap your commits. After that, push `main`.
 
 ## 1. Why the original framing no longer holds
 
