@@ -1,0 +1,20 @@
+# stage1/: evidence for the paper-2 Stage-1 design
+
+- `DESIGN_DECISION.md`: the decision paper 2 is blocked on, with the recommendation and
+  the evidence. Start here.
+- `analysis/extract.py`: builds `data/p1_cells.csv` (per model/arm/prompt/seed/task) and
+  `data/gate_sweep_runs.csv` from a checkout of `xmloakland/actreg` (set `ACTREG_DIR`,
+  default `/home/user/actreg`). It records input hashes in `data/p1_cells.manifest.json`.
+- `analysis/power.py`: seed-as-unit contrasts, noncentral-t power, TOST and Fisher
+  planning, collapse and preservation rates, and the gate × direction DiD.
+- `analysis/run_power.py`: writes `analysis/results/{power.json,POWER.md}`.
+- `analysis/test_power.py`: checks that the extraction reproduces paper 1's published
+  numbers and that the power code agrees with simulation.
+
+```
+pip install numpy scipy pandas pytest
+cd stage1/analysis
+python extract.py && python run_power.py && python -m pytest -q
+```
+
+Only CPU is needed. No model is loaded.
