@@ -1,0 +1,866 @@
+%% Paper 2 — Stage-1 Registered Report (protocol; no confirmatory data collected).
+%% Target venue: Empirical Software Engineering (EMSE), Registered Reports track
+%% (Stage 1). Fallback venue: IEEE TSE (as a pre-registered study without the
+%% two-stage RR mechanics; the protocol sections are venue-portable).
+%% Compile: pdflatex -> bibtex -> pdflatex -> pdflatex (E:/MiKTeX/miktex/bin/x64/).
+%%
+%% ANONYMIZATION: dual-anonymous-ready. Author identities kept in comments only:
+%%   Author 1: Xuemei Li, Dept. of Computer Science and Engineering, Oakland University
+%%   Author 2: Dae-Kyoo Kim, Dept. of Computer Science and Engineering, Oakland University
+%%
+%% GROUNDING POLICY (hard rule): every prior-work number in this manuscript is
+%% copied from a repository file read on 2026-08-21 and is annotated with a
+%% "% src:" comment giving the file path. The Results section contains ONLY the
+%% pre-registered analysis plan and EMPTY placeholder tables explicitly marked
+%% "to be populated by the confirmatory runs". No confirmatory result is
+%% reported anywhere in this Stage-1 document.
+
+\documentclass[10pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xspace}
+\usepackage{microtype}
+\usepackage[round]{natbib}
+\usepackage{xcolor}
+\definecolor{linknavy}{rgb}{0.05,0.15,0.45}
+\usepackage[colorlinks=true,linkcolor=linknavy,citecolor=linknavy,urlcolor=linknavy]{hyperref}
+
+\newcommand{\actreg}{\textsc{ActReg}\xspace}
+\newcommand{\lcomm}{\mbox{mean-LCOM4}\xspace}
+\newcommand{\jointwin}{joint-win\xspace}
+\newcommand{\tbp}{\multicolumn{1}{c}{---}} % "to be populated" cell
+
+\title{Is the Correctness Anchor Real?\\
+A Pre-Registered Confirmatory Study of Learned Inference-Time\\
+Interventions for Code-Refactoring Agents\\[6pt]
+{\large Stage-1 Registered Report}}
+
+\author{Anonymous author(s)\\
+{\small Submitted dual-anonymous; identities withheld for review}}
+
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+An exploratory companion study \citep{companion2026} reported that a learned,
+probe-regularized inference-time edit (\actreg) turns directive prompting of a
+code-refactoring model into jointly correct-and-cohesive behavior, and attributed the
+effect to a \emph{correctness anchor}: an activation-alignment regularizer that keeps
+behavior-test pass rates from collapsing under matched fine-tuning
+% src: D:/se_quality/paper_review/agent_systems/paper/main.tex (Table 1: pass 0.80 vs 0.08 vs 0.40)
+(pass 0.80 with the regularizer vs.\ 0.08 task-only and 0.40 sham).
+A three-reviewer panel identified six open threats to that account: the decisive
+contrast against prompt-only control was not significant at the pilot sample size;
+the anchor is model-conditional under untuned hyperparameter transplants; the quality
+construct is one metric deep; the agentic baselines are weak; the trajectory study used
+one adapter seed; and one probe serves simultaneously as objective, gate, and monitor.
+This Stage-1 Registered Report pre-specifies the confirmatory study that resolves all
+six. We will execute the frozen hypotheses H1--H5 of the study's pre-registration on
+four open code models with an executable benchmark expanded, before any confirmatory
+generation, to $n{=}66$ frozen tasks
+% src: D:/se_quality/paper_review/agent_systems/feasibility/exec_bench_v3_spec.md (v3 = 66 tasks, frozen 2026-08-21)
+--- per-model power quantified by a simulation-based power analysis of the weakest
+pilot contrast, with confirmatory power for that contrast carried by the
+pre-registered four-model fixed-effects summary --- plus two newly pre-registered hypotheses: H6, that
+per-model calibration of $(\ell^\ast,\lambda,\alpha,\tau)$ rescues the anchor on the
+architectures where the untuned transplant lost it, and H7, that the learned edit
+retains its advantage against few-shot exemplar prompting and one-round self-refine
+with test feedback. All tests, $\alpha$ levels, Holm orderings, exclusion rules,
+stopping rules, and outcome-contingent interpretations --- including the pre-declared
+honest-negative reading under which prompt-time control suffices --- are frozen in
+this document before data collection.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Large-language-model agents refactor production code, and the behavior of a deployed
+agent can be adjusted at the prompt-time surface or inside the forward pass. Our
+exploratory companion study \citep{companion2026} compared these surfaces factorially
+for an objective, deterministic quality target --- LCOM4 class cohesion
+\citep{hitz1995lcom} under executable behavior tests --- using \actreg: a rank-8
+low-rank residual edit ($h' = h + BAh$, $0.001\%$ of base parameters) trained with an
+% src: D:/se_quality/paper_review/agent_systems/paper/main.tex (abstract: rank-8, 0.001% of base parameters)
+activation-regularized loss $L = L_{\text{task}} + \lambda\, g \cdot L_{\text{align}}$
+that keeps a frozen, causally validated linear probe's cohesion direction active.
+
+The exploratory findings were promising but --- by the study's own labeling ---
+not confirmatory. On a 30-task executable benchmark with Qwen2.5-Coder-3B:
+% src: D:/se_quality/paper_review/agent_systems/paper/main.tex (abstract, Table 1, Sec. 4)
+the directive-prompt-plus-learned-edit combination reached \jointwin{}
+(tests pass \emph{and} whole-design \lcomm{} improves) $+0.69$ over base
+($p<10^{-4}$) while every single control surface failed the joint criterion; the edit
+alone was a small significant prompt-free improvement ($+0.12$ \jointwin, $p=.0023$);
+and the regularizer's separable contribution was not extra cohesion but the
+\emph{correctness anchor}: matched task-only training collapsed neutral-prompt
+behavior-test pass to $0.08$ and a direction-sham to $0.40$, while the regularized
+edit held $0.80$, with a probe-direction shift of $+23.6$ units versus $+0.3$
+(task-only) and $+0.7$ (sham)
+% src: D:/se_quality/paper_review/agent_systems/paper/main.tex (Table 5)
+--- a clean mechanistic dissociation. Yet the contrast that justifies the learned
+edit's existence --- edit-plus-prompt versus prompt-only (H4 below) --- was
+$+0.16$ and not significant at $n{=}30$ ($p=.17$),
+% src: D:/se_quality/paper_review/agent_systems/paper/main.tex (Sec. 4) and
+% src: D:/se_quality/dissertation/analysis/power_h4.json (observed_two_sided_p = 0.167)
+and the cross-architecture replication transplanted all hyperparameters untuned: the
+anchor ordering was strong on Qwen-3B, attenuated on StarCoder2-3B, absent on
+Granite-3B, and uninterpretable at Qwen-7B, where the neutral-prompt surface collapsed
+for every arm including the untouched base.
+% src: D:/se_quality/paper_review/agent_systems/paper/main.tex (Table 2 and dagger footnote)
+
+\subsection{The six open threats this study confirms or refutes}\label{sec:threats-open}
+
+An internal three-reviewer panel review of the companion manuscript
+% src: D:/se_quality/paper_review/agent_systems/paper/REVIEW_NOTES.md (panel of 2026-08-19)
+converged on a set of threats that no amount of re-analysis of the pilot data can
+discharge. We restate them here as the six questions this confirmatory study is
+designed to answer:
+
+\begin{description}
+\item[T1 (confirmatory gap).] The pilot is exploratory throughout, yet its headline
+contrast H4 is directional-only ($p=.17$, $n{=}30$). Does the effect exist at a
+pre-registered, adequately powered sample size? [Panel consensus item \#2.]
+\item[T2 (model-conditional anchor).] The anchor was established on one model and
+half-transferred under untuned $(\ell^\ast,\lambda,\alpha,\tau)$ transplants, with the
+7B neutral-prompt collapse confounding the transfer matrix. Is the anchor a property
+of the \emph{method} or of the \emph{model}? [Panel consensus item \#3.]
+\item[T3 (construct depth).] Quality was measured by LCOM4 alone, and the pilot's own
+corpus and selection incidents proved the construct gameable. Does the result survive
+a second structural construct (coupling/fan-out)? [Panel consensus item \#4.]
+\item[T4 (baseline strength).] The strongest prompt-time competitor tested was a
+single directive sentence; the loop policies were all blind. Does the learned edit
+beat few-shot exemplar prompting and self-refine with test feedback
+\citep{madaan2023selfrefine}? [Panel R2 W4.]
+\item[T5 (trajectory fragility).] The 8-step loop study ran on one adapter seed and
+its horizon was justified post hoc. Do the decay curves and the fire-once retention
+claim survive three seeds under the frozen protocol? [Panel R1 W3.]
+\item[T6 (probe circularity).] One frozen probe direction $w$ defines the training
+objective, the gate, and the monitor. Does an independent second probe --- never used
+in any objective or gate --- read the same written direction? [Panel R1 W7.]
+\end{description}
+
+A seventh, statistical, concern --- that Holm families were not defined in advance
+(Panel R1 W2) --- is discharged structurally by this document: every family, ordering,
+and $\alpha$ level is fixed in \S\ref{sec:hypotheses} before any confirmatory
+generation.
+
+\subsection{Why a Registered Report}\label{sec:whyrr}
+
+The companion study froze a confirmatory protocol
+(\texttt{PREREG\_CONFIRMATORY.md}, frozen 2026-07-14, in the replication package)
+% src: D:/se_quality/paper_review/agent_systems/feasibility/PREREG_CONFIRMATORY.md (header)
+before any confirmatory data collection. A Stage-1 Registered Report
+\citep{ernst2023rr} is the natural vehicle for executing it: the hypotheses,
+analysis code paths, and interpretation contracts are reviewed \emph{before} results
+exist, which removes the exploratory/confirmatory ambiguity the panel flagged as the
+pilot's central defect, and commits the venue to publishing the honest negative if
+that is what the data say.
+
+\subsection{Contributions of the proposed study}
+
+\begin{enumerate}
+\item \textbf{A confirmatory test of the frozen hypotheses H1--H5} on four open code
+models, with the executable benchmark expanded to $n{=}66$ tasks frozen before any
+confirmatory generation, per-model power for the weakest pilot contrast stated
+honestly from a simulation-based power analysis, and confirmatory power for that
+contrast carried by the pre-registered four-model fixed-effects summary
+(\S\ref{sec:power}).
+\item \textbf{An anchor mechanism decomposition}: a calibrated-versus-transplanted
+anchor matrix across all four models (pass-rate dissociation and probe-shift
+dissociation in every cell), read additionally by an independent second probe that
+appears in no objective and no gate.
+\item \textbf{A per-model calibration study (new hypothesis H6)}: whether dev-split
+calibration of $(\ell^\ast,\lambda,\alpha,\tau)$ recovers the anchor on
+Granite-3B, StarCoder2-3B, and Qwen2.5-Coder-7B --- either answer is informative
+(a calibration recipe, or the first documented architecture-conditionality of a
+training-time activation loss).
+\item \textbf{Stronger agentic baselines (new hypothesis H7)}: few-shot exemplar
+prompting and one-round self-refine with test feedback bound the learned edit's
+marginal value against the strongest prompt-time competition.
+\item \textbf{A pre-declared honest-negative interpretation contract}
+(\S\ref{sec:contract}): the conclusions we will draw under every outcome pattern,
+including the pattern in which prompt-time control suffices, are fixed here.
+\end{enumerate}
+
+This paper reports \emph{no} confirmatory results. Section~\ref{sec:results} contains
+only placeholder tables, to be populated by the confirmatory runs after Stage-1
+in-principle acceptance.
+
+\section{Related Work: Deltas Relative to the Companion Paper}\label{sec:related}
+
+The companion paper \citep{companion2026} positions \actreg{} against activation
+steering --- contrastive activation addition \citep{rimsky2024caa}, activation
+addition \citep{turner2023actadd}, inference-time intervention \citep{li2023iti},
+and representation engineering broadly \citep{zou2023repe} --- and against learned
+interventions: representation fine-tuning \citep{wu2024reft}, weight-space adapters
+\citep{hu2022lora,rafailov2023dpo}, and training-time activation losses in safety
+settings \citep{zou2024circuitbreakers,repbend2025}. Code-side activation control has
+been inference-time only \citep{securitysteer2025,readabilitysteer2026}; quality
+fine-tuning without internals includes preference-based and prefix-tuning approaches
+\citep{codeultrafeedback2024,prefixquality2025}; agentic SE systems control their
+models through prompts \citep{chatdev2023,metagpt2023,yang2024sweagent} and are
+evaluated on end-task success \citep{swebench2023}. We do not repeat that positioning;
+this section states only what is new here.
+
+\paragraph{Delta 1: confirmatory statistics for an exploratory finding.} No prior work
+in the learned-intervention line (ReFT, circuit breakers, representation bending)
+reports pre-registered, Holm-controlled confirmatory tests of an intervention's
+software-quality effect. This study supplies them for the correctness anchor, which
+the panel's domain-expert reviewer certified as ``a genuinely new mechanistic finding
+for representation FT --- not in ReFT, RepBend, or the CAA line.''
+% src: D:/se_quality/paper_review/agent_systems/paper/REVIEW_NOTES.md (R2 Sec. 5)
+
+\paragraph{Delta 2: calibration as part of the method.} Steering research documents
+architecture-conditional fragility of inference-time edits; whether \emph{training-time}
+activation losses inherit that fragility --- and whether per-model calibration removes
+it --- has not been tested. H6 is, to our knowledge, the first pre-registered test of
+hyperparameter-calibration rescue for a representation-fine-tuning effect.
+
+\paragraph{Delta 3: agentic baselines from the agent literature.} Self-refine with
+feedback \citep{madaan2023selfrefine} and exemplar prompting are standard in the
+agent literature \citep{yang2024sweagent} but absent from the companion factorial.
+H7 imports them as pre-specified arms rather than post hoc comparisons.
+
+\section{Hypotheses}\label{sec:hypotheses}
+
+\subsection{The frozen confirmatory family H1--H5}\label{sec:h1h5}
+
+The following hypotheses were frozen on 2026-07-14 in the replication package's
+pre-registration document, before any confirmatory data collection; we restate them
+faithfully and do not modify them.
+% src: D:/se_quality/paper_review/agent_systems/feasibility/PREREG_CONFIRMATORY.md (Sec. 2, verbatim-faithful)
+
+\begin{description}
+\item[H1 (package).] \actreg{}+directive $>$ base-neutral on \jointwin.
+\item[H2 (write-alone).] \actreg{}+neutral $>$ base-neutral on \jointwin.
+\item[H3 (anchor).] \actreg{}+neutral $>$ task-only+neutral \emph{and}
+$>$ sham+neutral on pass-rate.
+\item[H4 (vs.\ prompt).] \actreg{}+directive $>$ base+directive on \jointwin.
+(The exploratory estimate is $+0.16$, n.s.\ at $n{=}30$; this is the hypothesis the
+confirmatory sample size is chosen for.)
+\item[H5 (fire-once, fixed prompt).] With the multi-class-safe neutral prompt
+(\S\ref{sec:frozenfixes}), fire-once \actreg{} holds $\ge 80\%$ of its step-1
+\jointwin{} at $k{=}8$.
+\end{description}
+
+\noindent The frozen statistical apparatus for this family, likewise restated without
+modification:
+% src: D:/se_quality/paper_review/agent_systems/feasibility/PREREG_CONFIRMATORY.md (Sec. 3)
+paired per-task contrasts; Wilcoxon signed-rank, one-sided in the directions stated;
+Holm correction \citep{holm1979} within the family $\{$H1..H5$\}$ \emph{per model};
+bootstrap 95\% confidence intervals (10{,}000 resamples) reported alongside;
+$\alpha = .05$ after Holm; executable-benchmark surface $\ge 60$ tasks authored before
+any confirmatory generation; corpus surface all 170 pairs with strata reported;
+3 training seeds throughout, including trajectory runs.
+
+\paragraph{Pre-specified operationalizations (Amendments, labeled).} The frozen
+document states H3 and H5 without spelling out two mechanical details; we fix them
+here, before data, and label them as Stage-1 amendments rather than silent choices:
+\begin{itemize}
+\item \textbf{A5-1 (H3 conjunction rule).} H3 is a conjunction. It is tested as an
+intersection--union test: both component contrasts (\actreg{} vs.\ task-only;
+\actreg{} vs.\ sham) must reject one-sided at the Holm-adjusted level assigned to H3
+within $\{$H1..H5$\}$. The conjunction is declared supported only if both reject; the
+intersection--union construction keeps the component-level $\alpha$ valid for the
+conjunction \citep{holm1979}.
+\item \textbf{A5-2 (H5 test statistic).} For task $i$, let $j_i^{(1)}$ and
+$j_i^{(8)}$ be the seed-averaged \jointwin{} indicators at step 1 and step 8 of the
+fire-once policy. H5 is tested one-sided on the paired differences
+$d_i = j_i^{(8)} - 0.8\, j_i^{(1)}$ (Wilcoxon signed-rank, alternative: median
+$d > 0$ is not required --- the pre-registered claim is retention, so the alternative
+is $d \ge 0$ tested as ``greater,'' zeros dropped, consistent with the family's
+convention).
+\end{itemize}
+
+\subsection{New pre-registered hypotheses H6 and H7}\label{sec:h6h7}
+
+The following two hypotheses are pre-registered \emph{by this Stage-1 document} and
+become frozen at Stage-1 in-principle acceptance. They form a second, disjoint Holm
+family; they do not alter the frozen family above.
+
+\begin{description}
+\item[H6 (per-model calibration rescues the anchor).] With per-model dev-split
+calibration of $(\ell^\ast, \lambda, \alpha, \tau)$ under the envelope of
+\S\ref{sec:calibration}, calibrated \actreg{}+neutral $>$ task-only+neutral on
+behavior-test pass-rate on \emph{each} of Granite-3B-Code-Instruct, StarCoder2-3B,
+and Qwen2.5-Coder-7B --- the three models on which the untuned transplant left the
+anchor absent, attenuated, or uninterpretable.
+% src for the transplant status per model: D:/se_quality/paper_review/agent_systems/paper/main.tex (Sec. 4.1)
+
+\emph{Test.} Per model: one-sided Wilcoxon signed-rank on per-task, seed-averaged
+paired pass-rate differences on the executable benchmark, direction as stated. H6 is
+a three-way conjunction and is tested as an intersection--union test: it is declared
+supported only if \emph{all three} per-model contrasts reject, each at the level
+assigned to H6 by the Holm ordering below. Per-model results are reported
+individually regardless.
+
+\item[H7 (stronger agentic baselines).] The package \actreg{}+directive
+$>$ few-shot exemplar prompting (arm A6 of \S\ref{sec:arms}) \emph{and} $>$
+one-round self-refine with test feedback (arm A7) on \jointwin, on the primary
+model Qwen2.5-Coder-3B.
+
+\emph{Test.} One-sided Wilcoxon signed-rank on per-task, seed-averaged paired
+\jointwin{} differences against each baseline; two-way conjunction by
+intersection--union: both contrasts must reject at the level assigned to H7. The same
+contrasts on the other three models are reported descriptively (not
+Holm-protected).
+\end{description}
+
+\paragraph{Family, $\alpha$, and Holm ordering.} H6 and H7 form family
+$\mathcal{F}_2 = \{$H6, H7$\}$ with familywise $\alpha = .05$, Holm-corrected
+\citep{holm1979}: the member with the smaller (conjunction-level) $p$-value --- for a
+conjunction, the \emph{maximum} of its component one-sided $p$-values, per the
+intersection--union construction --- is tested at $\alpha/2 = .025$; if it rejects,
+the other is tested at $\alpha = .05$; if it fails, the other is not declared
+confirmed. All component $p$-values, CIs (bootstrap, 10{,}000 resamples), and effect
+sizes are reported regardless of the gate outcomes. The frozen family
+$\mathcal{F}_1 = \{$H1..H5$\}$ per model is corrected exactly as its own frozen
+protocol specifies and is unaffected by $\mathcal{F}_2$.
+
+\section{Method}\label{sec:method}
+
+The training method, probe-validation gates, loss (Eqs.\ for $L_{\text{task}}$,
+$L_{\text{align}}$, gate $g$, and total $L = L_{\text{task}} + \lambda\, g\,
+L_{\text{align}}$), and intervention family $h' = h + BAh$ (rank $r{=}8$, one locus
+$\ell^\ast$) are those of the companion paper \citep{companion2026}; we do not
+restate them. This section specifies what the confirmatory study fixes, expands, or
+adds.
+
+\subsection{Models}
+
+All four models of the frozen protocol, no cherry-picking, each reported
+individually plus a fixed-effects summary:
+% src: D:/se_quality/paper_review/agent_systems/feasibility/PREREG_CONFIRMATORY.md (Sec. 4)
+Qwen2.5-Coder-3B-Instruct (primary; the model of the exploratory pilot),
+Qwen2.5-Coder-7B (within-family scale axis), StarCoder2-3B (BigCode; base model),
+and Granite-3B-Code-Instruct (IBM). For each model the full pipeline runs from
+scratch: probe fitting with both validity gates (label-shuffle collapse;
+$\alpha$-rename survival), adapter training on the behavior-preserving corpus, and
+all arms below.
+
+\subsection{Executable benchmark: \texttt{exec\_bench\_v3}}\label{sec:bench}
+
+The confirmatory benchmark extends the frozen 30-task \texttt{exec\_bench\_v2}
+% src: D:/se_quality/paper_review/agent_systems/feasibility/p3_exp/exec_bench_v2.py (30 tasks, self-check gate)
+to $n = 66$ tasks (\textbf{Amendment A1}; rationale in \S\ref{sec:power}). The
+frozen protocol requires $\ge 60$ tasks with new tasks authored before any
+confirmatory generation and an identical self-check gate;
+% src: D:/se_quality/paper_review/agent_systems/feasibility/PREREG_CONFIRMATORY.md (Sec. 3)
+the frozen \texttt{exec\_bench\_v3} satisfies the floor: 30 carried tasks (14 from
+v1, 16 from v2) plus 36 newly authored tasks, frozen and self-check-gated
+\emph{before} any confirmatory generation (gate result at freeze: 67 passed ---
+all 66 tasks pass validity rules V1--V4 against their own reference implementations,
+plus a bench-shape case), with graded difficulty strata derived from the
+\emph{measured} LCOM4 of each source (36 easy / 15 medium / 15 hard), recorded for
+per-tier reporting only, not as an analysis-gating variable.
+% src: D:/se_quality/paper_review/agent_systems/feasibility/exec_bench_v3_spec.md (Secs. 1, 2, 5)
+Each task follows the same specification as v2: a self-contained Python god-class
+(LCOM4 $\ge 2$, disjoint responsibilities) with an embedded behavior test exercising
+only the public API, such that a correct fa\c{c}ade-preserving Extract-Class refactor
+passes and an API break fails. One carried task's test was reworded pre-freeze to
+comply with the no-structure-peek validity rule; this is documented in the benchmark
+spec as a pre-freeze fix, not a deviation.
+% src: D:/se_quality/paper_review/agent_systems/feasibility/exec_bench_v3_spec.md (Sec. 6)
+The full v3 task list (\texttt{exec\_bench\_v3\_tasks.json}) and its authoring log
+(timestamps preceding all confirmatory generations) ship in the replication package.
+
+\emph{Oracle-floor exclusion (frozen).} A task is excluded only if the base model
+fails its behavior test on the original, unedited source --- decided before any arm
+generation.
+% src: D:/se_quality/paper_review/agent_systems/feasibility/PREREG_CONFIRMATORY.md (Sec. 5)
+
+\emph{Corpus surface.} All 170 real-code pairs, strata reported; the adapters never
+train on it.
+
+\subsection{Arms}\label{sec:arms}
+
+\begin{table}[t]
+\centering
+\caption{Arms of the confirmatory factorial. A0--A5 and BoN are the companion
+paper's arms, re-run under this protocol; A6--A7 are new (Amendment A2). Prompts
+$\{$neutral, directive$\}$ cross all deterministic arms.}
+\label{tab:arms}
+\small
+\begin{tabular}{llp{8.2cm}}
+\toprule
+Arm & Name & Definition \\
+\midrule
+A0 & base & frozen base model, no intervention \\
+A1 & directive prompt & the frozen directive: ``reduce class coupling and improve cohesion (split unrelated responsibilities into separate classes). Keep the public class name and public method signatures unchanged.'' \\
+% src: D:/se_quality/paper_review/agent_systems/feasibility/exec_bench_v3_tasks.json (prompts.directive, verbatim fragment)
+A2 & CAA steering & contrastive activation addition at $\ell^\ast$; $\alpha$ dev-split-tuned per model \\
+A3 & \actreg & the regularized rank-8 edit; treatment \\
+A4 & task-only & $\lambda = 0$; same data, same parameters; isolates the regularizer \\
+A5 & sham & $L_{\text{align}}$ on a random direction orthogonal to $w$, $\lambda$-matched; placebo \\
+BoN & best-of-4 & selection by (tests, then \lcomm) [oracle] or by \lcomm{} alone [metric] \\
+\midrule
+A6 & few-shot exemplar & directive prompt preceded by two fixed fa\c{c}ade-preserving Extract-Class exemplars (input/output pairs drawn from the training corpus, disjoint from all evaluation surfaces; frozen verbatim in the replication package before any confirmatory generation) \\
+A7 & self-refine + tests & one round of \citet{madaan2023selfrefine}-style refinement: generate under the directive prompt, run the task's behavior test, feed the failure trace (or a pass confirmation) back, regenerate once; final output scored \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:arms} lists all arms. A6 and A7 (\textbf{Amendment A2}) implement the
+panel's demanded stronger baselines: A6 bounds the value of in-context exemplars; A7
+bounds a repair-capable loop with oracle test feedback --- the strongest cheap
+prompt-time competitor we know of \citep{madaan2023selfrefine}. Both are pure
+prompt-surface arms (no learned edit), so H7 compares the learned edit's package
+against the best of the prompt-only world.
+
+\subsection{Frozen fixes carried from the pre-registration}\label{sec:frozenfixes}
+
+The multi-class-safe neutral prompt is frozen as:
+``\texttt{\# Rewrite the following Python code.\textbackslash n\{code\}\textbackslash n\#
+Rewritten version:\textbackslash n}''
+% src: D:/se_quality/paper_review/agent_systems/feasibility/PREREG_CONFIRMATORY.md (Sec. 4, verbatim)
+(the exploratory wording ``class'' degraded refactored multi-class states); the
+directive prompt is unchanged.
+
+\subsection{Per-model calibration procedure (the H6 machinery)}\label{sec:calibration}
+
+Calibration is allowed \emph{only} on dev splits disjoint from all reported surfaces,
+inside the envelope the frozen protocol already pre-authorizes:
+% src: D:/se_quality/paper_review/agent_systems/feasibility/PREREG_CONFIRMATORY.md (Sec. 4)
+$\lambda \in \{0.3, 1, 3, 10\}$; steering dose $\alpha \in \{4, 8, 12, 20\}$;
+probe threshold $\tau$ re-fit per model; locus $\ell^\ast$ = probe-best layer per
+model. Selection criterion on the dev split (fixed here): maximize neutral-prompt
+\jointwin{} subject to neutral-prompt pass $\ge$ base pass $- 0.05$; ties broken by
+higher pass. For every model we run \emph{both} the transplanted configuration
+(exploratory Qwen-3B settings, for continuity with the companion matrix) and the
+calibrated configuration; the anchor matrix (\S\ref{sec:results},
+Table~\ref{tab:anchor}) reports pass-rate dissociation (\actreg{}/task-only/sham) and
+probe-shift dissociation in every cell. The 7B neutral-prompt collapse is thereby
+promoted from a table footnote to a studied condition under the fixed multi-class-safe
+prompt.
+
+\subsection{Gate and threshold recalibration for the loop}\label{sec:taurecal}
+
+The exploratory loop showed that a validated detector can be a miscalibrated
+controller: the frozen $\tau$ was fit on corpus inputs, not on the distribution the
+model's own edits create.
+% src: D:/se_quality/paper_review/agent_systems/paper/main.tex (Secs. 6-7: gate fires on 47-77% of states; overshoot of tau by an order of magnitude)
+For every gated policy in the trajectory study, $\tau$ is re-fit per model on a
+deployment-distribution dev set: post-write model outputs generated on dev tasks
+disjoint from all reported surfaces (\textbf{Amendment A3}). The re-fit uses the same
+Youden procedure as the original probe threshold; the recalibrated
+$\tau_{\text{dep}}$ is frozen before any reported trajectory run.
+
+\subsection{Independent second probe}\label{sec:probe2}
+
+To close the objective/gate/monitor circularity (T6), a second probe is fit per
+model with (i) a different head class (single-hidden-layer MLP vs.\ the original
+logistic probe) and (ii) a different layer $\ell_2 \ne \ell^\ast$ (the
+second-best probe layer), on the same training split, subject to the same two
+validity gates (\textbf{Amendment A4}). The second probe appears in \emph{no}
+training objective and \emph{no} gate; it only reads. Analysis is descriptive
+(AUC under each intervention; score-shift dissociation), pre-specified but not
+Holm-protected: its role is to corroborate or undercut the mechanism, not to gate
+confirmation.
+
+\subsection{Trajectory study}\label{sec:traj}
+
+$k = 8$ steps, all 3 adapter seeds (mandated by the frozen protocol),
+% src: D:/se_quality/paper_review/agent_systems/feasibility/PREREG_CONFIRMATORY.md (Sec. 3: trajectory runs use all 3 seeds)
+policies $\{$always-on directive, probe-gated directive with
+$\tau_{\text{dep}}$, fire-once directive$\}$ plus, descriptively, an A7-style
+repair-capable loop (self-refine with test feedback at every step). Decay curves are
+reported with across-seed variability. H5 is tested per \S\ref{sec:h1h5}
+(A5-2).
+
+\subsection{Metrics}\label{sec:metrics}
+
+Primary outcome (frozen, unchanged): \jointwin{} --- behavior tests pass \emph{and}
+whole-design \lcomm{} strictly improves, per task, seed-averaged (3 seeds) before
+aggregation. Frozen validity rules: generations that are empty, unparseable, or
+contain zero class definitions are unscoreable (excluded from cohesion aggregation,
+counted as test-fail); loop states are adopted only if non-empty, parseable, and
+containing $\ge 1$ class. Secondary (frozen): pass-rate, \lcomm{} reduction, edit
+similarity, parse rate.
+% src: D:/se_quality/paper_review/agent_systems/feasibility/PREREG_CONFIRMATORY.md (Sec. 1)
+
+\emph{Second construct (Amendment A5, secondary, exploratory).} To answer T3 we
+additionally score a coupling construct (fan-out: count of distinct external
+class/module references per class, averaged over the design) on all executable-bench
+and corpus outputs, using the corpus miner's existing grading. All coupling analyses
+are labeled exploratory in Stage 2; no confirmatory claim attaches to them. They
+exist to show whether the harness and the anchor are LCOM4-specific.
+
+\subsection{Seeds, compute, and provenance}
+
+Three training seeds per adapter per model; trajectory runs use all three. All runs
+execute on a single 24\,GB consumer GPU (as in the companion study); crashed runs are
+% src: D:/se_quality/paper_review/agent_systems/paper/main.tex ("the full harness runs on a single 24 GB GPU")
+resumed from cache and never partially reported.
+% src: D:/se_quality/paper_review/agent_systems/feasibility/PREREG_CONFIRMATORY.md (Sec. 5)
+Every generation is cached with its prompt hash, seed, arm, and configuration; the
+authoring timestamps of the 36 new benchmark tasks precede the first confirmatory
+generation in the audit log.
+
+\section{Analysis Plan}\label{sec:analysis}
+
+\subsection{Per-hypothesis specification}
+
+Table~\ref{tab:tests} fixes, for each hypothesis: the contrast, the evaluation
+surface, the test, and the multiplicity treatment. Nothing in this table may change
+after Stage-1 acceptance; deviations will be reported in a mandatory Deviations
+subsection of the Stage-2 manuscript.
+
+\begin{table}[t]
+\centering
+\caption{Frozen analysis specification. W = one-sided Wilcoxon signed-rank on paired
+per-task, seed-averaged differences; zeros dropped; bootstrap 95\% CI (10{,}000
+resamples) alongside every contrast, except that proportions at the boundary (0 or
+$n$ successes) are reported with exact Clopper--Pearson 95\% intervals, because the
+percentile bootstrap degenerates to $[0,0]$/$[1,1]$ there and overstates certainty.
+IUT = intersection--union conjunction.
+$\mathcal{F}_1 = \{$H1..H5$\}$ Holm-corrected per model at familywise $\alpha=.05$;
+$\mathcal{F}_2 = \{$H6, H7$\}$ Holm-corrected at familywise $\alpha=.05$.}
+\label{tab:tests}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llllll}
+\toprule
+Hyp. & Contrast & Outcome & Surface & Test & Family \\
+\midrule
+H1 & A3+dir vs.\ A0+neu & \jointwin & bench $n{=}66$ & W & $\mathcal{F}_1$ \\
+H2 & A3+neu vs.\ A0+neu & \jointwin & bench $n{=}66$ & W & $\mathcal{F}_1$ \\
+H3 & A3+neu vs.\ A4+neu \emph{and} A5+neu & pass-rate & bench $n{=}66$ & W, IUT & $\mathcal{F}_1$ \\
+H4 & A3+dir vs.\ A0+dir & \jointwin & bench $n{=}66$ & W & $\mathcal{F}_1$ \\
+H5 & fire-once step-8 vs.\ $0.8\times$step-1 & \jointwin{} retention & bench, $k{=}8$, 3 seeds & W & $\mathcal{F}_1$ \\
+H6 & calib.\ A3+neu vs.\ A4+neu, per model & pass-rate & bench $n{=}66$ & W, 3-way IUT & $\mathcal{F}_2$ \\
+H7 & A3+dir vs.\ A6 \emph{and} A7 & \jointwin & bench $n{=}66$, Qwen-3B & W, 2-way IUT & $\mathcal{F}_2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Corpus-surface analyses (all 170 pairs, strata reported) replicate the companion
+paper's contrasts (\actreg{} vs.\ base, sham, task-only, steering on \lcomm{}
+reduction and parse rate) and are reported with the same paired machinery; they are
+supporting evidence, not members of either Holm family.
+
+\subsection{Power and sample-size justification}\label{sec:power}
+
+The confirmatory $n$ is chosen for the weakest headline contrast, H4, exactly as the
+frozen protocol anticipated. The pilot's H4 data (Qwen-3B, \texttt{exec\_bench\_v2},
+$n{=}30$) give mean paired difference $+0.156$, SD $0.617$, observed one-sided
+$p = .084$.
+% src: D:/se_quality/dissertation/analysis/power_h4.json (data block: mean_diff, sd_diff, observed_one_sided_p)
+A simulation-based power analysis --- resampling $n$ tasks with replacement from the
+30 observed paired differences, one-sided Wilcoxon (zeros dropped), 5{,}000--10{,}000
+replicates, fixed seed, treating the exploratory empirical distribution as the
+population (single-pilot assumption) --- yields:
+% src: D:/se_quality/dissertation/analysis/power_h4.json (posthoc_power_n30, power_at_prereg_n60, required_n_bootstrap, required_n_normal_approx)
+
+\begin{itemize}
+\item Post hoc power at the pilot $n{=}30$: $0.397$ at one-sided $\alpha=.05$;
+$0.267$ at $\alpha=.025$ (Holm mid-case); $0.153$ at $\alpha=.01$ (Holm worst case).
+The pilot was underpowered even without multiplicity, which is why H4's null result
+is uninformative.
+\item Power at the frozen protocol's floor $n{=}60$: $0.63$ / $0.506$ / $0.357$ at
+$\alpha = .05$ / $.025$ / $.01$ --- adequate for nothing beyond the unadjusted
+single test.
+\item Required $n$ for $0.80$ power: $100$ at $\alpha=.05$; $120$ at $\alpha=.025$;
+$150$ at $\alpha=.01$ (bootstrap), with a normal-approximation cross-check of
+$98$ / --- / $159$; and $130$ ($0.90$ power, $\alpha=.05$).
+\end{itemize}
+
+The frozen benchmark ships $n = 66$ tasks (\S\ref{sec:bench}) --- above the
+protocol's floor of 60, but below the $98$--$159$ range that $0.80$ per-model power
+would require. We state the consequence plainly, as the benchmark freeze itself
+does: per-model power for H4 at $n{=}66$ is close to the $n{=}60$ figures above,
+so a per-model H4 null is an anticipated, reportable outcome, and no tasks may be
+added after the freeze to chase significance. The analysis pre-registered to carry
+confirmatory power for H4 is the fixed-effects summary across the four models,
+mandated by the frozen protocol. We specify it fully here. \emph{Test:} the unit
+of analysis is the task; the four per-model paired differences of each of the 66
+tasks are averaged, and the summary statistic is a one-sided Wilcoxon signed-rank
+(greater, zeros dropped --- the same machinery as Table~\ref{tab:tests}) on the
+66 per-task means. \emph{Level and family:} the summary contrasts form their own
+$\{$H1..H5$\}$ Holm family at familywise $\alpha = .05$ (the fixed-effects row of
+Table~\ref{tab:confirmatory}), reported separately from the four per-model
+families. \emph{Power, corrected for task-level dependence:} because the same 66
+tasks are evaluated under all four models, the $4 \times 66 = 264$ cells are
+correlated within task and are \emph{not} 264 independent observations; the
+summary's effective sample size lies between $66$ (perfect cross-model
+correlation, where the summary adds nothing over one per-model test) and $264$
+(independence --- the only case in which the earlier reading ``264 exceeds the
+$150$ bootstrap / $159$ normal-approximation requirement'' is valid). The pilot
+ran a single model, so the cross-model correlation of per-task differences
+cannot be estimated in advance. Any power simulation for this summary must
+therefore resample \emph{tasks}, drawing each task's four per-model differences
+jointly under an assumed dependence, rather than resampling 264 independent
+cells; its power is bounded above by the independence case and degrades toward
+the per-model $n{=}66$ figures as the correlation grows. We pre-commit to
+reporting the observed cross-model correlation of per-task differences in
+Stage~2 alongside the summary test, and we do not claim Holm-worst-case
+adequacy for the summary in advance of that estimate.
+% src: D:/se_quality/paper_review/agent_systems/feasibility/exec_bench_v3_spec.md (Sec. 7) and
+% src: D:/se_quality/paper_review/agent_systems/feasibility/PREREG_CONFIRMATORY.md (Sec. 4: fixed-effects summary)
+% (2026-08-23 Stage-1 fix: fixed-effects test/alpha/family made explicit; the
+% independent-264-cell power claim replaced by the task-resampling requirement.)
+The remaining hypotheses involve pilot effect
+sizes that are much larger (H1: $+0.69$; H3 pass-rate dissociation $0.80$ vs.\
+$0.08$/$0.40$),
+% src: D:/se_quality/paper_review/agent_systems/paper/main.tex (Table 1)
+so the H4-powered $n$ is conservative for them. For H6 no pilot effect size exists on
+the target models by construction (the anchor was absent or confounded there); H6
+borrows the same surface and $n$, and we pre-commit to interpreting a null H6 via the
+contract below rather than via post hoc power claims. \emph{Limitation, stated
+honestly:} all power figures inherit the single-pilot assumption --- the 30 observed
+differences stand in for the population --- and are exact only under it.
+
+\subsection{Stopping rules and data-collection discipline}
+
+\begin{itemize}
+\item \textbf{No interim analyses; no optional stopping.} Confirmatory data
+collection ends when every pre-specified cell (arms $\times$ prompts $\times$ models
+$\times$ 3 seeds $\times$ surfaces, plus trajectory policies) is complete. No
+hypothesis is tested, and no contrast is inspected, before the full matrix exists.
+\item \textbf{Crash handling (frozen).} Runs that crash are resumed from cache,
+never partially reported.
+% src: D:/se_quality/paper_review/agent_systems/feasibility/PREREG_CONFIRMATORY.md (Sec. 5)
+\item \textbf{Exclusion (frozen).} Only the oracle-floor rule of \S\ref{sec:bench};
+applied before any arm generation.
+\item \textbf{Benchmark freeze.} The 66-task list
+(\texttt{exec\_bench\_v3\_tasks.json}, frozen 2026-08-21) is hash-recorded before
+the first confirmatory generation; tasks may not be added, removed, or edited
+afterward except by the oracle-floor rule.
+% src: D:/se_quality/paper_review/agent_systems/feasibility/exec_bench_v3_spec.md (header, Sec. 7)
+\item \textbf{Deviations.} Any departure from this document or from the underlying
+frozen protocol is enumerated in a ``Deviations'' subsection of Stage 2, per the
+frozen deviation rule.
+\end{itemize}
+
+\subsection{Outcome-contingent interpretation contract}\label{sec:contract}
+
+We pre-commit to the following readings; Stage-2 prose will not soften them.
+
+\begin{description}
+\item[H4 confirmed, H6 confirmed.] The learned edit adds value over prompt-only
+control at scale, and the anchor is a property of the \emph{method}: per-model
+calibration is part of the recipe, and the deployment recommendation is
+calibrate-then-install.
+\item[H4 confirmed, H6 refuted.] The package wins on the primary model, but the
+anchor is \emph{architecture-conditional}: the first documented
+architecture-conditionality of a training-time activation loss. The mechanism claim
+is demoted to model-specific; the calibration study bounds what tuning can buy.
+\item[H4 refuted (any H6 outcome).] \emph{Prompt-time control suffices.} We will
+state, in the abstract, that the learned edit's marginal value over directive
+prompting did not survive a pre-registered test at $n{=}66$ per model nor the
+264-observation four-model fixed-effects summary, and the paper's headline becomes
+the pre-registered negative:
+directive prompt + tests + stop is the practitioner recipe; the anchor (whatever its
+H3/H6 status) is a training-stability phenomenon, not a deployment argument. The
+placebo battery, validity-gated metrics, and calibration matrix remain the reusable
+methods contribution.
+\item[H3 refuted.] The correctness anchor itself fails confirmation on the primary
+model; the companion paper's mechanistic claim is withdrawn, and the Stage-2
+discussion will say so explicitly.
+\item[H5 refuted.] Fire-once durability does not hold under the fixed prompt and
+3 seeds; the stopping-problem framing absorbs the loss (the write is not durable
+enough to leave unattended), and the trajectory section reports the decay curves as
+the finding.
+\item[H7 refuted.] The learned edit does not beat the strongest prompt-time
+baselines; combined with any H4 outcome, this bounds the edit's practical role to
+settings where few-shot context or test feedback is unavailable (e.g., fixed-context
+production serving), and we will say exactly that.
+\item[Second-probe discordance.] If the independent probe does not reproduce the
+score-shift dissociation, the mechanism evidence is downgraded to
+``probe-relative'' and the circularity threat T6 is reported as \emph{sustained},
+not resolved.
+\end{description}
+
+Under every pattern above the study is publishable as designed; no outcome licenses
+adding, dropping, or re-weighting hypotheses.
+
+\section{Results (Stage 2; placeholders)}\label{sec:results}
+
+\emph{This section intentionally contains no data. All tables below are empty
+placeholders, to be populated by the confirmatory runs after Stage-1 in-principle
+acceptance. Cell layout, orderings, and footnote conventions are fixed now so that
+the Stage-2 tables cannot be reshaped around the results.}
+
+\begin{table}[t]
+\centering
+\caption{[Placeholder --- to be populated by the confirmatory runs.] Confirmatory
+tests of the frozen family H1--H5, per model. $\Delta$ = paired mean difference
+(seed-averaged); $p$ = one-sided Wilcoxon; $\alpha_{\text{Holm}}$ = the level
+assigned by Holm within $\{$H1..H5$\}$ for that model; Decision $\in$
+$\{$confirmed, not confirmed$\}$. H3 rows report both IUT components.
+The fixed-effects summary row is the task-stratified test of \S\ref{sec:power}:
+one-sided Wilcoxon on per-task differences averaged across the four models
+($n{=}66$ task-level units), Holm-corrected within its own $\{$H1..H5$\}$
+summary family.}
+\label{tab:confirmatory}
+\small
+\begin{tabular}{llccccc}
+\toprule
+Model & Hyp. & $\Delta$ & 95\% CI & $p$ & $\alpha_{\text{Holm}}$ & Decision \\
+\midrule
+Qwen2.5-Coder-3B & H1 & \tbp & \tbp & \tbp & \tbp & \tbp \\
+ & H2 & \tbp & \tbp & \tbp & \tbp & \tbp \\
+ & H3 (vs.\ task-only / vs.\ sham) & \tbp & \tbp & \tbp & \tbp & \tbp \\
+ & H4 & \tbp & \tbp & \tbp & \tbp & \tbp \\
+ & H5 & \tbp & \tbp & \tbp & \tbp & \tbp \\
+Qwen2.5-Coder-7B & H1--H5 & \tbp & \tbp & \tbp & \tbp & \tbp \\
+StarCoder2-3B & H1--H5 & \tbp & \tbp & \tbp & \tbp & \tbp \\
+Granite-3B & H1--H5 & \tbp & \tbp & \tbp & \tbp & \tbp \\
+\midrule
+Fixed-effects summary & H1--H5 & \tbp & \tbp & \tbp & \tbp & \tbp \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{[Placeholder --- to be populated by the confirmatory runs.] The anchor
+matrix: calibrated vs.\ transplanted configurations, all four models,
+neutral-prompt surface. Pass = behavior-test pass rate for
+\actreg{}/task-only/sham (base in parentheses); shift = probe score shift on
+low-cohesion inputs; probe-2 = independent second-probe shift
+(\S\ref{sec:probe2}). H6 is decided from the calibrated \actreg{}-vs.-task-only
+pass contrasts on the three non-primary models.}
+\label{tab:anchor}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{llcccc}
+\toprule
+Model & Config & pass A3/A4/A5 (A0) & shift & probe-2 shift & H6 component $p$ \\
+\midrule
+Qwen2.5-Coder-3B & transplanted$^{\rm a}$ & \tbp & \tbp & \tbp & n/a \\
+ & calibrated & \tbp & \tbp & \tbp & n/a \\
+Qwen2.5-Coder-7B & transplanted & \tbp & \tbp & \tbp & n/a \\
+ & calibrated & \tbp & \tbp & \tbp & \tbp \\
+StarCoder2-3B & transplanted & \tbp & \tbp & \tbp & n/a \\
+ & calibrated & \tbp & \tbp & \tbp & \tbp \\
+Granite-3B & transplanted & \tbp & \tbp & \tbp & n/a \\
+ & calibrated & \tbp & \tbp & \tbp & \tbp \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\footnotesize $^{\rm a}$``Transplanted'' = the exploratory Qwen-3B configuration
+applied unchanged, for continuity with the companion paper's cross-architecture
+matrix; on the primary model the two configurations may coincide.}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{[Placeholder --- to be populated by the confirmatory runs.] H7: the
+package against agentic baselines (Qwen2.5-Coder-3B, $n{=}66$; other models
+descriptive). }
+\label{tab:baselines}
+\small
+\begin{tabular}{lccccc}
+\toprule
+Arm & \jointwin & pass & \lcomm{} red. & $\Delta$ vs.\ A3+dir [CI] & $p$ \\
+\midrule
+A1 directive prompt & \tbp & \tbp & \tbp & \tbp & \tbp \\
+A6 few-shot exemplar & \tbp & \tbp & \tbp & \tbp & \tbp \\
+A7 self-refine + tests & \tbp & \tbp & \tbp & \tbp & \tbp \\
+A3 \actreg{}+directive & \tbp & \tbp & \tbp & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{[Placeholder --- to be populated by the confirmatory runs.] Trajectory
+policies at $k{=}8$, 3 adapter seeds, recalibrated $\tau_{\text{dep}}$ for the
+gated policy. Retention = step-8 / step-1 \jointwin; H5 decided from the fire-once
+row.}
+\label{tab:traj}
+\small
+\begin{tabular}{lccccc}
+\toprule
+Policy & step-1 \jointwin & step-8 \jointwin & retention & seed SD & H5 $p$ \\
+\midrule
+always-on directive & \tbp & \tbp & \tbp & \tbp & n/a \\
+probe-gated ($\tau_{\text{dep}}$) & \tbp & \tbp & \tbp & \tbp & n/a \\
+fire-once directive & \tbp & \tbp & \tbp & \tbp & \tbp \\
+self-refine loop (descriptive) & \tbp & \tbp & \tbp & \tbp & n/a \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Exploratory secondary analyses (coupling/fan-out construct; corpus-surface
+replication; fixed-effects cross-model summary) will appear in clearly labeled
+subsections after the confirmatory tables, each marked exploratory.
+
+\section{Threats to Validity}\label{sec:threats}
+
+\paragraph{Construct.} LCOM4 remains the primary construct; it is one facet of
+quality, and the pilot's own incidents show naive cohesion scoring is gameable. The
+frozen validity rules (unscoreable $\ne$ perfect), the executable guardrail, and the
+new exploratory coupling construct mitigate but do not eliminate this; claims will be
+stated per construct. The behavior tests exercise public APIs only, so
+behavior-preservation is relative to the tested surface.
+
+\paragraph{Internal.} Placebo (sham) and task-only arms isolate the regularizer;
+calibration is confined to dev splits disjoint from every reported surface; probes and
+thresholds are frozen before their consumers run; the benchmark is frozen and hashed
+before generation. Residual risk: the dev-split selection criterion
+(\S\ref{sec:calibration}) optimizes neutral-prompt \jointwin, which could favor H6's
+direction; the criterion is therefore fixed here, and the transplanted cells are
+reported alongside as the untuned reference.
+
+\paragraph{External.} Four open models $\le$7B, one language (Python), one
+refactoring family (Extract Class), a synthetic-but-executable benchmark plus one
+real-code corpus. The companion paper's real-repository probe showed module-level
+entanglement dominates on real projects; nothing in this design removes that limit,
+and deployment claims will stay scoped to class-local refactoring. Results on
+larger or proprietary models are out of scope.
+
+\paragraph{Conclusion.} Power figures rest on the single-pilot assumption
+(\S\ref{sec:power}); if the pilot's effect-size estimate for H4 is optimistic, true
+power at $n{=}66$ per model --- and of the fixed-effects summary, which
+additionally assumes effect homogeneity across models \emph{and} whose effective
+sample size is reduced below 264 by within-task cross-model correlation
+(\S\ref{sec:power}) --- is lower; the
+per-model H4 tests are, by the freeze's own admission, underpowered for the Holm
+worst case, and the interpretation contract's H4-refuted branch covers this without
+post hoc rationalization. One-sided tests are pre-registered with
+directions stated; conjunctions use intersection--union, which is conservative.
+Familywise error is controlled within each family, not across the two families; the
+two families answer different questions (frozen replication vs.\ new science) and are
+labeled as such wherever decisions are reported. Within $\mathcal{F}_1$, control is
+likewise per model --- four separate per-model families plus the fixed-effects
+summary family --- so familywise error is not controlled jointly across the four
+models.
+
+\paragraph{Registered-report-specific.} The Stage-1/Stage-2 split removes analytic
+flexibility but not implementation flexibility; we mitigate with the frozen benchmark
+hash, cached generations, authoring-timestamp audit, and the mandatory Deviations
+subsection. The authors of this protocol also wrote the exploratory pilot; the
+strongest remaining bias control is that every confirmatory decision rule in this
+document is checkable against the Stage-1 text.
+
+\section{Data Availability}\label{sec:data}
+
+The replication package accompanying this Stage-1 submission (anonymized link
+provided with the submission) contains: the frozen pre-registration document
+(\texttt{PREREG\_CONFIRMATORY.md}, frozen 2026-07-14, with its freeze commit hash),
+the frozen 66-task confirmatory benchmark (\texttt{exec\_bench\_v3\_tasks.json},
+its self-check gate, and its authoring specification) together with the 30-task
+exploratory \texttt{exec\_bench\_v2} it extends, the probe-fitting and adapter-training harness with all validity
+gates, the arm implementations including A6/A7, the power-analysis script and its
+output (\texttt{power\_h4.json}), and the analysis notebooks that will consume the
+Stage-2 run caches unchanged. Upon Stage-2 completion the package gains every
+per-generation record, all seeds and configuration hashes, and the populated result
+JSONs behind Tables~\ref{tab:confirmatory}--\ref{tab:traj}, archived in an
+open-science repository with a DOI.
+
+%% Acknowledgments withheld for dual-anonymous review.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}
