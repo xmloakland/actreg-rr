@@ -1,5 +1,7 @@
 # stage1/: evidence for the paper-2 Stage-1 design
 
+- `FUTURE_WORK_FROM_PAPER1.md`: everything paper 1 defers, sorted into fix-in-paper-1,
+  fold-into-paper-2, a separate online-confirmation study, and later papers.
 - `DESIGN_DECISION.md`: the decision paper 2 is blocked on, with the recommendation and
   the evidence. Start here.
 - `analysis/extract.py`: builds `data/p1_cells.csv` (per model/arm/prompt/seed/task) and
