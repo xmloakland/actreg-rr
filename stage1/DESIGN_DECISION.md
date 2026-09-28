@@ -2,6 +2,10 @@
 
 **Date:** 2026-09-27. **Status:** decision input. Nothing here edits the paper-2 draft.
 
+> **Superseded in part (2026-09-28):** §§3–5 (design, sample size, compute) are replaced by
+> `PAPER2_PLAN.md`, which changes the second family from a same-layer LoRA to a standard
+> all-layer LoRA after a closer reading of paper 1's method. The evidence in §2 stands.
+
 ## 0. Read this first: what this session could and could not see
 
 - `xmloakland/actreg-rr` was **empty on GitHub** when this session started. The two local
