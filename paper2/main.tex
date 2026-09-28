@@ -442,7 +442,9 @@ Table~\ref{tab:grid} fixes in advance how the joint outcome of H1, H3 and H5 wil
 read. ``Holds'' means that the hypothesis is supported after Holm correction; ``fails''
 means that it is not. A failed H5 is split by its 95\% confidence interval: ``difference
 shown'' if the interval of the between-family difference excludes zero, ``inconclusive''
-otherwise (Section~\ref{sec:tests}). The Stage-2 discussion is bound to the row that the data select.
+otherwise (Section~\ref{sec:tests}). ``n/a'' marks H1 as not applicable because
+outcome-neutral check~2 failed; rows that require H1 to hold or fail are then skipped. The
+first matching row is the reading, and the Stage-2 discussion is bound to it.
 
 \begin{table}[htb]
 \caption{Pre-registered interpretation grid. H3: task-only fine-tuning exceeds
@@ -463,6 +465,8 @@ holds & fails, difference shown & any & the architecture carries part of the gai
   earlier study's caveat is confirmed in its strong form \\
 holds & fails, inconclusive & any & the fine-tune carries the gain, but whether it depends
   on the architecture is inconclusive at this sample size \\
+holds & holds & n/a & the gain is architecture-free; the anchor question does not arise
+  in F2, because its task-only arm does not collapse (check~2) \\
 fails & any & any & in F2, fine-tuning does not add to the directive; the earlier
   study's gain is family-specific \\
 \bottomrule
@@ -831,7 +835,13 @@ answering it.
 These rules are inherited from the earlier study's frozen protocol (its \S5). A task is
 excluded only if the base model fails its behavior test on the original source code (an
 oracle-floor violation), decided before any arm is generated. Runs that crash are resumed
-from the cache and are never partially reported. A run that fails the gate-health or
+from the cache and are never partially reported. A training run whose loss, gradient or
+parameters become non-finite is never saved or evaluated. Its whole family-and-seed group
+(every objective and gate cell of that family and seed) is excluded, so that the
+within-seed pairing is preserved, and the next unused seed replaces it. At most
+$\max(1,\lfloor n/10\rfloor)$ groups per family may be replaced. More than that is treated as
+a failure of the family's training: the study halts for review, and the failure is
+reported. Every exclusion is listed in the Stage-2 report. A run that fails the gate-health or
 divergence assertion halts the harness; the run is not silently dropped, and the event
 and its resolution are reported. Every deviation from this protocol is listed in a
 Deviations subsection of the Stage-2 report. If the RQ3 block cannot be completed, that
@@ -889,7 +899,8 @@ sources (15 degrees of freedom, SD 0.082, bound 0.099). The equivalence tests ta
 of a between-family difference as $\sqrt2$ times the single-family SD. The pilot report
 recomputes the anchor and H2 rows from the pilot SDs pooled with the sweep's SDs of the same
 contrasts. Both come from the same model, family and gate rates, so the pooled estimate has
-14 degrees of freedom rather than 5. This rule is fixed before the pilot: six pilot seeds
+14 degrees of freedom rather than 5; the sweep used the earlier 30-task benchmark and the
+earlier neutral prompt, a difference that the pooling accepts in exchange for precision. This rule is fixed before the pilot: six pilot seeds
 alone would inflate the SD by a factor of 1.46 at the 80\% bound. If the pilot SDs equal the
 sweep's, the rule returns $n=48$ (H2 needs 43 per family and H4 36). The planned $n$ is a
 floor; the frozen $n$ is the largest requirement, capped at 96 per cell. A requirement above
@@ -916,11 +927,20 @@ F2 trains LoRA through the fp16 activations of all 36 layers, whereas F1's gradi
 its adapter in fp32. Much of the alignment gradient in F2 is small enough to fall into the
 fp16 subnormal range, which could weaken the probe objective in F2 alone and bias H1, H2
 and H4 toward the null. The gradients of $\Lalign$ with respect to the F2 adapter are
-therefore computed in fp16 at static loss scales $1$, $2^{10}$ and $2^{14}$ and compared with
-an fp32 reference. The smallest scale with cosine similarity at least 0.99 and a norm ratio
-in $[0.95, 1.05]$ is frozen as F2's loss scale. F1 keeps a scale of 1, which leaves it
-bit-identical to the earlier study. Results: \PILOT{cosine, norm ratio and fraction of
-underflowed entries per scale; the frozen scale}.
+therefore computed in fp16 at static loss scales $1$, $2^{10}$ and $2^{14}$, at a fixed adapter
+state in which both LoRA factors receive gradient. The frozen scale is the smallest whose
+gradient agrees with the fp16 gradient at the largest scale (cosine similarity at least
+0.999 and a norm ratio in $[0.99, 1.01]$). Comparing fp16 with fp16 isolates underflow,
+which a loss scale can remedy, from differences in forward precision, which it cannot.
+Two further conditions make the choice adequate. The largest scale must itself reach a
+cosine similarity of at least 0.95 against an fp32 reference, which is reported for every
+scale. Five full-objective training steps at the chosen scale, at the most aggressive
+calibration setting, must stay finite. The F2 feasibility and calibration runs (P3, P5)
+train at the chosen scale, so the calibrated $\lambda^\ast$ and learning rate are selected in
+the same numerical regime as the confirmatory runs. F1 keeps a scale of 1, which leaves it
+bit-identical to the earlier study. Results: \PILOT{cosine similarity and norm ratio per
+scale against the largest scale and against fp32, the fraction of underflowed entries, the
+full-objective check, and the frozen scale}.
 
 \paragraph{P3. F2 feasibility.}
 LoRA with the alignment hook at layer 25 is implemented, and 3 seeds of task-only and of
@@ -961,7 +981,7 @@ rule of Section~\ref{sec:calibration}, over $\lambda\in\{0.3,1,3,10\}$ at $\gbar
 Two sources of outcome data on the benchmark predate this protocol and are disclosed
 here. The archived calibrated run of the earlier study (three runs per model, saturated
 gate; Section~\ref{sec:sweep}) generated F1-family outcomes on bench v3 for all four
-models, and the pilot's item P2 generates F1 outcomes on bench v3 at $\gbar=0.19$. Neither
+models, and the pilot's item P4 generates F1 outcomes on bench v3 at both gate rates. Neither
 is part of the confirmatory sample, and neither contains any F2 outcome. Their
 implications are discussed in Section~\ref{sec:threats}.
 
@@ -994,7 +1014,7 @@ after it, so the same objective may impose a weaker constraint on the model's ou
 in F2 than in F1, where the edit acts only at layer 25.
 
 A further threat is numerical. F2 trains through fp16 activations with no dynamic loss
-scaling, so its alignment gradient may partly underflow; P2 measures this and fixes a static
+scaling, so its alignment gradient may partly underflow. P2 measures this and fixes a static
 loss scale if needed, but a residual precision difference between the families cannot be
 ruled out entirely.
 

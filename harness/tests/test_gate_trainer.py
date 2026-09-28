@@ -211,5 +211,10 @@ def test_loss_scale_rule_picks_the_smallest_adequate_scale():
     r = grad_agreement({1.0: under, 1024.0: ref * 1.001, 16384.0: ref}, ref)
     assert r["chosen_loss_scale"] == 1024.0 and r["adequate"]
     assert r["rows"][0]["zero_frac_where_ref_nonzero"] > 0.3
+    # forward-precision noise vs fp32 does not block the choice ...
+    noisy32 = ref + 0.15 * torch.randn(1000)
+    r = grad_agreement({1.0: under, 1024.0: ref * 1.001, 16384.0: ref}, noisy32)
+    assert r["chosen_loss_scale"] == 1024.0 and r["adequate"]
+    # ... but a largest scale that itself underflows is not adequate
     r = grad_agreement({1.0: under, 1024.0: under}, ref)
-    assert not r["adequate"]
+    assert not r["adequate"] and not r["top_scale_vs_fp32_ok"]

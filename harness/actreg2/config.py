@@ -52,7 +52,10 @@ SCORE_RECHECK_N, SCORE_RECHECK_TOL = 3, 1e-3   # cached base scores re-verified 
 N_CAP = 96                                      # freeze refuses a larger n per cell
 # pilot f2grad: F2 L_align gradients in fp16 vs an fp32 reference, smallest adequate scale
 LOSS_SCALES = [1.0, 1024.0, 16384.0]
-GRAD_COS_MIN, GRAD_RATIO_BAND = 0.99, (0.95, 1.05)
+# decision: agreement with the fp16 gradient at the LARGEST scale (isolates underflow from
+# forward-precision differences); fp32 agreement is reported descriptively
+GRAD_COS_MIN, GRAD_RATIO_BAND = 0.999, (0.99, 1.01)
+GRAD_TOP_VS_FP32_COS_MIN = 0.95    # coarse anchor: the largest scale must not itself underflow
 # pilot decode: regenerated base cells must reproduce paper 1's archived extractions
 DECODE_MIN_MATCH = 64                           # of 66 tasks, per prompt
 PROMPT_TRAIN = ("# Refactor the following Python to reduce class coupling.\n{code}\n"

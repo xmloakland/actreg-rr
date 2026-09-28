@@ -70,6 +70,30 @@ def load_frozen(required: bool = True) -> dict:
         return json.load(f)
 
 
+def seeds_for(model: str, family: str, start: int, n: int) -> list:
+    """The first n seeds from `start` whose (model, family, seed) group is not excluded.
+
+    Pre-registered rule for non-finite training: the whole group (every objective and gate
+    cell of that family and seed) is excluded, so the within-seed pairing stays intact, and
+    the next unused seed replaces it. At most max(1, n // 10) replacements per family; more
+    means the family's training is unstable, which halts the study for review and is
+    reported, never absorbed."""
+    from . import store as S
+    bad = S.excluded_seeds(model, family)
+    cap = max(1, n // 10)
+    n_bad_used = len([b for b in bad if b >= start])
+    if n_bad_used > cap:
+        raise SystemExit("HALT: %d non-finite (%s, %s) seed groups exceed the pre-registered "
+                         "limit of %d replacements; the family's training is unstable"
+                         % (n_bad_used, model, family, cap))
+    out, s = [], start
+    while len(out) < n:
+        if s not in bad:
+            out.append(s)
+        s += 1
+    return out
+
+
 def _core_cells(model, family, lam, lr, seeds):
     """The seven cells per seed of plan §3.3, seed-major."""
     jobs = []
@@ -95,16 +119,19 @@ def block_jobs(block: str, frozen: dict | None = None) -> list:
     """Jobs of one block, in execution order. Blocks 1-4 need the frozen design."""
     fz = frozen if frozen is not None else load_frozen()
     n = int(fz["n_confirm"])
-    confirm = list(range(K.SEEDS["confirm"][0], K.SEEDS["confirm"][0] + n))
+    c0 = K.SEEDS["confirm"][0]
     m0 = K.PRIMARY_MODEL
     if block == "1":
-        return _deterministic(m0) + _core_cells(m0, "F1", K.F1_LAMBDA, K.F1_LR, confirm)
+        return _deterministic(m0) + _core_cells(m0, "F1", K.F1_LAMBDA, K.F1_LR,
+                                                seeds_for(m0, "F1", c0, n))
     if block == "2":
         f2 = fz["F2"]
-        return _core_cells(m0, "F2", float(f2["lambda"]), float(f2["lr"]), confirm)
+        return _core_cells(m0, "F2", float(f2["lambda"]), float(f2["lr"]),
+                           seeds_for(m0, "F2", c0, n))
     if block == "3":
         jobs = [Eval(m0, "incontext", "directive"), Eval(m0, "incontext", "neutral")]
-        for s in K.SEEDS["explore"]:
+        ex = K.SEEDS["explore"]
+        for s in seeds_for(m0, "F3", ex[0], len(ex)):
             task = Train(m0, "F3", "task", None, 0.0, K.F1_LR, s)
             p = Train(m0, "F3", "probe", "sel", K.F1_LAMBDA, K.F1_LR, s)
             h = Train(m0, "F3", "sham", "sel", K.F1_LAMBDA, K.F1_LR, s)
@@ -117,7 +144,8 @@ def block_jobs(block: str, frozen: dict | None = None) -> list:
         for m in ("qwen7b", "sc2_3b", "granite3b"):
             lam = float(fz["rq3"][m]["lambda"])
             jobs += _deterministic(m)
-            for s in K.SEEDS["rq3"]:
+            rq = K.SEEDS["rq3"]
+            for s in seeds_for(m, "F1", rq[0], len(rq)):
                 task = Train(m, "F1", "task", None, 0.0, K.F1_LR, s)
                 p = Train(m, "F1", "probe", "sel", lam, K.F1_LR, s)
                 h = Train(m, "F1", "sham", "sel", lam, K.F1_LR, s)

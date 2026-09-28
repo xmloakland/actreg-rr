@@ -11,7 +11,7 @@ Branch `claude/funny-thompson-tox3m6` of `xmloakland/actreg-rr`. This replaces t
 | Evidence behind the plan (re-analysis of paper-1 data) | `stage1/DESIGN_DECISION.md` §2, `stage1/analysis/` | done; 10 tests pass |
 | Paper 1 follow-ups (what it defers, and to where) | `stage1/FUTURE_WORK_FROM_PAPER1.md` | done |
 | Stage-1 manuscript | `paper2/main.tex` → `paper2/main.pdf` (19 pp) | drafted; compiles clean; red `\PILOT{}` markers for pilot numbers + 2 red `\AUTHOR{}` markers |
-| Harness | `harness/` (package `actreg2`), runbook `harness/README.md` | implemented; adversarially reviewed; review findings fixed; 36 CPU tests pass |
+| Harness | `harness/` (package `actreg2`), runbook `harness/README.md` | implemented; adversarially reviewed; two review rounds, all findings fixed; 43 CPU tests pass |
 
 ## What was verified (CPU only, this container)
 
@@ -74,5 +74,8 @@ Branch `claude/funny-thompson-tox3m6` of `xmloakland/actreg-rr`. This replaces t
 - n = 48 is a floor. The pilot report pools the pilot SDs with the gate sweep's (a rule
   fixed in advance), so n stays at 48 unless the pilot is genuinely noisier than the sweep.
   Freeze refuses an n above 96.
-- F2 trains LoRA through fp16 activations with no loss scaling, as paper 1 did for F1. The
-  F2 feasibility item in the pilot will show whether L_align and L_task fall normally.
+- F2 trains LoRA through fp16 activations. Pilot item `f2grad` measures gradient underflow
+  and freezes a static loss scale by a pre-stated rule. F1 keeps scale 1, which stays
+  bit-identical to paper 1.
+- Non-finite training runs are excluded as whole (family, seed) groups and replaced, up to
+  10% per family; beyond that the study halts (manuscript §5, plan §4.2).

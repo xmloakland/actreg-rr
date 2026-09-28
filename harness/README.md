@@ -90,8 +90,9 @@ It runs seven items:
 
 - `sd`: F1 at every gate cell, 6 seeds, on bench v3. This sets n.
 - `decode`: the regenerated base cells must reproduce paper 1's archived ones.
+- `f2grad`: F2 L_align gradients in fp16 at three loss scales, which picks F2's static
+  loss scale. The items after it train F2 at that scale.
 - `f2feas`: F2 on the dev split, 3 seeds.
-- `f2grad`: F2 L_align gradients in fp16 against fp32, which picks F2's loss scale.
 - `f2calib`: F2 λ × lr on dev.
 - `rq3calib`: the per-model λ on dev.
 - `fitcheck`: one full-fine-tune step on the longest examples, to see whether it fits.
@@ -122,6 +123,9 @@ The confirmatory blocks refuse to run without this file. Every adapter and cell 
 SHA, and a job counts as done only if made under it. Cite the commit hash in the Stage-1
 manuscript. Freeze refuses:
 - an infeasible n, or one above 96 per cell;
+- an inadequate F2 loss scale, or an F2 calibration made at a different scale;
+- a missing decoding snapshot or model revision (pass `--accept-no-revision` for weights
+  loaded from a local path);
 - a failed decode check, unless you pass `--accept-decode-mismatch` after explaining the
   difference;
 - any smoke artifact.
@@ -171,5 +175,8 @@ each. Cell files, which keep every generation for audit, total about 150 MB.
 - **An evaluation prompt longer than its limit** (1024 tokens, or 4096 for the in-context
   control). It is refused, never truncated.
 - **An adapter whose file hash, frozen SHA or τ no longer matches its sidecar.**
+- **More non-finite (family, seed) groups than the pre-registered 10% per family.** Up to
+  that limit, a non-finite run excludes its whole group, which is replaced by the next
+  unused seed; the queue continues and the exclusion is logged.
 - **A confirmatory block with no frozen design,** or an evaluation with a missing
   adapter.

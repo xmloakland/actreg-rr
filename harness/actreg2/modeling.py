@@ -55,8 +55,7 @@ def pin_decoding(model, tok):
     gc = model.generation_config
     for k, v in FORCED.items():
         setattr(gc, k, v)
-    if gc.pad_token_id is None:
-        gc.pad_token_id = tok.pad_token_id
+    gc.pad_token_id = tok.pad_token_id      # paper 1 passed the tokenizer's pad id explicitly
     if gc.eos_token_id is None:
         gc.eos_token_id = tok.eos_token_id
     model._actreg2_decoding = decoding_snapshot(model)

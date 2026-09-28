@@ -158,7 +158,11 @@ class Session:
         from .trainer import train_one
         self.use(job.model)
         steps = SMOKE_STEPS if SMOKE else K.TRAIN_STEPS
-        f2 = self.frozen.get("F2") or {}
+        f2 = dict(self.frozen.get("F2") or {})
+        if not self.frozen:
+            # pilot: F2 runs use the loss scale the f2grad item chose, so calibration and the
+            # confirmatory runs share one numerical regime
+            f2["loss_scale"] = pilot_f2_loss_scale()
         iv, diag = train_one(self.model, self.examples, self.gates_for(job.gate), self.probe,
                              family=job.family, objective=job.objective, lam=job.lam,
                              seed=job.seed, steps=steps, lr=job.lr,
@@ -239,6 +243,11 @@ class Session:
         return summary
 
 
+def pilot_f2_loss_scale() -> float:
+    path = os.path.join(K.OUT, K.PRIMARY_MODEL, "f2grad.json")
+    return float(S.read_json(path)["chosen_loss_scale"]) if os.path.exists(path) else 1.0
+
+
 def _groups(jobs):
     g = {}
     for x in jobs:
@@ -251,7 +260,18 @@ def _check_group(session, key, trains):
     diffs = session.check_distinct(trains)          # raises SystemExit if any are identical
     if diffs is not None:
         S.ledger({"kind": "distinct", "model": key[0], "family": key[1], "seed": key[2],
-                  "min_diff": min(diffs.values())})
+                  "min_diff": min(diffs.values()), "shas": S.adapter_shas(trains)})
+
+
+def _exclude(job, err) -> None:
+    """Pre-registered: a non-finite run excludes its whole (model, family, seed) group."""
+    rec = {"model": job.model, "family": job.family, "seed": job.seed, "job": job.key,
+           "error": str(err)}
+    S.write_json(S.exclusion_path(job.model, job.family, job.seed), rec)
+    S.ledger({"kind": "nonfinite", **rec})
+    print("[run] NON-FINITE: %s. Group (%s, %s, seed %d) excluded and will be replaced by the "
+          "next unused seed (pre-registered rule)." % (err, job.model, job.family, job.seed),
+          flush=True)
 
 
 def execute(jobs: list, session: Session, max_hours: float | None = None) -> dict:
@@ -263,11 +283,15 @@ def execute(jobs: list, session: Session, max_hours: float | None = None) -> dic
     # the run before any of its cells can be evaluated.
     for key, trains in groups.items():
         if len(trains) > 1 and all(S.done(t, fz) for t in trains) \
-                and not S.distinct_recorded(*key):
+                and not S.distinct_recorded(*key, S.adapter_shas(trains)):
             _check_group(session, key, trains)
     todo = [j for j in jobs if not S.done(j, fz)]
     n_skip = len(jobs) - len(todo)
+    dead, n_excluded = set(), 0
     for j in todo:
+        grp = _group_of(j)
+        if grp in dead:
+            continue
         if max_hours is not None:
             spent = (time.time() - t0) / 3600
             if spent + j.minutes() / 60 > max_hours:
@@ -275,7 +299,14 @@ def execute(jobs: list, session: Session, max_hours: float | None = None) -> dic
                       % (max_hours, j.key), flush=True)
                 break
         if isinstance(j, D.Train):
-            session.train(j)
+            from .trainer import NonFiniteError
+            try:
+                session.train(j)
+            except NonFiniteError as e:
+                _exclude(j, e)
+                dead.add(grp)
+                n_excluded += 1
+                continue
             key = (j.model, j.family, j.seed)
             if all(S.done(x, fz) for x in groups[key]):
                 _check_group(session, key, groups[key])
@@ -284,13 +315,25 @@ def execute(jobs: list, session: Session, max_hours: float | None = None) -> dic
                 from .analysis import parse_arm
                 a = parse_arm(j.arm)
                 key = (a["model"], a["family"], a["seed"])
-                if len(groups.get(key, [])) > 1 and not S.distinct_recorded(*key):
+                if len(groups.get(key, [])) > 1 and \
+                        not S.distinct_recorded(*key, S.adapter_shas(groups[key])):
                     raise SystemExit("REFUSING TO EVALUATE %s: adapter divergence (check 4) "
                                      "is not recorded for %s" % (j.key, key))
             session.evaluate(j)
         n_done += 1
-    return {"done": n_done, "skipped": n_skip, "remaining": len(todo) - n_done,
-            "hours": round((time.time() - t0) / 3600, 2)}
+    left = [j for j in todo if not S.done(j, fz) and _group_of(j) not in dead]
+    return {"done": n_done, "skipped": n_skip, "remaining": len(left),
+            "excluded_groups": n_excluded, "hours": round((time.time() - t0) / 3600, 2)}
+
+
+def _group_of(j):
+    if isinstance(j, D.Train):
+        return (j.model, j.family, j.seed)
+    if j.arm in ("base", "incontext"):
+        return None
+    from .analysis import parse_arm
+    a = parse_arm(j.arm)
+    return (a["model"], a["family"], a["seed"]) if a else None
 
 
 def status(frozen: dict) -> dict:
@@ -330,8 +373,17 @@ def main(argv=None):
           flush=True)
     if a.dry_run:
         return
-    res = execute(jobs, Session(frozen), a.max_hours)
-    print("[run] %s" % json.dumps(res), flush=True)
+    session, t0 = Session(frozen), time.time()
+    while True:
+        budget = None if a.max_hours is None else a.max_hours - (time.time() - t0) / 3600
+        res = execute(jobs, session, budget)
+        print("[run] %s" % json.dumps(res), flush=True)
+        if not res["excluded_groups"]:
+            break
+        jobs = D.block_jobs(a.block, frozen)       # adds the replacement seeds
+        res["remaining"] = len([j for j in jobs if not S.done(j, frozen)])
+        if budget is not None and budget <= 0:
+            break
     if res["remaining"]:
         sys.exit(3)          # budget stop: tells run_queue.ps1 not to start the next block
 

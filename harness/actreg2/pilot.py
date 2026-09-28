@@ -1,7 +1,7 @@
 """Pilot (plan §8): allowed before Stage 1, reported as a pilot, never part of the sample.
 
     python -m actreg2.pilot --item sd         # F1, 6 pilot seeds, all gate cells, bench v3
-    python -m actreg2.pilot --item f2feas     # F2 on the dev split, 3 seeds
+    python -m actreg2.pilot --item f2feas     # F2 on the dev split, 3 seeds (after f2grad)
     python -m actreg2.pilot --item f2calib    # F2 lambda x lr grid on dev (paper 1's rule)
     python -m actreg2.pilot --item rq3calib   # per-model lambda on dev at the selective rate
     python -m actreg2.pilot --item fitcheck   # one full-fine-tune step: does it fit 24 GB?
@@ -39,19 +39,28 @@ def _select(grid_rows: list) -> dict:
 
 
 def calibrate(session: Session, model: str, family: str, lams, lrs) -> dict:
+    from .run import pilot_f2_loss_scale
     rows = []
     for lam in lams:
         for lr in lrs:
             t = D.Train(model, family, "probe", "sel", float(lam), float(lr), K.SEEDS["calib"][0])
             e = D.Eval(model, t.key, "neutral", "dev")
             execute([t, e], session)
+            if not os.path.exists(S.cell_path(e)):
+                # non-finite training: this grid point is invalid, never selected
+                rows.append({"lambda": float(lam), "lr": float(lr), "joint": -1.0,
+                             "mean_red": -1e9, "nonfinite": True})
+                print("[calib] %s %s lam=%g lr=%g -> NON-FINITE, excluded from selection"
+                      % (model, family, lam, lr), flush=True)
+                continue
             summ = S.read_json(S.cell_path(e))["summary"]
             rows.append({"lambda": float(lam), "lr": float(lr), **summ})
             print("[calib] %s %s lam=%g lr=%g -> dev joint %.3f mean_red %+.3f"
                   % (model, family, lam, lr, summ["joint"], summ["mean_red"]), flush=True)
     sel = _select(rows)
     out = {"model": model, "family": family, "rule": "argmax(dev joint, dev mean_red); ties by "
-           "grid order (lambda outer, lr inner)", "smoke": SMOKE, **sel}
+           "grid order (lambda outer, lr inner)", "smoke": SMOKE,
+           "loss_scale": pilot_f2_loss_scale() if family == "F2" else 1.0, **sel}
     S.write_json(os.path.join(S.mdir(model, ""), "calib_%s.json" % family), out)
     return out
 
@@ -77,12 +86,17 @@ def fitcheck(model, examples, steps: int = 1) -> dict:
     if dev.type == "cuda":
         torch.cuda.reset_peak_memory_stats()
     res = {"optimizer": opt_name, "ok": False, "error": None}
+    import time as _t
     try:
+        t0 = _t.time()
         for i in range(steps):
             ids, labels = examples[i % len(examples)]
             opt.zero_grad()
             model(input_ids=ids, labels=labels).loss.backward()
             opt.step()
+        if dev.type == "cuda":
+            torch.cuda.synchronize()
+        res["sec_per_step"] = round((_t.time() - t0) / steps, 2)
         res["ok"] = True
     except RuntimeError as e:                 # CUDA OOM surfaces as RuntimeError
         res["error"] = str(e).splitlines()[0][:300]
@@ -105,8 +119,9 @@ def fitcheck(model, examples, steps: int = 1) -> dict:
 
 # --------------------------------------------------------------------------- f2grad
 def _align_grads(model, probe, examples, state=None, loss_scale=1.0):
-    """Gradient of L_align alone (probe objective, gate 1) w.r.t. the F2 LoRA factors, at
-    the F2 initialisation (B = 0, so only B receives gradient). Returns (flat grad, state)."""
+    """Gradient of L_align alone (probe objective, gate 1) w.r.t. the F2 LoRA factors, at a
+    fixed adapter state (A from the F2 init, B small and nonzero, so A and B both receive
+    gradient). Returns (flat grad, state); pass the state back to compare like with like."""
     import torch
     import torch.nn.functional as F
     from .families import Intervention
@@ -114,6 +129,12 @@ def _align_grads(model, probe, examples, state=None, loss_scale=1.0):
     iv = Intervention(model, "F2", probe.layer)
     if state is not None:
         iv.load(state)
+    else:
+        # move off B = 0 so that A receives gradient too (a slightly trained adapter)
+        g = torch.Generator().manual_seed(7)
+        with torch.no_grad():
+            for m in iv.lora.values():
+                m.B.copy_(1e-3 * torch.randn(m.B.shape, generator=g).to(m.B.device))
     params = iv.parameters()
     for p in params:
         p.requires_grad_(True)
@@ -133,27 +154,46 @@ def _align_grads(model, probe, examples, state=None, loss_scale=1.0):
     return g, iv.state()
 
 
-def grad_agreement(lo_grads: dict, ref):
-    """{scale: grad} in low precision vs the fp32 reference -> metrics and the chosen scale
-    (smallest scale with cosine >= GRAD_COS_MIN and norm ratio in GRAD_RATIO_BAND)."""
+def _agree(g, ref):
     import torch
-    rows, chosen = [], None
     nz = ref != 0
+    cos = float(torch.nn.functional.cosine_similarity(g, ref, dim=0))
+    ratio = float(g.norm() / ref.norm()) if float(ref.norm()) > 0 else float("nan")
+    return {"cosine": cos, "norm_ratio": ratio,
+            "zero_frac_where_ref_nonzero": float(((g == 0) & nz).sum() / max(int(nz.sum()), 1))}
+
+
+def grad_agreement(lo_grads: dict, ref32=None):
+    """{scale: fp16 grad} -> the chosen scale.
+
+    Decision (fixed before the pilot): the smallest scale whose gradient agrees with the
+    fp16 gradient at the LARGEST scale (cosine >= GRAD_COS_MIN, norm ratio in
+    GRAD_RATIO_BAND). Comparing fp16 with fp16 isolates underflow, which is what a loss
+    scale can fix, from forward-precision differences, which it cannot. Agreement with the
+    fp32 reference is reported descriptively for every scale."""
+    import torch
+    top = lo_grads[max(lo_grads)]
+    rows, chosen = [], None
     for s in sorted(lo_grads):
         g = lo_grads[s]
-        cos = float(torch.nn.functional.cosine_similarity(g, ref, dim=0))
-        ratio = float(g.norm() / ref.norm()) if float(ref.norm()) > 0 else float("nan")
-        zero_frac = float(((g == 0) & nz).sum() / max(int(nz.sum()), 1))
-        ok = (cos >= K.GRAD_COS_MIN and K.GRAD_RATIO_BAND[0] <= ratio <= K.GRAD_RATIO_BAND[1]
-              and bool(torch.isfinite(g).all()))
-        rows.append({"loss_scale": s, "cosine": cos, "norm_ratio": ratio,
-                     "zero_frac_where_ref_nonzero": zero_frac, "ok": ok})
-        if ok and chosen is None:
+        r = {"loss_scale": s, **_agree(g, top), "finite": bool(torch.isfinite(g).all())}
+        if ref32 is not None:
+            r["vs_fp32"] = _agree(g, ref32)
+        r["ok"] = bool(r["finite"] and r["cosine"] >= K.GRAD_COS_MIN
+                       and K.GRAD_RATIO_BAND[0] <= r["norm_ratio"] <= K.GRAD_RATIO_BAND[1])
+        rows.append(r)
+        if r["ok"] and chosen is None:
             chosen = s
+    top_ok = True
+    if ref32 is not None:
+        top_ok = _agree(top, ref32)["cosine"] >= K.GRAD_TOP_VS_FP32_COS_MIN
     return {"rows": rows, "chosen_loss_scale": chosen if chosen is not None else max(lo_grads),
-            "adequate": chosen is not None,
-            "rule": "smallest scale in %s with cosine >= %.2f and norm ratio in %s vs fp32"
-                    % (K.LOSS_SCALES, K.GRAD_COS_MIN, K.GRAD_RATIO_BAND)}
+            "adequate": bool(chosen is not None and top_ok), "top_scale_vs_fp32_ok": top_ok,
+            "rule": "smallest scale in %s whose fp16 gradient has cosine >= %.3f and norm ratio "
+                    "in %s against the fp16 gradient at the largest scale; adequate only if the "
+                    "largest scale itself reaches cosine >= %.2f against fp32"
+                    % (K.LOSS_SCALES, K.GRAD_COS_MIN, K.GRAD_RATIO_BAND,
+                       K.GRAD_TOP_VS_FP32_COS_MIN)}
 
 
 def f2grad(session_loader=None, n_examples: int = 4) -> dict:
@@ -174,6 +214,18 @@ def f2grad(session_loader=None, n_examples: int = 4) -> dict:
     ex, _ = build_examples(tok, rows, model.device)
     for s in K.LOSS_SCALES:
         lo[s], st = _align_grads(model, probe, ex, st, s)
+    # overflow check: a few full-objective steps at the worst grid point, at the scale the
+    # rule will choose (computed now from fp16 alone)
+    from .trainer import NonFiniteError, train_one
+    pre = grad_agreement(lo)
+    ones = np.ones(len(ex))
+    try:
+        train_one(model, ex, ones, probe, family="F2", objective="probe",
+                  lam=max(K.F2_LAMBDA_GRID), seed=0, steps=5, lr=max(K.F2_LR_GRID),
+                  loss_scale=pre["chosen_loss_scale"])
+        full_finite = True
+    except NonFiniteError:
+        full_finite = False
     if session_loader is None:
         del model
         torch.cuda.empty_cache()
@@ -184,6 +236,8 @@ def f2grad(session_loader=None, n_examples: int = 4) -> dict:
         model.train()
     ref, _ = _align_grads(model, probe, ex, st, 1.0)
     out = grad_agreement(lo, ref)
+    out["full_objective_finite_at_chosen_scale"] = full_finite
+    out["adequate"] = bool(out["adequate"] and full_finite)
     out["n_examples"] = len(ex)
     out["smoke"] = SMOKE
     return out
@@ -315,7 +369,8 @@ def main(argv=None):
     if a.report:
         print(json.dumps(report(), indent=1))
         return
-    items = (["sd", "decode", "f2feas", "f2grad", "f2calib", "rq3calib", "fitcheck"]
+    # f2grad precedes f2feas/f2calib: they train F2 at the scale it chooses
+    items = (["sd", "decode", "f2grad", "f2feas", "f2calib", "rq3calib", "fitcheck"]
              if a.item == "all" else [a.item])
     if a.dry_run:
         for it in items:

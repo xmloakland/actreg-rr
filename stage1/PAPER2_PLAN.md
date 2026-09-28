@@ -212,6 +212,13 @@ These are inherited from the frozen PREREG §5: task exclusion only on a base
 oracle-floor failure, decided before generation; crashes resumed from cache, never
 partially reported; every deviation listed.
 
+The rule for non-finite training is added here:
+- A run with a non-finite loss, gradient or parameters is never saved.
+- Its whole (family, seed) group is excluded and replaced by the next unused seed.
+- At most max(1, ⌊n/10⌋) replacements are allowed per family; more halts the study as a
+  training failure, reported as such.
+- The harness implements this (`design.seeds_for`); the analysis applies the same rule.
+
 ## 5. RQ3 (secondary): cross-model at a fixed gate rate
 
 The same F1 cells on Qwen-3B, Qwen-7B, StarCoder2-3B and Granite-3B, with **ḡ = 0.19 set
@@ -255,7 +262,8 @@ same rule.
 
 **Proposal: 48 runs per cell per family, as a floor.** The pilot report sets n from the
 pilot SDs pooled with the sweep's SDs of the same contrasts. Both come from the same model,
-family and gate rates, so the pooled SD has 14 degrees of freedom instead of 5; this rule is
+family and gate rates, although the sweep used the 30-task bench and the old neutral
+prompt. The pooled SD has 14 degrees of freedom instead of 5; this rule is
 fixed before the pilot. With six pilot seeds alone, the 80% bound would inflate the SD by
 1.46× and give n > 48 about half the time. If the pilot SD equals the sweep's, the pooled
 rule gives n = 48 (H2 needs 43 per family, H4 36). n rises only if the pilot is genuinely
@@ -269,7 +277,7 @@ submission.
 
 Evaluation takes about 4.0 min per 66-task cell (paper 1's 1.8 min per 30 tasks,
 scaled). F1 trains in 0.5 min. F2 trains in an estimated 1.5 min (full backward through
-36 layers; the pilot measures this). F2 adapters are merged before evaluation.
+36 layers; the pilot measures this). F2 adapters are evaluated unmerged (exact).
 
 | block | runs | GPU-h |
 |---|---|---|
@@ -331,14 +339,24 @@ does not, it is dropped with a sentence in Threats, and nothing registered depen
    prompts, dtype and budget. The threshold is at least 64/66 identical extracted
    generations per prompt. Freeze refuses otherwise, unless the difference is understood
    and described.
-5. **F2 fp16 gradient check** (item `f2grad`, minutes): gradients of L_align alone for the
-   F2 LoRA factors, in fp16 at loss scales 1, 2¹⁰ and 2¹⁴, against an fp32 reference
-   (gradient checkpointing). The smallest scale with cosine ≥ 0.99 and a norm ratio in
-   [0.95, 1.05] becomes F2's static loss scale in the frozen design. F1 keeps scale 1, which
+5. **F2 fp16 gradient check** (item `f2grad`, minutes; runs before items 1 and 3, which
+   train F2 at the scale it chooses): gradients of L_align alone for the F2 LoRA factors,
+   in fp16 at loss scales 1, 2¹⁰ and 2¹⁴, at an adapter state where A and B both receive
+   gradient. The rule has three parts:
+   - The chosen scale is the smallest whose gradient agrees with the fp16 gradient at the
+     largest scale (cosine ≥ 0.999, norm ratio in [0.99, 1.01]). Comparing fp16 with fp16
+     isolates underflow from forward-precision effects.
+   - The choice is adequate only if the largest scale reaches cosine ≥ 0.95 against an fp32
+     reference (gradient checkpointing).
+   - It is also adequate only if five full-objective steps at the worst grid point stay
+     finite.
+
+   Freeze refuses an inadequate scale, or an F2 calibration made at a different scale. F1 keeps scale 1, which
    keeps it bit-identical to paper 1. This addresses the review's concern that the F2 probe
    objective may be weakened by fp16 gradient underflow, biasing H1, H2 and H4 toward null.
 6. Full fine-tune fit check: one task-only step of a full fine-tune of the 3B model
-   (bf16, 8-bit Adam, gradient checkpointing). Record peak VRAM and time per step. This
+   (bf16, 8-bit Adam, gradient checkpointing), on the longest examples. Record peak VRAM
+   and time per step. This
    decides whether the advisor's first option joins F3 as exploratory. It uses no
    benchmark data.
 
@@ -449,8 +467,8 @@ Both are fixed with regression tests, as are its should-fix items:
   run is the unit, so this adds variance, not bias. Say so in Threats.
 - A tiny τ perturbation (Δḡ = 0.0024) moved some adapters by up to 34% of their norm.
   Set τ by bisection once per model and freeze it; never re-fit it per run.
-- Decoding: pin every generation parameter (checkpoint `repetition_penalty` trap;
-  ENVIRONMENT.md).
+- Decoding: use the checkpoint's own generation config with greedy search forced, as
+  paper 1 actually did (§3.1); freeze the resolved snapshot and assert it.
 - Paper 1 still defers to "the pre-registered online confirmation" in four places
   (Contribution 5 at main.tex:187; lines 882, 1027, 1091). No such protocol is in the
   archive. It is separate from paper 2, but paper 2's Background will cite paper 1, so

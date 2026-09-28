@@ -45,12 +45,13 @@ def _allow_smoke_freeze(monkeypatch):
 def test_pipeline_end_to_end(smoke, monkeypatch):
     # --- pilot -------------------------------------------------------------------------
     PL.main(["--item", "sd"])
+    PL.main(["--item", "f2grad"])
     PL.main(["--item", "f2feas"])
     PL.main(["--item", "f2calib"])
     PL.main(["--item", "rq3calib"])
-    PL.main(["--item", "f2grad"])
     g = json.load(open(os.path.join(K.OUT, "qwen3b", "f2grad.json")))
-    assert g["adequate"] and g["chosen_loss_scale"] == 1.0      # same model as reference
+    assert g["adequate"] and g["chosen_loss_scale"] == 1.0      # fp32 tiny model: no underflow
+    assert g["full_objective_finite_at_chosen_scale"]
     # decode: compare the pilot's base cells with paper 1's (smoke: tiny model, so it fails;
     # the check must say so, and freeze must refuse without the explicit override)
     res = PL.decode_check()
@@ -74,8 +75,10 @@ def test_pipeline_end_to_end(smoke, monkeypatch):
     rep_path = os.path.join(K.OUT, "pilot_report.json")
     S.write_json(rep_path, {**json.load(open(rep_path)), "n_confirm": 2})
     with pytest.raises(SystemExit):              # decode mismatch refuses by default
-        FZ.main([])
-    FZ.main(["--accept-decode-mismatch"])
+        FZ.main(["--accept-no-revision"])
+    with pytest.raises(SystemExit):              # the tiny model has no Hub revision
+        FZ.main(["--accept-decode-mismatch"])
+    FZ.main(["--accept-decode-mismatch", "--accept-no-revision"])
     fz = D.load_frozen()
     assert fz["n_confirm"] == 2 and fz["F2"]["lambda"] in (0.3, 3.0)
     assert set(fz["taus"]) == {"qwen3b", "qwen7b", "sc2_3b", "granite3b"}

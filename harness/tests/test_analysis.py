@@ -20,8 +20,13 @@ def _frozen():
 
 def _write(fz, model, arm, prompt, pass_rate, joint, mean_red=0.1, smoke=False):
     ev = D.Eval(model, arm, prompt)
+    a = A.parse_arm(arm) if arm not in ("base", "incontext") else None
+    gmeta = {}
+    if a and a["gate"]:
+        gmeta = {"adapter_achieved_gate": K.GATE_TARGETS[a["gate"]],
+                 "adapter_tau": fz["taus"]["qwen3b"][a["gate"]]}
     S.write_json(S.cell_path(ev), {
-        "meta": {"job": ev.__dict__, "smoke": smoke, "frozen_sha": S.sha(fz)},
+        "meta": {"job": ev.__dict__, "smoke": smoke, "frozen_sha": S.sha(fz), **gmeta},
         "summary": {"n": 66, "pass": float(pass_rate), "joint": float(joint),
                     "parses": 1.0, "mean_red": float(mean_red)}, "recs": []})
 
@@ -61,11 +66,14 @@ def simulate(tmp_path, monkeypatch, *, f2_anchor=0.35, did=0.35, f2_task_dir=0.6
     from actreg2 import gate as G
     fz["taus"]["qwen3b"] = {k: G.tau_for_target(scores, t) for k, t in K.GATE_TARGETS.items()}
     S.write_json(os.path.join(S.mdir(m, ""), "taus.json"), {"scores": scores.tolist()})
-    # frozen changed (taus) -> rewrite cells' SHA
+    # frozen changed (taus) -> rewrite cells' SHA and the adapter tau they record
     for fn in os.listdir(S.mdir(m, "cells")):
         p = os.path.join(S.mdir(m, "cells"), fn)
         c = S.read_json(p)
         c["meta"]["frozen_sha"] = S.sha(fz)
+        a = A.parse_arm(c["meta"]["job"]["arm"]) if c["meta"]["job"]["arm"] not in ("base", "incontext") else None
+        if a and a["gate"]:
+            c["meta"]["adapter_tau"] = fz["taus"]["qwen3b"][a["gate"]]
         S.write_json(p, c)
     return fz
 
@@ -131,8 +139,9 @@ def test_holm_and_tost_primitives():
 def test_grid_keeps_h3_h5_reading_when_h1_not_applicable(tmp_path, monkeypatch):
     fz = simulate(tmp_path, monkeypatch, f2_task_neutral=0.75, f2_anchor=0.0)
     r = A.analyze(fz)
-    assert r["reading"].startswith("The directive gain comes from the training data")
-    assert "not applicable" in r["reading"]
+    assert r["reading"].startswith("The directive gain is architecture-free; the anchor "
+                                   "question does not arise in F2")
+    assert "from the objective" not in r["reading"]
 
 
 def test_unscoreable_run_does_not_crash_the_analysis(tmp_path, monkeypatch):
@@ -156,3 +165,23 @@ def test_pilot_seeds_in_the_directory_are_ignored(tmp_path, monkeypatch):
                                    "summary": {"pass": 0.1, "joint": 0.0, "mean_red": 0.0}})
     r = A.analyze(fz)                  # must not refuse on the pilot cell's missing SHA
     assert r["hypotheses"]["H2"]["n"] == 2 * N
+
+
+def test_excluded_group_is_replaced_and_skipped(tmp_path, monkeypatch):
+    fz = simulate(tmp_path, monkeypatch, n=N + 1)     # cells exist for seeds 100..148
+    S.write_json(S.exclusion_path("qwen3b", "F2", 103), {"seed": 103})
+    r = A.analyze(fz)
+    assert r["excluded_nonfinite_groups"]["F2"] == [103]
+    assert r["hypotheses"]["H1"]["n"] == N          # 103 dropped, 148 takes its place
+    assert r["hypotheses"]["H4"]["n"] == N - 1      # pairing across families: common seeds
+
+
+def test_per_run_gate_check_fails_on_an_off_target_cell(tmp_path, monkeypatch):
+    fz = simulate(tmp_path, monkeypatch)
+    t = D.Train("qwen3b", "F1", "probe", "sel", 3.0, 1e-3, 100)
+    p = S.cell_path(D.Eval("qwen3b", t.key, "neutral"))
+    c = S.read_json(p)
+    c["meta"]["adapter_achieved_gate"] = 0.25
+    S.write_json(p, c)
+    r = A.analyze(fz)
+    assert not r["checks"]["3_gate_health"]["ok"]

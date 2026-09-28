@@ -61,17 +61,44 @@ def file_sha256(path: str) -> str:
     return h.hexdigest()
 
 
-def distinct_recorded(model: str, family: str, seed: int) -> bool:
+def ledger_records():
+    """All ledger records; a line torn by a crash mid-append is skipped, never fatal."""
     path = os.path.join(K.OUT, "ledger.jsonl")
     if not os.path.exists(path):
-        return False
+        return []
+    out = []
     for line in open(path, encoding="utf-8"):
-        r = json.loads(line)
+        try:
+            out.append(json.loads(line))
+        except ValueError:
+            continue
+    return out
+
+
+def adapter_shas(trains) -> list:
+    return sorted(read_json(sidecar(t)).get("pt_sha256", "") for t in trains)
+
+
+def distinct_recorded(model: str, family: str, seed: int, shas: list | None = None) -> bool:
+    """A passing check-4 record exists for this group (and, if given, for these exact
+    adapter files, so a retrained group is re-checked)."""
+    for r in ledger_records():
         if (r.get("kind") == "distinct" and r.get("model") == model
                 and r.get("family") == family and r.get("seed") == seed
-                and r.get("min_diff", 0) > 0):
+                and r.get("min_diff", 0) > 0
+                and (shas is None or r.get("shas") == shas)):
             return True
     return False
+
+
+def exclusion_path(model: str, family: str, seed: int) -> str:
+    return os.path.join(mdir(model, "excluded"), "%s__s%d.json" % (family, seed))
+
+
+def excluded_seeds(model: str, family: str) -> set:
+    d = mdir(model, "excluded")
+    return {int(f.split("__s")[1][:-5]) for f in os.listdir(d)
+            if f.startswith(family + "__s") and f.endswith(".json")}
 
 
 def write_json(path: str, obj):

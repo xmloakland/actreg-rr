@@ -23,6 +23,8 @@ from .run import git_commit
 
 RQ3 = ("qwen7b", "sc2_3b", "granite3b")
 ACCEPT_DECODE_MISMATCH = False
+ACCEPT_LOSS_SCALE = False
+ACCEPT_NO_REVISION = False
 
 
 def collect() -> dict:
@@ -52,6 +54,10 @@ def collect() -> dict:
             fz["taus"][m] = {k: v["tau"] for k, v in t["taus"].items()}
             fz["decoding"][m] = t.get("decoding")
             fz["revisions"][m] = t.get("revision")
+            for k in ("decoding", "revision"):
+                if t.get(k) is None and not (k == "revision" and ACCEPT_NO_REVISION):
+                    missing.append("%s for %s (taus.json predates the recording; delete it "
+                                   "and rerun the pilot item that loads this model)" % (k, m))
     c = need(os.path.join(K.OUT, K.PRIMARY_MODEL, "calib_F2.json"), "F2 calibration")
     fz["F2"] = ({"lambda": c["chosen"]["lambda"], "lr": c["chosen"]["lr"],
                  "n_ties": len(c["ties"])} if c else None)
@@ -61,13 +67,8 @@ def collect() -> dict:
         if c:
             fz["rq3"][m] = {"lambda": c["chosen"]["lambda"], "n_ties": len(c["ties"])}
     # gradient checkpointing for F2 if the feasibility runs came close to the card limit
-    vr = []
-    ledger = os.path.join(K.OUT, "ledger.jsonl")
-    if os.path.exists(ledger):
-        for line in open(ledger, encoding="utf-8"):
-            r = json.loads(line)
-            if r.get("kind") == "train" and "__F2__" in r.get("key", "") and r.get("vram_gb"):
-                vr.append(r["vram_gb"])
+    vr = [r["vram_gb"] for r in S.ledger_records()
+          if r.get("kind") == "train" and "__F2__" in r.get("key", "") and r.get("vram_gb")]
     if fz["F2"] is not None:
         fz["F2"]["peak_vram_gb"] = max(vr) if vr else None
         fz["F2"]["grad_ckpt"] = bool(vr and max(vr) > 20.0)
@@ -75,6 +76,13 @@ def collect() -> dict:
     if fz["F2"] is not None and g:
         fz["F2"]["loss_scale"] = float(g["chosen_loss_scale"])
         fz["F2"]["loss_scale_adequate"] = bool(g["adequate"])
+        if not g["adequate"] and not ACCEPT_LOSS_SCALE:
+            missing.append("an adequate F2 loss scale (see runs/qwen3b/f2grad.json; rerun freeze "
+                           "with --accept-loss-scale only with a stated reason)")
+        if c and float(c.get("loss_scale", 1.0)) != float(g["chosen_loss_scale"]):
+            missing.append("an F2 calibration made at the chosen loss scale (calibrated at %s, "
+                           "chosen %s: rerun f2feas and f2calib after f2grad)"
+                           % (c.get("loss_scale"), g["chosen_loss_scale"]))
     dc = need(os.path.join(K.OUT, K.PRIMARY_MODEL, "decode_check.json"), "decode check")
     fz["decode_check"] = ({p: {k: dc[p][k] for k in ("n", "identical_generations", "same_pass")}
                            for p in ("neutral", "directive")} if dc else None)
@@ -93,9 +101,14 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--accept-decode-mismatch", action="store_true")
+    ap.add_argument("--accept-loss-scale", action="store_true")
+    ap.add_argument("--accept-no-revision", action="store_true",
+                    help="models loaded from a local path have no Hub commit hash")
     a = ap.parse_args(argv)
-    global ACCEPT_DECODE_MISMATCH
+    global ACCEPT_DECODE_MISMATCH, ACCEPT_LOSS_SCALE, ACCEPT_NO_REVISION
     ACCEPT_DECODE_MISMATCH = a.accept_decode_mismatch
+    ACCEPT_LOSS_SCALE = a.accept_loss_scale
+    ACCEPT_NO_REVISION = a.accept_no_revision
     if os.path.exists(D.FROZEN) and not a.force:
         raise SystemExit("REFUSING: %s already exists (use --force; after Stage 1 that is a "
                          "deviation to report)" % D.FROZEN)

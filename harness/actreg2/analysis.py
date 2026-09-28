@@ -37,11 +37,14 @@ from . import design as D
 from . import gate as G
 from . import store as S
 
-GRID = [  # (H3, H5, H1) -> reading; None matches anything. Plan §4, fixed before data.
+GRID = [  # (H3, H5, H1) -> reading; None matches anything; "na" = H1 not applicable.
+    # Plan §4, fixed before data. The first matching row is the reading.
     ((True, True, True), "The directive gain comes from the training data and the anchor "
      "from the objective; neither is specific to the edit paper 1 used."),
     ((True, True, False), "The directive gain is architecture-free, but the anchor is a "
      "property of the one-layer residual edit."),
+    ((True, True, "na"), "The directive gain is architecture-free; the anchor question does "
+     "not arise in F2, because F2's task-only arm does not collapse."),
     ((True, "demonstrated", None), "The architecture carries part of the directive gain; "
      "the advisor's caveat is confirmed in its strong form."),
     ((True, "inconclusive", None), "The fine-tune carries the directive gain, but whether it "
@@ -69,11 +72,22 @@ def load_cells(model: str, frozen: dict, allow_smoke: bool = False) -> dict:
     want_sha = S.sha(frozen)
     n = int(frozen["n_confirm"])
     lo = K.SEEDS["confirm"][0]
-    confirm = set(range(lo, lo + n))
     if not os.path.isdir(cdir):
         return out
-    rq3 = set(K.SEEDS["rq3"])
-    explore = set(K.SEEDS["explore"])
+    from .design import seeds_for
+    fam_ok = {}
+
+    def ok_seeds(fam):
+        if fam not in fam_ok:
+            if model == K.PRIMARY_MODEL and fam in ("F1", "F2"):
+                fam_ok[fam] = set(seeds_for(model, fam, lo, n))
+            elif fam == "F3":
+                ex = K.SEEDS["explore"]
+                fam_ok[fam] = set(seeds_for(model, fam, ex[0], len(ex)))
+            else:
+                rq = K.SEEDS["rq3"]
+                fam_ok[fam] = set(seeds_for(model, fam, rq[0], len(rq)))
+        return fam_ok[fam]
     for fn in sorted(os.listdir(cdir)):
         if not fn.startswith("bench__") or not fn.endswith(".json"):
             continue
@@ -85,9 +99,9 @@ def load_cells(model: str, frozen: dict, allow_smoke: bool = False) -> dict:
         if a is not None:
             # decide membership BEFORE any other check: pilot and calibration outputs share
             # the directory but never enter the sample
-            ok = (confirm if model == K.PRIMARY_MODEL and a["family"] in ("F1", "F2")
-                  else explore if a["family"] == "F3" else rq3)
-            if a["seed"] not in ok:
+            # excluded (non-finite) groups and their replacements follow the same rule as
+            # the runner (design.seeds_for)
+            if a["seed"] not in ok_seeds(a["family"]):
                 continue
         if m.get("smoke") and not allow_smoke:
             raise SystemExit("REFUSING: smoke cell in the analysis: %s" % fn)
@@ -198,27 +212,32 @@ def holm(pvals: dict, alpha: float = K.ALPHA) -> dict:
 
 
 # --------------------------------------------------------------------------- checks
-def gate_check(model: str, frozen: dict) -> dict:
-    path = os.path.join(K.OUT, model, "taus.json")
-    if not os.path.exists(path):
-        return {"ok": False, "reason": "no taus.json"}
-    scores = np.asarray(S.read_json(path)["scores"])
-    out = {}
-    for lab, tgt in K.GATE_TARGETS.items():
-        ach = float(G.gates_at(scores, frozen["taus"][model][lab]).mean())
-        out[lab] = {"target": tgt, "achieved": ach, "ok": abs(ach - tgt) <= K.GATE_TOL}
-    out["ok"] = all(v["ok"] for v in out.values() if isinstance(v, dict))
-    return out
+def gate_check(model: str, frozen: dict, cells_dir_filter=None) -> dict:
+    """Check 3, per run: every lambda>0 cell's adapter must record the frozen tau and an
+    achieved corpus-mean gate within GATE_TOL of its target."""
+    cdir = os.path.join(K.OUT, model, "cells")
+    rows, bad = 0, []
+    taus = frozen["taus"][model]
+    for fn in sorted(os.listdir(cdir)) if os.path.isdir(cdir) else []:
+        if not fn.startswith("bench__"):
+            continue
+        m = S.read_json(os.path.join(cdir, fn))["meta"]
+        a = parse_arm(m["job"]["arm"]) if m["job"]["arm"] not in ("base", "incontext") else None
+        if a is None or a["gate"] is None or m.get("frozen_sha") != S.sha(frozen):
+            continue
+        rows += 1
+        ach, tau = m.get("adapter_achieved_gate"), m.get("adapter_tau")
+        tgt = K.GATE_TARGETS[a["gate"]]
+        if ach is None or abs(ach - tgt) > K.GATE_TOL or tau != taus[a["gate"]]:
+            bad.append({"cell": fn, "achieved": ach, "target": tgt, "tau": tau})
+    return {"ok": rows > 0 and not bad, "n_cells_checked": rows, "failures": bad[:20]}
 
 
 def divergence_check(model: str, families, seeds) -> dict:
-    path = os.path.join(K.OUT, "ledger.jsonl")
     seen = {}
-    if os.path.exists(path):
-        for line in open(path, encoding="utf-8"):
-            r = json.loads(line)
-            if r.get("kind") == "distinct" and r.get("model") == model:
-                seen[(r["family"], r["seed"])] = r["min_diff"]
+    for r in S.ledger_records():
+        if r.get("kind") == "distinct" and r.get("model") == model:
+            seen[(r["family"], r["seed"])] = r["min_diff"]
     missing = [(f, s) for f in families for s in seeds if (f, s) not in seen]
     zero = [k for k, v in seen.items() if v <= 0]
     return {"ok": not missing and not zero, "n_checked": len(seen),
@@ -273,6 +292,7 @@ def analyze(frozen: dict | None = None, allow_smoke: bool = False) -> dict:
     ck["3_gate_health"] = gate_check(m0, fz)
     seeds = sorted(set().union(*[set(P(f, "task", None)) for f in ("F1", "F2")]))
     ck["4_adapter_divergence"] = divergence_check(m0, ("F1", "F2"), seeds)
+    res["excluded_nonfinite_groups"] = {f: sorted(S.excluded_seeds(m0, f)) for f in ("F1", "F2")}
 
     # ---- Holm and applicability
     na = set()
@@ -295,16 +315,15 @@ def analyze(frozen: dict | None = None, allow_smoke: bool = False) -> dict:
     held = {h: (H[h].get("status") == "supported") for h in H}
     h5 = True if held["H5"] else H["H5"].get("difference", "inconclusive")
     # when H1 is not applicable the grid row is chosen with H1 as "any"
-    key = (held["H3"], h5, held["H1"] if "H1" not in na else None)
+    key = (held["H3"], h5, "na" if "H1" in na else held["H1"])
     reading = None
     for pat, text in GRID:
-        if all(p is None or k is None or p == k for p, k in zip(pat, key)):
+        if all(p is None or p == k for p, k in zip(pat, key)):
             reading = text
             break
-    if "H1" in na:
-        reading = ((reading + " ") if reading else "") + (
-            "The collapse the anchor protects against does not occur in F2, so the "
-            "anchor's transfer is not applicable: the collapse is family-specific.")
+    if "H1" in na and not reading.endswith("does not collapse."):
+        reading += (" F2's task-only arm does not collapse, so the anchor question does not "
+                    "arise in F2.")
     res["reading"] = reading
 
     # ---- secondary (no Holm)
