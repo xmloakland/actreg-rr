@@ -7,7 +7,8 @@
     python -m actreg2.run --status                # progress of every block
 
 Jobs run seed-major (all cells of seed s before seed s+1), so a queue stopped at any point
-leaves every cell with the same number of runs. Every finished job is written atomically
+leaves every cell within one run of the others; the analysis pairs over common seeds and
+reports n per test. Every finished job is written atomically
 and logged to runs/ledger.jsonl; a crash loses only the job in flight.
 
 Smoke mode (ACTREG2_SMOKE=1, CI and CPU tests only) caps tasks and generation length and
@@ -20,6 +21,7 @@ import gc
 import json
 import os
 import subprocess
+import sys
 import time
 
 import numpy as np
@@ -59,11 +61,20 @@ class Session:
         from .modeling import Probe, load_model
         from .trainer import build_examples
         self.release()
+        from .modeling import decoding_snapshot, model_revision
         if Session.loader is not None:
             self.tok, self.model, self.probe = Session.loader(model_key)
         else:
-            self.tok, self.model = load_model(model_key)
+            rev = self.frozen.get("revisions", {}).get(model_key)
+            self.tok, self.model = load_model(model_key, revision=rev)
             self.probe = Probe(model_key)
+        self.revision = model_revision(self.model)
+        fz_rev = self.frozen.get("revisions", {}).get(model_key)
+        if fz_rev and self.revision and fz_rev != self.revision:
+            raise SystemExit("REFUSING: %s loaded revision %s, frozen %s"
+                             % (model_key, self.revision, fz_rev))
+        self.decoding = decoding_snapshot(self.model)
+        self.expected_decoding = self.frozen.get("decoding", {}).get(model_key)
         self.probe.to(self.model.device)
         self.model_key = model_key
         self.bs = K.MODELS[model_key]["bs"] if model_key in K.MODELS else 4
@@ -98,15 +109,31 @@ class Session:
         design exists, its taus are used and the achieved rate is re-checked here."""
         from . import gate as G
         path = os.path.join(S.mdir(self.model_key, ""), "taus.json")
+        rows = [self.train_rows[i] for i in self.kept]
         if os.path.exists(path) and not SMOKE:
             cached = S.read_json(path)
             self.scores = np.asarray(cached["scores"])
+            # the cache must still describe this model, probe and corpus
+            n = min(K.SCORE_RECHECK_N, len(rows))
+            fresh = G.base_scores(self.tok, self.model, rows[:n], self.probe)
+            if len(self.scores) != len(rows) or \
+                    np.max(np.abs(fresh - self.scores[:n])) > K.SCORE_RECHECK_TOL:
+                raise SystemExit("REFUSING: %s is stale (base scores differ from a fresh "
+                                 "recomputation: %s vs %s)" % (path, fresh, self.scores[:n]))
         else:
-            self.scores = G.base_scores(self.tok, self.model,
-                                        [self.train_rows[i] for i in self.kept], self.probe)
+            self.scores = G.base_scores(self.tok, self.model, rows, self.probe)
             cached = {"scores": self.scores.tolist(), "taus": G.plan_taus(self.scores),
-                      "probe": os.path.basename(self.probe.path), "smoke": SMOKE}
+                      "probe": os.path.basename(self.probe.path), "smoke": SMOKE,
+                      "revision": self.revision, "decoding": self.decoding}
             S.write_json(path, cached)
+        # paper 1's own gate positive control (gate_sweep.py): frozen tau -> mean gate 0.18757
+        if self.model_key == "qwen3b" and not SMOKE and Session.loader is None:
+            g0 = float(G.gates_at(self.scores, K.PAPER1_TAU).mean())
+            if abs(g0 - K.PAPER1_GBAR) > K.PAPER1_GBAR_TOL:
+                raise SystemExit("REFUSING: gate positive control failed: paper 1's tau %.4f "
+                                 "gives mean gate %.5f here, %.5f in paper 1. The layer, prompt "
+                                 "wrapping, probe or checkpoint differs."
+                                 % (K.PAPER1_TAU, g0, K.PAPER1_GBAR))
         taus = {k: v["tau"] for k, v in cached["taus"].items()}
         fz = self.frozen.get("taus", {}).get(self.model_key)
         if fz:
@@ -131,29 +158,33 @@ class Session:
         from .trainer import train_one
         self.use(job.model)
         steps = SMOKE_STEPS if SMOKE else K.TRAIN_STEPS
+        f2 = self.frozen.get("F2") or {}
         iv, diag = train_one(self.model, self.examples, self.gates_for(job.gate), self.probe,
                              family=job.family, objective=job.objective, lam=job.lam,
                              seed=job.seed, steps=steps, lr=job.lr,
-                             grad_ckpt=bool(self.frozen.get("F2", {}).get("grad_ckpt"))
-                             and job.family == "F2")
+                             grad_ckpt=bool(f2.get("grad_ckpt")) and job.family == "F2",
+                             loss_scale=float(f2.get("loss_scale", 1.0))
+                             if job.family == "F2" else 1.0)
         meta = {"job": job.__dict__, "diag": diag, "tau": self.taus.get(job.gate),
-                "commit": self.commit, "smoke": SMOKE}
+                "achieved_gate": diag["gate_mean_corpus"] if job.gate else None,
+                "frozen_sha": S.sha(self.frozen) if self.frozen else None,
+                "revision": self.revision, "commit": self.commit, "smoke": SMOKE}
         save(iv, S.adapter_path(job), meta)
+        S.write_json(S.sidecar(job), {**meta, "pt_sha256": S.file_sha256(S.adapter_path(job))})
         S.ledger({"kind": "train", "key": job.key, "sec": diag["sec"], "vram_gb": diag["vram_gb"],
                   "loss_final": diag["loss_final"], "smoke": SMOKE})
         del iv
         return diag
 
-    def check_distinct(self, model: str, family: str, seed: int):
-        """Outcome-neutral check 4, once all adapters of (family, seed) exist."""
+    def check_distinct(self, trains: list):
+        """Outcome-neutral check 4 over one (model, family, seed) group of trainings."""
         from .families import load
         from .trainer import assert_distinct
-        pats = [p for p in os.listdir(S.mdir(model, "adapters"))
-                if p.startswith("%s__%s__" % (model, family)) and p.endswith("__s%d.pt" % seed)]
-        if len(pats) < 2:
+        if len(trains) < 2:
             return None
-        ivs = {p: load(self.model, os.path.join(S.mdir(model, "adapters"), p)) for p in pats}
-        return assert_distinct(ivs, seed)
+        self.use(trains[0].model)
+        ivs = {t.key: load(self.model, S.adapter_path(t)) for t in trains}
+        return assert_distinct(ivs, trains[0].seed)
 
     def evaluate(self, job: D.Eval) -> dict:
         from .evaluate import eval_bench, eval_dev, incontext_prefix, summarize
@@ -165,25 +196,41 @@ class Session:
             extra["incontext_rows"] = idx
         elif job.arm != "base":
             path = os.path.join(S.mdir(job.model, "adapters"), job.arm + ".pt")
-            if not os.path.exists(path):
+            side = path[:-3] + ".json"
+            if not (os.path.exists(path) and os.path.exists(side)):
                 raise SystemExit("REFUSING TO EVALUATE: adapter missing: %s" % path)
+            am = S.read_json(side)
+            if self.frozen and am.get("frozen_sha") != S.sha(self.frozen):
+                raise SystemExit("REFUSING TO EVALUATE: %s was trained under a different "
+                                 "frozen design" % path)
+            gate = am["job"].get("gate")
+            if gate and am.get("tau") != self.taus.get(gate):
+                raise SystemExit("REFUSING TO EVALUATE: %s was trained at tau %s, the design "
+                                 "now says %s" % (path, am.get("tau"), self.taus.get(gate)))
+            sha_now = S.file_sha256(path)
+            if sha_now != am.get("pt_sha256"):
+                raise SystemExit("REFUSING TO EVALUATE: %s changed after training" % path)
+            extra.update(adapter_sha256=sha_now, adapter_tau=am.get("tau"),
+                         adapter_achieved_gate=am.get("achieved_gate"))
             iv = load(self.model, path)
         tmpl = self.prompts[job.prompt]
         gen = SMOKE_GEN if SMOKE else None
         t0 = time.time()
+        dec = {"decoding": self.expected_decoding}
         if job.surface == "dev":
             summary = eval_dev(self.tok, self.model, self.dev_rows, tmpl, iv=iv, bs=self.bs,
-                               **({"max_new": gen} if gen else {}))
+                               **dec, **({"max_new": gen} if gen else {}))
             recs = []
         else:
             recs = eval_bench(self.tok, self.model, self.tasks, tmpl, iv=iv, bs=self.bs,
-                              prefix=prefix, label=job.key,
+                              prefix=prefix, label=job.key, **dec,
                               **({"max_new": gen} if gen else {}))
             summary = summarize(recs)
         out = {"meta": {"job": job.__dict__, "commit": self.commit, "smoke": SMOKE,
                         "n_tasks": len(self.tasks), "oracle_excluded":
                             sorted(k for k, v in self.floor.items() if not v),
                         "frozen_sha": S.sha(self.frozen) if self.frozen else None,
+                        "revision": self.revision, "decoding": self.decoding,
                         "sec": round(time.time() - t0, 1), **extra},
                "summary": summary, "recs": recs}
         S.write_json(S.cell_path(job), out)
@@ -192,9 +239,33 @@ class Session:
         return summary
 
 
+def _groups(jobs):
+    g = {}
+    for x in jobs:
+        if isinstance(x, D.Train):
+            g.setdefault((x.model, x.family, x.seed), []).append(x)
+    return g
+
+
+def _check_group(session, key, trains):
+    diffs = session.check_distinct(trains)          # raises SystemExit if any are identical
+    if diffs is not None:
+        S.ledger({"kind": "distinct", "model": key[0], "family": key[1], "seed": key[2],
+                  "min_diff": min(diffs.values())})
+
+
 def execute(jobs: list, session: Session, max_hours: float | None = None) -> dict:
-    t0, n_done, n_skip = time.time(), 0, 0
-    todo = [j for j in jobs if not S.done(j)]
+    t0, n_done = time.time(), 0
+    fz = session.frozen or None
+    groups = _groups(jobs)
+    # Check 4 for every finished group that was never checked (e.g. a crash between the
+    # last training and the check, or a rerun after a refused check). A failing group halts
+    # the run before any of its cells can be evaluated.
+    for key, trains in groups.items():
+        if len(trains) > 1 and all(S.done(t, fz) for t in trains) \
+                and not S.distinct_recorded(*key):
+            _check_group(session, key, trains)
+    todo = [j for j in jobs if not S.done(j, fz)]
     n_skip = len(jobs) - len(todo)
     for j in todo:
         if max_hours is not None:
@@ -205,14 +276,17 @@ def execute(jobs: list, session: Session, max_hours: float | None = None) -> dic
                 break
         if isinstance(j, D.Train):
             session.train(j)
-            fam_seed = [x for x in jobs if isinstance(x, D.Train) and x.model == j.model
-                        and x.family == j.family and x.seed == j.seed]
-            if all(S.done(x) for x in fam_seed):
-                diffs = session.check_distinct(j.model, j.family, j.seed)
-                if diffs is not None:
-                    S.ledger({"kind": "distinct", "model": j.model, "family": j.family,
-                              "seed": j.seed, "min_diff": min(diffs.values())})
+            key = (j.model, j.family, j.seed)
+            if all(S.done(x, fz) for x in groups[key]):
+                _check_group(session, key, groups[key])
         else:
+            if j.arm not in ("base", "incontext"):
+                from .analysis import parse_arm
+                a = parse_arm(j.arm)
+                key = (a["model"], a["family"], a["seed"])
+                if len(groups.get(key, [])) > 1 and not S.distinct_recorded(*key):
+                    raise SystemExit("REFUSING TO EVALUATE %s: adapter divergence (check 4) "
+                                     "is not recorded for %s" % (j.key, key))
             session.evaluate(j)
         n_done += 1
     return {"done": n_done, "skipped": n_skip, "remaining": len(todo) - n_done,
@@ -227,7 +301,7 @@ def status(frozen: dict) -> dict:
         except (KeyError, SystemExit) as e:
             out[b] = {"error": str(e)}
             continue
-        left = [j for j in jobs if not S.done(j)]
+        left = [j for j in jobs if not S.done(j, frozen)]
         out[b] = {"jobs": len(jobs), "done": len(jobs) - len(left),
                   "remaining_gpu_h": D.estimate(left)["gpu_hours"]}
     return out
@@ -249,7 +323,7 @@ def main(argv=None):
     if not frozen:
         frozen = D.load_frozen(required=True)
     jobs = D.block_jobs(a.block, frozen)
-    left = [j for j in jobs if not S.done(j)]
+    left = [j for j in jobs if not S.done(j, frozen)]
     est = D.estimate(left)
     print("[run] block %s: %d jobs, %d remaining (%d train, %d eval), about %.1f GPU-h"
           % (a.block, len(jobs), len(left), est["train"], est["eval"], est["gpu_hours"]),
@@ -258,6 +332,8 @@ def main(argv=None):
         return
     res = execute(jobs, Session(frozen), a.max_hours)
     print("[run] %s" % json.dumps(res), flush=True)
+    if res["remaining"]:
+        sys.exit(3)          # budget stop: tells run_queue.ps1 not to start the next block
 
 
 if __name__ == "__main__":

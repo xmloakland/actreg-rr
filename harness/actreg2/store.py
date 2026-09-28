@@ -29,9 +29,49 @@ def cell_path(ev) -> str:
     return os.path.join(mdir(ev.model, "cells"), ev.key + ".json")
 
 
-def done(job) -> bool:
+def sidecar(train) -> str:
+    return adapter_path(train)[:-3] + ".json"
+
+
+def done(job, frozen: dict | None = None) -> bool:
+    """A job is done if its output exists AND, when a frozen design is in force, was made
+    under that design (so pilot outputs never stand in for confirmatory ones, and a
+    re-freeze invalidates everything made under the old design)."""
     from .design import Train
-    return os.path.exists(adapter_path(job) if isinstance(job, Train) else cell_path(job))
+    if isinstance(job, Train):
+        path = sidecar(job)
+        if not (os.path.exists(path) and os.path.exists(adapter_path(job))):
+            return False
+    else:
+        path = cell_path(job)
+        if not os.path.exists(path):
+            return False
+    if not frozen:
+        return True
+    obj = read_json(path)
+    meta = obj.get("meta", obj)
+    return meta.get("frozen_sha") == sha(frozen)
+
+
+def file_sha256(path: str) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def distinct_recorded(model: str, family: str, seed: int) -> bool:
+    path = os.path.join(K.OUT, "ledger.jsonl")
+    if not os.path.exists(path):
+        return False
+    for line in open(path, encoding="utf-8"):
+        r = json.loads(line)
+        if (r.get("kind") == "distinct" and r.get("model") == model
+                and r.get("family") == family and r.get("seed") == seed
+                and r.get("min_diff", 0) > 0):
+            return True
+    return False
 
 
 def write_json(path: str, obj):

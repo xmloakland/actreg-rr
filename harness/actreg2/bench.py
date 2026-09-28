@@ -80,7 +80,7 @@ def load_prompts() -> dict:
 
 def oracle_floor(tasks: list) -> dict:
     """PREREG §5: {task name: passes its own test on the original source}."""
-    return {t["name"]: bool(U.run_behavior_test(t["source"], t["test"])["pass"])
+    return {t["name"]: bool(U.run_behavior_test(t["source"], t["test"], timeout=30)["pass"])
             for t in tasks}
 
 

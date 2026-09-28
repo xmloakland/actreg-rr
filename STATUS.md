@@ -10,8 +10,8 @@ Branch `claude/funny-thompson-tox3m6` of `xmloakland/actreg-rr`. This replaces t
 | Stage-1 plan (design, H1–H5, n, compute, decisions) | `stage1/PAPER2_PLAN.md` | final; all 5 design decisions made (§11) |
 | Evidence behind the plan (re-analysis of paper-1 data) | `stage1/DESIGN_DECISION.md` §2, `stage1/analysis/` | done; 10 tests pass |
 | Paper 1 follow-ups (what it defers, and to where) | `stage1/FUTURE_WORK_FROM_PAPER1.md` | done |
-| Stage-1 manuscript | `paper2/main.tex` → `paper2/main.pdf` (18 pp) | drafted; compiles clean; 12 red `\PILOT{}` + 2 red `\AUTHOR{}` markers |
-| Harness | `harness/` (package `actreg2`), runbook `harness/README.md` | implemented; 28 CPU tests pass |
+| Stage-1 manuscript | `paper2/main.tex` → `paper2/main.pdf` (19 pp) | drafted; compiles clean; red `\PILOT{}` markers for pilot numbers + 2 red `\AUTHOR{}` markers |
+| Harness | `harness/` (package `actreg2`), runbook `harness/README.md` | implemented; adversarially reviewed; review findings fixed; 36 CPU tests pass |
 
 ## What was verified (CPU only, this container)
 
@@ -52,13 +52,27 @@ Branch `claude/funny-thompson-tox3m6` of `xmloakland/actreg-rr`. This replaces t
 
 ## Open items the author should know about
 
+- **Paper 1's decoding was not what its docs say.** `ENVIRONMENT.md` states that every
+  decoding parameter is pinned in `p3_exp/common.py`. The archived `generate_batch` passes
+  only `do_sample=False` and `pad_token_id`. So every paper-1 number used each checkpoint's
+  own `generation_config.json`, including any non-unit `repetition_penalty` and the full EOS
+  list. Paper 1's main.tex says the same thing at lines 439–441 ("until we fixed every
+  decoding parameter explicitly ... all sampling parameters set explicitly"). The results
+  are not necessarily wrong, but the claim does not match the archived code. Check whether
+  a newer `common.py` exists on `D:` that was never committed. Paper 1's reproduction README
+  says the published table came from the pre-audit code, which is the unpinned version.
+  Then correct either the claim or the archive before paper 1's replication package is
+  frozen. Paper 2 decodes exactly as paper 1 actually did, and pilot item `decode` verifies
+  it against paper 1's archived base-model cells.
+
 - Paper 1 still refers to "the pre-registered online confirmation" in four places
   (main.tex lines 187, 882, 1027, 1091). No such protocol is in its archive. Commit one or
   reword those lines to "planned".
 - F1 is not fully blind: paper 1's archived calibrated run and the pilot produce F1
   outcomes on bench v3 before Stage 1. The manuscript discloses this (§7, Threats). F2 is
   blind.
-- H2 has one run of slack at n = 48. The pilot SD decides whether the four gate cells need
-  about 50.
+- n = 48 is a floor. The pilot report pools the pilot SDs with the gate sweep's (a rule
+  fixed in advance), so n stays at 48 unless the pilot is genuinely noisier than the sweep.
+  Freeze refuses an n above 96.
 - F2 trains LoRA through fp16 activations with no loss scaling, as paper 1 did for F1. The
   F2 feasibility item in the pilot will show whether L_align and L_task fall normally.

@@ -492,8 +492,12 @@ task-only arm does not collapse, the anchor has nothing to anchor there. H1 and 
 then reported as not applicable, not as failures, and the conclusion for that part of
 the study becomes that the collapse is family-specific. That is itself a finding about
 why the regularizer mattered in the earlier study.
-\item \emph{Gate health.} Every $\lambda>0$ run has an achieved $\gbar$ within 0.01 of
-its target and a nonzero alignment term. The harness asserts this for every run.
+\item \emph{Gate health.} Every $\lambda>0$ run has an achieved $\gbar$, the mean gate over
+the training corpus at the frozen $\tau$, within 0.01 of its target, and an alignment term
+that contributed to the loss. The harness asserts both for every run and stores the
+achieved rate with each adapter. As a positive control on the gate computation itself, the
+earlier study's frozen threshold ($\tau=2.7314$) must reproduce its recorded mean gate
+(0.18757, within 0.005) on the study model before any training.
 \item \emph{Adapter divergence.} For every seed, the probe-direction and task-only
 adapters differ ($\lVert\theta_{\text{probe}}-\theta_{\text{task-only}}\rVert>0$). This
 guards against a recurrence of an earlier harness fault in which the alignment term was
@@ -536,9 +540,13 @@ responsibilities into separate classes while keeping the public class name and m
 signatures.
 
 \paragraph{Decoding and training budget.}
-Decoding is greedy with every generation parameter set explicitly, since a non-unit
-repetition penalty shipped in a checkpoint's generation configuration silently perturbed
-an earlier run of the earlier study. The generation budget is the harness's 448 new
+Decoding is greedy and otherwise follows the earlier study exactly. Its archived code
+passed only greedy search and the padding token to the generator, so every earlier number
+was produced under each checkpoint's own generation configuration (including any
+repetition penalty, which applies even under greedy decoding, and the checkpoint's list of
+end-of-sequence tokens). The present study does the same. The resolved configuration of
+each model is recorded in the frozen design file and asserted before every generation, and
+the pilot checks the match end to end (P1). The generation budget is the harness's 448 new
 tokens. Every adapter trains for 200 steps. The software environment is pinned to the
 earlier study's versions (Python 3.11, PyTorch 2.6.0 with CUDA 12.4,
 \texttt{transformers} 5.5.4, \texttt{peft} 0.19.1).
@@ -879,7 +887,13 @@ rows (H1, H4 and the positive control) use the gate sweep at $\gbar=0.19$ (ten r
 0.620). The directive-prompt rows (H3, H5) use the earlier study's estimate pooled over its
 sources (15 degrees of freedom, SD 0.082, bound 0.099). The equivalence tests take the SD
 of a between-family difference as $\sqrt2$ times the single-family SD. The pilot report
-recomputes every row with the same rule from the pilot SDs.
+recomputes the anchor and H2 rows from the pilot SDs pooled with the sweep's SDs of the same
+contrasts. Both come from the same model, family and gate rates, so the pooled estimate has
+14 degrees of freedom rather than 5. This rule is fixed before the pilot: six pilot seeds
+alone would inflate the SD by a factor of 1.46 at the 80\% bound. If the pilot SDs equal the
+sweep's, the rule returns $n=48$ (H2 needs 43 per family and H4 36). The planned $n$ is a
+floor; the frozen $n$ is the largest requirement, capped at 96 per cell. A requirement above
+the cap is treated as a reason to revisit the design, not as a larger budget.
 
 % ===========================================================================
 \section{Pilot Study}\label{sec:pilot}
@@ -890,7 +904,25 @@ outcome of F2. Its seeds are disjoint from the confirmatory seeds
 (Section~\ref{sec:seeds}). It costs about 5 GPU-hours. Its results will be reported in
 this section of the Stage-1 manuscript; none are available at the time of drafting.
 
-\paragraph{P1. F2 feasibility.}
+\paragraph{P1. Decode equivalence.}
+The base model's two deterministic cells from P4 are compared task by task with the
+earlier study's archived base-model cells, which used the same benchmark, prompts,
+precision and generation budget. At least 64 of 66 extracted generations must be
+identical under each prompt, or the difference must be explained before the design is
+frozen. Results: \PILOT{identical generations per prompt and the pass rates of both}.
+
+\paragraph{P2. F2 gradient precision.}
+F2 trains LoRA through the fp16 activations of all 36 layers, whereas F1's gradient reaches
+its adapter in fp32. Much of the alignment gradient in F2 is small enough to fall into the
+fp16 subnormal range, which could weaken the probe objective in F2 alone and bias H1, H2
+and H4 toward the null. The gradients of $\Lalign$ with respect to the F2 adapter are
+therefore computed in fp16 at static loss scales $1$, $2^{10}$ and $2^{14}$ and compared with
+an fp32 reference. The smallest scale with cosine similarity at least 0.99 and a norm ratio
+in $[0.95, 1.05]$ is frozen as F2's loss scale. F1 keeps a scale of 1, which leaves it
+bit-identical to the earlier study. Results: \PILOT{cosine, norm ratio and fraction of
+underflowed entries per scale; the frozen scale}.
+
+\paragraph{P3. F2 feasibility.}
 LoRA with the alignment hook at layer 25 is implemented, and 3 seeds of task-only and of
 probe direction at $\gbar=0.19$ are trained and evaluated on the development split. The
 pilot confirms gate health, a falling $\Lalign$, adapter divergence, peak memory and time
@@ -899,7 +931,7 @@ per run. Results: gate health \PILOT{achieved $\gbar$ per run}; $\Lalign$ trajec
 memory \PILOT{GB, with or without gradient checkpointing}; training time
 \PILOT{minutes per F2 run}.
 
-\paragraph{P2. SD re-estimate.}
+\paragraph{P4. SD re-estimate.}
 Six seeds of F1 task-only and of F1 probe direction and sham at both gate rates are
 trained and evaluated on the 66-task benchmark with the frozen neutral prompt. The
 saturated cells are included because the variance of H2, which sets $n$, cannot be
@@ -909,18 +941,18 @@ but no hypothesis is tested on them. Results: \PILOT{per-run neutral pass rates 
 five arms, the SDs of the anchor, of probe minus sham and of the difference-in-differences,
 and their 80\% upper bounds}.
 
-\paragraph{P3. F2 calibration.}
+\paragraph{P5. F2 calibration.}
 The F2 grid of Section~\ref{sec:calibration} is run on the development split. Results:
 \PILOT{development joint-win for each of the 12 combinations; $\lambda^\ast$ and
 $\text{lr}^\ast$; ties, if any}.
 
-\paragraph{P4. Full fine-tune fit check.}
+\paragraph{P6. Full fine-tune fit check.}
 One task-only step of a full fine-tune of the 3B model (bf16 weights, 8-bit Adam,
 gradient checkpointing) is run, and peak memory and time per step are recorded. This
 decides whether the full fine-tune joins the exploratory block. It uses no benchmark
 data. Results: \PILOT{peak memory, time per step, and the resulting decision}.
 
-\paragraph{P5. Per-model calibration for RQ3.}
+\paragraph{P7. Per-model calibration for RQ3.}
 For each of the three further models, $\lambda$ is chosen on the development split by the
 rule of Section~\ref{sec:calibration}, over $\lambda\in\{0.3,1,3,10\}$ at $\gbar=0.19$. Results:
 \PILOT{development joint-win per grid point and the selected $\lambda$ per model}.
@@ -960,6 +992,11 @@ isolates only the scale within the edit family, and only descriptively. Third, i
 alignment term constrains the layer-25 residual while LoRA also adapts the ten layers
 after it, so the same objective may impose a weaker constraint on the model's output
 in F2 than in F1, where the edit acts only at layer 25.
+
+A further threat is numerical. F2 trains through fp16 activations with no dynamic loss
+scaling, so its alignment gradient may partly underflow; P2 measures this and fixes a static
+loss scale if needed, but a residual precision difference between the families cannot be
+ruled out entirely.
 
 Two threats concern reproducibility. The $\lambda>0$ training path was not
 bit-reproducible across sessions in the earlier harness, although it was deterministic

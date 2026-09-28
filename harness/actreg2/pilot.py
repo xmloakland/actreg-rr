@@ -5,6 +5,8 @@
     python -m actreg2.pilot --item f2calib    # F2 lambda x lr grid on dev (paper 1's rule)
     python -m actreg2.pilot --item rq3calib   # per-model lambda on dev at the selective rate
     python -m actreg2.pilot --item fitcheck   # one full-fine-tune step: does it fit 24 GB?
+    python -m actreg2.pilot --item f2grad     # F2 L_align gradients, fp16 vs fp32 -> loss scale
+    python -m actreg2.pilot --item decode     # base cells vs paper 1's archived generations
     python -m actreg2.pilot --item all        # all of the above, in that order
     python -m actreg2.pilot --report          # SDs -> sample size, writes runs/pilot_report.json
 
@@ -101,6 +103,117 @@ def fitcheck(model, examples, steps: int = 1) -> dict:
     return res
 
 
+# --------------------------------------------------------------------------- f2grad
+def _align_grads(model, probe, examples, state=None, loss_scale=1.0):
+    """Gradient of L_align alone (probe objective, gate 1) w.r.t. the F2 LoRA factors, at
+    the F2 initialisation (B = 0, so only B receives gradient). Returns (flat grad, state)."""
+    import torch
+    import torch.nn.functional as F
+    from .families import Intervention
+    torch.manual_seed(0)
+    iv = Intervention(model, "F2", probe.layer)
+    if state is not None:
+        iv.load(state)
+    params = iv.parameters()
+    for p in params:
+        p.requires_grad_(True)
+        p.grad = None
+    try:
+        with iv.active():
+            for ids, labels in examples:
+                model(input_ids=ids)
+                ht = iv.stash["h"][0][labels[0] != -100]
+                la = F.softplus(-(probe.z(ht) @ probe.w + probe.b)).mean() / len(examples)
+                (la * loss_scale).backward()
+        g = torch.cat([(p.grad if p.grad is not None else torch.zeros_like(p)).detach()
+                       .float().flatten().cpu() for p in params]) / loss_scale
+    finally:
+        for p in params:
+            p.requires_grad_(False)
+    return g, iv.state()
+
+
+def grad_agreement(lo_grads: dict, ref):
+    """{scale: grad} in low precision vs the fp32 reference -> metrics and the chosen scale
+    (smallest scale with cosine >= GRAD_COS_MIN and norm ratio in GRAD_RATIO_BAND)."""
+    import torch
+    rows, chosen = [], None
+    nz = ref != 0
+    for s in sorted(lo_grads):
+        g = lo_grads[s]
+        cos = float(torch.nn.functional.cosine_similarity(g, ref, dim=0))
+        ratio = float(g.norm() / ref.norm()) if float(ref.norm()) > 0 else float("nan")
+        zero_frac = float(((g == 0) & nz).sum() / max(int(nz.sum()), 1))
+        ok = (cos >= K.GRAD_COS_MIN and K.GRAD_RATIO_BAND[0] <= ratio <= K.GRAD_RATIO_BAND[1]
+              and bool(torch.isfinite(g).all()))
+        rows.append({"loss_scale": s, "cosine": cos, "norm_ratio": ratio,
+                     "zero_frac_where_ref_nonzero": zero_frac, "ok": ok})
+        if ok and chosen is None:
+            chosen = s
+    return {"rows": rows, "chosen_loss_scale": chosen if chosen is not None else max(lo_grads),
+            "adequate": chosen is not None,
+            "rule": "smallest scale in %s with cosine >= %.2f and norm ratio in %s vs fp32"
+                    % (K.LOSS_SCALES, K.GRAD_COS_MIN, K.GRAD_RATIO_BAND)}
+
+
+def f2grad(session_loader=None, n_examples: int = 4) -> dict:
+    """Load the model in fp16 (the training dtype), take L_align gradients at each loss
+    scale, release it, reload in fp32 with gradient checkpointing, and compare."""
+    import torch
+    from .modeling import Probe, load_model
+    from .trainer import build_examples
+    with open(K.TRAIN_CORPUS, encoding="utf-8") as f:
+        rows = json.load(f)[:n_examples]
+    lo, st = {}, None
+    if session_loader is not None:
+        tok, model, probe = session_loader(K.PRIMARY_MODEL)
+    else:
+        tok, model = load_model(K.PRIMARY_MODEL)
+        probe = Probe(K.PRIMARY_MODEL)
+    probe.to(model.device)
+    ex, _ = build_examples(tok, rows, model.device)
+    for s in K.LOSS_SCALES:
+        lo[s], st = _align_grads(model, probe, ex, st, s)
+    if session_loader is None:
+        del model
+        torch.cuda.empty_cache()
+        tok, model = load_model(K.PRIMARY_MODEL, dtype="float32")
+        probe.to(model.device)
+        ex, _ = build_examples(tok, rows, model.device)
+        model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+        model.train()
+    ref, _ = _align_grads(model, probe, ex, st, 1.0)
+    out = grad_agreement(lo, ref)
+    out["n_examples"] = len(ex)
+    out["smoke"] = SMOKE
+    return out
+
+
+# --------------------------------------------------------------------------- decode
+def decode_check(model: str = K.PRIMARY_MODEL) -> dict:
+    """Compare the pilot's base cells (bench v3, frozen prompts) with paper 1's archived
+    calibrated-run cells, task by task, on the extracted code."""
+    out = {"min_match": K.DECODE_MIN_MATCH}
+    for prompt, fn in (("neutral", "qwen3b_base_neutral.json"),
+                       ("directive", "qwen3b_base_directive.json")):
+        ref = {r["id"]: r for r in json.load(open(os.path.join(K.ASSETS, "paper1_cells", fn),
+                                                  encoding="utf-8"))}
+        cell = S.read_json(S.cell_path(D.Eval(model, "base", prompt)))
+        mine = {r["id"]: r for r in cell["recs"]}
+        common = sorted(set(ref) & set(mine))
+        same_gen = [i for i in common if ref[i]["gen"] == mine[i]["gen"]]
+        same_pass = [i for i in common if ref[i]["test_pass"] == mine[i]["test_pass"]]
+        out[prompt] = {"n": len(common), "identical_generations": len(same_gen),
+                       "same_pass": len(same_pass),
+                       "paper1_pass": float(np.mean([ref[i]["test_pass"] for i in common])),
+                       "pilot_pass": float(np.mean([mine[i]["test_pass"] for i in common])),
+                       "differing_ids": sorted(set(common) - set(same_gen))[:20]}
+    out["ok"] = all(out[p]["identical_generations"] >= K.DECODE_MIN_MATCH
+                    for p in ("neutral", "directive"))
+    out["smoke"] = SMOKE
+    return out
+
+
 # --------------------------------------------------------------------------- report
 def _load_power():
     sys.path.insert(0, os.path.join(K.REPO, "stage1", "analysis"))
@@ -139,31 +252,54 @@ def report(n_floor: int = 48) -> dict:
         "did": (arr["probe_sel"] - arr["probe_sat"]) - (arr["sham_sel"] - arr["sham_sat"]),
     }
     alpha = K.ALPHA / 5
-    out = {"seeds": seeds, "n": len(seeds), "alpha": alpha, "contrasts": {}}
+    out = {"seeds": seeds, "n": len(seeds), "alpha": alpha, "contrasts": {},
+           "sd_rule": "pilot SD pooled with the gate sweep's SD of the same contrast (same "
+                      "model, family and gate rates; 10 runs), one-sided 80% upper bound on "
+                      "the pooled df. Pre-specified before the pilot."}
+    sw = P.load_sweep(os.path.join(K.REPO, "stage1", "data", "gate_sweep_runs.csv"))
+    prior = {"anchor": P.sweep_runs(sw, "qwen3b", "actreg", "0.19")
+             - P.sweep_runs(sw, "qwen3b", "task_only", "0.19"),
+             "placebo_sel": P.sweep_runs(sw, "qwen3b", "actreg", "0.19")
+             - P.sweep_runs(sw, "qwen3b", "sham", "0.19"),
+             "did": P.did_runs(sw, "qwen3b")}
     for k, d in contrasts.items():
         sd = float(d.std(ddof=1)) if len(d) > 1 else float("nan")
+        q = prior[k].dropna().to_numpy(float)
+        dfp, dfq = len(d) - 1, len(q) - 1
+        pooled = float(np.sqrt((dfp * sd ** 2 + dfq * q.std(ddof=1) ** 2) / (dfp + dfq)))
         out["contrasts"][k] = {"mean": float(d.mean()), "sd": sd,
-                               "sd_upper80": P.sd_upper(sd, len(d)), "values": d.tolist()}
+                               "sd_upper80_pilot_only": P.sd_upper(sd, len(d)),
+                               "sd_pooled": pooled, "df_pooled": dfp + dfq,
+                               "sd_upper80": P.sd_upper(pooled, dfp + dfq + 1),
+                               "values": d.tolist()}
     sd_anchor = out["contrasts"]["anchor"]["sd_upper80"]
     sd_did = out["contrasts"]["did"]["sd_upper80"]
     # Directive-prompt SD (H3, H5) is not re-estimated by the pilot: paper 1's value pooled
     # over its sources (df = 7 + 4 x 2 = 15), taken at the same one-sided 80% upper bound.
     pw = json.load(open(os.path.join(K.REPO, "stage1", "analysis", "results", "power.json")))
     sd_dir = P.sd_upper(pw["pooled_sd"]["family: task-only - prompt-only, directive joint"], 16)
+    h2 = P.n_required(K.SESOI["H2"], sd_did, alpha=alpha, n_max=2 * K.N_CAP)
     req = {
-        "H1": P.n_required(K.SESOI["H1"], sd_anchor, alpha=alpha),
+        "H1": P.n_required(K.SESOI["H1"], sd_anchor, alpha=alpha, n_max=K.N_CAP),
         # H2 pools two families: runs per family = half the pooled requirement
-        "H2": math.ceil((P.n_required(K.SESOI["H2"], sd_did, alpha=alpha) or 10**6) / 2),
+        "H2": None if h2 is None else math.ceil(h2 / 2),
         "H3": P.n_required(K.SESOI["H3"], sd_dir, alpha=alpha),
         "H4": P.tost_n_required(math.sqrt(2) * sd_anchor, K.SESOI["H4"], alpha=alpha),
         "H5": P.tost_n_required(math.sqrt(2) * sd_dir, K.SESOI["H5"], alpha=alpha),
     }
     out["planning_sd"] = {"anchor_ub80": sd_anchor, "did_ub80": sd_did, "directive_ub80": sd_dir}
     out["required_per_family"] = req
-    worst = max((x if x is not None else 10**6) for x in req.values())
-    out["n_confirm"] = int(max(n_floor, worst))
-    out["n_floor"] = n_floor
-    out["binding"] = [h for h, x in req.items() if (x or 10**6) == worst]
+    infeasible = [h for h, x in req.items() if x is None or x > K.N_CAP]
+    out["n_floor"], out["n_cap"] = n_floor, K.N_CAP
+    if infeasible:
+        # never substitute a sentinel: the design must be revisited, not silently inflated
+        out["n_confirm"] = None
+        out["infeasible"] = infeasible
+        out["binding"] = infeasible
+    else:
+        worst = max(req.values())
+        out["n_confirm"] = int(max(n_floor, worst))
+        out["binding"] = [h for h, x in req.items() if x == worst]
     out["smoke"] = SMOKE
     S.write_json(os.path.join(K.OUT, "pilot_report.json"), out)
     return out
@@ -171,19 +307,23 @@ def report(n_floor: int = 48) -> dict:
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
-    ap.add_argument("--item", choices=["sd", "f2feas", "f2calib", "rq3calib", "fitcheck", "all"])
+    ap.add_argument("--item", choices=["sd", "decode", "f2feas", "f2grad", "f2calib", "rq3calib",
+                                       "fitcheck", "all"])
     ap.add_argument("--report", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args(argv)
     if a.report:
         print(json.dumps(report(), indent=1))
         return
-    items = ["sd", "f2feas", "f2calib", "rq3calib", "fitcheck"] if a.item == "all" else [a.item]
+    items = (["sd", "decode", "f2feas", "f2grad", "f2calib", "rq3calib", "fitcheck"]
+             if a.item == "all" else [a.item])
     if a.dry_run:
         for it in items:
             if it in ("sd", "f2feas"):
                 jobs = D.pilot_jobs(it)
                 print(it, D.estimate([j for j in jobs if not S.done(j)]))
+            elif it in ("decode", "f2grad"):
+                print(it, "minutes")
             elif it == "f2calib":
                 print(it, {"train": 12, "eval_dev": 12})
             elif it == "rq3calib":
@@ -196,6 +336,18 @@ def main(argv=None):
         print("[pilot] ===", it, flush=True)
         if it in ("sd", "f2feas"):
             print(execute(D.pilot_jobs(it), session), flush=True)
+        elif it == "decode":
+            res = decode_check()
+            S.write_json(os.path.join(S.mdir(K.PRIMARY_MODEL, ""), "decode_check.json"), res)
+            print(json.dumps(res), flush=True)
+            if not res["ok"]:
+                print("[pilot] WARNING: decoding does not reproduce paper 1's archived "
+                      "generations; freeze will refuse until this is understood", flush=True)
+        elif it == "f2grad":
+            session.release()
+            res = f2grad(Session.loader)
+            S.write_json(os.path.join(S.mdir(K.PRIMARY_MODEL, ""), "f2grad.json"), res)
+            print(json.dumps(res), flush=True)
         elif it == "f2calib":
             print(json.dumps(calibrate(session, K.PRIMARY_MODEL, "F2", K.F2_LAMBDA_GRID,
                                        K.F2_LR_GRID)["chosen"]), flush=True)
@@ -213,7 +365,9 @@ def main(argv=None):
             else:
                 tok, model = load_model(K.PRIMARY_MODEL, dtype="bfloat16")
             with open(K.TRAIN_CORPUS, encoding="utf-8") as f:
-                rows = json.load(f)[:4]
+                rows = json.load(f)
+            # the worst case for memory: the longest training examples
+            rows = sorted(rows, key=lambda r: -len(r["before_code"] + r["after_code"]))[:2]
             ex, _ = build_examples(tok, rows, model.device)
             res = fitcheck(model, ex)
             S.write_json(os.path.join(S.mdir(K.PRIMARY_MODEL, ""), "fitcheck.json"), res)

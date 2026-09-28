@@ -9,7 +9,7 @@ $log = "..\runs\pilot.log"
 & $Python -m actreg2.preflight
 if ($LASTEXITCODE -ne 0) { Write-Host "Preflight failed; fix it before spending GPU time."; exit 1 }
 
-foreach ($item in @("sd", "f2feas", "f2calib", "rq3calib", "fitcheck")) {
+foreach ($item in @("sd", "decode", "f2feas", "f2grad", "f2calib", "rq3calib", "fitcheck")) {
     Write-Host "=== pilot item $item ==="
     & $Python -m actreg2.pilot --item $item 2>&1 | Tee-Object -FilePath $log -Append
     if ($LASTEXITCODE -ne 0) { Write-Host "pilot item $item failed; see $log"; exit 1 }

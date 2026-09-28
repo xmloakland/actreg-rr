@@ -52,5 +52,17 @@
   "commit": "4247085b44e72f4b452490190993039246cf74fb",
   "source": "src/se_quality/ist2026/aspects/cohesion/metric_lcom.py",
   "sha256": "965daa9ac290451631a6ed447466fd3344f86252098a5eb67612fede317fc565"
+ },
+ "paper1_cells/qwen3b_base_neutral.json": {
+  "repo": "xmloakland/actreg",
+  "commit": "abb46416dbfb44362fb45667c4117086070747d1",
+  "source": "code/confirmatory/results/qwen3b/cache/EX_A0_neutral_sNA.json (paper 1's archived calibrated run: bench v3, frozen prompts, fp16, max_new 448, bs 12)",
+  "sha256": "52a9cb92644952dfa1a88ea3fcdcfb500ac3dd823267dede6e3572eda9dc922c"
+ },
+ "paper1_cells/qwen3b_base_directive.json": {
+  "repo": "xmloakland/actreg",
+  "commit": "abb46416dbfb44362fb45667c4117086070747d1",
+  "source": "code/confirmatory/results/qwen3b/cache/EX_A1_directive_sNA.json (paper 1's archived calibrated run: bench v3, frozen prompts, fp16, max_new 448, bs 12)",
+  "sha256": "2ab7fdc58cd84b0dbbff43303f22002cfa1d3f6c63ced42221425655fe251657"
  }
 }

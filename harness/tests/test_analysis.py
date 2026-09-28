@@ -126,3 +126,33 @@ def test_holm_and_tost_primitives():
     rng = np.random.default_rng(3)
     assert A.tost(rng.normal(0, 0.05, 60), 0.1)["p"] < 0.01
     assert A.tost(rng.normal(0.3, 0.05, 60), 0.1)["p"] > 0.5
+
+
+def test_grid_keeps_h3_h5_reading_when_h1_not_applicable(tmp_path, monkeypatch):
+    fz = simulate(tmp_path, monkeypatch, f2_task_neutral=0.75, f2_anchor=0.0)
+    r = A.analyze(fz)
+    assert r["reading"].startswith("The directive gain comes from the training data")
+    assert "not applicable" in r["reading"]
+
+
+def test_unscoreable_run_does_not_crash_the_analysis(tmp_path, monkeypatch):
+    fz = simulate(tmp_path, monkeypatch)
+    t = D.Train("qwen3b", "F1", "probe", "sel", 3.0, 1e-3, 100)
+    p = S.cell_path(D.Eval("qwen3b", t.key, "neutral"))
+    c = S.read_json(p)
+    c["summary"].update({"pass": 0.0, "joint": 0.0, "mean_red": None})
+    S.write_json(p, c)
+    r = A.analyze(fz)
+    assert r["secondary"]["write_alone_mean_red_F1"]["n"] == N - 1
+    assert r["hypotheses"]["H1"]["n"] == N
+
+
+def test_pilot_seeds_in_the_directory_are_ignored(tmp_path, monkeypatch):
+    fz = simulate(tmp_path, monkeypatch)
+    t = D.Train("qwen3b", "F1", "probe", "sel", 3.0, 1e-3, 50)       # a pilot seed
+    ev = D.Eval("qwen3b", t.key, "neutral")
+    S.write_json(S.cell_path(ev), {"meta": {"job": ev.__dict__, "smoke": False,
+                                            "frozen_sha": None},
+                                   "summary": {"pass": 0.1, "joint": 0.0, "mean_red": 0.0}})
+    r = A.analyze(fz)                  # must not refuse on the pilot cell's missing SHA
+    assert r["hypotheses"]["H2"]["n"] == 2 * N

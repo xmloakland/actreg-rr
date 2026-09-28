@@ -166,3 +166,50 @@ def test_f1_reproduces_paper1_training_bit_for_bit(setup, arm, obj, lam):
                         seed=2, steps=STEPS, lr=K.F1_LR)
     st = iv.state()
     assert torch.equal(st["A"], A.cpu()) and torch.equal(st["B"], B.cpu())
+
+
+def test_non_finite_loss_refuses_the_run(setup):
+    model, ex, gates, probe = setup
+    bad = gates.copy()
+    bad[:] = np.nan
+    with pytest.raises(T.NonFiniteError):
+        T.train_one(model, ex, bad, probe, family="F1", objective="probe", lam=3.0, seed=0,
+                    steps=3)
+
+
+def test_static_loss_scale_is_numerically_neutral_in_fp32(setup):
+    model, ex, gates, probe = setup
+    a, _ = T.train_one(model, ex, gates, probe, family="F2", objective="probe", lam=3.0,
+                       seed=4, steps=STEPS, lr=3e-4)
+    b, d = T.train_one(model, ex, gates, probe, family="F2", objective="probe", lam=3.0,
+                       seed=4, steps=STEPS, lr=3e-4, loss_scale=1024.0)
+    assert d["loss_scale"] == 1024.0
+    assert torch.allclose(a.flat(), b.flat(), rtol=1e-4, atol=1e-6)
+
+
+def test_diag_records_the_corpus_gate_mean(setup):
+    model, ex, gates, probe = setup
+    _, d = T.train_one(model, ex, gates, probe, family="F1", objective="probe", lam=3.0,
+                       seed=0, steps=3)
+    assert d["gate_mean_corpus"] == pytest.approx(float(np.mean(gates)))
+
+
+def test_save_is_atomic(setup, tmp_path):
+    from actreg2.families import save
+    model, ex, gates, probe = setup
+    iv, _ = T.train_one(model, ex, gates, probe, family="F1", objective="task", lam=0.0,
+                        seed=0, steps=2)
+    save(iv, str(tmp_path / "a.pt"), {})
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["a.pt"]
+
+
+def test_loss_scale_rule_picks_the_smallest_adequate_scale():
+    from actreg2.pilot import grad_agreement
+    ref = torch.randn(1000)
+    under = ref.clone()
+    under[ref.abs() < 0.8] = 0.0                       # fp16 underflow of small entries
+    r = grad_agreement({1.0: under, 1024.0: ref * 1.001, 16384.0: ref}, ref)
+    assert r["chosen_loss_scale"] == 1024.0 and r["adequate"]
+    assert r["rows"][0]["zero_frac_where_ref_nonzero"] > 0.3
+    r = grad_agreement({1.0: under, 1024.0: under}, ref)
+    assert not r["adequate"]

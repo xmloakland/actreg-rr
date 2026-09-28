@@ -10,7 +10,9 @@ design it implements is `stage1/PAPER2_PLAN.md`; the manuscript is `paper2/main.
 - Re-scoring 264 of paper 1's cached generations with this harness reproduces every stored
   `test_pass`, `joint`, `mean_red` and `scoreable` value.
 - The F1 training loop reproduces paper 1's `p3_exp/train.py::train_one` **bit for bit**
-  for the probe, task-only and sham objectives (`tests/test_gate_trainer.py`).
+  for the probe, task-only and sham objectives, given the same gate vector
+  (`tests/test_gate_trainer.py`; fp32 on CPU). Gates are computed in float64, as in paper 1's
+  gate sweep, whose float32 control was also bit-identical.
 - Every family is an exact no-op at initialization; LoRA detaches back to the identical
   modules; only intervention parameters receive gradients.
 - An end-to-end smoke run (tiny offline model, 3 tasks) goes pilot → report → freeze →
@@ -18,7 +20,16 @@ design it implements is `stage1/PAPER2_PLAN.md`; the manuscript is `paper2/main.
 - The confirmatory analysis reproduces the pre-registered reading on simulated data for
   each outcome pattern (`tests/test_analysis.py`).
 
-`python -m pytest -q tests` runs all of it in about a minute on CPU.
+An independent adversarial review then found two blockers and about ten should-fix issues.
+All are fixed and covered by regression tests (see `stage1/PAPER2_PLAN.md` §12).
+
+`python -m pytest -q tests` runs all of it (about 40 tests) in about a minute on CPU.
+
+**Decoding.** Paper 1's archived code never pinned decoding; its numbers used each
+checkpoint's own `generation_config.json`, despite what its ENVIRONMENT.md says. This
+harness does the same, forcing only greedy search. The resolved configuration is frozen
+per model, asserted before every generation, and checked end to end by pilot item `decode`
+against paper 1's archived base-model cells.
 
 ## Layout
 
@@ -75,13 +86,15 @@ resumable:
 .\run_pilot.ps1
 ```
 
-It runs five items:
+It runs seven items:
 
 - `sd`: F1 at every gate cell, 6 seeds, on bench v3. This sets n.
+- `decode`: the regenerated base cells must reproduce paper 1's archived ones.
 - `f2feas`: F2 on the dev split, 3 seeds.
+- `f2grad`: F2 L_align gradients in fp16 against fp32, which picks F2's loss scale.
 - `f2calib`: F2 λ × lr on dev.
 - `rq3calib`: the per-model λ on dev.
-- `fitcheck`: one full-fine-tune step, to see whether it fits.
+- `fitcheck`: one full-fine-tune step on the longest examples, to see whether it fits.
 
 It ends with `runs\pilot_report.json`: the pilot SDs and the n each hypothesis needs.
 
@@ -95,6 +108,8 @@ It ends with `runs\pilot_report.json`: the pilot SDs and the n each hypothesis n
 | τ per model | `runs\<model>\taus.json` |
 | RQ3 λ per model | `runs\<model>\calib_F1.json` |
 | full fine-tune | `runs\qwen3b\fitcheck.json` |
+| decode check | `runs\qwen3b\decode_check.json` |
+| F2 loss scale, gradient agreement | `runs\qwen3b\f2grad.json` |
 
 **5. Freeze the design and commit it** before submitting Stage 1:
 
@@ -103,10 +118,16 @@ python -m actreg2.freeze
 git add harness\frozen\design.json && git commit -m "Freeze paper-2 design"
 ```
 
-The confirmatory blocks refuse to run without this file and stamp its SHA into every
-cell. Cite the commit hash in the Stage-1 manuscript.
+The confirmatory blocks refuse to run without this file. Every adapter and cell carries its
+SHA, and a job counts as done only if made under it. Cite the commit hash in the Stage-1
+manuscript. Freeze refuses:
+- an infeasible n, or one above 96 per cell;
+- a failed decode check, unless you pass `--accept-decode-mismatch` after explaining the
+  difference;
+- any smoke artifact.
 
-**6. After in-principle acceptance: the confirmatory queue.** Run it nightly:
+**6. After in-principle acceptance: the confirmatory queue.** Run it nightly. A block that
+stops on the budget ends the night, so a later block never starts early:
 
 ```
 .\run_queue.ps1 -MaxHours 12
@@ -115,7 +136,8 @@ python -m actreg2.run --status
 
 Blocks 1 and 2 (all of H1–H5) take about 54 GPU-hours. Block 3 (exploratory) takes about
 5, and block 4 (RQ3) about 32. A stopped queue always leaves every cell with the same
-number of runs, because jobs run seed by seed.
+number of runs to within one, because jobs run seed by seed; the analysis pairs over
+common seeds and reports n per test.
 
 **7. Results:**
 
@@ -129,7 +151,8 @@ seeds.
 ## Disk
 
 F2 adapters are stored in fp32, so they are evaluated exactly as trained. Each is about
-60 MB, and block 2 trains 240 of them, about 15 GB. F1 and F3 adapters are under 2 MB
+60 MB (plus a small JSON sidecar with its provenance and SHA-256), and block 2 trains 240
+of them, about 15 GB. F1 and F3 adapters are under 2 MB
 each. Cell files, which keep every generation for audit, total about 150 MB.
 
 ## Guards that stop a run (by design)
@@ -139,6 +162,14 @@ each. Cell files, which keep every generation for audit, total about 150 MB.
   This is outcome-neutral check 3.
 - **Bit-identical adapters across objectives for a seed.** This is outcome-neutral check
   4, and the signature of paper 1's voided-run bug.
-- **Decoding not pinned** (for example, a checkpoint's `repetition_penalty`).
+- **Decoding differs from the frozen snapshot**, or the model revision differs from the
+  frozen one.
+- **Non-finite loss, gradient or parameters** in any training run. The run is refused and
+  never saved, so a diverged run cannot pose as a "collapse".
+- **Gate positive control:** for qwen3b, paper 1's τ = 2.7314 must still give mean gate
+  0.18757 ± 0.005. Cached base scores must also match a fresh recomputation.
+- **An evaluation prompt longer than its limit** (1024 tokens, or 4096 for the in-context
+  control). It is refused, never truncated.
+- **An adapter whose file hash, frozen SHA or τ no longer matches its sidecar.**
 - **A confirmatory block with no frozen design,** or an evaluation with a missing
   adapter.

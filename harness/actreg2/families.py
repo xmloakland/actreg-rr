@@ -60,7 +60,8 @@ class Intervention:
 
     Usage:  iv = Intervention(model, "F2", layer=probe.layer)
             with iv.active(): ... forward passes see the edit; iv.stash["h"] is the l* stream
-    `active()` is re-entrant-safe and always restores the model on exit.
+    `active()` always restores the model on exit, including on exceptions. It is not
+    re-entrant: do not nest `active()` of the same intervention.
     """
 
     def __init__(self, model, family: str, layer: int, seed: int | None = None):
@@ -84,8 +85,12 @@ class Intervention:
                 leaf = name.rsplit(".", 1)[-1]
                 if leaf in self.spec["targets"] and isinstance(mod, nn.Linear):
                     self.lora[name] = LoRALinear(mod, self.spec["rank"], self.spec["alpha"])
-            if not self.lora:
-                raise RuntimeError("no LoRA target modules found for %s" % self.spec["targets"])
+            want = len(self.spec["targets"]) * model.config.num_hidden_layers
+            if len(self.lora) != want:
+                raise RuntimeError("LoRA wrapped %d modules, expected %d (%d targets x %d layers);"
+                                   " this model's projection names differ from Qwen2's"
+                                   % (len(self.lora), want, len(self.spec["targets"]),
+                                      model.config.num_hidden_layers))
         else:
             raise ValueError(self.kind)
 
@@ -170,7 +175,11 @@ class Intervention:
 
 
 def save(iv: Intervention, path: str, meta: dict):
-    torch.save({"family": iv.family, "layer": iv.layer, "state": iv.state(), "meta": meta}, path)
+    """Atomic: a crash mid-write never leaves a truncated file that counts as done."""
+    import os
+    tmp = path + ".tmp"
+    torch.save({"family": iv.family, "layer": iv.layer, "state": iv.state(), "meta": meta}, tmp)
+    os.replace(tmp, path)
 
 
 def load(model, path: str) -> Intervention:

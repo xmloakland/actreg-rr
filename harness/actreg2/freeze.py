@@ -22,6 +22,7 @@ from . import store as S
 from .run import git_commit
 
 RQ3 = ("qwen7b", "sc2_3b", "granite3b")
+ACCEPT_DECODE_MISMATCH = False
 
 
 def collect() -> dict:
@@ -38,13 +39,19 @@ def collect() -> dict:
 
     rep = need(os.path.join(K.OUT, "pilot_report.json"), "pilot report")
     fz["n_confirm"] = rep["n_confirm"] if rep else None
+    if rep and (rep.get("n_confirm") is None or rep["n_confirm"] > K.N_CAP):
+        missing.append("a feasible n: the pilot report gives %s (infeasible: %s, cap %d). "
+                       "Revisit the SESOIs or the design before Stage 1."
+                       % (rep.get("n_confirm"), rep.get("infeasible"), K.N_CAP))
     fz["pilot_report"] = {k: rep[k] for k in ("n", "required_per_family", "binding",
                                               "n_floor")} if rep else None
-    fz["taus"] = {}
+    fz["taus"], fz["decoding"], fz["revisions"] = {}, {}, {}
     for m in (K.PRIMARY_MODEL,) + RQ3:
         t = need(os.path.join(K.OUT, m, "taus.json"), "taus for %s" % m)
         if t:
             fz["taus"][m] = {k: v["tau"] for k, v in t["taus"].items()}
+            fz["decoding"][m] = t.get("decoding")
+            fz["revisions"][m] = t.get("revision")
     c = need(os.path.join(K.OUT, K.PRIMARY_MODEL, "calib_F2.json"), "F2 calibration")
     fz["F2"] = ({"lambda": c["chosen"]["lambda"], "lr": c["chosen"]["lr"],
                  "n_ties": len(c["ties"])} if c else None)
@@ -64,6 +71,18 @@ def collect() -> dict:
     if fz["F2"] is not None:
         fz["F2"]["peak_vram_gb"] = max(vr) if vr else None
         fz["F2"]["grad_ckpt"] = bool(vr and max(vr) > 20.0)
+    g = need(os.path.join(K.OUT, K.PRIMARY_MODEL, "f2grad.json"), "F2 fp16 gradient check")
+    if fz["F2"] is not None and g:
+        fz["F2"]["loss_scale"] = float(g["chosen_loss_scale"])
+        fz["F2"]["loss_scale_adequate"] = bool(g["adequate"])
+    dc = need(os.path.join(K.OUT, K.PRIMARY_MODEL, "decode_check.json"), "decode check")
+    fz["decode_check"] = ({p: {k: dc[p][k] for k in ("n", "identical_generations", "same_pass")}
+                           for p in ("neutral", "directive")} if dc else None)
+    if dc and not dc["ok"] and not ACCEPT_DECODE_MISMATCH:
+        missing.append("a decode check that reproduces paper 1's archived generations "
+                       "(see runs/qwen3b/decode_check.json; rerun freeze with "
+                       "--accept-decode-mismatch only once the difference is understood "
+                       "and described in the manuscript)")
     fc = need(os.path.join(K.OUT, K.PRIMARY_MODEL, "fitcheck.json"), "full-FT fit check")
     fz["full_ft"] = {"fits": fc.get("fits"), "peak_gb": fc.get("peak_gb"),
                      "optimizer": fc.get("optimizer")} if fc else None
@@ -73,7 +92,10 @@ def collect() -> dict:
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--accept-decode-mismatch", action="store_true")
     a = ap.parse_args(argv)
+    global ACCEPT_DECODE_MISMATCH
+    ACCEPT_DECODE_MISMATCH = a.accept_decode_mismatch
     if os.path.exists(D.FROZEN) and not a.force:
         raise SystemExit("REFUSING: %s already exists (use --force; after Stage 1 that is a "
                          "deviation to report)" % D.FROZEN)

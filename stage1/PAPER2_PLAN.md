@@ -79,7 +79,13 @@ The Introduction paragraph that states this is drafted in `manuscript/motivation
   before any confirmatory generation.
 - Prompts: the frozen multi-class-safe neutral prompt and the directive prompt, from
   PREREG §4. Paper 1's `confirmatory/bench_v3.py` already refuses the old wording.
-- Decoding: greedy, every parameter pinned. Budget: 200 steps.
+- Decoding: greedy, exactly as paper 1 actually ran. Paper 1's archived `generate_batch`
+  passes only `do_sample=False` and `pad_token_id`, so its numbers used the checkpoint's own
+  `generation_config.json` (any `repetition_penalty`, the full EOS list). Paper 1's
+  ENVIRONMENT.md claims decoding was pinned in code; the archived code does not do this.
+  Paper 2 keeps the checkpoint configuration, forces greedy search, freezes the resolved
+  values in the design file, and asserts them before every generation. Pilot item `decode`
+  checks the match against paper 1's archived base-model cells. Budget: 200 steps.
 - Harness: `confirmatory/run_confirmatory.py`, not `p3_exp/`, because it has the
   gate-health assertions, the v3 bench and the dev calibration. Two changes are needed:
   (a) τ is set by **bisection to a target gate rate** instead of being re-fit, and (b)
@@ -247,8 +253,14 @@ pilot report (`actreg2.pilot --report`) recomputes every row from the pilot SDs 
 same rule.
 | positive control (F1 anchor, one-sided .05) | 0.20 | < 24 | ok |
 
-**Proposal: 48 runs per cell per family.** H2 has one run of slack, so if the pilot SD
-comes in above the current bound, n rises to about 50 for the four gate cells only. Pilot SDs come from the old 30-task prompt
+**Proposal: 48 runs per cell per family, as a floor.** The pilot report sets n from the
+pilot SDs pooled with the sweep's SDs of the same contrasts. Both come from the same model,
+family and gate rates, so the pooled SD has 14 degrees of freedom instead of 5; this rule is
+fixed before the pilot. With six pilot seeds alone, the 80% bound would inflate the SD by
+1.46× and give n > 48 about half the time. If the pilot SD equals the sweep's, the pooled
+rule gives n = 48 (H2 needs 43 per family, H4 36). n rises only if the pilot is genuinely
+noisier. The harness refuses to freeze an n above 96 per cell, or a requirement it cannot
+meet, rather than inflating the budget silently. Pilot SDs come from the old 30-task prompt
 (repro8, sweep) and a saturated-gate run (confirm3). The pilot in §8 re-estimates the SD
 under the frozen prompt and v3 bench, and n is fixed from that pilot before Stage-1
 submission.
@@ -294,9 +306,11 @@ total. The confirmatory claims do not change, and RQ3 becomes the "next study" p
 that paper 1 already motivates. Choose this before Stage 1, because a registered report
 cannot drop a registered block afterwards without a deviation.
 
-**Memory on 24 GB.** F1 peaks at about 8 GB (paper 1). F2 keeps bf16 base weights (≈ 6 GB)
-and trains only the LoRA factors, but backpropagates through all 36 layers. Enable
-gradient checkpointing if the pilot shows > 20 GB. The Qwen-7B evaluations fit, as they
+**Memory on 24 GB.** F1 peaks at about 8 GB (paper 1). F2 keeps paper 1's fp16 base weights (≈ 6 GB),
+trains only the LoRA factors, backpropagates through all 36 layers, and is evaluated
+unmerged (merge-and-restore in fp16 is not exact). The review's estimate is about 15–16 GB
+at 1024 tokens, so gradient checkpointing (switched on above 20 GB) will likely not be
+needed. The Qwen-7B evaluations fit, as they
 did in paper 1. The full fine-tune is the only item that may not fit (§8, item 4). If it
 does not, it is dropped with a sentence in Threats, and nothing registered depends on it.
 
@@ -312,15 +326,26 @@ does not, it is dropped with a sentence in Threats, and nothing registered depen
    test of a hypothesis. Report it as such, and exclude these seeds from the confirmatory
    sample by drawing confirmatory seeds from a disjoint range (e.g. 100+).
 3. F2 λ\*/lr calibration on dev (§3.3).
-4. Full fine-tune fit check: one task-only step of a full fine-tune of the 3B model
+4. **Decode check** (item `decode`, minutes, no GPU): the pilot's base-model cells on bench
+   v3 must reproduce paper 1's archived calibrated-run base cells, which used the same bench,
+   prompts, dtype and budget. The threshold is at least 64/66 identical extracted
+   generations per prompt. Freeze refuses otherwise, unless the difference is understood
+   and described.
+5. **F2 fp16 gradient check** (item `f2grad`, minutes): gradients of L_align alone for the
+   F2 LoRA factors, in fp16 at loss scales 1, 2¹⁰ and 2¹⁴, against an fp32 reference
+   (gradient checkpointing). The smallest scale with cosine ≥ 0.99 and a norm ratio in
+   [0.95, 1.05] becomes F2's static loss scale in the frozen design. F1 keeps scale 1, which
+   keeps it bit-identical to paper 1. This addresses the review's concern that the F2 probe
+   objective may be weakened by fp16 gradient underflow, biasing H1, H2 and H4 toward null.
+6. Full fine-tune fit check: one task-only step of a full fine-tune of the 3B model
    (bf16, 8-bit Adam, gradient checkpointing). Record peak VRAM and time per step. This
    decides whether the advisor's first option joins F3 as exploratory. It uses no
    benchmark data.
 
-5. RQ3 calibration: per-model λ on dev at ḡ = 0.19 (4 grid points × 3 models, seed 0).
+7. RQ3 calibration: per-model λ on dev at ḡ = 0.19 (4 grid points × 3 models, seed 0).
 
-Cost is about 5 GPU-hours: 2.3 for item 2, about 2 for items 1, 3 and 5 together, and minutes
-for item 4. None of it touches bench-v3 outcomes for F2.
+Cost is about 5 GPU-hours: 2.3 for item 2, about 2 for items 1, 3 and 7 together, and minutes
+for items 4–6. None of it touches bench-v3 outcomes for F2.
 
 **Blindness, disclosed.** F2 is blind: no F2 outcome on bench v3 exists before Stage 1.
 F1 is not fully blind. Paper 1's archived calibrated run (`confirmatory/results/`, saturated
@@ -397,9 +422,29 @@ cached generation re-scored (264/264). It runs the pilot, freezes the design, ru
 1–4 resumably on one card, and applies the confirmatory analysis in this section's form.
 The Stage-1 manuscript draft is `paper2/main.tex`.
 
+An independent adversarial review of the harness (2026-09-28) found two blockers:
+- the analysis refused a normal run tree because the pilot's deterministic cells shadowed
+  block 1's;
+- a non-finite training run would have been saved and counted as a "collapse".
+
+Both are fixed with regression tests, as are its should-fix items:
+- a sentinel n;
+- a divergence check that a rerun bypassed;
+- non-atomic adapter saves;
+- no adapter-to-cell provenance;
+- a gate check that could not fail;
+- the H1-not-applicable reading;
+- two missing secondaries;
+- truncated in-context prompts;
+- queue ordering after a budget stop;
+- revision and decoding pinning.
+
 ## 13. Harness traps to carry forward
 
 - `train.py --sham_lambda` defaults to 1.0. Pin it to λ\*.
+- Paper 1's decoding was the checkpoint's own configuration, not "pinned in code" as its
+  ENVIRONMENT.md says. Correct ENVIRONMENT.md in paper 1's archive, and use the frozen
+  snapshot in paper 2.
 - The λ > 0 training path is not bit-reproducible across sessions (gate sweep §6). The
   run is the unit, so this adds variance, not bias. Say so in Threats.
 - A tiny τ perturbation (Δḡ = 0.0024) moved some adapters by up to 34% of their norm.

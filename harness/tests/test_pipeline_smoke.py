@@ -48,9 +48,17 @@ def test_pipeline_end_to_end(smoke, monkeypatch):
     PL.main(["--item", "f2feas"])
     PL.main(["--item", "f2calib"])
     PL.main(["--item", "rq3calib"])
+    PL.main(["--item", "f2grad"])
+    g = json.load(open(os.path.join(K.OUT, "qwen3b", "f2grad.json")))
+    assert g["adequate"] and g["chosen_loss_scale"] == 1.0      # same model as reference
+    # decode: compare the pilot's base cells with paper 1's (smoke: tiny model, so it fails;
+    # the check must say so, and freeze must refuse without the explicit override)
+    res = PL.decode_check()
+    assert not res["ok"] and res["neutral"]["n"] == R.SMOKE_TASKS
+    S.write_json(os.path.join(K.OUT, "qwen3b", "decode_check.json"), res)
     rep = PL.report(n_floor=2)
     assert rep["n"] == 3 and set(rep["required_per_family"]) == {"H1", "H2", "H3", "H4", "H5"}
-    assert rep["n_confirm"] >= 2
+    assert rep["n_confirm"] is None or rep["n_confirm"] >= 2
     fit = PL.fitcheck(*_fit_args(monkeypatch))
     assert fit["ok"] and fit["fits"]
     S.write_json(os.path.join(S.mdir(K.PRIMARY_MODEL, ""), "fitcheck.json"), fit)
@@ -65,10 +73,13 @@ def test_pipeline_end_to_end(smoke, monkeypatch):
     _allow_smoke_freeze(monkeypatch)
     rep_path = os.path.join(K.OUT, "pilot_report.json")
     S.write_json(rep_path, {**json.load(open(rep_path)), "n_confirm": 2})
-    FZ.main([])
+    with pytest.raises(SystemExit):              # decode mismatch refuses by default
+        FZ.main([])
+    FZ.main(["--accept-decode-mismatch"])
     fz = D.load_frozen()
     assert fz["n_confirm"] == 2 and fz["F2"]["lambda"] in (0.3, 3.0)
     assert set(fz["taus"]) == {"qwen3b", "qwen7b", "sc2_3b", "granite3b"}
+    assert fz["F2"]["loss_scale"] == 1.0 and "qwen3b" in fz["decoding"]
     with pytest.raises(SystemExit):              # already frozen
         FZ.main([])
 
@@ -88,6 +99,23 @@ def test_pipeline_end_to_end(smoke, monkeypatch):
     # --- resumability: a second pass does nothing ----------------------------------------
     res = R.execute(D.block_jobs("1", fz), R.Session(fz))
     assert res["done"] == 0 and res["skipped"] == n1
+
+    # --- the analysis runs on the real tree (pilot cells share the directory) ------------
+    from actreg2 import analysis as A
+    r = A.analyze(fz, allow_smoke=True)
+    assert set(r["hypotheses"]) == {"H1", "H2", "H3", "H4", "H5"}
+    assert r["hypotheses"]["H2"]["n"] == 2 * 2          # 2 seeds x 2 families
+    assert r["checks"]["4_adapter_divergence"]["ok"]
+
+    # --- a tampered adapter is refused at evaluation ------------------------------------
+    last_eval = [j for j in D.block_jobs("1", fz) if isinstance(j, D.Eval)
+                 and j.arm not in ("base", "incontext")][-1]
+    os.remove(S.cell_path(last_eval))
+    apath = os.path.join(S.mdir("qwen3b", "adapters"), last_eval.arm + ".pt")
+    with open(apath, "ab") as fh:
+        fh.write(b"x")
+    with pytest.raises(SystemExit):
+        R.execute(D.block_jobs("1", fz), R.Session(fz))
 
 
 def _fit_args(monkeypatch):

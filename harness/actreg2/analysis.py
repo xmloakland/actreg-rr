@@ -72,33 +72,39 @@ def load_cells(model: str, frozen: dict, allow_smoke: bool = False) -> dict:
     confirm = set(range(lo, lo + n))
     if not os.path.isdir(cdir):
         return out
+    rq3 = set(K.SEEDS["rq3"])
+    explore = set(K.SEEDS["explore"])
     for fn in sorted(os.listdir(cdir)):
         if not fn.startswith("bench__") or not fn.endswith(".json"):
             continue
         c = S.read_json(os.path.join(cdir, fn))
         m = c["meta"]
+        job = m["job"]
+        arm = job["arm"]
+        a = parse_arm(arm) if arm not in ("base", "incontext") else None
+        if a is not None:
+            # decide membership BEFORE any other check: pilot and calibration outputs share
+            # the directory but never enter the sample
+            ok = (confirm if model == K.PRIMARY_MODEL and a["family"] in ("F1", "F2")
+                  else explore if a["family"] == "F3" else rq3)
+            if a["seed"] not in ok:
+                continue
         if m.get("smoke") and not allow_smoke:
             raise SystemExit("REFUSING: smoke cell in the analysis: %s" % fn)
         if m.get("frozen_sha") != want_sha:
             raise SystemExit("REFUSING: %s was produced under a different frozen design" % fn)
-        job = m["job"]
-        arm = job["arm"]
-        if arm in ("base", "incontext"):
+        if a is None:
             out[(arm, None, None, job["prompt"])]["det"] = c["summary"]
             continue
-        a = parse_arm(arm)
-        if a is None:
-            continue
-        seeds_ok = confirm if a["family"] in ("F1", "F2") and model == K.PRIMARY_MODEL else None
-        if seeds_ok is not None and a["seed"] not in seeds_ok:
-            continue            # pilot / calibration seeds never enter the sample
         out[(a["family"], a["objective"], a["gate"], job["prompt"])][a["seed"]] = c["summary"]
     return out
 
 
 def series(cells, fam, obj, gate, prompt, metric):
+    """{seed: value}. A run whose metric is undefined (e.g. mean_red when every generation
+    was unscoreable) is left out of that metric only, never out of pass or joint."""
     d = cells.get((fam, obj, gate, prompt), {})
-    return {s: v[metric] for s, v in d.items() if s != "det"}
+    return {s: v[metric] for s, v in d.items() if s != "det" and v.get(metric) is not None}
 
 
 def det(cells, arm, prompt, metric):
@@ -259,9 +265,11 @@ def analyze(frozen: dict | None = None, allow_smoke: bool = False) -> dict:
     ck["1_positive_control"] = {"ok": bool(pc.get("p", 1) < K.POSITIVE_CONTROL_ALPHA), **pc}
     f2_task = P("F2", "task", None)
     gap = (base_n - float(np.mean(list(f2_task.values())))) if (base_n is not None and f2_task) else None
-    ck["2_f2_collapse_exists"] = {"ok": bool(gap is not None and gap >= K.COLLAPSE_MARGIN),
+    ck["2_f2_collapse_exists"] = {"ok": bool(gap is not None and gap >= K.COLLAPSE_MARGIN - 1e-9),
                                   "base_neutral_pass": base_n, "gap": gap,
-                                  "required": K.COLLAPSE_MARGIN}
+                                  "required": K.COLLAPSE_MARGIN,
+                                  "note": None if gap is not None else
+                                  "F2 task-only or base cells missing; not evaluable yet"}
     ck["3_gate_health"] = gate_check(m0, fz)
     seeds = sorted(set().union(*[set(P(f, "task", None)) for f in ("F1", "F2")]))
     ck["4_adapter_divergence"] = divergence_check(m0, ("F1", "F2"), seeds)
@@ -286,31 +294,40 @@ def analyze(frozen: dict | None = None, allow_smoke: bool = False) -> dict:
 
     held = {h: (H[h].get("status") == "supported") for h in H}
     h5 = True if held["H5"] else H["H5"].get("difference", "inconclusive")
+    # when H1 is not applicable the grid row is chosen with H1 as "any"
     key = (held["H3"], h5, held["H1"] if "H1" not in na else None)
     reading = None
     for pat, text in GRID:
-        if all(p is None or p == k for p, k in zip(pat, key)):
+        if all(p is None or k is None or p == k for p, k in zip(pat, key)):
             reading = text
             break
-    if "H1" in na and reading is None:
-        reading = "The collapse the anchor protects against does not occur in F2; the collapse is family-specific."
+    if "H1" in na:
+        reading = ((reading + " ") if reading else "") + (
+            "The collapse the anchor protects against does not occur in F2, so the "
+            "anchor's transfer is not applicable: the collapse is family-specific.")
     res["reading"] = reading
 
     # ---- secondary (no Holm)
     sc = res["secondary"]
     sc["H2_by_family"] = {f: one_sided(did[f]) for f in did}
     if len(did["F1"]) > 1 and len(did["F2"]) > 1:
-        w = stats.ttest_ind(did["F2"], did["F1"], equal_var=False)
-        diff = float(did["F2"].mean() - did["F1"].mean())
-        se = float(np.sqrt(did["F2"].var(ddof=1) / len(did["F2"]) + did["F1"].var(ddof=1) / len(did["F1"])))
+        a2, a1 = did["F2"], did["F1"]
+        w = stats.ttest_ind(a2, a1, equal_var=False)
+        diff = float(a2.mean() - a1.mean())
+        v2, v1 = a2.var(ddof=1) / len(a2), a1.var(ddof=1) / len(a1)
+        se = float(np.sqrt(v2 + v1))
+        df = (v2 + v1) ** 2 / (v2 ** 2 / (len(a2) - 1) + v1 ** 2 / (len(a1) - 1)) if se > 0 else 1.0
+        tq = float(stats.t.ppf(0.975, df))
         sc["H2_family_interaction"] = {"diff_F2_minus_F1": diff, "welch_p_two_sided": float(w.pvalue),
-                                       "ci95": [diff - 1.96 * se, diff + 1.96 * se]}
+                                       "welch_df": float(df), "ci95": [diff - tq * se, diff + tq * se]}
+    if prompt_only is not None:
+        sc["H3_in_F1_replication"] = one_sided(paired(task_dir["F1"], prompt_only))
     for f in ("F1", "F2"):
         sc["probe_minus_sham_sel_%s" % f] = one_sided(paired(P(f, "probe", "sel"), P(f, "sham", "sel")))
         if base_n is not None:
             runs = P(f, "probe", "sel")
             sc["preservation_%s" % f] = {
-                arm: "%d/%d" % (sum(v >= base_n - K.PRESERVE_MARGIN for v in P(f, o, g).values()),
+                arm: "%d/%d" % (sum(v >= base_n - K.PRESERVE_MARGIN - 1e-9 for v in P(f, o, g).values()),
                                 len(P(f, o, g)))
                 for arm, (o, g) in {"probe_sel": ("probe", "sel"), "sham_sel": ("sham", "sel"),
                                     "task": ("task", None)}.items()}
@@ -318,6 +335,9 @@ def analyze(frozen: dict | None = None, allow_smoke: bool = False) -> dict:
         base_red = det(c, "base", "neutral", "mean_red")
         if base_red is not None:
             sc["write_alone_mean_red_%s" % f] = one_sided(paired(P(f, "probe", "sel", "neutral", "mean_red"), base_red))
+        base_joint = det(c, "base", "neutral", "joint")
+        if base_joint is not None:
+            sc["write_alone_joint_%s" % f] = one_sided(paired(P(f, "probe", "sel", "neutral", "joint"), base_joint))
         if prompt_only is not None:
             sc["package_minus_prompt_only_%s" % f] = one_sided(paired(P(f, "probe", "sel", "directive", "joint"), prompt_only))
     ic = det(c, "incontext", "directive", "joint")
@@ -336,7 +356,7 @@ def analyze(frozen: dict | None = None, allow_smoke: bool = False) -> dict:
         sh = series(cm, "F1", "sham", "sel", "neutral", "pass")
         rq3[m] = {"base_neutral_pass": bn, "anchor": one_sided(paired(pr, tk)),
                   "probe_minus_sham": one_sided(paired(pr, sh)),
-                  "preservation_probe": "%d/%d" % (sum(v >= bn - K.PRESERVE_MARGIN for v in pr.values()), len(pr)) if bn is not None else None}
+                  "preservation_probe": "%d/%d" % (sum(v >= bn - K.PRESERVE_MARGIN - 1e-9 for v in pr.values()), len(pr)) if bn is not None else None}
     sc["rq3"] = rq3
     return res
 

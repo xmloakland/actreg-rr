@@ -44,6 +44,17 @@ GEN_DEV = 512           # max_new_tokens on the dev split (paper 1 GEN_CORPUS)
 F1_LAMBDA = 3.0         # paper 1's published lambda (sham matched)
 F1_LR = 1e-3
 DTYPE = "float16"       # base-model dtype used for every paper-1 number
+MAX_TOK_INCONTEXT = 4096  # the in-context control's prompts exceed MAX_TOK; never truncate
+# Paper 1's own gate positive control (gate_sweep.py): the frozen tau gives this mean gate
+# on the training corpus with the qwen3b probe. Checked at startup for qwen3b.
+PAPER1_TAU, PAPER1_GBAR, PAPER1_GBAR_TOL = 2.7314045429, 0.18757, 5e-3
+SCORE_RECHECK_N, SCORE_RECHECK_TOL = 3, 1e-3   # cached base scores re-verified at startup
+N_CAP = 96                                      # freeze refuses a larger n per cell
+# pilot f2grad: F2 L_align gradients in fp16 vs an fp32 reference, smallest adequate scale
+LOSS_SCALES = [1.0, 1024.0, 16384.0]
+GRAD_COS_MIN, GRAD_RATIO_BAND = 0.99, (0.95, 1.05)
+# pilot decode: regenerated base cells must reproduce paper 1's archived extractions
+DECODE_MIN_MATCH = 64                           # of 66 tasks, per prompt
 PROMPT_TRAIN = ("# Refactor the following Python to reduce class coupling.\n{code}\n"
                 "# Refactored version:\n")
 

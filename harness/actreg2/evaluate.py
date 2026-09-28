@@ -17,22 +17,24 @@ from .modeling import generate_batch, log
 from .scoring import score_dev, score_generation
 
 
-def _gen(tok, model, prompts, max_new, bs, iv=None):
+def _gen(tok, model, prompts, max_new, bs, iv=None, max_len=K.MAX_TOK, decoding=None):
     outs = []
+    kw = {"max_len": max_len, "expected_decoding": decoding}
     for i in range(0, len(prompts), bs):
         chunk = prompts[i:i + bs]
         if iv is None:
-            outs += generate_batch(tok, model, chunk, max_new)
+            outs += generate_batch(tok, model, chunk, max_new, **kw)
         else:
             with iv.active(), torch.no_grad():
-                outs += generate_batch(tok, model, chunk, max_new)
+                outs += generate_batch(tok, model, chunk, max_new, **kw)
     return outs
 
 
 def eval_bench(tok, model, tasks, template: str, *, iv=None, bs: int, max_new=K.GEN_EXEC,
-               prefix: str = "", label: str = "") -> list:
+               prefix: str = "", label: str = "", decoding=None) -> list:
     prompts = [prefix + template.format(code=t["source"]) for t in tasks]
-    texts = _gen(tok, model, prompts, max_new, bs, iv)
+    max_len = K.MAX_TOK_INCONTEXT if prefix else K.MAX_TOK
+    texts = _gen(tok, model, prompts, max_new, bs, iv, max_len=max_len, decoding=decoding)
     recs = []
     for t, text in zip(tasks, texts):
         s = score_generation(text, t["source"], t["prim_before"], t["mean_before"], t["test"])
@@ -44,9 +46,9 @@ def eval_bench(tok, model, tasks, template: str, *, iv=None, bs: int, max_new=K.
 
 
 def eval_dev(tok, model, dev_rows, template: str, *, iv=None, bs: int,
-             max_new=K.GEN_DEV) -> dict:
+             max_new=K.GEN_DEV, decoding=None) -> dict:
     texts = _gen(tok, model, [template.format(code=r["before_code"]) for r in dev_rows],
-                 max_new, bs, iv)
+                 max_new, bs, iv, decoding=decoding)
     sc = [score_dev(t, r) for t, r in zip(texts, dev_rows)]
     reds = [s["mean_red"] for s in sc if s["mean_red"] is not None]
     return {"joint": float(np.mean([s["joint"] for s in sc])),

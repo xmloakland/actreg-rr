@@ -52,9 +52,16 @@ def orthonormal_to(w: torch.Tensor, seed: int) -> torch.Tensor:
     return v / v.norm()
 
 
+class NonFiniteError(RuntimeError):
+    """A non-finite loss, gradient or parameter. The run is refused, never saved: a NaN
+    adapter would evaluate to pass 0 and be counted as a 'collapse'."""
+
+
 def train_one(model, examples, gates, probe, *, family: str, objective: str, lam: float,
               seed: int, steps: int = K.TRAIN_STEPS, lr: float = K.F1_LR,
-              grad_ckpt: bool = False) -> tuple[Intervention, dict]:
+              grad_ckpt: bool = False, loss_scale: float = 1.0) -> tuple[Intervention, dict]:
+    """loss_scale: static loss scaling for fp16 activations (F2 only, chosen in the pilot's
+    f2grad item). With 1.0 no scaling op is applied, so F1 stays bit-identical to paper 1."""
     if objective not in K.OBJECTIVES:
         raise ValueError(objective)
     if objective == "task" and lam != 0.0:
@@ -99,7 +106,20 @@ def train_one(model, examples, gates, probe, *, family: str, objective: str, lam
                             loss = l_task + lam * float(gates[idx]) * l_align
                             a_v = float(l_align.item())
                             t_v = float(lam * gates[idx] * a_v)
-                    loss.backward()
+                    if not torch.isfinite(loss):
+                        raise NonFiniteError("%s/%s seed %d: non-finite loss at step %d"
+                                             % (family, objective, seed, step))
+                    if loss_scale != 1.0:
+                        (loss * loss_scale).backward()
+                        for p in params:
+                            if p.grad is not None:
+                                p.grad.div_(loss_scale)
+                    else:
+                        loss.backward()
+                    for p in params:
+                        if p.grad is not None and not torch.isfinite(p.grad).all():
+                            raise NonFiniteError("%s/%s seed %d: non-finite gradient at step %d"
+                                                 % (family, objective, seed, step))
                     opt.step()
                     losses.append(float(l_task.item()))
                     aligns.append(a_v)
@@ -112,6 +132,14 @@ def train_one(model, examples, gates, probe, *, family: str, objective: str, lam
             model.eval()
         for p in params:
             p.requires_grad_(False)
+
+    for p in params:
+        if not torch.isfinite(p).all():
+            raise NonFiniteError("%s/%s seed %d: non-finite parameters after training"
+                                 % (family, objective, seed))
+    if lam > 0 and not any(t > 0 for t in terms):
+        raise RuntimeError("%s/%s seed %d: the alignment term never contributed (lambda=%g); "
+                           "refusing an inert regularizer" % (family, objective, seed, lam))
 
     def head_tail(xs, head):
         k = max(1, len(xs) // 10)
@@ -126,6 +154,8 @@ def train_one(model, examples, gates, probe, *, family: str, objective: str, lam
         "loss0": losses[0], "loss_final": losses[-1], "loss_min": min(losses),
         "l_align_head": head_tail(aligns, True), "l_align_tail": head_tail(aligns, False),
         "reg_term_tail": head_tail(terms, False), "gate_mean_used": float(np.mean(gates_used)),
+        # the design quantity: mean gate over the whole training corpus (not over steps)
+        "gate_mean_corpus": float(np.mean(gates)), "loss_scale": loss_scale,
         "loss_trace_every20": [round(losses[i], 8) for i in range(0, len(losses), 20)],
         "grad_ckpt": grad_ckpt,
     }
