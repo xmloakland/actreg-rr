@@ -250,6 +250,37 @@ scaled). F1 trains in 0.5 min. F2 trains in an estimated 1.5 min (full backward 
 | in-context data control: 2 deterministic cells | 2 | < 0.2 |
 | **total** | | **≈ 93 h, about 4 days on one card** |
 
+### 7.1 Single-card schedule (one RTX 3090)
+
+Everything above runs on one card; paper 1 ran all four models, 7B included, on the same
+3090. The card runs one job at a time, so order matters. The queue below is in priority
+order, so a stopped queue still leaves the confirmatory core complete. The harness
+resumes from its per-cell cache, so a reboot or a Windows update costs only the cell in
+flight.
+
+| order | block | GPU-h | cumulative | what is complete at this point |
+|---|---|---|---|---|
+| 0 | pilot (§8), before Stage 1 | ≈ 6 | 6 | n fixed; F2 and full-FT feasibility known |
+| 1 | F1 core: 7 cells × 48 | ≈ 25 | 31 | positive control; F1 half of H2, H4, H5 |
+| 2 | F2 core: 7 cells × 48 | ≈ 29 | 60 | **all of H1–H5**: the registered report's confirmatory claims |
+| 3 | in-context control, F3 (r = 64) | ≈ 5 | 65 | exploratory decomposition |
+| 4 | RQ3: three further models | ≈ 32 | 97 | secondary cross-model block |
+
+Running around the clock, blocks 1–2 take about 2.5 days and the whole queue about 4 days.
+At about 12 hours a night, the confirmatory core takes about 5 nights and everything takes
+about 8.
+
+**Lean option: stop after block 3.** This drops RQ3 (−32 GPU-h), leaving about 65 GPU-h in
+total. The confirmatory claims do not change, and RQ3 becomes the "next study" paragraph
+that paper 1 already motivates. Choose this before Stage 1, because a registered report
+cannot drop a registered block afterwards without a deviation.
+
+**Memory on 24 GB.** F1 peaks at about 8 GB (paper 1). F2 keeps bf16 base weights (≈ 6 GB)
+and trains only the LoRA factors, but backpropagates through all 36 layers. Enable
+gradient checkpointing if the pilot shows > 20 GB. The Qwen-7B evaluations fit, as they
+did in paper 1. The full fine-tune is the only item that may not fit (§8, item 4). If it
+does not, it is dropped with a sentence in Threats, and nothing registered depends on it.
+
 ## 8. Pilot (allowed before Stage 1; labelled as pilot)
 
 1. **F2 feasibility:** implement LoRA with the alignment hook at L25. Run 3 seeds ×
@@ -303,8 +334,9 @@ Cost is about 6 GPU-hours. None of it touches bench-v3 outcomes for F2.
    no extra runs), or keep it secondary?
 4. H2 **pooled** over families (recommended, 48 per cell), or per family (about 90 in each of
    the four gate cells, roughly 1.5× the F1 and F2 compute)?
-5. Is RQ3 in this paper or deferred? Deferring cuts about 32 GPU-h and a section. My
-   lean is to keep it as a secondary block, because paper 1 names it explicitly.
+5. Is RQ3 in this paper or deferred? Deferring cuts about 32 GPU-h, roughly 3 nights on
+   the single card (§7.1). My lean is to keep it as the last block in the queue, but the
+   lean option is defensible, and it must be chosen before Stage 1.
 
 ## 12. Harness traps to carry forward
 
