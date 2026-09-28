@@ -3,7 +3,7 @@
 **Date:** 2026-09-28. Built on paper 1 as fixed (`xmloakland/actreg` @ `abb4641`).
 This supersedes `DESIGN_DECISION.md` §3–5. That memo's evidence (§2) still stands, but
 its arm choice does not (see §3.2 below). Target venue: EMSE registered report (fallback
-TSE).
+TSE). Design decisions are closed (§11).
 
 ## 1. The paper in one sentence
 
@@ -98,7 +98,7 @@ registering is whether the anchor survives in *that*.
 |---|---|---|---|
 | **F1** residual edit | `h + BAh`, r = 8, at L25 only | 3.3 × 10⁴ | paper 1's family; replication and positive control |
 | **F2** standard LoRA | r = 8, α = 16, on q, k, v, o, gate, up, down in all 36 layers | ≈ 1.5 × 10⁷ | practitioner default; the family test |
-| F3 (exploratory) | residual edit `h + BAh` at L25, **r = 64** | 2.6 × 10⁵ | the advisor's "different rank": a within-family dose of the architecture |
+| F3 (exploratory, decided) | residual edit `h + BAh` at L25, **r = 64** | 2.6 × 10⁵ | the advisor's "different rank": a within-family dose of the architecture |
 
 A full fine-tune (the advisor's first option) does not fit 24 GB with standard Adam for a 3B
 model. With bf16 weights, an 8-bit optimizer and gradient checkpointing it may. The pilot
@@ -323,20 +323,40 @@ Cost is about 6 GPU-hours. None of it touches bench-v3 outcomes for F2.
 | 3 | submit Stage 1 |
 | after in-principle acceptance | run the confirmatory block (about 4 days), then Stage 2 |
 
-## 11. Decisions still yours
+## 11. Decisions (made 2026-09-28)
 
-1. **F2 as standard all-layer LoRA** (recommended)? The parameter-matched L25 `o_proj`
-   LoRA is dropped: it is nearly the same function class as F1 and does not answer the
-   advisor's question.
-2. Keep F3 (r = 64, the advisor's "different rank") and try the full fine-tune in the
-   pilot? Together about 5–8 GPU-h.
-3. Put H5 in the confirmatory family (recommended; it is the advisor's question and costs
-   no extra runs), or keep it secondary?
-4. H2 **pooled** over families (recommended, 48 per cell), or per family (about 90 in each of
-   the four gate cells, roughly 1.5× the F1 and F2 compute)?
-5. Is RQ3 in this paper or deferred? Deferring cuts about 32 GPU-h, roughly 3 nights on
-   the single card (§7.1). My lean is to keep it as the last block in the queue, but the
-   lean option is defensible, and it must be chosen before Stage 1.
+The author delegated these five decisions. Each is recorded with its reason so the
+Stage-1 text can state it.
+
+1. **Second family: standard all-layer LoRA (r = 8, α = 16, q/k/v/o/gate/up/down, all 36
+   layers).** It is the family practitioners use and that paper 1's related work concedes
+   is stronger on code. It also changes locus, parameter space and scale at once, which
+   is the "different architecture" the advisor's caveat asks for. The same-layer
+   `o_proj` LoRA is dropped as too close to F1.
+2. **Keep both the rank-64 arm and the full fine-tune check, as exploratory.** The
+   rank-64 arm (about 5 GPU-h, 12 runs per cell) is the advisor's "different rank". The
+   full fine-tune check is a single training step in the pilot to measure peak VRAM
+   (minutes). If it fits in 24 GB, a task-only full fine-tune arm (12 runs, both prompts)
+   joins the exploratory block; if not, it is dropped with one sentence in Threats.
+   Neither is in the confirmatory family, so neither can change what is registered.
+3. **H5 is confirmatory.** It is the advisor's question made testable, and it costs no
+   extra runs (it compares cells that H3 already needs). Holm is over H1–H5 at α = .05,
+   and every hypothesis is powered at n = 48 under that correction (§6).
+4. **H2 is pooled over F1 and F2**, with the family × DiD interaction reported as a
+   secondary estimate with its CI. Testing each family separately would need about 95
+   runs per gate cell per family, roughly 1.5× the core compute on a single card, for a
+   question (does specificity differ by family?) that the interaction estimate already
+   addresses descriptively. The limitation (a pooled test detects the average) is stated
+   in §4.
+5. **Keep the cross-model block (RQ3) as secondary, and run it last** (block 4 of §7.1).
+   Paper 1 names per-model calibration as one of the two things left for the
+   confirmatory phase, so omitting it would leave half of that sentence unaddressed.
+   Running it last means the confirmatory claims are complete after block 2, whatever
+   happens to the queue. If block 4 cannot be completed, that is reported as a deviation
+   under PREREG §5, not dropped silently.
+
+Nothing is left open on design. What remains is execution: harness changes, then the
+pilot, then fixing n from the pilot SDs (§6, §8).
 
 ## 12. Harness traps to carry forward
 
