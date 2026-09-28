@@ -1,0 +1,93 @@
+"""Write harness/frozen/design.json from the pilot outputs. Commit it before Stage 1.
+
+    python -m actreg2.freeze            # refuses if anything is missing or already frozen
+    python -m actreg2.freeze --force    # overwrite (a deviation once Stage 1 is submitted)
+
+The file fixes, before any confirmatory data exists: the number of runs per cell (from the
+pilot report), the per-model taus for the selective and saturated gate rates, the F2
+lambda and learning rate chosen on dev, the RQ3 per-model lambda, whether F2 trains with
+gradient checkpointing, and whether the full-fine-tune arm fits. `actreg2.run` refuses
+the confirmatory blocks without it and stamps its SHA into every cell.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import time
+
+from . import config as K
+from . import design as D
+from . import store as S
+from .run import git_commit
+
+RQ3 = ("qwen7b", "sc2_3b", "granite3b")
+
+
+def collect() -> dict:
+    missing, fz = [], {}
+
+    def need(path, what):
+        if not os.path.exists(path):
+            missing.append("%s (%s)" % (what, path))
+            return None
+        obj = S.read_json(path)
+        if obj.get("smoke"):
+            missing.append("%s is a SMOKE artifact" % what)
+        return obj
+
+    rep = need(os.path.join(K.OUT, "pilot_report.json"), "pilot report")
+    fz["n_confirm"] = rep["n_confirm"] if rep else None
+    fz["pilot_report"] = {k: rep[k] for k in ("n", "required_per_family", "binding",
+                                              "n_floor")} if rep else None
+    fz["taus"] = {}
+    for m in (K.PRIMARY_MODEL,) + RQ3:
+        t = need(os.path.join(K.OUT, m, "taus.json"), "taus for %s" % m)
+        if t:
+            fz["taus"][m] = {k: v["tau"] for k, v in t["taus"].items()}
+    c = need(os.path.join(K.OUT, K.PRIMARY_MODEL, "calib_F2.json"), "F2 calibration")
+    fz["F2"] = ({"lambda": c["chosen"]["lambda"], "lr": c["chosen"]["lr"],
+                 "n_ties": len(c["ties"])} if c else None)
+    fz["rq3"] = {}
+    for m in RQ3:
+        c = need(os.path.join(K.OUT, m, "calib_F1.json"), "RQ3 calibration for %s" % m)
+        if c:
+            fz["rq3"][m] = {"lambda": c["chosen"]["lambda"], "n_ties": len(c["ties"])}
+    # gradient checkpointing for F2 if the feasibility runs came close to the card limit
+    vr = []
+    ledger = os.path.join(K.OUT, "ledger.jsonl")
+    if os.path.exists(ledger):
+        for line in open(ledger, encoding="utf-8"):
+            r = json.loads(line)
+            if r.get("kind") == "train" and "__F2__" in r.get("key", "") and r.get("vram_gb"):
+                vr.append(r["vram_gb"])
+    if fz["F2"] is not None:
+        fz["F2"]["peak_vram_gb"] = max(vr) if vr else None
+        fz["F2"]["grad_ckpt"] = bool(vr and max(vr) > 20.0)
+    fc = need(os.path.join(K.OUT, K.PRIMARY_MODEL, "fitcheck.json"), "full-FT fit check")
+    fz["full_ft"] = {"fits": fc.get("fits"), "peak_gb": fc.get("peak_gb"),
+                     "optimizer": fc.get("optimizer")} if fc else None
+    return fz, missing
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--force", action="store_true")
+    a = ap.parse_args(argv)
+    if os.path.exists(D.FROZEN) and not a.force:
+        raise SystemExit("REFUSING: %s already exists (use --force; after Stage 1 that is a "
+                         "deviation to report)" % D.FROZEN)
+    fz, missing = collect()
+    if missing:
+        raise SystemExit("REFUSING TO FREEZE; missing:\n  " + "\n  ".join(missing))
+    fz["frozen_at"] = time.strftime("%Y-%m-%dT%H:%M:%S")
+    fz["commit"] = git_commit()
+    fz["seeds"] = {"confirm_first": K.SEEDS["confirm"][0], "n": fz["n_confirm"]}
+    os.makedirs(os.path.dirname(D.FROZEN), exist_ok=True)
+    S.write_json(D.FROZEN, fz)
+    print(json.dumps(fz, indent=1))
+    print("\nwrote %s -- commit it before submitting Stage 1." % D.FROZEN)
+
+
+if __name__ == "__main__":
+    main()
