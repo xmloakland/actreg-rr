@@ -1,0 +1,194 @@
+[
+ {
+  "id": "dev000",
+  "entry": "Controller819",
+  "before_code": "class Controller819:\n    def __init__(self):\n        self.a0 = []\n        self.a1 = 0\n\n    def add0(self, v):\n        self.a0.append(v)\n        return len(self.a0)\n\n    def size0(self):\n        return len(self.a0)\n\n    def plus1(self, n):\n        self.a1 += n\n        return self.a1\n\n    def total1(self):\n        return self.a1\n",
+  "after_code": "class _Controller819_P0:\n    def __init__(self):\n        self.a0 = []\n    def add0(self, v):\n        self.a0.append(v)\n        return len(self.a0)\n    def size0(self):\n        return len(self.a0)\n\nclass _Controller819_P1:\n    def __init__(self):\n        self.a1 = 0\n    def plus1(self, n):\n        self.a1 += n\n        return self.a1\n    def total1(self):\n        return self.a1\n\nclass Controller819:\n    def __init__(self):\n        self._p0 = _Controller819_P0()\n        self._p1 = _Controller819_P1()\n\n    def add0(self, v):\n        return self._p0.add0(v)\n\n    def size0(self):\n        return self._p0.size0()\n\n    def plus1(self, n):\n        return self._p1.plus1(n)\n\n    def total1(self):\n        return self._p1.total1()\n",
+  "prim_before": 2.0,
+  "mean_before": 2.0
+ },
+ {
+  "id": "dev001",
+  "entry": "Manager2874",
+  "before_code": "class Manager2874:\n    def __init__(self):\n        self.a0 = False\n        self.a1 = []\n        self.a2 = 0\n\n    def on0(self):\n        self.a0 = True\n        return self.a0\n\n    def off0(self):\n        self.a0 = False\n        return self.a0\n\n    def add1(self, v):\n        self.a1.append(v)\n        return len(self.a1)\n\n    def size1(self):\n        return len(self.a1)\n\n    def plus2(self, n):\n        self.a2 += n\n        return self.a2\n\n    def total2(self):\n        return self.a2\n",
+  "after_code": "class _Manager2874_P0:\n    def __init__(self):\n        self.a0 = False\n    def on0(self):\n        self.a0 = True\n        return self.a0\n    def off0(self):\n        self.a0 = False\n        return self.a0\n\nclass _Manager2874_P1:\n    def __init__(self):\n        self.a1 = []\n    def add1(self, v):\n        self.a1.append(v)\n        return len(self.a1)\n    def size1(self):\n        return len(self.a1)\n\nclass _Manager2874_P2:\n    def __init__(self):\n        self.a2 = 0\n    def plus2(self, n):\n        self.a2 += n\n        return self.a2\n    def total2(self):\n        return self.a2\n\nclass Manager2874:\n    def __init__(self):\n        self._p0 = _Manager2874_P0()\n        self._p1 = _Manager2874_P1()\n        self._p2 = _Manager2874_P2()\n\n    def on0(self):\n        return self._p0.on0()\n\n    def off0(self):\n        return self._p0.off0()\n\n    def add1(self, v):\n        return self._p1.add1(v)\n\n    def size1(self):\n        return self._p1.size1()\n\n    def plus2(self, n):\n        return self._p2.plus2(n)\n\n    def total2(self):\n        return self._p2.total2()\n",
+  "prim_before": 3.0,
+  "mean_before": 3.0
+ },
+ {
+  "id": "dev002",
+  "entry": "Processor925",
+  "before_code": "class Processor925:\n    def __init__(self):\n        self.a0 = 0\n        self.a1 = []\n        self.a2 = []\n\n    def inc0(self):\n        self.a0 += 1\n        return self.a0\n\n    def getc0(self):\n        return self.a0\n\n    def add1(self, v):\n        self.a1.append(v)\n        return len(self.a1)\n\n    def size1(self):\n        return len(self.a1)\n\n    def add2(self, v):\n        self.a2.append(v)\n        return len(self.a2)\n\n    def size2(self):\n        return len(self.a2)\n",
+  "after_code": "class _Processor925_P0:\n    def __init__(self):\n        self.a0 = 0\n    def inc0(self):\n        self.a0 += 1\n        return self.a0\n    def getc0(self):\n        return self.a0\n\nclass _Processor925_P1:\n    def __init__(self):\n        self.a1 = []\n    def add1(self, v):\n        self.a1.append(v)\n        return len(self.a1)\n    def size1(self):\n        return len(self.a1)\n\nclass _Processor925_P2:\n    def __init__(self):\n        self.a2 = []\n    def add2(self, v):\n        self.a2.append(v)\n        return len(self.a2)\n    def size2(self):\n        return len(self.a2)\n\nclass Processor925:\n    def __init__(self):\n        self._p0 = _Processor925_P0()\n        self._p1 = _Processor925_P1()\n        self._p2 = _Processor925_P2()\n\n    def inc0(self):\n        return self._p0.inc0()\n\n    def getc0(self):\n        return self._p0.getc0()\n\n    def add1(self, v):\n        return self._p1.add1(v)\n\n    def size1(self):\n        return self._p1.size1()\n\n    def add2(self, v):\n        return self._p2.add2(v)\n\n    def size2(self):\n        return self._p2.size2()\n",
+  "prim_before": 3.0,
+  "mean_before": 3.0
+ },
+ {
+  "id": "dev003",
+  "entry": "Service244",
+  "before_code": "class Service244:\n    def __init__(self):\n        self.a0 = {}\n        self.a1 = False\n        self.a2 = {}\n\n    def put0(self, k, v):\n        self.a0[k] = v\n\n    def fetch0(self, k):\n        return self.a0.get(k)\n\n    def on1(self):\n        self.a1 = True\n        return self.a1\n\n    def off1(self):\n        self.a1 = False\n        return self.a1\n\n    def put2(self, k, v):\n        self.a2[k] = v\n\n    def fetch2(self, k):\n        return self.a2.get(k)\n",
+  "after_code": "class _Service244_P0:\n    def __init__(self):\n        self.a0 = {}\n    def put0(self, k, v):\n        self.a0[k] = v\n    def fetch0(self, k):\n        return self.a0.get(k)\n\nclass _Service244_P1:\n    def __init__(self):\n        self.a1 = False\n    def on1(self):\n        self.a1 = True\n        return self.a1\n    def off1(self):\n        self.a1 = False\n        return self.a1\n\nclass _Service244_P2:\n    def __init__(self):\n        self.a2 = {}\n    def put2(self, k, v):\n        self.a2[k] = v\n    def fetch2(self, k):\n        return self.a2.get(k)\n\nclass Service244:\n    def __init__(self):\n        self._p0 = _Service244_P0()\n        self._p1 = _Service244_P1()\n        self._p2 = _Service244_P2()\n\n    def put0(self, k, v):\n        return self._p0.put0(k, v)\n\n    def fetch0(self, k):\n        return self._p0.fetch0(k)\n\n    def on1(self):\n        return self._p1.on1()\n\n    def off1(self):\n        return self._p1.off1()\n\n    def put2(self, k, v):\n        return self._p2.put2(k, v)\n\n    def fetch2(self, k):\n        return self._p2.fetch2(k)\n",
+  "prim_before": 3.0,
+  "mean_before": 3.0
+ },
+ {
+  "id": "dev004",
+  "entry": "Service61",
+  "before_code": "class Service61:\n    def __init__(self):\n        self.a0 = 0\n        self.a1 = 0\n\n    def inc0(self):\n        self.a0 += 1\n        return self.a0\n\n    def getc0(self):\n        return self.a0\n\n    def inc1(self):\n        self.a1 += 1\n        return self.a1\n\n    def getc1(self):\n        return self.a1\n",
+  "after_code": "class _Service61_P0:\n    def __init__(self):\n        self.a0 = 0\n    def inc0(self):\n        self.a0 += 1\n        return self.a0\n    def getc0(self):\n        return self.a0\n\nclass _Service61_P1:\n    def __init__(self):\n        self.a1 = 0\n    def inc1(self):\n        self.a1 += 1\n        return self.a1\n    def getc1(self):\n        return self.a1\n\nclass Service61:\n    def __init__(self):\n        self._p0 = _Service61_P0()\n        self._p1 = _Service61_P1()\n\n    def inc0(self):\n        return self._p0.inc0()\n\n    def getc0(self):\n        return self._p0.getc0()\n\n    def inc1(self):\n        return self._p1.inc1()\n\n    def getc1(self):\n        return self._p1.getc1()\n",
+  "prim_before": 2.0,
+  "mean_before": 2.0
+ },
+ {
+  "id": "dev005",
+  "entry": "Registry384",
+  "before_code": "class Registry384:\n    def __init__(self):\n        self.a0 = 0\n        self.a1 = []\n        self.a2 = 0\n\n    def inc0(self):\n        self.a0 += 1\n        return self.a0\n\n    def getc0(self):\n        return self.a0\n\n    def add1(self, v):\n        self.a1.append(v)\n        return len(self.a1)\n\n    def size1(self):\n        return len(self.a1)\n\n    def inc2(self):\n        self.a2 += 1\n        return self.a2\n\n    def getc2(self):\n        return self.a2\n",
+  "after_code": "class _Registry384_P0:\n    def __init__(self):\n        self.a0 = 0\n    def inc0(self):\n        self.a0 += 1\n        return self.a0\n    def getc0(self):\n        return self.a0\n\nclass _Registry384_P1:\n    def __init__(self):\n        self.a1 = []\n    def add1(self, v):\n        self.a1.append(v)\n        return len(self.a1)\n    def size1(self):\n        return len(self.a1)\n\nclass _Registry384_P2:\n    def __init__(self):\n        self.a2 = 0\n    def inc2(self):\n        self.a2 += 1\n        return self.a2\n    def getc2(self):\n        return self.a2\n\nclass Registry384:\n    def __init__(self):\n        self._p0 = _Registry384_P0()\n        self._p1 = _Registry384_P1()\n        self._p2 = _Registry384_P2()\n\n    def inc0(self):\n        return self._p0.inc0()\n\n    def getc0(self):\n        return self._p0.getc0()\n\n    def add1(self, v):\n        return self._p1.add1(v)\n\n    def size1(self):\n        return self._p1.size1()\n\n    def inc2(self):\n        return self._p2.inc2()\n\n    def getc2(self):\n        return self._p2.getc2()\n",
+  "prim_before": 3.0,
+  "mean_before": 3.0
+ },
+ {
+  "id": "dev006",
+  "entry": "Manager2809",
+  "before_code": "class Manager2809:\n    def __init__(self):\n        self.a0 = 0\n        self.a1 = False\n\n    def inc0(self):\n        self.a0 += 1\n        return self.a0\n\n    def getc0(self):\n        return self.a0\n\n    def on1(self):\n        self.a1 = True\n        return self.a1\n\n    def off1(self):\n        self.a1 = False\n        return self.a1\n",
+  "after_code": "class _Manager2809_P0:\n    def __init__(self):\n        self.a0 = 0\n    def inc0(self):\n        self.a0 += 1\n        return self.a0\n    def getc0(self):\n        return self.a0\n\nclass _Manager2809_P1:\n    def __init__(self):\n        self.a1 = False\n    def on1(self):\n        self.a1 = True\n        return self.a1\n    def off1(self):\n        self.a1 = False\n        return self.a1\n\nclass Manager2809:\n    def __init__(self):\n        self._p0 = _Manager2809_P0()\n        self._p1 = _Manager2809_P1()\n\n    def inc0(self):\n        return self._p0.inc0()\n\n    def getc0(self):\n        return self._p0.getc0()\n\n    def on1(self):\n        return self._p1.on1()\n\n    def off1(self):\n        return self._p1.off1()\n",
+  "prim_before": 2.0,
+  "mean_before": 2.0
+ },
+ {
+  "id": "dev007",
+  "entry": "Controller998",
+  "before_code": "class Controller998:\n    def __init__(self):\n        self.a0 = 0\n        self.a1 = False\n        self.a2 = 0\n\n    def inc0(self):\n        self.a0 += 1\n        return self.a0\n\n    def getc0(self):\n        return self.a0\n\n    def on1(self):\n        self.a1 = True\n        return self.a1\n\n    def off1(self):\n        self.a1 = False\n        return self.a1\n\n    def inc2(self):\n        self.a2 += 1\n        return self.a2\n\n    def getc2(self):\n        return self.a2\n",
+  "after_code": "class _Controller998_P0:\n    def __init__(self):\n        self.a0 = 0\n    def inc0(self):\n        self.a0 += 1\n        return self.a0\n    def getc0(self):\n        return self.a0\n\nclass _Controller998_P1:\n    def __init__(self):\n        self.a1 = False\n    def on1(self):\n        self.a1 = True\n        return self.a1\n    def off1(self):\n        self.a1 = False\n        return self.a1\n\nclass _Controller998_P2:\n    def __init__(self):\n        self.a2 = 0\n    def inc2(self):\n        self.a2 += 1\n        return self.a2\n    def getc2(self):\n        return self.a2\n\nclass Controller998:\n    def __init__(self):\n        self._p0 = _Controller998_P0()\n        self._p1 = _Controller998_P1()\n        self._p2 = _Controller998_P2()\n\n    def inc0(self):\n        return self._p0.inc0()\n\n    def getc0(self):\n        return self._p0.getc0()\n\n    def on1(self):\n        return self._p1.on1()\n\n    def off1(self):\n        return self._p1.off1()\n\n    def inc2(self):\n        return self._p2.inc2()\n\n    def getc2(self):\n        return self._p2.getc2()\n",
+  "prim_before": 3.0,
+  "mean_before": 3.0
+ },
+ {
+  "id": "dev008",
+  "entry": "Processor47",
+  "before_code": "class Processor47:\n    def __init__(self):\n        self.a0 = []\n        self.a1 = []\n\n    def add0(self, v):\n        self.a0.append(v)\n        return len(self.a0)\n\n    def size0(self):\n        return len(self.a0)\n\n    def add1(self, v):\n        self.a1.append(v)\n        return len(self.a1)\n\n    def size1(self):\n        return len(self.a1)\n",
+  "after_code": "class _Processor47_P0:\n    def __init__(self):\n        self.a0 = []\n    def add0(self, v):\n        self.a0.append(v)\n        return len(self.a0)\n    def size0(self):\n        return len(self.a0)\n\nclass _Processor47_P1:\n    def __init__(self):\n        self.a1 = []\n    def add1(self, v):\n        self.a1.append(v)\n        return len(self.a1)\n    def size1(self):\n        return len(self.a1)\n\nclass Processor47:\n    def __init__(self):\n        self._p0 = _Processor47_P0()\n        self._p1 = _Processor47_P1()\n\n    def add0(self, v):\n        return self._p0.add0(v)\n\n    def size0(self):\n        return self._p0.size0()\n\n    def add1(self, v):\n        return self._p1.add1(v)\n\n    def size1(self):\n        return self._p1.size1()\n",
+  "prim_before": 2.0,
+  "mean_before": 2.0
+ },
+ {
+  "id": "dev009",
+  "entry": "Manager2449",
+  "before_code": "class Manager2449:\n    def __init__(self):\n        self.a0 = 0\n        self.a1 = {}\n        self.a2 = 0\n\n    def plus0(self, n):\n        self.a0 += n\n        return self.a0\n\n    def total0(self):\n        return self.a0\n\n    def put1(self, k, v):\n        self.a1[k] = v\n\n    def fetch1(self, k):\n        return self.a1.get(k)\n\n    def inc2(self):\n        self.a2 += 1\n        return self.a2\n\n    def getc2(self):\n        return self.a2\n",
+  "after_code": "class _Manager2449_P0:\n    def __init__(self):\n        self.a0 = 0\n    def plus0(self, n):\n        self.a0 += n\n        return self.a0\n    def total0(self):\n        return self.a0\n\nclass _Manager2449_P1:\n    def __init__(self):\n        self.a1 = {}\n    def put1(self, k, v):\n        self.a1[k] = v\n    def fetch1(self, k):\n        return self.a1.get(k)\n\nclass _Manager2449_P2:\n    def __init__(self):\n        self.a2 = 0\n    def inc2(self):\n        self.a2 += 1\n        return self.a2\n    def getc2(self):\n        return self.a2\n\nclass Manager2449:\n    def __init__(self):\n        self._p0 = _Manager2449_P0()\n        self._p1 = _Manager2449_P1()\n        self._p2 = _Manager2449_P2()\n\n    def plus0(self, n):\n        return self._p0.plus0(n)\n\n    def total0(self):\n        return self._p0.total0()\n\n    def put1(self, k, v):\n        return self._p1.put1(k, v)\n\n    def fetch1(self, k):\n        return self._p1.fetch1(k)\n\n    def inc2(self):\n        return self._p2.inc2()\n\n    def getc2(self):\n        return self._p2.getc2()\n",
+  "prim_before": 3.0,
+  "mean_before": 3.0
+ },
+ {
+  "id": "dev010",
+  "entry": "Controller322",
+  "before_code": "class Controller322:\n    def __init__(self):\n        self.a0 = []\n        self.a1 = []\n\n    def add0(self, v):\n        self.a0.append(v)\n        return len(self.a0)\n\n    def size0(self):\n        return len(self.a0)\n\n    def add1(self, v):\n        self.a1.append(v)\n        return len(self.a1)\n\n    def size1(self):\n        return len(self.a1)\n",
+  "after_code": "class _Controller322_P0:\n    def __init__(self):\n        self.a0 = []\n    def add0(self, v):\n        self.a0.append(v)\n        return len(self.a0)\n    def size0(self):\n        return len(self.a0)\n\nclass _Controller322_P1:\n    def __init__(self):\n        self.a1 = []\n    def add1(self, v):\n        self.a1.append(v)\n        return len(self.a1)\n    def size1(self):\n        return len(self.a1)\n\nclass Controller322:\n    def __init__(self):\n        self._p0 = _Controller322_P0()\n        self._p1 = _Controller322_P1()\n\n    def add0(self, v):\n        return self._p0.add0(v)\n\n    def size0(self):\n        return self._p0.size0()\n\n    def add1(self, v):\n        return self._p1.add1(v)\n\n    def size1(self):\n        return self._p1.size1()\n",
+  "prim_before": 2.0,
+  "mean_before": 2.0
+ },
+ {
+  "id": "dev011",
+  "entry": "Gateway356",
+  "before_code": "class Gateway356:\n    def __init__(self):\n        self.a0 = False\n        self.a1 = {}\n\n    def on0(self):\n        self.a0 = True\n        return self.a0\n\n    def off0(self):\n        self.a0 = False\n        return self.a0\n\n    def put1(self, k, v):\n        self.a1[k] = v\n\n    def fetch1(self, k):\n        return self.a1.get(k)\n",
+  "after_code": "class _Gateway356_P0:\n    def __init__(self):\n        self.a0 = False\n    def on0(self):\n        self.a0 = True\n        return self.a0\n    def off0(self):\n        self.a0 = False\n        return self.a0\n\nclass _Gateway356_P1:\n    def __init__(self):\n        self.a1 = {}\n    def put1(self, k, v):\n        self.a1[k] = v\n    def fetch1(self, k):\n        return self.a1.get(k)\n\nclass Gateway356:\n    def __init__(self):\n        self._p0 = _Gateway356_P0()\n        self._p1 = _Gateway356_P1()\n\n    def on0(self):\n        return self._p0.on0()\n\n    def off0(self):\n        return self._p0.off0()\n\n    def put1(self, k, v):\n        return self._p1.put1(k, v)\n\n    def fetch1(self, k):\n        return self._p1.fetch1(k)\n",
+  "prim_before": 2.0,
+  "mean_before": 2.0
+ },
+ {
+  "id": "dev012",
+  "entry": "Processor94",
+  "before_code": "class Processor94:\n    def __init__(self):\n        self.a0 = False\n        self.a1 = 0\n        self.a2 = {}\n\n    def on0(self):\n        self.a0 = True\n        return self.a0\n\n    def off0(self):\n        self.a0 = False\n        return self.a0\n\n    def inc1(self):\n        self.a1 += 1\n        return self.a1\n\n    def getc1(self):\n        return self.a1\n\n    def put2(self, k, v):\n        self.a2[k] = v\n\n    def fetch2(self, k):\n        return self.a2.get(k)\n",
+  "after_code": "class _Processor94_P0:\n    def __init__(self):\n        self.a0 = False\n    def on0(self):\n        self.a0 = True\n        return self.a0\n    def off0(self):\n        self.a0 = False\n        return self.a0\n\nclass _Processor94_P1:\n    def __init__(self):\n        self.a1 = 0\n    def inc1(self):\n        self.a1 += 1\n        return self.a1\n    def getc1(self):\n        return self.a1\n\nclass _Processor94_P2:\n    def __init__(self):\n        self.a2 = {}\n    def put2(self, k, v):\n        self.a2[k] = v\n    def fetch2(self, k):\n        return self.a2.get(k)\n\nclass Processor94:\n    def __init__(self):\n        self._p0 = _Processor94_P0()\n        self._p1 = _Processor94_P1()\n        self._p2 = _Processor94_P2()\n\n    def on0(self):\n        return self._p0.on0()\n\n    def off0(self):\n        return self._p0.off0()\n\n    def inc1(self):\n        return self._p1.inc1()\n\n    def getc1(self):\n        return self._p1.getc1()\n\n    def put2(self, k, v):\n        return self._p2.put2(k, v)\n\n    def fetch2(self, k):\n        return self._p2.fetch2(k)\n",
+  "prim_before": 3.0,
+  "mean_before": 3.0
+ },
+ {
+  "id": "dev013",
+  "entry": "Handler966",
+  "before_code": "class Handler966:\n    def __init__(self):\n        self.a0 = 0\n        self.a1 = 0\n        self.a2 = 0\n\n    def inc0(self):\n        self.a0 += 1\n        return self.a0\n\n    def getc0(self):\n        return self.a0\n\n    def inc1(self):\n        self.a1 += 1\n        return self.a1\n\n    def getc1(self):\n        return self.a1\n\n    def plus2(self, n):\n        self.a2 += n\n        return self.a2\n\n    def total2(self):\n        return self.a2\n",
+  "after_code": "class _Handler966_P0:\n    def __init__(self):\n        self.a0 = 0\n    def inc0(self):\n        self.a0 += 1\n        return self.a0\n    def getc0(self):\n        return self.a0\n\nclass _Handler966_P1:\n    def __init__(self):\n        self.a1 = 0\n    def inc1(self):\n        self.a1 += 1\n        return self.a1\n    def getc1(self):\n        return self.a1\n\nclass _Handler966_P2:\n    def __init__(self):\n        self.a2 = 0\n    def plus2(self, n):\n        self.a2 += n\n        return self.a2\n    def total2(self):\n        return self.a2\n\nclass Handler966:\n    def __init__(self):\n        self._p0 = _Handler966_P0()\n        self._p1 = _Handler966_P1()\n        self._p2 = _Handler966_P2()\n\n    def inc0(self):\n        return self._p0.inc0()\n\n    def getc0(self):\n        return self._p0.getc0()\n\n    def inc1(self):\n        return self._p1.inc1()\n\n    def getc1(self):\n        return self._p1.getc1()\n\n    def plus2(self, n):\n        return self._p2.plus2(n)\n\n    def total2(self):\n        return self._p2.total2()\n",
+  "prim_before": 3.0,
+  "mean_before": 3.0
+ },
+ {
+  "id": "dev014",
+  "entry": "Module754",
+  "before_code": "class Module754:\n    def __init__(self):\n        self.a0 = {}\n        self.a1 = False\n\n    def put0(self, k, v):\n        self.a0[k] = v\n\n    def fetch0(self, k):\n        return self.a0.get(k)\n\n    def on1(self):\n        self.a1 = True\n        return self.a1\n\n    def off1(self):\n        self.a1 = False\n        return self.a1\n",
+  "after_code": "class _Module754_P0:\n    def __init__(self):\n        self.a0 = {}\n    def put0(self, k, v):\n        self.a0[k] = v\n    def fetch0(self, k):\n        return self.a0.get(k)\n\nclass _Module754_P1:\n    def __init__(self):\n        self.a1 = False\n    def on1(self):\n        self.a1 = True\n        return self.a1\n    def off1(self):\n        self.a1 = False\n        return self.a1\n\nclass Module754:\n    def __init__(self):\n        self._p0 = _Module754_P0()\n        self._p1 = _Module754_P1()\n\n    def put0(self, k, v):\n        return self._p0.put0(k, v)\n\n    def fetch0(self, k):\n        return self._p0.fetch0(k)\n\n    def on1(self):\n        return self._p1.on1()\n\n    def off1(self):\n        return self._p1.off1()\n",
+  "prim_before": 2.0,
+  "mean_before": 2.0
+ },
+ {
+  "id": "dev015",
+  "entry": "Gateway348",
+  "before_code": "class Gateway348:\n    def __init__(self):\n        self.a0 = 0\n        self.a1 = []\n\n    def inc0(self):\n        self.a0 += 1\n        return self.a0\n\n    def getc0(self):\n        return self.a0\n\n    def add1(self, v):\n        self.a1.append(v)\n        return len(self.a1)\n\n    def size1(self):\n        return len(self.a1)\n",
+  "after_code": "class _Gateway348_P0:\n    def __init__(self):\n        self.a0 = 0\n    def inc0(self):\n        self.a0 += 1\n        return self.a0\n    def getc0(self):\n        return self.a0\n\nclass _Gateway348_P1:\n    def __init__(self):\n        self.a1 = []\n    def add1(self, v):\n        self.a1.append(v)\n        return len(self.a1)\n    def size1(self):\n        return len(self.a1)\n\nclass Gateway348:\n    def __init__(self):\n        self._p0 = _Gateway348_P0()\n        self._p1 = _Gateway348_P1()\n\n    def inc0(self):\n        return self._p0.inc0()\n\n    def getc0(self):\n        return self._p0.getc0()\n\n    def add1(self, v):\n        return self._p1.add1(v)\n\n    def size1(self):\n        return self._p1.size1()\n",
+  "prim_before": 2.0,
+  "mean_before": 2.0
+ },
+ {
+  "id": "dev016",
+  "entry": "Handler464",
+  "before_code": "class Handler464:\n    def __init__(self):\n        self.a0 = 0\n        self.a1 = 0\n        self.a2 = False\n\n    def inc0(self):\n        self.a0 += 1\n        return self.a0\n\n    def getc0(self):\n        return self.a0\n\n    def inc1(self):\n        self.a1 += 1\n        return self.a1\n\n    def getc1(self):\n        return self.a1\n\n    def on2(self):\n        self.a2 = True\n        return self.a2\n\n    def off2(self):\n        self.a2 = False\n        return self.a2\n",
+  "after_code": "class _Handler464_P0:\n    def __init__(self):\n        self.a0 = 0\n    def inc0(self):\n        self.a0 += 1\n        return self.a0\n    def getc0(self):\n        return self.a0\n\nclass _Handler464_P1:\n    def __init__(self):\n        self.a1 = 0\n    def inc1(self):\n        self.a1 += 1\n        return self.a1\n    def getc1(self):\n        return self.a1\n\nclass _Handler464_P2:\n    def __init__(self):\n        self.a2 = False\n    def on2(self):\n        self.a2 = True\n        return self.a2\n    def off2(self):\n        self.a2 = False\n        return self.a2\n\nclass Handler464:\n    def __init__(self):\n        self._p0 = _Handler464_P0()\n        self._p1 = _Handler464_P1()\n        self._p2 = _Handler464_P2()\n\n    def inc0(self):\n        return self._p0.inc0()\n\n    def getc0(self):\n        return self._p0.getc0()\n\n    def inc1(self):\n        return self._p1.inc1()\n\n    def getc1(self):\n        return self._p1.getc1()\n\n    def on2(self):\n        return self._p2.on2()\n\n    def off2(self):\n        return self._p2.off2()\n",
+  "prim_before": 3.0,
+  "mean_before": 3.0
+ },
+ {
+  "id": "dev017",
+  "entry": "Gateway995",
+  "before_code": "class Gateway995:\n    def __init__(self):\n        self.a0 = []\n        self.a1 = {}\n\n    def add0(self, v):\n        self.a0.append(v)\n        return len(self.a0)\n\n    def size0(self):\n        return len(self.a0)\n\n    def put1(self, k, v):\n        self.a1[k] = v\n\n    def fetch1(self, k):\n        return self.a1.get(k)\n",
+  "after_code": "class _Gateway995_P0:\n    def __init__(self):\n        self.a0 = []\n    def add0(self, v):\n        self.a0.append(v)\n        return len(self.a0)\n    def size0(self):\n        return len(self.a0)\n\nclass _Gateway995_P1:\n    def __init__(self):\n        self.a1 = {}\n    def put1(self, k, v):\n        self.a1[k] = v\n    def fetch1(self, k):\n        return self.a1.get(k)\n\nclass Gateway995:\n    def __init__(self):\n        self._p0 = _Gateway995_P0()\n        self._p1 = _Gateway995_P1()\n\n    def add0(self, v):\n        return self._p0.add0(v)\n\n    def size0(self):\n        return self._p0.size0()\n\n    def put1(self, k, v):\n        return self._p1.put1(k, v)\n\n    def fetch1(self, k):\n        return self._p1.fetch1(k)\n",
+  "prim_before": 2.0,
+  "mean_before": 2.0
+ },
+ {
+  "id": "dev018",
+  "entry": "Adapter293",
+  "before_code": "class Adapter293:\n    def __init__(self):\n        self.a0 = []\n        self.a1 = 0\n\n    def add0(self, v):\n        self.a0.append(v)\n        return len(self.a0)\n\n    def size0(self):\n        return len(self.a0)\n\n    def inc1(self):\n        self.a1 += 1\n        return self.a1\n\n    def getc1(self):\n        return self.a1\n",
+  "after_code": "class _Adapter293_P0:\n    def __init__(self):\n        self.a0 = []\n    def add0(self, v):\n        self.a0.append(v)\n        return len(self.a0)\n    def size0(self):\n        return len(self.a0)\n\nclass _Adapter293_P1:\n    def __init__(self):\n        self.a1 = 0\n    def inc1(self):\n        self.a1 += 1\n        return self.a1\n    def getc1(self):\n        return self.a1\n\nclass Adapter293:\n    def __init__(self):\n        self._p0 = _Adapter293_P0()\n        self._p1 = _Adapter293_P1()\n\n    def add0(self, v):\n        return self._p0.add0(v)\n\n    def size0(self):\n        return self._p0.size0()\n\n    def inc1(self):\n        return self._p1.inc1()\n\n    def getc1(self):\n        return self._p1.getc1()\n",
+  "prim_before": 2.0,
+  "mean_before": 2.0
+ },
+ {
+  "id": "dev019",
+  "entry": "Service362",
+  "before_code": "class Service362:\n    def __init__(self):\n        self.a0 = False\n        self.a1 = {}\n\n    def on0(self):\n        self.a0 = True\n        return self.a0\n\n    def off0(self):\n        self.a0 = False\n        return self.a0\n\n    def put1(self, k, v):\n        self.a1[k] = v\n\n    def fetch1(self, k):\n        return self.a1.get(k)\n",
+  "after_code": "class _Service362_P0:\n    def __init__(self):\n        self.a0 = False\n    def on0(self):\n        self.a0 = True\n        return self.a0\n    def off0(self):\n        self.a0 = False\n        return self.a0\n\nclass _Service362_P1:\n    def __init__(self):\n        self.a1 = {}\n    def put1(self, k, v):\n        self.a1[k] = v\n    def fetch1(self, k):\n        return self.a1.get(k)\n\nclass Service362:\n    def __init__(self):\n        self._p0 = _Service362_P0()\n        self._p1 = _Service362_P1()\n\n    def on0(self):\n        return self._p0.on0()\n\n    def off0(self):\n        return self._p0.off0()\n\n    def put1(self, k, v):\n        return self._p1.put1(k, v)\n\n    def fetch1(self, k):\n        return self._p1.fetch1(k)\n",
+  "prim_before": 2.0,
+  "mean_before": 2.0
+ },
+ {
+  "id": "dev020",
+  "entry": "Adapter375",
+  "before_code": "class Adapter375:\n    def __init__(self):\n        self.a0 = {}\n        self.a1 = 0\n        self.a2 = 0\n\n    def put0(self, k, v):\n        self.a0[k] = v\n\n    def fetch0(self, k):\n        return self.a0.get(k)\n\n    def plus1(self, n):\n        self.a1 += n\n        return self.a1\n\n    def total1(self):\n        return self.a1\n\n    def inc2(self):\n        self.a2 += 1\n        return self.a2\n\n    def getc2(self):\n        return self.a2\n",
+  "after_code": "class _Adapter375_P0:\n    def __init__(self):\n        self.a0 = {}\n    def put0(self, k, v):\n        self.a0[k] = v\n    def fetch0(self, k):\n        return self.a0.get(k)\n\nclass _Adapter375_P1:\n    def __init__(self):\n        self.a1 = 0\n    def plus1(self, n):\n        self.a1 += n\n        return self.a1\n    def total1(self):\n        return self.a1\n\nclass _Adapter375_P2:\n    def __init__(self):\n        self.a2 = 0\n    def inc2(self):\n        self.a2 += 1\n        return self.a2\n    def getc2(self):\n        return self.a2\n\nclass Adapter375:\n    def __init__(self):\n        self._p0 = _Adapter375_P0()\n        self._p1 = _Adapter375_P1()\n        self._p2 = _Adapter375_P2()\n\n    def put0(self, k, v):\n        return self._p0.put0(k, v)\n\n    def fetch0(self, k):\n        return self._p0.fetch0(k)\n\n    def plus1(self, n):\n        return self._p1.plus1(n)\n\n    def total1(self):\n        return self._p1.total1()\n\n    def inc2(self):\n        return self._p2.inc2()\n\n    def getc2(self):\n        return self._p2.getc2()\n",
+  "prim_before": 3.0,
+  "mean_before": 3.0
+ },
+ {
+  "id": "dev021",
+  "entry": "Processor270",
+  "before_code": "class Processor270:\n    def __init__(self):\n        self.a0 = 0\n        self.a1 = []\n        self.a2 = {}\n\n    def inc0(self):\n        self.a0 += 1\n        return self.a0\n\n    def getc0(self):\n        return self.a0\n\n    def add1(self, v):\n        self.a1.append(v)\n        return len(self.a1)\n\n    def size1(self):\n        return len(self.a1)\n\n    def put2(self, k, v):\n        self.a2[k] = v\n\n    def fetch2(self, k):\n        return self.a2.get(k)\n",
+  "after_code": "class _Processor270_P0:\n    def __init__(self):\n        self.a0 = 0\n    def inc0(self):\n        self.a0 += 1\n        return self.a0\n    def getc0(self):\n        return self.a0\n\nclass _Processor270_P1:\n    def __init__(self):\n        self.a1 = []\n    def add1(self, v):\n        self.a1.append(v)\n        return len(self.a1)\n    def size1(self):\n        return len(self.a1)\n\nclass _Processor270_P2:\n    def __init__(self):\n        self.a2 = {}\n    def put2(self, k, v):\n        self.a2[k] = v\n    def fetch2(self, k):\n        return self.a2.get(k)\n\nclass Processor270:\n    def __init__(self):\n        self._p0 = _Processor270_P0()\n        self._p1 = _Processor270_P1()\n        self._p2 = _Processor270_P2()\n\n    def inc0(self):\n        return self._p0.inc0()\n\n    def getc0(self):\n        return self._p0.getc0()\n\n    def add1(self, v):\n        return self._p1.add1(v)\n\n    def size1(self):\n        return self._p1.size1()\n\n    def put2(self, k, v):\n        return self._p2.put2(k, v)\n\n    def fetch2(self, k):\n        return self._p2.fetch2(k)\n",
+  "prim_before": 3.0,
+  "mean_before": 3.0
+ },
+ {
+  "id": "dev022",
+  "entry": "Coordinator510",
+  "before_code": "class Coordinator510:\n    def __init__(self):\n        self.a0 = 0\n        self.a1 = {}\n        self.a2 = 0\n\n    def inc0(self):\n        self.a0 += 1\n        return self.a0\n\n    def getc0(self):\n        return self.a0\n\n    def put1(self, k, v):\n        self.a1[k] = v\n\n    def fetch1(self, k):\n        return self.a1.get(k)\n\n    def plus2(self, n):\n        self.a2 += n\n        return self.a2\n\n    def total2(self):\n        return self.a2\n",
+  "after_code": "class _Coordinator510_P0:\n    def __init__(self):\n        self.a0 = 0\n    def inc0(self):\n        self.a0 += 1\n        return self.a0\n    def getc0(self):\n        return self.a0\n\nclass _Coordinator510_P1:\n    def __init__(self):\n        self.a1 = {}\n    def put1(self, k, v):\n        self.a1[k] = v\n    def fetch1(self, k):\n        return self.a1.get(k)\n\nclass _Coordinator510_P2:\n    def __init__(self):\n        self.a2 = 0\n    def plus2(self, n):\n        self.a2 += n\n        return self.a2\n    def total2(self):\n        return self.a2\n\nclass Coordinator510:\n    def __init__(self):\n        self._p0 = _Coordinator510_P0()\n        self._p1 = _Coordinator510_P1()\n        self._p2 = _Coordinator510_P2()\n\n    def inc0(self):\n        return self._p0.inc0()\n\n    def getc0(self):\n        return self._p0.getc0()\n\n    def put1(self, k, v):\n        return self._p1.put1(k, v)\n\n    def fetch1(self, k):\n        return self._p1.fetch1(k)\n\n    def plus2(self, n):\n        return self._p2.plus2(n)\n\n    def total2(self):\n        return self._p2.total2()\n",
+  "prim_before": 3.0,
+  "mean_before": 3.0
+ },
+ {
+  "id": "dev023",
+  "entry": "Manager2926",
+  "before_code": "class Manager2926:\n    def __init__(self):\n        self.a0 = 0\n        self.a1 = False\n        self.a2 = []\n\n    def inc0(self):\n        self.a0 += 1\n        return self.a0\n\n    def getc0(self):\n        return self.a0\n\n    def on1(self):\n        self.a1 = True\n        return self.a1\n\n    def off1(self):\n        self.a1 = False\n        return self.a1\n\n    def add2(self, v):\n        self.a2.append(v)\n        return len(self.a2)\n\n    def size2(self):\n        return len(self.a2)\n",
+  "after_code": "class _Manager2926_P0:\n    def __init__(self):\n        self.a0 = 0\n    def inc0(self):\n        self.a0 += 1\n        return self.a0\n    def getc0(self):\n        return self.a0\n\nclass _Manager2926_P1:\n    def __init__(self):\n        self.a1 = False\n    def on1(self):\n        self.a1 = True\n        return self.a1\n    def off1(self):\n        self.a1 = False\n        return self.a1\n\nclass _Manager2926_P2:\n    def __init__(self):\n        self.a2 = []\n    def add2(self, v):\n        self.a2.append(v)\n        return len(self.a2)\n    def size2(self):\n        return len(self.a2)\n\nclass Manager2926:\n    def __init__(self):\n        self._p0 = _Manager2926_P0()\n        self._p1 = _Manager2926_P1()\n        self._p2 = _Manager2926_P2()\n\n    def inc0(self):\n        return self._p0.inc0()\n\n    def getc0(self):\n        return self._p0.getc0()\n\n    def on1(self):\n        return self._p1.on1()\n\n    def off1(self):\n        return self._p1.off1()\n\n    def add2(self, v):\n        return self._p2.add2(v)\n\n    def size2(self):\n        return self._p2.size2()\n",
+  "prim_before": 3.0,
+  "mean_before": 3.0
+ }
+]

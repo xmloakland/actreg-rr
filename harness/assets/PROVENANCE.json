@@ -1,0 +1,56 @@
+{
+ "exec_bench_v3_tasks.json": {
+  "repo": "xmloakland/actreg",
+  "commit": "abb46416dbfb44362fb45667c4117086070747d1",
+  "source": "code/exec_bench_v3_tasks.json",
+  "sha256": "f6f028ef41dd2fb48577be5eeb66a562114197c5624b3aeaeaa95dff00719107"
+ },
+ "exec_bench_v3_selfcheck.py": {
+  "repo": "xmloakland/actreg",
+  "commit": "abb46416dbfb44362fb45667c4117086070747d1",
+  "source": "code/exec_bench_v3_selfcheck.py (METRIC_PATH repointed; pytest made optional; checks unchanged)",
+  "sha256": "6dbee004688de584785613df21afc1333d2d5d0a6a6413b91f299bf98f51d031"
+ },
+ "probes/qwen3b.npz": {
+  "repo": "xmloakland/actreg",
+  "commit": "abb46416dbfb44362fb45667c4117086070747d1",
+  "source": "code/lstar_probe.npz",
+  "sha256": "8bc9d2b6833c1c66fa3ddf53d23d01406e46b4f958b5a6ab3785ac7307a4d375"
+ },
+ "probes/qwen7b.npz": {
+  "repo": "xmloakland/actreg",
+  "commit": "abb46416dbfb44362fb45667c4117086070747d1",
+  "source": "code/lstar_probe_q7b.npz",
+  "sha256": "0a4324491b8dc2504ddd8cd5c90b44c1c0b373f8179a4de93b4132908afc853f"
+ },
+ "probes/sc2_3b.npz": {
+  "repo": "xmloakland/actreg",
+  "commit": "abb46416dbfb44362fb45667c4117086070747d1",
+  "source": "code/lstar_probe_sc2.npz",
+  "sha256": "6cab8c70b24c472e58b1b6c1f8251031a2df0f7b6161d027b1ab1090e8c0fc02"
+ },
+ "probes/granite3b.npz": {
+  "repo": "xmloakland/actreg",
+  "commit": "abb46416dbfb44362fb45667c4117086070747d1",
+  "source": "code/lstar_probe_granite.npz",
+  "sha256": "10434b0ac4c4e1b38aca18308fe804a27279dfaea5de09a733ec442080cf1d74"
+ },
+ "train_corpus_bp.json": {
+  "repo": "xmloakland/actreg",
+  "commit": "abb46416dbfb44362fb45667c4117086070747d1",
+  "source": "data/train_corpus_behavior_preserving.json (== code/results/train_corpus_bp.json)",
+  "sha256": "ee5bf9a1adc391194d825a0e6abb12d02584237aedd1be8be1911d809cc576e4"
+ },
+ "dev_corpus_bp.json": {
+  "repo": "xmloakland/actreg",
+  "commit": "abb46416dbfb44362fb45667c4117086070747d1",
+  "source": "code/confirmatory/dev_corpus_bp.json",
+  "sha256": "df3b3876e22d8be1dd2869f673b0246d6e2555f39a35fc4468f8ab4bbd52c320"
+ },
+ "metric_lcom.py": {
+  "repo": "xmloakland/se_quality",
+  "commit": "4247085b44e72f4b452490190993039246cf74fb",
+  "source": "src/se_quality/ist2026/aspects/cohesion/metric_lcom.py",
+  "sha256": "965daa9ac290451631a6ed447466fd3344f86252098a5eb67612fede317fc565"
+ }
+}
