@@ -1,0 +1,14 @@
+# Pinned to paper 1's stack (ENVIRONMENT.md of xmloakland/actreg). Install torch first:
+#   pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cu124
+torch==2.6.0
+transformers==5.5.4
+peft==0.19.1
+accelerate==1.13.0
+numpy
+scipy
+pandas
+pyarrow
+tokenizers
+pytest
+# optional: only for the full-fine-tune fit check (pilot item 4)
+# bitsandbytes

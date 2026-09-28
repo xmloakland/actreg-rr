@@ -130,8 +130,11 @@ an edit at all. That is the strongest version of the advisor's caveat, and it is
 free to test.
 
 **λ\* and the learning rate for F2** are chosen on the dev split *before* any bench-v3
-generation. The rule is paper 1's: argmax dev joint-win over λ ∈ {0.3, 1, 3, 10} and lr
-∈ {1e-4, 3e-4, 1e-3}, with ties broken by grid order. F1 keeps λ = 3, lr = 1e-3.
+generation. The rule is paper 1's (`run_confirmatory.py::phase_calib`): train the probe
+arm at the selective gate rate with seed 0 for each λ ∈ {0.3, 1, 3, 10} × lr ∈ {1e-4,
+3e-4, 1e-3}, evaluate on the 24 dev pairs under the neutral prompt, and take the argmax of
+(dev joint-win, dev mean-LCOM4 reduction). Remaining ties go by grid order (λ outer, lr
+inner). All F2 arms use lr\*, and the sham uses λ\*. F1 keeps λ = 3, lr = 1e-3.
 **Pin `--sham_lambda` to λ\*.** `p3_exp/train.py` defaults to 1.0; paper 1's published
 runs passed 3.0 explicitly.
 
@@ -175,8 +178,9 @@ The interpretation grid for H1, H3 and H5 is fixed in advance:
 
 Secondary (no Holm; reported with CIs): the anchor as a preservation rate (runs within
 0.20 of base neutral pass); ActReg vs. sham at 0.19 per family; neutral write-alone
-(ActReg − base on mean-LCOM4 and joint-win); package − prompt-only; 170-pair corpus
-cohesion; and the full RQ3 block (§5).
+(ActReg − base on mean-LCOM4 and joint-win); package − prompt-only; and the full RQ3
+block (§5). The 170-pair corpus is dropped: it is not budgeted, and paper 1 already
+settled its contrast at n = 149.
 
 ### 4.1 Outcome-neutral checks (registered-report requirement)
 
@@ -208,7 +212,10 @@ The same F1 cells on Qwen-3B, Qwen-7B, StarCoder2-3B and Granite-3B, with **ḡ 
 by bisection per model** instead of calibrating τ. Calibrating τ put all four models at
 ḡ = 0.87–1.00 in paper 1's archived run, which is exactly the regime where the sweep
 shows direction specificity disappears (`DESIGN_DECISION.md` §2.1). λ, α from paper 1's
-frozen grid on dev. Registered outputs: the per-model anchor, the preservation rate, and
+grid, chosen on dev by the same rule as F2 (probe arm at ḡ = 0.19, seed 0). There is no
+steering arm in paper 2, so paper 1's α plays no role. Cells per model and seed (24 seeds):
+task-only under both prompts, probe@0.19 under both prompts, and sham@0.19 under the
+neutral prompt, plus the deterministic base and prompt-only cells. Registered outputs: the per-model anchor, the preservation rate, and
 base neutral pass as a pre-declared moderator. Reported descriptively. The stated limit:
 *four models cannot separate architecture from headroom (§2.3 of the decision memo shows
 headroom does not vary within a model), so RQ3 bounds the question rather than
@@ -224,8 +231,20 @@ its one-sided 80% upper bound from paper-1 data.
 | H1 anchor (F2) | 0.20 | 25 | ok |
 | H2 DiD, pooled over 2 families | 0.25 | 95 | 96 pooled: ok, **tight** |
 | H3 edit − prompt-only | 0.10 | 20 | ok |
-| H4 TOST ±0.20 | 0.20 | 28 per family | ok |
-| H5 TOST ±0.10 | 0.10 | 21 per family | ok |
+| H4 TOST ±0.20 | 0.20 | 40 per family | ok |
+| H5 TOST ±0.10 | 0.10 | 29 per family | ok |
+
+**Planning SDs, one rule for all rows** (corrected 2026-09-28): each contrast uses its
+seed-level SD at the one-sided 80% upper bound, from the source closest to paper 2's
+regime:
+- the anchor (H1, H4): the gate sweep at ḡ = 0.19, 10 runs, 0.184, bound 0.238;
+- the DiD (H2): the same sweep, 0.479, bound 0.620;
+- the directive contrasts (H3, H5): paper 1's value pooled over its sources, df = 15,
+  0.082, bound 0.099.
+
+An earlier version of this table took H4 and H5 at the point estimate (28 and 21). The
+pilot report (`actreg2.pilot --report`) recomputes every row from the pilot SDs with this
+same rule.
 | positive control (F1 anchor, one-sided .05) | 0.20 | < 24 | ok |
 
 **Proposal: 48 runs per cell per family.** H2 has one run of slack, so if the pilot SD
@@ -244,11 +263,11 @@ scaled). F1 trains in 0.5 min. F2 trains in an estimated 1.5 min (full backward 
 |---|---|---|
 | F1: 7 cells × 48 (5 trainings, 7 eval cells per seed) | 336 | ≈ 25 |
 | F2: 7 cells × 48 | 336 | ≈ 29 |
-| F2 calibration (12 λ × lr combos × 3 seeds, dev split) | 36 | ≈ 2 |
 | RQ3: 3 further models × 5 cells × 24 (7B at 2.5×) | 360 | ≈ 32 |
-| F3 exploratory (r = 64): 5 cells × 12 | 60 | ≈ 5 |
+| F3 exploratory (r = 64): 5 cells × 12 (task-only and probe@0.19 under both prompts, sham@0.19 neutral) | 60 | ≈ 5 |
 | in-context data control: 2 deterministic cells | 2 | < 0.2 |
-| **total** | | **≈ 93 h, about 4 days on one card** |
+| pilot, incl. F2 and RQ3 calibration on dev (§8) | 62 | ≈ 5 |
+| **total** | | **≈ 96 h, about 4 days on one card** |
 
 ### 7.1 Single-card schedule (one RTX 3090)
 
@@ -260,11 +279,11 @@ flight.
 
 | order | block | GPU-h | cumulative | what is complete at this point |
 |---|---|---|---|---|
-| 0 | pilot (§8), before Stage 1 | ≈ 6 | 6 | n fixed; F2 and full-FT feasibility known |
-| 1 | F1 core: 7 cells × 48 | ≈ 25 | 31 | positive control; F1 half of H2, H4, H5 |
-| 2 | F2 core: 7 cells × 48 | ≈ 29 | 60 | **all of H1–H5**: the registered report's confirmatory claims |
-| 3 | in-context control, F3 (r = 64) | ≈ 5 | 65 | exploratory decomposition |
-| 4 | RQ3: three further models | ≈ 32 | 97 | secondary cross-model block |
+| 0 | pilot (§8), before Stage 1 | ≈ 5 | 5 | n, τ, F2 and RQ3 calibration frozen; full-FT feasibility known |
+| 1 | F1 core: 7 cells × 48 | ≈ 25 | 30 | positive control; F1 half of H2, H4, H5 |
+| 2 | F2 core: 7 cells × 48 | ≈ 29 | 59 | **all of H1–H5**: the registered report's confirmatory claims |
+| 3 | in-context control, F3 (r = 64) | ≈ 5 | 64 | exploratory decomposition |
+| 4 | RQ3: three further models | ≈ 32 | 96 | secondary cross-model block |
 
 Running around the clock, blocks 1–2 take about 2.5 days and the whole queue about 4 days.
 At about 12 hours a night, the confirmatory core takes about 5 nights and everything takes
@@ -286,8 +305,10 @@ does not, it is dropped with a sentence in Threats, and nothing registered depen
 1. **F2 feasibility:** implement LoRA with the alignment hook at L25. Run 3 seeds ×
    {task-only, probe@0.19} on the dev split. Confirm gate health, a falling `L_align`,
    adapter divergence, VRAM and time per run.
-2. **SD re-estimate:** 6 seeds × {F1 probe@0.19, F1 task-only, F1 sham@0.19} on bench
-   v3 with the frozen prompt. This sets the final n. It is a pilot of the variance, not a
+2. **SD re-estimate:** 6 seeds × F1 {task-only, probe@0.19, probe@0.93, sham@0.19,
+   sham@0.93}, neutral prompt, bench v3 with the frozen prompt. The saturated cells are
+   included because H2's variance, which sets n, cannot be estimated without them. This
+   sets the final n. It is a pilot of the variance, not a
    test of a hypothesis. Report it as such, and exclude these seeds from the confirmatory
    sample by drawing confirmatory seeds from a disjoint range (e.g. 100+).
 3. F2 λ\*/lr calibration on dev (§3.3).
@@ -296,7 +317,17 @@ does not, it is dropped with a sentence in Threats, and nothing registered depen
    decides whether the advisor's first option joins F3 as exploratory. It uses no
    benchmark data.
 
-Cost is about 6 GPU-hours. None of it touches bench-v3 outcomes for F2.
+5. RQ3 calibration: per-model λ on dev at ḡ = 0.19 (4 grid points × 3 models, seed 0).
+
+Cost is about 5 GPU-hours: 2.3 for item 2, about 2 for items 1, 3 and 5 together, and minutes
+for item 4. None of it touches bench-v3 outcomes for F2.
+
+**Blindness, disclosed.** F2 is blind: no F2 outcome on bench v3 exists before Stage 1.
+F1 is not fully blind. Paper 1's archived calibrated run (`confirmatory/results/`, saturated
+gates, 3 seeds) and pilot item 2 both produce F1 outcomes on bench v3. So the F1 halves of
+the positive control, H2, H4 and H5 are not blind, and the Stage-1 text says so. Paper 2
+also supersedes paper 1's PREREG confirmatory study (its own hypothesis family, run as the
+unit, τ by bisection, n from power), and declares each departure.
 
 ## 9. Stage-1 manuscript outline (EMSE RR)
 
@@ -358,7 +389,15 @@ Stage-1 text can state it.
 Nothing is left open on design. What remains is execution: harness changes, then the
 pilot, then fixing n from the pilot SDs (§6, §8).
 
-## 12. Harness traps to carry forward
+## 12. Harness and runbook
+
+The harness is `harness/` (package `actreg2`); `harness/README.md` is the runbook. It
+reproduces paper 1's training loop bit-for-bit for F1, and paper 1's scoring on every
+cached generation re-scored (264/264). It runs the pilot, freezes the design, runs blocks
+1–4 resumably on one card, and applies the confirmatory analysis in this section's form.
+The Stage-1 manuscript draft is `paper2/main.tex`.
+
+## 13. Harness traps to carry forward
 
 - `train.py --sham_lambda` defaults to 1.0. Pin it to λ\*.
 - The λ > 0 training path is not bit-reproducible across sessions (gate sweep §6). The
