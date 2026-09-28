@@ -1,0 +1,64 @@
+# Paper 2: status (2026-09-28)
+
+Branch `claude/funny-thompson-tox3m6` of `xmloakland/actreg-rr`. This replaces the
+`HANDOFF.md` that exists only on `D:\actreg_rr` (never pushed).
+
+## Where things are
+
+| what | where | state |
+|---|---|---|
+| Stage-1 plan (design, H1–H5, n, compute, decisions) | `stage1/PAPER2_PLAN.md` | final; all 5 design decisions made (§11) |
+| Evidence behind the plan (re-analysis of paper-1 data) | `stage1/DESIGN_DECISION.md` §2, `stage1/analysis/` | done; 10 tests pass |
+| Paper 1 follow-ups (what it defers, and to where) | `stage1/FUTURE_WORK_FROM_PAPER1.md` | done |
+| Stage-1 manuscript | `paper2/main.tex` → `paper2/main.pdf` (18 pp) | drafted; compiles clean; 12 red `\PILOT{}` + 2 red `\AUTHOR{}` markers |
+| Harness | `harness/` (package `actreg2`), runbook `harness/README.md` | implemented; 28 CPU tests pass |
+
+## What was verified (CPU only, this container)
+
+- Paper 1's published numbers reproduce from its archived per-seed data (anchor +0.50,
+  8/8; package vs. prompt-only +0.117, 7/8; sweep DiD +0.453, 8/10).
+- The paper-2 harness scores 264/264 of paper 1's cached generations identically.
+- The F1 training loop reproduces paper 1's `train_one` bit for bit (probe, task-only
+  and sham).
+- The full queue, from pilot through freeze, blocks 1–4 and a no-op rerun, runs end to
+  end on a tiny offline model.
+- The frozen analysis gives the pre-registered reading for each simulated outcome pattern.
+
+## What was NOT done, and why
+
+- **No training or evaluation on a real model.** This container has no GPU, and its
+  network policy blocks Hugging Face and the PyTorch wheel index, so the Qwen weights
+  cannot be fetched. Everything that needs the 3090 is scripted and waiting.
+- **Stage 1 deliberately has no confirmatory data.** The pilot is allowed and is the only
+  GPU work before submission.
+
+## Next steps (in order)
+
+1. Merge this branch on the workstation (`harness/README.md` step 0), then run
+   `python -m pytest -q tests` and `python -m actreg2.preflight`.
+2. `.\run_pilot.ps1`: about 5 GPU-hours, one night.
+3. Fill the 12 `\PILOT{}` markers. `harness/README.md` step 4 maps each marker to the file
+   that holds its value.
+4. `python -m actreg2.freeze`, then commit `harness/frozen/design.json` and cite its commit
+   hash in the manuscript.
+5. Settle the 2 `\AUTHOR{}` markers: the anonymous mirror URL, and the draft AI-use
+   disclosure. The disclosure differs from paper 1's on purpose: AI assistance designed
+   and drafted much of this protocol, so paper 1's "no AI designed any experiment" wording
+   would be untrue here.
+6. Switch the class to `svjour3` for EMSE (header comment of `main.tex`), trim toward the
+   page limit, and submit Stage 1.
+7. After in-principle acceptance: `.\run_queue.ps1 -MaxHours 12` nightly (about 91
+   GPU-hours; H1–H5 are complete after the first 54), then `python -m actreg2.analysis`.
+
+## Open items the author should know about
+
+- Paper 1 still refers to "the pre-registered online confirmation" in four places
+  (main.tex lines 187, 882, 1027, 1091). No such protocol is in its archive. Commit one or
+  reword those lines to "planned".
+- F1 is not fully blind: paper 1's archived calibrated run and the pilot produce F1
+  outcomes on bench v3 before Stage 1. The manuscript discloses this (§7, Threats). F2 is
+  blind.
+- H2 has one run of slack at n = 48. The pilot SD decides whether the four gate cells need
+  about 50.
+- F2 trains LoRA through fp16 activations with no loss scaling, as paper 1 did for F1. The
+  F2 feasibility item in the pilot will show whether L_align and L_task fall normally.

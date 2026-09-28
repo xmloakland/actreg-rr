@@ -1,5 +1,8 @@
 # stage1/: evidence for the paper-2 Stage-1 design
 
+See `../STATUS.md` for overall state, `../harness/README.md` for the runbook and
+`../paper2/main.tex` for the manuscript.
+
 - `PAPER2_PLAN.md`: the Stage-1 plan (design, hypotheses, n, compute, pilot, outline,
   timeline). Start here.
 - `manuscript/motivation.tex`: the Introduction paragraph and contribution statement
