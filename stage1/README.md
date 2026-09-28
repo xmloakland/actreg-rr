@@ -2,6 +2,8 @@
 
 - `PAPER2_PLAN.md`: the Stage-1 plan (design, hypotheses, n, compute, pilot, outline,
   timeline). Start here.
+- `manuscript/motivation.tex`: the Introduction paragraph and contribution statement
+  for the paper-2 manuscript, in the advisor's register.
 - `FUTURE_WORK_FROM_PAPER1.md`: everything paper 1 defers, sorted into fix-in-paper-1,
   fold-into-paper-2, a separate online-confirmation study, and later papers.
 - `DESIGN_DECISION.md`: the decision paper 2 is blocked on, with the recommendation and

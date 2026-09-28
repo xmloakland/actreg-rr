@@ -1,0 +1,30 @@
+% Paper 2, Stage-1 manuscript: motivating paragraph and contribution statement.
+% Intended for the Introduction (after the summary of paper 1), with a shorter echo in
+% Background. Follows the advisor's register for paper 1: interpretations are stated as
+% suggestions, and no inline bold is used. \citet{actreg} is a placeholder for paper 1.
+
+\paragraph{What the earlier ablations suggest, and what they leave open.}
+The ablations of \citet{actreg} further suggest that much of the improvement over the
+base condition may arise from the learned low-rank activation edit itself rather than
+specifically from the probe-guided regularizer. Under the directive prompt, an edit
+trained without the alignment term (task-only, $\lambda{=}0$) reached a joint-win rate of
+0.68, against 0.65 for the regularized edit and 0.53 for the prompt alone. This
+interpretation remains tentative. That design isolates the regularizer's incremental
+contribution, which was substantial once the directive was withdrawn: removing the
+alignment term lowered the behavior-test pass rate from 0.73 to 0.23. It does not,
+however, independently establish the causal contribution of the low-rank edit
+architecture, because every trained arm shared that architecture, that training corpus
+and that budget. No contrast in the earlier study separates the intervention family from
+the data and the objective it was trained with.
+
+The present study is designed to supply that contrast. It varies the intervention family
+while holding the data, the objective and the training budget fixed, and it registers in
+advance how each outcome will be read, including the outcome in which the edit
+architecture turns out not to matter.
+
+\paragraph{Contribution.}
+As in the earlier study, the contribution is empirical rather than methodological. It
+lies in systematically evaluating what activation-level control adds to prompt-based
+control for software-quality interventions, including the incremental role of the
+activation-alignment constraint beyond task fine-tuning, and in asking whether that role
+depends on the edit architecture to which the constraint is attached.

@@ -37,6 +37,36 @@ account of why that stabilizes correctness remains a hypothesis"*) is the mechan
 generic regularizer should not care how often it is switched on, while a
 direction-specific one should.
 
+### 2.1 The advisor's direction, read from his edits to paper 1
+
+The advisor made two substantive edits to paper 1: the ablation caveat (commit
+`715070b`, now the Discussion paragraph "What the ablations isolate, and what they do
+not") and the restated contribution (commit `7bbc79b`, Conclusion). Together they set the
+direction for paper 2:
+
+1. **Separate the architecture from the regularizer.** His caveat says much of the
+   improvement over base *may* come from the learned low-rank edit rather than the
+   probe-guided regularizer. It also says paper 1 isolates the regularizer's
+   *incremental* contribution but not the *causal* contribution of the edit
+   architecture. He names the missing arm: "a full fine-tune, or an adapter at a
+   different rank or locus". Paper 2's family factor is that arm. It must be able to show
+   the architecture *not* mattering, not only the regularizer mattering. That is why H5
+   (below) is an equivalence test.
+2. **Frame the contribution as systematic evaluation, not a method win.** His
+   contribution sentence is "systematically evaluating what activation-level control adds
+   to prompt-based control ... including the incremental role of the activation-alignment
+   constraint beyond task fine-tuning". Paper 2 carries this forward unchanged in kind:
+   the contribution is a controlled decomposition, not a better method. No hypothesis
+   should be phrased as "ActReg beats X".
+3. **Say it cautiously.** His wording is "suggest", "may arise", "remains tentative",
+   "does not independently establish". A registered report suits this: the Stage-1
+   Introduction states the interpretation as a suggestion to be tested, and the Stage-2
+   Discussion is bound in advance by the registered hypotheses.
+4. **Style:** his pass removed inline bold throughout paper 1. The paper-2 manuscript
+   should use emphasis sparingly and never bold in running text.
+
+The Introduction paragraph that states this is drafted in `manuscript/motivation.tex`.
+
 ## 3. Design
 
 ### 3.1 Base setting (held fixed; inherited from paper 1's frozen confirmatory harness)
@@ -68,7 +98,14 @@ registering is whether the anchor survives in *that*.
 |---|---|---|---|
 | **F1** residual edit | `h + BAh`, r = 8, at L25 only | 3.3 × 10⁴ | paper 1's family; replication and positive control |
 | **F2** standard LoRA | r = 8, α = 16, on q, k, v, o, gate, up, down in all 36 layers | ≈ 1.5 × 10⁷ | practitioner default; the family test |
-| F3 (optional, exploratory) | LoRA r = 8 on L25 `o_proj` only | 3.3 × 10⁴ | parameter- and locus-matched; separates weight space from activation space |
+| F3 (exploratory) | residual edit `h + BAh` at L25, **r = 64** | 2.6 × 10⁵ | the advisor's "different rank": a within-family dose of the architecture |
+
+A full fine-tune (the advisor's first option) does not fit 24 GB with standard Adam for a 3B
+model. With bf16 weights, an 8-bit optimizer and gradient checkpointing it may. The pilot
+(§8) checks this, and if it fits, a full-fine-tune task-only arm joins F3 as exploratory.
+F2 is the confirmatory stand-in for "a different architecture" because it changes the
+locus (all layers), the parameter space (weights, not activations) and the scale (≈450×
+the parameters) at once.
 
 In every family, `L_align` is computed on the L25 residual output with the frozen probe,
 and the gate `g(x)` is computed on the *base* activation. The gate is therefore
@@ -84,6 +121,14 @@ family-independent, and one τ gives the same ḡ in every family.
 
 Untrained comparators (base neutral, prompt-only) are deterministic: one cell each.
 
+**In-context data control (exploratory, no training).** The directive prompt plus 3
+behavior-preserving training pairs as in-context examples, fixed before generation. It is
+deterministic, so it adds one cell per prompt. It separates *the data* from *any weight
+or activation change*. If it matches task-only under the directive, the directive gain
+paper 1 attributes to "an edit trained on behavior-preserving data" is reachable without
+an edit at all. That is the strongest version of the advisor's caveat, and it is nearly
+free to test.
+
 **λ\* and the learning rate for F2** are chosen on the dev split *before* any bench-v3
 generation. The rule is paper 1's: argmax dev joint-win over λ ∈ {0.3, 1, 3, 10} and lr
 ∈ {1e-4, 3e-4, 1e-3}, with ties broken by grid order. F1 keeps λ = 3, lr = 1e-3.
@@ -94,12 +139,13 @@ runs passed 3.0 explicitly.
 
 **RQ1 (family).** Does the correctness anchor, and its direction-specific part, hold in
 the standard-LoRA family?
-**RQ2 (edit vs. regularizer).** Under the directive prompt, is the gain over prompt-only
-carried by the fine-tune itself rather than by the alignment term?
+**RQ2 (edit vs. regularizer vs. architecture).** Under the directive prompt, is the gain
+over prompt-only carried by the fine-tune itself rather than by the alignment term, and
+does it depend on the edit architecture?
 **RQ3 (cross-model, secondary).** At a fixed gate rate, does the anchor transfer across
 the four models, and does base-model headroom predict its size?
 
-Confirmatory family (Holm over H1–H4, α = .05; the run is the unit; paired t primary,
+Confirmatory family (Holm over H1–H5, α = .05; the run is the unit; paired t primary,
 Wilcoxon as sensitivity):
 
 - **H1, anchor in F2.** Probe(0.19) − task-only > 0 on neutral pass.
@@ -111,6 +157,21 @@ Wilcoxon as sensitivity):
 - **H3, the edit carries the directive gain.** Task-only − prompt-only > 0 on directive
   joint-win in F2. F1 already shows +0.146, 8/8, and is reported as replication.
 - **H4, family-invariance of the anchor.** TOST: |anchor(F2) − anchor(F1)| < 0.20.
+- **H5, architecture-invariance of the directive gain.** TOST: |task-only(F2) −
+  task-only(F1)| < 0.10 on directive joint-win. This is the advisor's question made
+  testable. If H3 holds in both families and H5 holds, the gain over prompt-only is
+  attributable to fine-tuning on behavior-preserving data rather than to the low-rank
+  activation-edit architecture specifically. If H5 fails, the architecture matters, and
+  the sign says which family carries more.
+
+The interpretation grid for H1, H3 and H5 is fixed in advance:
+
+| H3 (edit > prompt-only) | H5 (architecture-invariant) | H1 (anchor in F2) | reading |
+|---|---|---|---|
+| holds | holds | holds | the gain is from the data and the anchor is from the objective; neither is specific to the edit paper 1 used |
+| holds | holds | fails | the gain is architecture-free, but the anchor is a property of the one-layer edit |
+| holds | fails | any | the architecture carries part of the gain; the advisor's caveat is confirmed in its strong form |
+| fails | any | any | in F2, fine-tuning does not add to the directive; paper 1's gain is family-specific |
 
 Secondary (no Holm; reported with CIs): the anchor as a preservation rate (runs within
 0.20 of base neutral pass); ActReg vs. sham at 0.19 per family; neutral write-alone
@@ -155,18 +216,20 @@ answering it.*
 
 ## 6. Sample size (from `analysis/results/POWER.md`)
 
-Two-sided α = .0125 (Holm worst case over four), power 0.90, seed SD at its one-sided 80%
-upper bound from paper-1 data.
+Two-sided α = .01 (Holm worst case over five), power 0.90 (TOST: power 0.80), seed SD at
+its one-sided 80% upper bound from paper-1 data.
 
 | hypothesis | SESOI | runs needed | at n = 48 per cell |
 |---|---|---|---|
-| H1 anchor (F2) | 0.20 | 24 | ok |
-| H2 DiD, pooled over 2 families | 0.25 | 91 | 96 pooled: ok |
-| H3 edit − prompt-only | 0.10 | 19 | ok |
-| H4 TOST ±0.20 (power .8) | 0.20 | 18 per family | ok |
+| H1 anchor (F2) | 0.20 | 25 | ok |
+| H2 DiD, pooled over 2 families | 0.25 | 95 | 96 pooled: ok, **tight** |
+| H3 edit − prompt-only | 0.10 | 20 | ok |
+| H4 TOST ±0.20 | 0.20 | 28 per family | ok |
+| H5 TOST ±0.10 | 0.10 | 21 per family | ok |
 | positive control (F1 anchor, one-sided .05) | 0.20 | < 24 | ok |
 
-**Proposal: 48 runs per cell per family.** Pilot SDs come from the old 30-task prompt
+**Proposal: 48 runs per cell per family.** H2 has one run of slack, so if the pilot SD
+comes in above the current bound, n rises to about 50 for the four gate cells only. Pilot SDs come from the old 30-task prompt
 (repro8, sweep) and a saturated-gate run (confirm3). The pilot in §8 re-estimates the SD
 under the frozen prompt and v3 bench, and n is fixed from that pilot before Stage-1
 submission.
@@ -183,7 +246,8 @@ scaled). F1 trains in 0.5 min. F2 trains in an estimated 1.5 min (full backward 
 | F2: 7 cells × 48 | 336 | ≈ 29 |
 | F2 calibration (12 λ × lr combos × 3 seeds, dev split) | 36 | ≈ 2 |
 | RQ3: 3 further models × 5 cells × 24 (7B at 2.5×) | 360 | ≈ 32 |
-| F3 exploratory: 5 cells × 12 | 60 | ≈ 5 |
+| F3 exploratory (r = 64): 5 cells × 12 | 60 | ≈ 5 |
+| in-context data control: 2 deterministic cells | 2 | < 0.2 |
 | **total** | | **≈ 93 h, about 4 days on one card** |
 
 ## 8. Pilot (allowed before Stage 1; labelled as pilot)
@@ -196,12 +260,18 @@ scaled). F1 trains in 0.5 min. F2 trains in an estimated 1.5 min (full backward 
    test of a hypothesis. Report it as such, and exclude these seeds from the confirmatory
    sample by drawing confirmatory seeds from a disjoint range (e.g. 100+).
 3. F2 λ\*/lr calibration on dev (§3.3).
+4. Full fine-tune fit check: one task-only step of a full fine-tune of the 3B model
+   (bf16, 8-bit Adam, gradient checkpointing). Record peak VRAM and time per step. This
+   decides whether the advisor's first option joins F3 as exploratory. It uses no
+   benchmark data.
 
 Cost is about 6 GPU-hours. None of it touches bench-v3 outcomes for F2.
 
 ## 9. Stage-1 manuscript outline (EMSE RR)
 
-1. Introduction: paper 1's anchor and its two open questions; why a registered report.
+1. Introduction: paper 1's anchor and its two open questions; the advisor's caveat as
+   the motivating interpretation, stated cautiously (`manuscript/motivation.tex`); the
+   contribution as systematic evaluation; why a registered report.
 2. Background: ActReg in one page; paper 1's evidence table (§2 here); gate-sweep result.
 3. RQs and hypotheses (§4), with the outcome-neutral checks.
 4. Method: families, cells, calibration rule, harness, data, bench v3.
@@ -224,12 +294,16 @@ Cost is about 6 GPU-hours. None of it touches bench-v3 outcomes for F2.
 
 ## 11. Decisions still yours
 
-1. **F2 as standard all-layer LoRA** (recommended), or parameter-matched L25 `o_proj`
-   LoRA? The latter is F3 here, kept as exploratory.
-2. Keep F3 at all? It costs about 5 GPU-h.
-3. H2 **pooled** over families (recommended, 48 per cell), or per family (about 90 in each of
+1. **F2 as standard all-layer LoRA** (recommended)? The parameter-matched L25 `o_proj`
+   LoRA is dropped: it is nearly the same function class as F1 and does not answer the
+   advisor's question.
+2. Keep F3 (r = 64, the advisor's "different rank") and try the full fine-tune in the
+   pilot? Together about 5–8 GPU-h.
+3. Put H5 in the confirmatory family (recommended; it is the advisor's question and costs
+   no extra runs), or keep it secondary?
+4. H2 **pooled** over families (recommended, 48 per cell), or per family (about 90 in each of
    the four gate cells, roughly 1.5× the F1 and F2 compute)?
-4. Is RQ3 in this paper or deferred? Deferring cuts about 32 GPU-h and a section. My
+5. Is RQ3 in this paper or deferred? Deferring cuts about 32 GPU-h and a section. My
    lean is to keep it as a secondary block, because paper 1 names it explicitly.
 
 ## 12. Harness traps to carry forward
