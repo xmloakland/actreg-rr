@@ -1,0 +1,1173 @@
+%% Paper 2, Stage-1 registered report (Empirical Software Engineering, Springer).
+%% Compile: pdflatex main && bibtex main && pdflatex main && pdflatex main
+%% Design source of truth: ../stage1/PAPER2_PLAN.md (2026-09-28). Where this text and the
+%% plan disagree, the plan wins and this file is wrong.
+%% Red [PILOT: ...] markers are values that the pilot (Sec. 7) will supply before
+%% Stage-1 submission. Red [AUTHOR: ...] markers are points the authors must settle.
+%% No pilot number has been filled in; do not fill any in without the pilot record.
+%% NOTE: svjour3 (Springer) is not available in this TeX installation, so this draft
+%% uses article. For submission, switch to \documentclass[smallextended]{svjour3},
+%% add \journalname{Empirical Software Engineering}, move \keywords inside the
+%% abstract (svjour3 syntax: A \and B), use \subtitle/\institute, and change
+%% \bibliographystyle{plainnat} to \bibliographystyle{spbasic}.
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[authoryear,round]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+% ---------------------------------------------------------------------------
+% Macros
+% ---------------------------------------------------------------------------
+\newcommand{\actreg}{\textsc{ActReg}}
+\newcommand{\lcomm}{mean-LCOM4}
+\newcommand{\PILOT}[1]{\textcolor{red}{[PILOT: #1]}}
+\newcommand{\AUTHOR}[1]{\textcolor{red}{[AUTHOR: #1]}}
+\newcommand{\gbar}{\bar{g}}
+\newcommand{\lstar}{\ell^\ast}
+\newcommand{\Ltask}{L_{\text{task}}}
+\newcommand{\Lalign}{L_{\text{align}}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\begin{document}
+
+\title{Is the Correctness Anchor a Property of the Objective or of the Edit?\\[4pt]
+\large A Registered Report on Activation-Regularized Fine-Tuning for Code Refactoring\\
+(Stage~1 protocol)}
+
+%% Anonymized for review. Replace with the author block for the named build.
+\author{Anonymous Author(s)}
+
+\date{Stage~1 submission draft}
+
+\maketitle
+
+\begin{abstract}
+An earlier study found that fine-tuning a code model with an activation-alignment term,
+which keeps a frozen, validated linear probe's cohesion direction readable, was
+associated with preserved behavioral correctness on a refactoring benchmark: without
+the term, the behavior-test pass rate fell from 0.73 to 0.23 under a neutral prompt.
+That study could not say whether this ``correctness anchor'' is a property of the
+training objective or of the one-layer, rank-8 activation edit to which the objective
+was attached, because every trained arm shared that edit. Nor could it establish
+whether the part of the anchor that depends on the probe direction is real. This
+Stage-1 registered report specifies a controlled decomposition designed to address both
+questions. On Qwen2.5-Coder-3B-Instruct, with the training data, objective, budget and a
+66-task executable benchmark held fixed, we vary the intervention family (the original
+residual edit versus standard all-layer LoRA), the objective (task-only, probe
+direction, random sham direction), the gate rate at which the alignment term is applied
+(0.19 versus 0.93, set by bisection) and the prompt (neutral versus directive). Five
+confirmatory hypotheses are registered: the anchor holds in the LoRA family (H1); the
+probe direction, but not a sham direction, is sensitive to the gate rate (H2, pooled
+over families); under the directive prompt, task-only LoRA fine-tuning improves on the
+prompt alone (H3); and the anchor (H4) and the directive-prompt gain (H5) are equivalent
+across families within pre-specified bounds. The training run is the unit of analysis;
+the tests are paired $t$-tests, with two one-sided tests for equivalence and Holm
+correction over the five hypotheses. An interpretation grid, four outcome-neutral
+checks and a secondary cross-model block are fixed in advance. The planned sample is 48
+training runs per cell per family, to be confirmed by a pilot variance estimate before
+submission. No confirmatory data have been collected.
+\end{abstract}
+
+\noindent\textit{Keywords:} registered report; representation fine-tuning; LoRA;
+activation regularization; code refactoring; LCOM4; equivalence testing
+
+% ===========================================================================
+\section{Introduction}\label{sec:intro}
+% ===========================================================================
+
+A deployed code-generation model can be steered at two points: the prompt it receives,
+and the computation it performs during inference. An earlier study \citep{actreg}
+compared these two control surfaces for a refactoring task in which the goal is to
+improve class cohesion, measured by LCOM4 \citep{hitz1995lcom}, without breaking
+behavior, measured by executable behavior tests. Its inference-time intervention,
+\actreg{}, is a rank-8 low-rank edit of the residual stream at one layer of
+Qwen2.5-Coder-3B-Instruct, trained with a task loss plus a gated activation-alignment
+term that keeps a frozen linear probe's cohesion direction readable on the edited
+activations. Across eight independent training runs, the study reported that the
+combination of a directive prompt and the learned edit reached a joint-win rate (tests
+pass and cohesion improves) of 0.65, against 0.53 for the directive prompt alone
+($+0.12$, $p{=}.004$, positive in 7 of 8 runs). The finding it states with the fewest
+qualifications was not anticipated in its design. Under a neutral prompt that never mentions cohesion,
+removing the alignment term while holding data, budget and initialization fixed lowered
+the behavior-test pass rate from 0.73 to 0.23 ($+0.50$, $p{=}.001$, positive in 8 of 8
+runs). The earlier study called this the correctness anchor, and it described the
+causal account of why the alignment term stabilizes correctness as ``a hypothesis we
+state, not a theorem we prove'' \citep{actreg}.
+
+The same study closed by naming what remains open: ``not the existence of the
+combination effect but its size and its transfer: the per-model calibration that would
+separate architecture from base-model headroom, and an arm that varies the intervention
+family while holding the data fixed'' \citep{actreg}. The present registered report
+takes up both items, with the second as its primary question.
+
+\paragraph{What the earlier ablations suggest, and what they leave open.}
+The ablations of \citet{actreg} further suggest that much of the improvement over the
+base condition may arise from the learned low-rank activation edit itself rather than
+specifically from the probe-guided regularizer. Under the directive prompt, an edit
+trained without the alignment term (task-only, $\lambda{=}0$) reached a joint-win rate of
+0.68, against 0.65 for the regularized edit and 0.53 for the prompt alone. This
+interpretation remains tentative. That design isolates the regularizer's incremental
+contribution, which was substantial once the directive was withdrawn: removing the
+alignment term lowered the behavior-test pass rate from 0.73 to 0.23. It does not,
+however, independently establish the causal contribution of the low-rank edit
+architecture, because every trained arm shared that architecture, that training corpus
+and that budget. No contrast in the earlier study separates the intervention family from
+the data and the objective it was trained with.
+
+The present study is designed to supply that contrast. It varies the intervention family
+while holding the data, the objective and the training budget fixed, and it registers in
+advance how each outcome will be read, including the outcome in which the edit
+architecture turns out not to matter.
+
+\paragraph{A second open question: is the direction-specific part real?}
+A sham that applied the same alignment pressure along a random direction recovered part
+of the anchor (neutral pass 0.47), and under the directive prompt the probe-direction arm
+did not separate from it ($+0.08$ joint-win, $p{=}.31$). A later exploratory sweep
+(Section~\ref{sec:sweep}) suggests a sharper test: a generic regularizer should not care
+how often it is switched on, while a direction-specific one may. Raising the mean gate
+from 0.19 to 0.93 lowered the probe-direction arm's pass rate but not the sham's, a
+difference-in-differences of $+0.453$ (8 of 10 runs), in a contrast chosen after the
+curve had been seen. The present study registers it as a confirmatory hypothesis.
+
+\paragraph{The present study.}
+We ask three research questions. RQ1 asks whether the correctness anchor, and its
+direction-specific part, hold in the fine-tuning family that practitioners most often
+use: standard LoRA \citep{hu2022lora} on all projection matrices of all layers. RQ2 asks
+whether, under the directive prompt, the gain over prompting alone is carried by
+fine-tuning on behavior-preserving data rather than by the alignment term, and whether
+it depends on the edit architecture. RQ3, a secondary question, asks whether the anchor
+transfers across four models once the gate rate is held fixed. Five confirmatory
+hypotheses (H1--H5), two of which are equivalence hypotheses, are stated in
+Section~\ref{sec:hyp} together with a pre-registered interpretation grid.
+
+\paragraph{Why a registered report.}
+The questions are well suited to the format \citep{chambers2013registered} for three
+reasons. First, the decisive outcomes include null and equivalence outcomes (for
+example, that the edit architecture does not matter), which are the outcomes most
+exposed to post hoc reinterpretation if the analysis is chosen after the data. Second,
+the earlier evidence for the direction-specific effect comes from a contrast selected
+after inspection of a dose-response curve, and only an analysis fixed in advance can
+test it without that selection. Third, the study involves several families, objectives,
+gate rates and prompts, which gives many forking paths; fixing the unit of analysis,
+the tests, the correction and the reading of each outcome pattern before data collection
+removes them. The remainder of the paper follows the Stage-1 structure: background,
+hypotheses, method, analysis plan, sample size, pilot, threats, resources and data.
+
+
+\paragraph{Contribution.}
+As in the earlier study, the contribution is empirical rather than methodological. It
+lies in systematically evaluating what activation-level control adds to prompt-based
+control for software-quality interventions, including the incremental role of the
+activation-alignment constraint beyond task fine-tuning, and in asking whether that role
+depends on the edit architecture to which the constraint is attached. The study proposes
+no new method, and no hypothesis is phrased as one method outperforming another.
+Concretely, the Stage-1 protocol contributes (i)~a factorial decomposition of the
+earlier result into intervention family, objective, gate rate and prompt, with the
+training data held fixed; (ii)~a confirmatory test of the gate~$\times$~direction
+interaction, the observable that separates a direction-specific regularizer from a
+generic one; and (iii)~equivalence tests that allow the study to report that the edit
+architecture does not matter, if that is what the data show.
+
+% ===========================================================================
+\section{Background}\label{sec:background}
+% ===========================================================================
+
+\subsection{Activation-regularized fine-tuning}\label{sec:actreg}
+
+We summarize the method of \citet{actreg}; notation follows that paper. The base model
+$M$ is frozen throughout. For an input $x$ and position $t$, $h_\ell(x,t)\in\mathbb{R}^d$
+is the residual stream after decoder layer $\ell$ ($d{=}2048$ for
+Qwen2.5-Coder-3B-Instruct). All probe readings and alignment losses act at one locus
+$\lstar$, the output of layer 25 (hidden-state index 26), which was selected by probe
+accuracy.
+
+\paragraph{Probe.}
+Let $z(x)$ be the standardized last-token activation of code text $x$ at $\lstar$, using
+scaler statistics fit on training activations. A logistic probe gives
+\begin{equation}
+\Pr[\text{cohesive}\mid x] = \sigma\big(s(x)\big),\qquad s(x) = w^\top z(x) + b .
+\label{eq:probe}
+\end{equation}
+The probe $(w,b)$ and its scaler were validated against a label-shuffle control and an
+$\alpha$-rename and format-normalization control, and then frozen. They are never re-fit
+in the present study.
+
+\paragraph{Edit.}
+The earlier study's intervention family replaces the residual stream at $\lstar$, at
+every position, with a low-rank affine edit
+\begin{equation}
+h'_t = h_t + B A\, h_t,\qquad A\in\mathbb{R}^{r\times d},\; B\in\mathbb{R}^{d\times r},\; r=8,
+\label{eq:edit}
+\end{equation}
+with $B$ initialized to zero, so that training starts from the base model. Only $A$ and
+$B$ train, which is $2rd\approx 3.3\times10^4$ parameters.
+
+\paragraph{Objective.}
+Each training pair supplies a low-cohesion class $x$ and a behavior-preserving refactored
+target $y$. Writing $\mathcal{T}$ for the target-span positions and $z'_t$ for the
+standardized edited activation,
+\begin{align}
+\Ltask &= -\tfrac{1}{|\mathcal{T}|}\textstyle\sum_{t\in\mathcal{T}}
+  \log p_\theta\big(y_t\mid x, y_{<t}\big), \label{eq:ltask}\\
+\Lalign &= \tfrac{1}{|\mathcal{T}|}\textstyle\sum_{t\in\mathcal{T}}
+  \mathrm{softplus}\big(-(w^\top z'_t + b)\big), \label{eq:lalign}\\
+g(x) &= \sigma\big(\kappa\,(\tau - s(x))\big),\qquad \kappa = 10, \label{eq:gate}\\
+L &= \Ltask + \lambda\, g(x)\, \Lalign . \label{eq:total}
+\end{align}
+The gate score $s(x)$ in Eq.~\eqref{eq:gate} is computed once per example on the
+\emph{base} (un-intervened) activation, so the alignment term applies full pressure only
+when the input looks low-cohesion. The gradient of $\Lalign$ with respect to the edited
+activation points along $\mathrm{diag}(\sigma_\phi)^{-1}w$, the probe's cohesion
+direction, and it attenuates as the activation crosses to the cohesive side.
+
+\paragraph{Controls.}
+Two ablations define the decomposition that the present study extends. The task-only
+arm sets $\lambda=0$ and so trains on $\Ltask$ alone with the same data, parameters and
+budget. The sham arm replaces $w$ in Eq.~\eqref{eq:lalign} with a random direction
+orthogonal to $w$, at the same $\lambda$. The untrained comparators are the base model
+under a neutral prompt and the base model under a directive prompt; the latter is
+called prompt-only.
+
+\paragraph{The gate rate is a complete description of $\tau$.}
+In the training code, $\tau$ enters only through the gate vector in
+Eq.~\eqref{eq:gate}; $s(x)$ does not depend on $\tau$, and $\Lalign$ does not use it. The
+mean gate over the training corpus, $\gbar$, is strictly monotone in $\tau$. Choosing
+$\tau$ is therefore equivalent to choosing $\gbar$, and the present study sets $\tau$ by
+bisection to a target $\gbar$ rather than by fitting a threshold. The earlier study's
+frozen probe threshold, $\tau=2.73$, induces $\gbar\approx0.19$ on the training corpus.
+
+\subsection{What the earlier study established and left open}\label{sec:p1}
+
+Table~\ref{tab:p1} lists the contrasts from \citet{actreg} that bear on the present study,
+with the status the earlier paper assigns to each and the role each plays here. All
+figures are from the earlier study's eight-run factorial on its 30-task benchmark with
+Qwen2.5-Coder-3B-Instruct, unless stated otherwise.
+
+\begin{table}[htb]
+\caption{Status of the earlier study's contrasts \citep{actreg} and their role in the
+present study. Joint-win: behavior tests pass and \lcomm{} improves. ``Anchor'':
+\actreg{} minus task-only on neutral-prompt pass rate. $W$: runs favoring the first
+arm.}
+\label{tab:p1}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{L{2.6cm}L{6.4cm}L{5.0cm}}
+\toprule
+Earlier status & Contrast (evidence) & Role in the present study \\
+\midrule
+established & anchor, neutral pass: 0.73 vs.\ 0.23 ($+0.50$, $p{=}.001$, $W{=}8/8$) &
+  positive control in F1; primary test in F2 (H1) \\
+established & package (\actreg{} + directive) vs.\ prompt-only, joint-win: 0.65 vs.\ 0.53
+  ($+0.12$, $p{=}.004$, $W{=}7/8$) & not re-tested; reported descriptively \\
+not established & \actreg{} vs.\ sham, directive joint-win: 0.65 vs.\ 0.58
+  ($+0.08$, $p{=}.31$) & recast as the gate $\times$ direction interaction (H2) \\
+not established & \actreg{} vs.\ task-only, directive joint-win: 0.65 vs.\ 0.68
+  (not significant) & H3: fine-tuning, not the regularizer, carries the directive gain \\
+nominal & write-alone, neutral: joint-win $+0.15$ ($p{=}.045$); \lcomm{} $+0.07$
+  (paired $t$ $p{=}.059$) & secondary \\
+model-conditional & anchor across four models (untuned transfer) & RQ3, at a fixed
+  gate rate \\
+exploratory & gate $\times$ direction DiD $+0.45$ (sweep, 10 runs) & H2, now
+  confirmatory \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three features of this record shape the design. First, the anchor is the one result
+that the earlier study states with the fewest qualifications, but it was observed in a
+single intervention family. Second, under the directive prompt the three trained arms
+were statistically indistinguishable on joint-win (0.65, 0.68 and 0.58 for \actreg{},
+task-only and sham), so that the directive-prompt gain over prompt-only (0.53) may be a
+property of fine-tuning on behavior-preserving data rather than of the alignment term.
+The earlier study itself named the arm that would decide this: ``a full fine-tune, or an
+adapter at a different rank or locus'' \citep{actreg}. Third, the anchor was graded
+across architectures: it was strong on Qwen2.5-Coder-3B, attenuated on StarCoder2-3B and
+absent on Granite-3B-Code, whose base model already passed every behavior test under
+the neutral prompt. The earlier design could not separate architecture, base-model
+headroom and untuned hyperparameters as explanations.
+
+\subsection{Pilot evidence: the gate-rate sweep}\label{sec:sweep}
+
+After the earlier study's main factorial, an exploratory sweep varied only the target
+gate rate for the probe-direction arm (\actreg{}) and the sham arm, over
+$\gbar\in\{0.10, 0.19, 0.30, 0.50, 0.70, 0.93\}$, with $\tau$ set by bisection and every
+other setting held at the earlier study's values ($\lambda=3$, learning rate
+$10^{-3}$, 200 steps, the 30-task benchmark, the earlier neutral prompt, greedy
+decoding). Ten runs were trained at 0.19 and 0.93 and five at the other rates. The
+task-only arm does not use the gate and was trained once per seed. Table~\ref{tab:sweep}
+reports the two ten-run rates.
+
+\begin{table}[htb]
+\caption{Exploratory gate-rate sweep on Qwen2.5-Coder-3B (30-task benchmark, neutral
+prompt, run-level means of behavior-test pass rate; 10 runs per cell). Collapse: run pass
+rate below 0.25. The difference-in-differences (DiD) row was not pre-specified in the
+sweep's own protocol.}
+\label{tab:sweep}
+\centering\footnotesize
+\begin{tabular}{lccc}
+\toprule
+ & $\gbar=0.19$ & $\gbar=0.93$ & $0.19-0.93$ (runs favoring 0.19) \\
+\midrule
+probe direction (\actreg{}) & 0.767 & 0.447 & $+0.320$ (9/10) \\
+sham direction & 0.493 & 0.627 & $-0.133$ (4/10) \\
+task-only (gate-independent) & \multicolumn{2}{c}{0.120} & -- \\
+\midrule
+DiD, probe minus sham & \multicolumn{3}{c}{$+0.453$, 95\% $t$-CI $[+0.111, +0.796]$,
+  Wilcoxon $p=.020$, 8/10 runs} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Four observations from the sweep inform the design. (i)~At $\gbar=0.19$, the probe
+arm exceeded task-only in all ten runs ($+0.647$), and the sham exceeded task-only in
+eight of ten ($+0.373$); the sham therefore recovered about 59\% of the anchor. Task-only
+collapsed (pass below 0.25) in 9 of 10 runs, the probe arm in none at 0.19 and in 3 of 10
+at 0.93. This suggests that the alignment term has a generic, anti-degeneracy component
+and a direction-specific one. (ii)~The direction-specific contrast (probe minus sham) was
+positive at every rate from 0.10 to 0.50 but did not reach significance at any single rate
+(at 0.19: $+0.273$, Wilcoxon $p=.093$). (iii)~Among the direction-specificity contrasts,
+the interaction in Table~\ref{tab:sweep} was the only one whose interval excluded zero
+under both bootstrap and $t$ methods. It was, however, chosen after the curve had been seen, and
+its $p$-value is nominal. On StarCoder2-3B, three runs reproduced its sign but support no
+statistical claim. (iv)~The sweep also showed that training is sensitive to the gate
+vector: a perturbation of $\gbar$ by 0.0024 moved some adapters by up to 34\% of their
+weight norm, and the $\lambda>0$ training path was not bit-reproducible across sessions,
+although it was deterministic within one session.
+
+A further exploratory re-analysis of the earlier study's archived per-model calibrated
+run (three runs per model, $\lambda$ and $\tau$ selected on a development grid; not
+reported in the earlier paper) found that calibrating $\tau$ placed all four models in
+the saturated regime, with training gate means of 0.93 (Qwen-3B), 1.00 (Qwen-7B), 1.00
+(StarCoder2-3B) and 0.87 (Granite-3B). Any cross-model difference in the anchor under
+that calibration is therefore also a difference in gate regime. Holding the target gate
+rate fixed across models, as RQ3 does, removes that confound. The same re-analysis found
+that headroom cannot be varied within a model through task difficulty: Granite-3B's base
+model passes every task at every difficulty level, and on Qwen-3B the anchor was similar
+on tasks the base fails and passes ($+0.38$ and $+0.37$), although it differed on Qwen-7B
+($+0.13$ and $+0.46$) and StarCoder2-3B ($+0.10$ and $+0.28$). Headroom therefore has to
+vary across models, where it is confounded with architecture.
+
+\subsection{Related work}\label{sec:related}
+
+The earlier study \citep{actreg} reviews activation steering and its reliability
+\citep{turner2023actadd,rimsky2024caa,zou2023repe,tan2024steeringreliability,dasilva2025steeringoff}.
+Two strands matter here. First, representation fine-tuning learns a low-rank
+intervention on hidden states rather than on weights \citep{wu2024reft}; on code
+generation its published LoReFT variant slightly underperformed LoRA
+\citep{wu2024reft,hu2022lora}, which is why the present study takes LoRA as the
+practitioner's default rather than as a weak baseline. Second, training-time losses on
+internal representations have been used to preserve safety behavior during fine-tuning
+\citep{zou2024circuitbreakers,goel2026staysafe,wu2025safetyprobe} and to align hidden
+states during reinforcement learning \citep{wang2026rightmakesmight}. Those studies ask
+whether a representation constraint preserves a property; they do not, to our knowledge,
+vary the adapter family with the constraint and data held fixed, and they do not
+evaluate software-quality outcomes under executable tests.
+
+% ===========================================================================
+\section{Research Questions and Hypotheses}\label{sec:hyp}
+% ===========================================================================
+
+\subsection{Research questions}
+
+\begin{description}
+\item[RQ1.] (Family.) Does the correctness anchor, and its direction-specific part, hold
+in the standard LoRA family?
+\item[RQ2.] (Edit, regularizer or architecture.) Under the directive prompt, is the
+gain over prompt-only carried by the fine-tune itself rather than by the alignment
+term, and does it depend on the edit architecture?
+\item[RQ3.] (Cross-model; secondary.) At a fixed gate rate, does the anchor transfer
+across the four models, and does base-model headroom predict its size?
+\end{description}
+
+\subsection{Confirmatory hypotheses}\label{sec:hypotheses}
+
+The families are F1, the earlier study's residual edit, and F2, standard all-layer LoRA
+(Section~\ref{sec:families}). ``Probe($\gbar$)'' and ``sham($\gbar$)'' denote the
+probe-direction and sham-direction objectives trained at target gate rate $\gbar$;
+``task-only'' denotes $\lambda=0$. The anchor in a family is
+$\text{probe}(0.19)-\text{task-only}$ on neutral-prompt pass rate. All five hypotheses
+form one confirmatory family, corrected by the Holm procedure at $\alpha=.05$
+(Section~\ref{sec:tests}).
+
+\begin{description}
+\item[H1.] Anchor in F2: $\text{probe}(0.19)-\text{task-only}>0$ on neutral pass rate, in
+F2.
+\item[H2.] Direction $\times$ gate:
+$[\text{probe}(0.19)-\text{probe}(0.93)]-[\text{sham}(0.19)-\text{sham}(0.93)]>0$ on
+neutral pass rate, pooled over F1 and F2. The family $\times$ DiD interaction is reported
+with its confidence interval.
+\item[H3.] The fine-tune carries the directive gain:
+$\text{task-only}-\text{prompt-only}>0$ on directive-prompt joint-win, in F2. (In the
+earlier F1 data this contrast was $+0.146$, positive in 8 of 8 runs; the F1 estimate is
+reported here as a replication.)
+\item[H4.] Family-invariance of the anchor. Equivalence, tested by two one-sided tests:
+\[ |\text{anchor(F2)}-\text{anchor(F1)}|<0.20 . \]
+\item[H5.] Architecture-invariance of the directive gain. Equivalence on
+directive-prompt joint-win, tested by two one-sided tests:
+\[ |\text{task-only(F2)}-\text{task-only(F1)}|<0.10 . \]
+\end{description}
+
+H1--H3 are directional. H4 and H5 are equivalence hypotheses with the stated bounds.
+The numbering is specific to this study and does not correspond to the hypotheses H1--H5
+of the earlier study's confirmatory protocol.
+
+\paragraph{Rationale.}
+H1 asks whether the anchor exists outside the one-layer edit, and H4 whether its size is
+the same there; H4 is an equivalence test so that the study can show the architecture
+not mattering, and not only the regularizer mattering. H2 is the observable that
+distinguishes a direction-specific regularizer from a generic one. It is pooled over the
+two families because a per-family test would need about 95 runs per gate cell in each
+family, roughly 1.5 times the core compute on the single available card, for a question
+(does direction specificity differ by family?) that the interaction estimate addresses
+descriptively. The limitation is stated in advance: a pooled test detects the average,
+so a null in one family is visible only in the secondary interaction estimate. H3 and H5
+make the earlier study's caveat testable. If H3 holds in both families and H5 holds, the
+gain over prompt-only is attributable to fine-tuning on behavior-preserving data rather
+than to the low-rank activation-edit architecture specifically. If H5 fails and the
+confidence interval of the difference excludes zero, the architecture matters, and the
+sign indicates which family carries more; if the interval includes zero, the question is
+left open.
+
+\subsection{Pre-registered interpretation grid}\label{sec:grid}
+
+Table~\ref{tab:grid} fixes in advance how the joint outcome of H1, H3 and H5 will be
+read. ``Holds'' means that the hypothesis is supported after Holm correction; ``fails''
+means that it is not. A failed H5 is split by its 95\% confidence interval: ``difference
+shown'' if the interval of the between-family difference excludes zero, ``inconclusive''
+otherwise (Section~\ref{sec:tests}). ``n/a'' marks H1 as not applicable because
+outcome-neutral check~2 failed; rows that require H1 to hold or fail are then skipped. The
+first matching row is the reading, and the Stage-2 discussion is bound to it.
+
+\begin{table}[htb]
+\caption{Pre-registered interpretation grid. H3: task-only fine-tuning exceeds
+prompt-only in F2. H5: the directive gain is equivalent across families. H1: the anchor
+holds in F2.}
+\label{tab:grid}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{cL{2.3cm}cL{8.2cm}}
+\toprule
+H3 & H5 & H1 & Reading \\
+\midrule
+holds & holds & holds & the gain is from the data and the anchor is from the
+  objective; neither is specific to the edit the earlier study used \\
+holds & holds & fails & the gain is architecture-free, but the anchor is a property of
+  the one-layer edit \\
+holds & fails, difference shown & any & the architecture carries part of the gain; the
+  earlier study's caveat is confirmed in its strong form \\
+holds & fails, inconclusive & any & the fine-tune carries the gain, but whether it depends
+  on the architecture is inconclusive at this sample size \\
+holds & holds & n/a & the gain is architecture-free; the anchor question does not arise
+  in F2, because its task-only arm does not collapse (check~2) \\
+fails & any & any & in F2, fine-tuning does not add to the directive; the earlier
+  study's gain is family-specific \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+H2 and H4 are read on their own. If H2 holds, the direction-specific part of the anchor
+is supported as a property of the objective on average over the two families, and the
+interaction estimate indicates whether it is concentrated in one of them. If H2 fails,
+the study does not support a direction-specific mechanism, and the anchor, if present,
+remains compatible with generic regularization. H4 bounds how much the anchor's size can
+differ between families.
+
+\subsection{Outcome-neutral checks}\label{sec:checks}
+
+The following checks must hold for the hypotheses to be interpretable. They are stated
+now so that a failure cannot be reinterpreted afterwards.
+
+\begin{enumerate}
+\item \emph{Positive control.} F1's anchor replicates on the 66-task benchmark: in F1,
+$\text{probe}(0.19)-\text{task-only}>0$ on neutral pass rate, tested one-sided at
+$\alpha=.05$.
+If it fails, H1--H4 are reported but are not interpreted as tests of transfer.
+\item \emph{The collapse to protect against exists in F2.} The mean neutral pass rate of
+F2 task-only is at least 0.15 below the base model's neutral pass rate. If F2's
+task-only arm does not collapse, the anchor has nothing to anchor there. H1 and H4 are
+then reported as not applicable, not as failures, and the conclusion for that part of
+the study becomes that the collapse is family-specific. That is itself a finding about
+why the regularizer mattered in the earlier study.
+\item \emph{Gate health.} Every $\lambda>0$ run has an achieved $\gbar$, the mean gate over
+the training corpus at the frozen $\tau$, within 0.01 of its target, and an alignment term
+that contributed to the loss. The harness asserts both for every run and stores the
+achieved rate with each adapter. As a positive control on the gate computation itself, the
+earlier study's frozen threshold ($\tau=2.7314$) must reproduce its recorded mean gate
+(0.18757, within 0.005) on the study model before any training.
+\item \emph{Adapter divergence.} For every seed, the probe-direction and task-only
+adapters differ ($\lVert\theta_{\text{probe}}-\theta_{\text{task-only}}\rVert>0$). This
+guards against a recurrence of an earlier harness fault in which the alignment term was
+inert and the arms were bit-identical.
+\end{enumerate}
+
+% ===========================================================================
+\section{Method}\label{sec:method}
+% ===========================================================================
+
+\subsection{Base setting}\label{sec:base}
+
+Everything not varied by the design is inherited from the earlier study's frozen
+confirmatory harness and held fixed.
+
+\paragraph{Model and locus.}
+RQ1 and RQ2 use Qwen2.5-Coder-3B-Instruct (36 decoder layers, $d=2048$). The locus is
+$\lstar$, the output of layer 25. The frozen probe $(w,b)$ and scaler are never re-fit.
+
+\paragraph{Data.}
+All adapters train on the earlier study's 90-pair behavior-preserving corpus of
+fa\c{c}ade-preserving Extract-Class refactorings. Calibration uses a separate
+development split of behavior-preserving pairs produced by the same generator with a
+disjoint seed (24 pairs), which is disjoint from every reported evaluation surface.
+
+\paragraph{Benchmark.}
+The evaluation surface is a 66-task executable benchmark (``bench v3''): the earlier
+study's 30 god-class tasks plus 36 tasks authored before any confirmatory generation.
+Each task has an embedded behavior test that exercises only the public API. The
+benchmark's tasks and prompts are loaded only through the frozen loader, which refuses
+to serve tasks until its self-check passes.
+
+\paragraph{Prompts.}
+Two prompts are used, both frozen in the earlier study's confirmatory protocol (its
+\S4). The neutral prompt is the multi-class-safe wording
+\texttt{\# Rewrite the following Python code.\char92 n\char`\{code\char`\}\char92 n\#
+Rewritten version:\char92 n}, which does not mention cohesion. The directive prompt
+is unchanged from the earlier study; it asks the model to split unrelated
+responsibilities into separate classes while keeping the public class name and method
+signatures.
+
+\paragraph{Decoding and training budget.}
+Decoding is greedy and otherwise follows the earlier study exactly. Its archived code
+passed only greedy search and the padding token to the generator, so every earlier number
+was produced under each checkpoint's own generation configuration (including any
+repetition penalty, which applies even under greedy decoding, and the checkpoint's list of
+end-of-sequence tokens). The present study does the same. The resolved configuration of
+each model is recorded in the frozen design file and asserted before every generation, and
+the pilot checks the match end to end (P1). The generation budget is the harness's 448 new
+tokens. Every adapter trains for 200 steps. The software environment is pinned to the
+earlier study's versions (Python 3.11, PyTorch 2.6.0 with CUDA 12.4,
+\texttt{transformers} 5.5.4, \texttt{peft} 0.19.1).
+
+\paragraph{Outcomes.}
+Per task, the harness records behavior-test pass, the reduction of whole-design
+\lcomm{} (the mean LCOM4 over all classes), and joint-win (pass and strict \lcomm{}
+reduction). Generations that are empty, unparseable or contain no class definition are
+unscoreable: they are excluded from cohesion aggregation and counted as test failures.
+The per-run outcome is the mean over tasks. The confirmatory outcomes are the
+neutral-prompt pass rate (H1, H2, H4) and the directive-prompt joint-win rate (H3, H5).
+
+\subsection{Intervention families}\label{sec:families}
+
+Table~\ref{tab:families} lists the families. F1 is the earlier study's residual edit
+(Eq.~\ref{eq:edit}) and serves as replication and positive control. F2 is standard LoRA
+\citep{hu2022lora} with rank 8 and $\alpha_{\text{LoRA}}=16$ on the query, key, value,
+output, gate, up and down projections of all 36 layers. F3 is the residual edit of F1
+with rank 64, a within-family dose of the architecture, and is exploratory.
+
+\begin{table}[htb]
+\caption{Intervention families. Parameter counts are for Qwen2.5-Coder-3B-Instruct.}
+\label{tab:families}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lL{4.3cm}cL{3.6cm}}
+\toprule
+Family & What trains & Parameters & Role \\
+\midrule
+F1 residual edit & $h+BAh$, $r=8$, at layer 25 only & $3.3\times10^{4}$ & the earlier
+  study's family; replication and positive control \\
+F2 standard LoRA & $r=8$, $\alpha_{\text{LoRA}}=16$, on q, k, v, o, gate, up, down in all
+  36 layers & $\approx1.5\times10^{7}$ & practitioner default; the family test \\
+F3 (exploratory) & $h+BAh$, $r=64$, at layer 25 only & $2.6\times10^{5}$ & a
+  different rank within the edit family \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Why all-layer LoRA, and not a same-layer adapter.}
+A LoRA on the output projection of layer 25 would have the same parameter count as F1
+($8\times(2048+2048)=32{,}768$) and nearly the same function class, an affine low-rank
+update written into the residual stream at layer 25. It would not vary the architecture
+in the sense the earlier study's caveat intends. F2 instead changes the locus (all
+layers), the parameter space (weights rather than activations) and the scale (about 450
+times the parameters of F1) at once. This makes F2 a strong test of whether the anchor
+and the directive gain are tied to the one-layer edit, at the cost that a difference
+between F1 and F2 cannot be attributed to any one of these three changes
+(Section~\ref{sec:threats}).
+
+\paragraph{The objective and the gate are family-independent.}
+In every family, $\Lalign$ (Eq.~\ref{eq:lalign}) is computed on the layer-25 residual
+output of the adapted model with the frozen probe, and the gate $g(x)$
+(Eq.~\ref{eq:gate}) is computed on the base model's activation. The gate vector therefore
+does not depend on the family, and one value of $\tau$ gives the same $\gbar$ in every
+family. F2 adapters are evaluated unmerged: merging into fp16 weights and restoring them
+is not exact, whereas an unmerged adapter computes exactly what was trained.
+
+\paragraph{Full fine-tune (conditional, exploratory).}
+The earlier study's first suggested arm was a full fine-tune. With standard Adam it does
+not fit in 24\,GB for a 3B model; with bf16 weights, an 8-bit optimizer and gradient
+checkpointing it may. The pilot measures this (Section~\ref{sec:pilot}). If it fits, a
+task-only full fine-tune (12 runs, both prompts) joins the exploratory block. If it does
+not, it is dropped with a statement in Section~\ref{sec:threats}. No registered
+hypothesis depends on it.
+
+\subsection{Cells}\label{sec:cells}
+
+Table~\ref{tab:cells} gives the cells trained and evaluated per family and per seed in
+the confirmatory families F1 and F2. Each seed yields five trainings and seven
+evaluation cells. The task-only arm does not use the gate, so it is trained once per seed
+and evaluated under both prompts. Each sham run uses a fresh random direction orthogonal
+to $w$, drawn from the seed.
+
+\begin{table}[htb]
+\caption{Cells per family and per seed (F1 and F2). Untrained comparators are
+deterministic under greedy decoding and contribute one cell each.}
+\label{tab:cells}
+\centering\footnotesize
+\begin{tabular}{L{5.2cm}L{2.6cm}L{4.4cm}}
+\toprule
+Objective & Gate rate $\gbar$ & Prompts evaluated \\
+\midrule
+task-only ($\lambda=0$) & n/a (trained once) & neutral, directive \\
+probe direction ($\lambda^\ast$) & 0.19 and 0.93 & neutral (both rates); directive at 0.19 \\
+sham direction ($\lambda^\ast$, fresh orthogonal direction per seed) & 0.19 and 0.93 &
+  neutral \\
+\midrule
+base model (untrained) & -- & neutral \\
+prompt-only (base model, untrained) & -- & directive \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Exploratory and secondary blocks.}
+F3 is trained at 12 runs per cell on the five cells at $\gbar=0.19$ (task-only under both
+prompts, probe direction under both prompts, sham under the neutral prompt). RQ3 uses
+the same five F1 cells on each of the three further models (Section~\ref{sec:rq3}).
+
+\paragraph{In-context data control (exploratory, no training).}
+To separate the training data from any weight or activation change, three
+behavior-preserving training pairs are given as in-context examples ahead of each
+prompt, with the pairs fixed before any generation. The condition is deterministic and
+adds one cell per prompt. If, under the directive prompt, it matches task-only
+fine-tuning, the directive gain that the earlier study attributes to an edit trained on
+behavior-preserving data may be reachable without any edit at all. The three pairs are
+drawn once from the 90-pair training corpus by a seeded draw (seed 20260928), which
+selects pairs 35, 70 and 87 (zero-based). They are shown in the training prompt format,
+each followed by its refactored target.
+
+\subsection{Calibration of \texorpdfstring{$\lambda$}{lambda} and the learning rate}\label{sec:calibration}
+
+F1 keeps the earlier study's values, $\lambda=3$ and learning rate $10^{-3}$. For F2, both
+are chosen on the development split before any bench-v3 generation, by the earlier
+study's rule: the argmax of development joint-win over $\lambda\in\{0.3,1,3,10\}$ and
+learning rate $\in\{10^{-4},3\times10^{-4},10^{-3}\}$ (12 combinations). Each combination
+trains the probe-direction arm at $\gbar=0.19$ with seed 0 and is scored on the 24
+development pairs under the neutral prompt. Ties in development joint-win are broken first
+by development \lcomm{} reduction and then by grid order ($\lambda$ outer, learning rate
+inner), exactly as in the earlier study's calibration. The selected values
+$\lambda^\ast$ and $\text{lr}^\ast$ are used for every F2 cell, including task-only
+(learning rate only) and sham. The sham's $\lambda$ is pinned explicitly to $\lambda^\ast$,
+because the training script's default for the sham is 1.0, whereas the earlier study's
+runs passed 3.0. The selected values are \PILOT{$\lambda^\ast$, $\text{lr}^\ast$ and the
+full development grid}.
+
+\subsection{Gate rate fixed by bisection}\label{sec:bisection}
+
+For each model, $\tau$ is chosen once by bisection so that the mean gate over the
+training corpus equals the target (0.19 or 0.93), and it is then frozen. It is never
+re-fit per run: in the sweep, a perturbation of $\gbar$ by 0.0024 changed some adapters by
+up to 34\% of their norm. The rate 0.19 reproduces the regime of the earlier study's
+frozen probe threshold ($\tau=2.73$, $\gbar\approx0.19$). The rate 0.93 reproduces the
+saturated regime reached by re-fitting $\tau$ on the prompt-wrapped distribution
+($\gbar\approx0.93$), in which the sweep suggested that direction specificity
+disappears. The bisected values are \PILOT{$\tau$ at $\gbar=0.19$ and $0.93$ for each
+model}.
+
+\subsection{Seeds}\label{sec:seeds}
+
+Confirmatory seeds are drawn from a range disjoint from every seed used in the pilot and
+in the earlier study, starting at 100. Seed $i$ fixes the adapter initialization, the
+data order and, for the sham, the random direction. The same seed indices are used in F1
+and F2, which gives the bookkeeping pairing used in Section~\ref{sec:tests}. The final
+seed range is \PILOT{100 to $100+n-1$, with $n$ fixed from the pilot}.
+
+\subsection{Harness and validity rules}\label{sec:harness}
+
+The study runs on a self-contained harness derived from the earlier study's
+confirmatory harness (\texttt{run\_confirmatory.py}) rather than its exploratory scripts,
+because the confirmatory harness carries the gate-health assertions, the frozen 66-task
+benchmark and the development calibration. The benchmark, its 67-check validity gate,
+the frozen probes, the training and development corpora and the \lcomm{} metric are
+vendored with their SHA-256 hashes, and the harness refuses to run if any hash differs.
+Before any GPU run it was verified on CPU in two ways. Re-scoring 264 of the earlier
+study's cached generations reproduced every stored outcome. Its F1 training loop
+reproduced the earlier study's training procedure bit for bit for the probe, task-only
+and sham objectives. Two changes are made relative to the earlier harness: $\tau$ is set by bisection to a target gate rate
+(Section~\ref{sec:bisection}) instead of being re-fit, and the family is added as a factor
+with the F2 alignment hook at layer 25. Both changes are unit-tested on CPU before any
+GPU run. The harness asserts gate health (check~3) and adapter divergence (check~4) for
+every run. It caches every finished cell and resumes from the cache after an
+interruption, so an interrupted cell is re-run in full and never partially reported.
+
+\paragraph{Relation to the earlier study's confirmatory protocol.}
+The present study inherits that protocol's frozen prompts (its \S4) and its exclusion
+and deviation rules (its \S5). It departs from the protocol in four declared respects:
+the gate threshold is set by bisection to a target rate instead of being re-fit per model;
+the unit of analysis is the training run instead of the task
+(Section~\ref{sec:unit}); the number of runs per cell is set by the power analysis
+instead of three; and the hypothesis family is the one stated in
+Section~\ref{sec:hypotheses}.
+
+% ===========================================================================
+\section{Analysis Plan}\label{sec:analysis}
+% ===========================================================================
+
+\subsection{Unit of analysis}\label{sec:unit}
+
+The unit of analysis is the training run. For each run, the outcome is the mean over the
+benchmark's tasks (after any pre-generation exclusion) of the per-task indicator.
+Contrasts are formed per seed within a family, so that one training run contributes one
+observation per contrast. The sweep showed why the task cannot be the unit: pairing tasks
+after averaging over seeds treats the tasks as replicates of the training procedure, and
+on identical data it turned a Wilcoxon $p$ of .093 at the run level into $1.7\times10^{-5}$
+at the task level. The sampling variability of interest is across training runs.
+
+\subsection{Confirmatory tests}\label{sec:tests}
+
+The primary test for each directional hypothesis is a one-sided paired $t$-test on
+per-seed differences. A Wilcoxon signed-rank test \citep{wilcoxon1945individual} on the
+same differences is reported as a sensitivity analysis. Every estimate is reported with
+a 95\% confidence interval.
+
+\begin{description}
+\item[H1.] For each F2 seed, $d_i=\text{pass}_{\text{probe}(0.19)}-\text{pass}_{\text{task-only}}$
+on the neutral prompt; one-sided test of mean $d_i>0$.
+\item[H2.] For each seed in each family,
+$D_i=[\text{pass}_{\text{probe}(0.19)}-\text{pass}_{\text{probe}(0.93)}]-[\text{pass}_{\text{sham}(0.19)}-\text{pass}_{\text{sham}(0.93)}]$
+on the neutral prompt. The $D_i$ from F1 and F2 are pooled ($2n$ values) and tested
+one-sided for mean $D>0$. The family $\times$ DiD interaction,
+$\bar D_{\text{F2}}-\bar D_{\text{F1}}$, is reported with a 95\% Welch confidence interval
+as a secondary estimate.
+\item[H3.] Prompt-only is deterministic and contributes a single value $c$. For each F2
+seed, $d_i=\text{joint}_{\text{task-only, directive}}-c$; one-sided test of mean
+$d_i>0$ (a one-sample test against a constant, the degenerate case of the paired test).
+\item[H4.] For each family and seed, the anchor $a_i$ is the H1 difference. Differences
+$e_i=a_i^{\text{F2}}-a_i^{\text{F1}}$ are formed by seed index, and equivalence within
+$\pm0.20$ is tested by two one-sided $t$-tests \citep{lakens2017equivalence}; the TOST
+$p$-value is the larger of the two one-sided $p$-values, and the 90\% confidence
+interval is reported.
+\item[H5.] As H4, on $e_i=\text{joint}^{\text{F2}}_{\text{task-only, directive}}-\text{joint}^{\text{F1}}_{\text{task-only, directive}}$,
+with bounds $\pm0.10$.
+\end{description}
+
+Runs in different families share no parameters, so the pairing by seed index in H4 and
+H5 is a bookkeeping device; the sample-size calculation accordingly takes the SD of a
+between-family difference to be $\sqrt2$ times the within-family SD. As a sensitivity
+analysis for H4 and H5, a two-sample Welch TOST on the per-family values is reported.
+For the Wilcoxon sensitivity analysis of H4 and H5, each one-sided test is a signed-rank
+test of the differences shifted by the bound.
+
+\paragraph{Multiplicity.}
+The five $p$-values of H1--H5 (the TOST $p$-values for H4 and H5) are corrected by the
+Holm procedure \citep{holm1979simple} at family-wise $\alpha=.05$. A hypothesis is
+supported if its Holm-adjusted $p$-value is below .05. The correction is applied to all
+five $p$-values as registered, whatever the outcome-neutral checks show; the checks
+govern interpretation (Section~\ref{sec:checks}), not the correction. The positive
+control is tested at one-sided $\alpha=.05$ outside the Holm family. Secondary and
+exploratory analyses are not corrected and are labelled as such.
+
+\paragraph{Reading a failed equivalence test.}
+A TOST that fails to establish equivalence may reflect a real difference or an imprecise
+estimate. Alongside the grid reading (Table~\ref{tab:grid}), the Stage-2 report will
+therefore state whether the 95\% confidence interval of the between-family difference
+excludes zero, and it will describe a failure of H5 whose interval includes zero as
+inconclusive about the direction of the difference.
+
+\subsection{Evaluation of the outcome-neutral checks}
+
+Check~1 is the one-sided test above. Check~2 compares the mean neutral pass rate of F2
+task-only over all confirmatory runs with the base model's neutral pass rate on the
+same benchmark. Checks~3 and~4 are per run and are enforced by the harness; their
+results are tabulated for every run in the Stage-2 report.
+
+\subsection{Secondary and exploratory analyses}\label{sec:secondary}
+
+The following are reported with 95\% confidence intervals and without multiplicity
+correction. None of them can change the reading of a registered hypothesis.
+
+\begin{enumerate}
+\item The anchor as a preservation rate: the fraction of runs whose neutral pass rate is
+within 0.20 of the base model's, per arm and family.
+\item Probe direction versus sham at $\gbar=0.19$ on neutral pass rate, per family.
+\item Neutral write-alone: probe(0.19) minus base on \lcomm{} reduction and on
+joint-win, per family.
+\item Package minus prompt-only: probe(0.19) under the directive prompt minus prompt-only,
+on joint-win, per family.
+\item H3 in F1, as a replication of the earlier estimate.
+\item The family $\times$ DiD interaction (H2).
+\item RQ3 (Section~\ref{sec:rq3}).
+\item Exploratory decomposition: F3 (rank 64), the in-context data control and, if
+feasible, the full fine-tune, each compared descriptively with the corresponding F1 and
+F2 cells.
+\end{enumerate}
+
+\subsection{RQ3: cross-model at a fixed gate rate (secondary)}\label{sec:rq3}
+
+The F1 cells at $\gbar=0.19$ are run on Qwen2.5-Coder-3B-Instruct, Qwen2.5-Coder-7B-Instruct,
+StarCoder2-3B and Granite-3B-Code-Instruct, with 24 runs per cell on the three further
+models. The target gate rate is set by bisection per model instead of by calibrating
+$\tau$, because calibration placed every model in the saturated regime
+(Section~\ref{sec:sweep}). $\lambda$ is chosen per model on the development split from the
+earlier protocol's frozen grid $\{0.3,1,3,10\}$. The registered outputs are the per-model
+anchor, the per-model preservation rate and the base model's neutral pass rate as a
+pre-declared moderator. RQ3 is reported descriptively. With four models, architecture
+and base-model headroom cannot be separated, so RQ3 bounds the question rather than
+answering it.
+
+\subsection{Exclusions and deviations}\label{sec:exclusions}
+
+These rules are inherited from the earlier study's frozen protocol (its \S5). A task is
+excluded only if the base model fails its behavior test on the original source code (an
+oracle-floor violation), decided before any arm is generated. Runs that crash are resumed
+from the cache and are never partially reported. A training run whose loss, gradient or
+parameters become non-finite is never saved or evaluated. Its whole family-and-seed group
+(every objective and gate cell of that family and seed) is excluded, so that the
+within-seed pairing is preserved, and the next unused seed replaces it. At most
+$\max(1,\lfloor n/10\rfloor)$ groups per family may be replaced. More than that is treated as
+a failure of the family's training: the study halts for review, and the failure is
+reported. Every exclusion is listed in the Stage-2 report. A run that fails the gate-health or
+divergence assertion halts the harness; the run is not silently dropped, and the event
+and its resolution are reported. Every deviation from this protocol is listed in a
+Deviations subsection of the Stage-2 report. If the RQ3 block cannot be completed, that
+is reported as a deviation, not omitted.
+
+% ===========================================================================
+\section{Sample-Size Justification}\label{sec:samplesize}
+% ===========================================================================
+
+Table~\ref{tab:power} gives the runs needed for each hypothesis. The calculation uses
+two-sided $\alpha=.01$ for the directional tests, which is the Holm worst case over five
+hypotheses and conservative for the one-sided tests actually run; power 0.90 for the
+directional tests and 0.80 for the equivalence tests; and the seed-level SD from the
+earlier study's data, at its one-sided 80\% upper bound for every row.
+The SDs come from the earlier study's eight-run factorial, the gate-rate sweep and the
+archived calibrated run, all obtained under the earlier 30-task benchmark and neutral
+prompt, or with a saturated gate. For H2, the planning SD of the per-seed DiD is 0.620
+(the upper bound from the sweep).
+The calculations are reproducible from the analysis scripts in the replication
+repository (Section~\ref{sec:data}).
+
+\begin{table}[htb]
+\caption{Sample size per hypothesis. SESOI: smallest effect size of interest (for H4 and
+H5, the equivalence bound).}
+\label{tab:power}
+\centering\footnotesize
+\begin{tabular}{llcc}
+\toprule
+Hypothesis & SESOI & Runs needed & At $n=48$ per cell \\
+\midrule
+H1 anchor (F2) & 0.20 & 25 & sufficient \\
+H2 DiD, pooled over two families & 0.25 & 95 & 96 pooled: sufficient, one run of slack \\
+H3 fine-tune minus prompt-only & 0.10 & 20 & sufficient \\
+H4 TOST $\pm0.20$ & 0.20 & 40 per family & sufficient \\
+H5 TOST $\pm0.10$ & 0.10 & 29 per family & sufficient \\
+positive control (F1 anchor, one-sided .05) & 0.20 & 14 & sufficient \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We plan 48 runs per cell per family. H2 is the binding constraint, with one run of slack.
+If the pilot SD exceeds the current bound, $n$ rises to about 50 for the four gate cells
+only. The pilot (Section~\ref{sec:pilot}) re-estimates the SDs under the frozen neutral
+prompt and the 66-task benchmark, and $n$ is fixed from that pilot before Stage-1
+submission. The pilot is a pilot of the variance, not a test of any hypothesis. The
+final value is \PILOT{final $n$ per cell, with the pilot SDs and the recomputed
+Table~\ref{tab:power}}.
+
+Every row uses one rule: the seed-level SD of the relevant contrast at its one-sided 80\%
+upper bound, taken from the source closest to the present design's regime. The anchor
+rows (H1, H4 and the positive control) use the gate sweep at $\gbar=0.19$ (ten runs, SD
+0.184, bound 0.238). H2 uses the same sweep's difference-in-differences (SD 0.479, bound
+0.620). The directive-prompt rows (H3, H5) use the earlier study's estimate pooled over its
+sources (15 degrees of freedom, SD 0.082, bound 0.099). The equivalence tests take the SD
+of a between-family difference as $\sqrt2$ times the single-family SD. The pilot report
+recomputes the anchor and H2 rows from the pilot SDs pooled with the sweep's SDs of the same
+contrasts. Both come from the same model, family and gate rates, so the pooled estimate has
+14 degrees of freedom rather than 5; the sweep used the earlier 30-task benchmark and the
+earlier neutral prompt, a difference that the pooling accepts in exchange for precision. This rule is fixed before the pilot: six pilot seeds
+alone would inflate the SD by a factor of 1.46 at the 80\% bound. If the pilot SDs equal the
+sweep's, the rule returns $n=48$ (H2 needs 43 per family and H4 36). The planned $n$ is a
+floor; the frozen $n$ is the largest requirement, capped at 96 per cell. A requirement above
+the cap is treated as a reason to revisit the design, not as a larger budget.
+
+% ===========================================================================
+\section{Pilot Study}\label{sec:pilot}
+% ===========================================================================
+
+The pilot is run before Stage-1 submission, is labelled as a pilot, and uses no bench-v3
+outcome of F2. Its seeds are disjoint from the confirmatory seeds
+(Section~\ref{sec:seeds}). It costs about 5 GPU-hours. Its results will be reported in
+this section of the Stage-1 manuscript; none are available at the time of drafting.
+
+\paragraph{P1. Decode equivalence.}
+The base model's two deterministic cells from P4 are compared task by task with the
+earlier study's archived base-model cells, which used the same benchmark, prompts,
+precision and generation budget. At least 64 of 66 extracted generations must be
+identical under each prompt, or the difference must be explained before the design is
+frozen. Results: \PILOT{identical generations per prompt and the pass rates of both}.
+
+\paragraph{P2. F2 gradient precision.}
+F2 trains LoRA through the fp16 activations of all 36 layers, whereas F1's gradient reaches
+its adapter in fp32. Much of the alignment gradient in F2 is small enough to fall into the
+fp16 subnormal range, which could weaken the probe objective in F2 alone and bias H1, H2
+and H4 toward the null. The gradients of $\Lalign$ with respect to the F2 adapter are
+therefore computed in fp16 at static loss scales $1$, $2^{10}$ and $2^{14}$, at a fixed adapter
+state in which both LoRA factors receive gradient. The frozen scale is the smallest whose
+gradient agrees with the fp16 gradient at the largest scale (cosine similarity at least
+0.999 and a norm ratio in $[0.99, 1.01]$). Comparing fp16 with fp16 isolates underflow,
+which a loss scale can remedy, from differences in forward precision, which it cannot.
+Two further conditions make the choice adequate. The largest scale must itself reach a
+cosine similarity of at least 0.95 against an fp32 reference, which is reported for every
+scale. Five full-objective training steps at the chosen scale, at the most aggressive
+calibration setting, must stay finite. The F2 feasibility and calibration runs (P3, P5)
+train at the chosen scale, so the calibrated $\lambda^\ast$ and learning rate are selected in
+the same numerical regime as the confirmatory runs. F1 keeps a scale of 1, which leaves it
+bit-identical to the earlier study. Results: \PILOT{cosine similarity and norm ratio per
+scale against the largest scale and against fp32, the fraction of underflowed entries, the
+full-objective check, and the frozen scale}.
+
+\paragraph{P3. F2 feasibility.}
+LoRA with the alignment hook at layer 25 is implemented, and 3 seeds of task-only and of
+probe direction at $\gbar=0.19$ are trained and evaluated on the development split. The
+pilot confirms gate health, a falling $\Lalign$, adapter divergence, peak memory and time
+per run. Results: gate health \PILOT{achieved $\gbar$ per run}; $\Lalign$ trajectory
+\PILOT{initial and final $\Lalign$}; divergence \PILOT{adapter distance per seed}; peak
+memory \PILOT{GB, with or without gradient checkpointing}; training time
+\PILOT{minutes per F2 run}.
+
+\paragraph{P4. SD re-estimate.}
+Six seeds of F1 task-only and of F1 probe direction and sham at both gate rates are
+trained and evaluated on the 66-task benchmark with the frozen neutral prompt. The
+saturated cells are included because the variance of H2, which sets $n$, cannot be
+estimated without them. This
+sets the final $n$ (Section~\ref{sec:samplesize}). The per-seed values will be reported,
+but no hypothesis is tested on them. Results: \PILOT{per-run neutral pass rates for the
+five arms, the SDs of the anchor, of probe minus sham and of the difference-in-differences,
+and their 80\% upper bounds}.
+
+\paragraph{P5. F2 calibration.}
+The F2 grid of Section~\ref{sec:calibration} is run on the development split. Results:
+\PILOT{development joint-win for each of the 12 combinations; $\lambda^\ast$ and
+$\text{lr}^\ast$; ties, if any}.
+
+\paragraph{P6. Full fine-tune fit check.}
+One task-only step of a full fine-tune of the 3B model (bf16 weights, 8-bit Adam,
+gradient checkpointing) is run, and peak memory and time per step are recorded. This
+decides whether the full fine-tune joins the exploratory block. It uses no benchmark
+data. Results: \PILOT{peak memory, time per step, and the resulting decision}.
+
+\paragraph{P7. Per-model calibration for RQ3.}
+For each of the three further models, $\lambda$ is chosen on the development split by the
+rule of Section~\ref{sec:calibration}, over $\lambda\in\{0.3,1,3,10\}$ at $\gbar=0.19$. Results:
+\PILOT{development joint-win per grid point and the selected $\lambda$ per model}.
+
+\paragraph{Pre-existing data.}
+Two sources of outcome data on the benchmark predate this protocol and are disclosed
+here. The archived calibrated run of the earlier study (three runs per model, saturated
+gate; Section~\ref{sec:sweep}) generated F1-family outcomes on bench v3 for all four
+models, and the pilot's item P4 generates F1 outcomes on bench v3 at both gate rates. Neither
+is part of the confirmatory sample, and neither contains any F2 outcome. Their
+implications are discussed in Section~\ref{sec:threats}.
+
+% ===========================================================================
+\section{Threats to Validity}\label{sec:threats}
+% ===========================================================================
+
+\paragraph{Construct validity.}
+The study measures a single quality facet, LCOM4 class cohesion, in a single task domain
+(god-class refactoring of self-contained Python classes). The anchor is defined on
+behavior-test pass rate, which checks only the public API that each test exercises. The
+earlier study showed that cohesion scoring is gameable, for example by deleting classes;
+the unscoreable rule and the joint-win criterion mitigate this, but other facets such as
+coupling or complexity, and other refactoring types, are outside the study. The sham
+controls for applying alignment pressure but not for the particular geometry of the
+probe direction beyond its orthogonal complement.
+
+\paragraph{Internal validity.}
+Three threats concern the comparability of the families. First, calibration is
+asymmetric: F1 inherits $\lambda=3$ and learning rate $10^{-3}$ from the earlier study,
+while F2's $\lambda^\ast$ and learning rate are tuned on the development split. This
+favors F2 to the extent that tuning helps, and a difference between families in H4 or H5
+may partly reflect it. We keep F1 at its earlier values so that the positive control
+tests the earlier result as published. Second, F2 changes locus, parameter space and
+scale at once; a difference between F1 and F2 therefore identifies an effect of the
+family as a whole and cannot be attributed to any one of these changes. F3 (rank 64)
+isolates only the scale within the edit family, and only descriptively. Third, in F2 the
+alignment term constrains the layer-25 residual while LoRA also adapts the ten layers
+after it, so the same objective may impose a weaker constraint on the model's output
+in F2 than in F1, where the edit acts only at layer 25.
+
+A further threat is numerical. F2 trains through fp16 activations with no dynamic loss
+scaling, so its alignment gradient may partly underflow. P2 measures this and fixes a static
+loss scale if needed, but a residual precision difference between the families cannot be
+ruled out entirely.
+
+Two threats concern reproducibility. The $\lambda>0$ training path was not
+bit-reproducible across sessions in the earlier harness, although it was deterministic
+within a session; the cause was not diagnosed. Because the run is the unit of analysis,
+this adds variance between runs but should not add bias between arms. Training is also
+sensitive to the gate vector, which is why $\tau$ is fixed once by bisection and frozen.
+
+Finally, the registered-report integrity of the F1 half deserves a note. F1 outcomes on
+bench v3 exist from the earlier archived calibrated run and will exist from the pilot,
+before Stage-1 acceptance. The positive control and the F1 halves of H2, H4 and H5 are
+therefore not blind in the way that the F2 cells are. The mitigation is that those data
+come from different seeds (and, for the archived run, from a saturated gate), that they
+are disclosed, and that every analysis decision is fixed here.
+
+\paragraph{External validity.}
+RQ1 and RQ2 use one model, Qwen2.5-Coder-3B-Instruct, one locus and one training corpus.
+The second family is one configuration of LoRA (rank 8, all projections, all layers);
+other ranks, subsets of modules or full fine-tuning may behave differently, and the full
+fine-tune is included only if it fits on the available card. RQ3 extends the anchor to
+four models but cannot separate architecture from base-model headroom: headroom cannot
+be varied within a model by task difficulty (Section~\ref{sec:sweep}), and four models
+do not suffice to separate it across models. The benchmark is synthetic, although
+executable, and covers one task domain.
+
+\paragraph{Conclusion validity.}
+The planning SDs come from the earlier 30-task benchmark and an earlier neutral prompt,
+or from a saturated gate. The pilot re-estimates them, but a pilot of six seeds gives an
+imprecise SD, so the realized power may differ from the planned power. H2 is powered with
+one run of slack. H2 is pooled over families and detects the average effect; a null in
+one family would appear only in the interaction estimate, which is not powered as a
+test. The equivalence bounds (0.20 for the anchor, 0.10 for directive joint-win) are
+chosen as the smallest differences we consider practically relevant on these outcomes;
+smaller differences would be declared equivalent. Pass rates are bounded in $[0,1]$ and
+the earlier data showed that the mean and SD of a cell are strongly anticorrelated,
+which makes the $t$-test's normality assumption approximate; the Wilcoxon sensitivity
+analysis addresses this.
+
+% ===========================================================================
+\section{Timeline and Resources}\label{sec:timeline}
+% ===========================================================================
+
+All computation runs on a single NVIDIA RTX~3090 (24\,GB), the card on which the earlier
+study ran all four models, including the 7B model. Evaluation takes about 4.0 minutes
+per 66-task cell (the earlier 1.8 minutes per 30 tasks, scaled). F1 trains in about 0.5
+minutes; F2 is estimated at 1.5 minutes (a full backward pass through 36 layers), which
+the pilot measures. F1 peaks at about 8\,GB. F2 keeps the fp16 base weights of the
+earlier study (about 6\,GB)
+and trains only the LoRA factors; gradient checkpointing is enabled if the pilot shows a
+peak above 20\,GB. Table~\ref{tab:compute} gives the compute budget.
+
+\begin{table}[htb]
+\caption{Compute budget on one RTX~3090.}
+\label{tab:compute}
+\centering\footnotesize
+\begin{tabular}{L{10cm}rr}
+\toprule
+Block & Runs & GPU-h \\
+\midrule
+F1: 7 cells $\times$ 48 (5 trainings, 7 evaluation cells per seed) & 336 & $\approx25$ \\
+F2: 7 cells $\times$ 48 & 336 & $\approx29$ \\
+RQ3: 3 further models $\times$ 5 cells $\times$ 24 (7B at 2.5$\times$ cost) & 360 & $\approx32$ \\
+F3 exploratory (rank 64): 5 cells $\times$ 12 & 60 & $\approx5$ \\
+in-context data control: 2 deterministic cells & 2 & $<0.2$ \\
+\midrule
+pilot, including F2 and RQ3 calibration on the development split & 62 & $\approx5$ \\
+\midrule
+total & & $\approx96$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The card runs one job at a time, so the queue is ordered by priority
+(Table~\ref{tab:queue}). A queue that stops early still leaves the confirmatory core
+complete, and the harness resumes from its per-cell cache, so an interruption costs only
+the cell in flight. Including the pilot, the whole queue is about 96 GPU-hours. Running
+continuously, blocks 1--2 take about 2.5 days and the whole queue about 4 days; at about
+12 hours per night, the confirmatory core takes about 5 nights and the whole queue about
+8.
+
+\begin{table}[htb]
+\caption{Single-card priority queue.}
+\label{tab:queue}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{clrrL{5.6cm}}
+\toprule
+Order & Block & GPU-h & Cumulative & Complete at this point \\
+\midrule
+0 & pilot (Section~\ref{sec:pilot}), before Stage~1 & $\approx5$ & 5 & $n$, $\tau$, F2 and
+  RQ3 calibration fixed; full-fine-tune feasibility known \\
+1 & F1 core: 7 cells $\times$ 48 & $\approx25$ & 30 & positive control; F1 half of H2,
+  H4, H5 \\
+2 & F2 core: 7 cells $\times$ 48 & $\approx29$ & 59 & all of H1--H5 \\
+3 & in-context control; F3 (rank 64) & $\approx5$ & 64 & exploratory decomposition \\
+4 & RQ3: three further models & $\approx32$ & 96 & secondary cross-model block \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The RQ3 block is registered and is run last. The earlier study names per-model
+calibration as one of the two items left for confirmation, so omitting it would leave half
+of that statement unaddressed. Running it last means that the confirmatory claims are
+complete after block~2 whatever happens to the queue. If block~4 cannot be completed, this
+is reported as a deviation (Section~\ref{sec:exclusions}).
+
+\paragraph{Schedule.}
+The harness changes (bisection of $\tau$, the family factor, the F2 LoRA hook) and the
+confirmatory analysis script are implemented and unit-tested on CPU, the latter against
+simulated data with known effects. Weeks~1--2: the pilot (about 5 GPU-hours), freezing $n$,
+$\tau$ and the calibration in a design file, and completing this manuscript's pilot
+section. Week~3: Stage-1 submission. After in-principle acceptance: the confirmatory queue (about 4 days of
+continuous computation), then the Stage-2 report.
+
+% ===========================================================================
+\section{Data and Materials Availability}\label{sec:data}
+% ===========================================================================
+
+The experimental harness, including the changes described in
+Section~\ref{sec:harness}, and the analysis scripts are maintained in the repository
+\texttt{xmloakland/actreg-rr}. The sample-size calculations of
+Section~\ref{sec:samplesize} are reproducible from its \texttt{stage1/analysis}
+directory, which extracts the earlier study's per-run data, records the SHA-256 hash of
+every input file, and requires only a CPU. The confirmatory analysis script
+(\texttt{harness/actreg2/analysis.py}) is committed and tested against simulated data; the
+frozen design file and the commit hash at submission will
+be cited in the Stage-1 manuscript. The earlier study's harness, benchmark, training
+corpus, frozen probes and gate-rate sweep records are in its replication archive. For
+review, an anonymous mirror of the repository will be provided at
+\AUTHOR{anonymous mirror URL, to be created}. On completion, all adapters, per-generation
+records and result files will be deposited in an archival repository with a DOI.
+
+\paragraph{Use of generative AI.}
+\section*{Disclosure of Generative AI Use}
+\AUTHOR{Draft for the authors to review and correct. It describes how this Stage-1
+protocol was actually prepared, which differs from the earlier study's disclosure; do not
+replace it with that wording.}
+A generative AI assistant was used extensively in preparing this protocol:
+(i)~to re-analyze the earlier study's archived per-run data and to compute the
+sample-size calculations of Section~\ref{sec:samplesize}, with the code released and its
+extraction checked against the earlier study's published values by automated tests;
+(ii)~to propose design options (the choice of the second intervention family, the
+equivalence hypothesis H5, the interpretation grid and the in-context control), from
+which the authors selected the registered design;
+(iii)~to implement the experimental harness and its tests, including the verification
+that its training loop and scoring reproduce the earlier study's exactly; and
+(iv)~to draft the text of this manuscript. The authors reviewed the design, the code and
+the text, and take full responsibility for the entire content of this protocol. No
+confirmatory data exist at Stage~1; every number in this protocol derives from the
+earlier study's released data or from the released analysis scripts.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}
