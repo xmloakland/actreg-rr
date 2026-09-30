@@ -1,56 +1,48 @@
-# Paper 2: status (2026-09-28)
+# Paper 2: status (2026-09-30)
 
-Branch `claude/funny-thompson-tox3m6` of `xmloakland/actreg-rr`. This replaces the
-`HANDOFF.md` that exists only on `D:\actreg_rr` (never pushed).
+Branch `main` of `xmloakland/actreg-rr` (the cloud branch `claude/funny-thompson-tox3m6` is
+merged into it). The pilot has been run; the design is frozen; the Stage-1 manuscript has
+every pilot number filled in.
 
-## Where things are
+## Done on the workstation (RTX 3090), 2026-09-29/30
 
-| what | where | state |
-|---|---|---|
-| Stage-1 plan (design, H1–H5, n, compute, decisions) | `stage1/PAPER2_PLAN.md` | final; all 5 design decisions made (§11) |
-| Evidence behind the plan (re-analysis of paper-1 data) | `stage1/DESIGN_DECISION.md` §2, `stage1/analysis/` | done; 10 tests pass |
-| Paper 1 follow-ups (what it defers, and to where) | `stage1/FUTURE_WORK_FROM_PAPER1.md` | done |
-| Stage-1 manuscript | `paper2/main.tex` → `paper2/main.pdf` (19 pp) | drafted; compiles clean; red `\PILOT{}` markers for pilot numbers + 2 red `\AUTHOR{}` markers |
-| Harness | `harness/` (package `actreg2`), runbook `harness/README.md` | implemented; adversarially reviewed; two review rounds, all findings fixed; 43 CPU tests pass |
+- Env `actreg2` (miniconda): torch 2.6.0+cu124, transformers 5.5.4, peft 0.19.1,
+  bitsandbytes. 44 CPU tests pass; preflight passes.
+- Fix: `core.autocrlf` rewrote the hashed assets -> `.gitattributes` keeps
+  `harness/assets/**` byte-exact (eecf7c7).
+- Fix: f2grad's cosine was computed in fp32 and read 1.0013 for a vector against itself ->
+  float64 + regression test (07e9609). Rerun still selects loss scale 1.
+- Pilot: 2.9 GPU-h of train/eval. A power failure hit during rq3calib; all adapters and
+  cells verified against their hashes and the run resumed.
+- Frozen design `harness/frozen/design.json` (75536cb): **n = 60** (H4 binding),
+  F2 lambda* = 0.3, lr* = 3e-4, loss scale 1, taus for all four models, RQ3 lambdas.
+- `paper2/main.tex`: all `\PILOT{}` markers filled; n, power table, compute and queue
+  tables, schedule and abstract updated to n = 60 (about 113 GPU-h in total); new
+  Table 7 (per-run pilot values). Compiles to 20 pp.
 
-## What was verified (CPU only, this container)
+## Findings the author should look at before submitting
 
-- Paper 1's published numbers reproduce from its archived per-seed data (anchor +0.50,
-  8/8; package vs. prompt-only +0.117, 7/8; sweep DiD +0.453, 8/10).
-- The paper-2 harness scores 264/264 of paper 1's cached generations identically.
-- The F1 training loop reproduces paper 1's `train_one` bit for bit (probe, task-only
-  and sham).
-- The full queue, from pilot through freeze, blocks 1–4 and a no-op rerun, runs end to
-  end on a tiny offline model.
-- The frozen analysis gives the pre-registered reading for each simulated outcome pattern.
+1. **n rose from 48 to 60.** The pre-registered pooling rule; the pilot anchor SD (0.324)
+   exceeded the sweep's (0.184) because two of six task-only runs collapsed. Budget grows
+   from ~96 to ~113 GPU-h.
+2. **F2 calibration is a 5-way tie** at dev joint-win 1.000 (same mean_red 1.118); grid
+   order picked lambda 0.3. The dev split barely discriminates for F2. Stated in §4.4/P5.
+3. **Qwen-7B RQ3 calibration: dev joint-win 0.000 at every lambda**; lambda = 1 chosen on
+   LCOM4 reduction alone. Stated in P7.
+4. **Full fine-tune fits** (18.8 GB, 1.3 s/step, 8-bit AdamW) but the harness does not
+   schedule full-FT runs; a new red `\AUTHOR{}` marker in P6 asks you to add or defer them.
 
-## What was NOT done, and why
+## Next steps (author)
 
-- **No training or evaluation on a real model.** This container has no GPU, and its
-  network policy blocks Hugging Face and the PyTorch wheel index, so the Qwen weights
-  cannot be fetched. Everything that needs the 3090 is scripted and waiting.
-- **Stage 1 deliberately has no confirmatory data.** The pilot is allowed and is the only
-  GPU work before submission.
+1. Settle the three `\AUTHOR{}` markers (anonymous mirror URL, AI-use disclosure, full-FT).
+2. Switch to `svjour3` for EMSE (header of `main.tex`) and submit Stage 1.
+3. Only after in-principle acceptance: `.\run_queue.ps1 -MaxHours 12` nightly, then
+   `python -m actreg2.analysis`. **Never start the queue before acceptance.**
 
-## Next steps (in order)
+Pilot outputs live in `runs/` (git-ignored, local to the workstation). Back them up.
 
-1. Merge this branch on the workstation (`harness/README.md` step 0), then run
-   `python -m pytest -q tests` and `python -m actreg2.preflight`.
-2. `.\run_pilot.ps1`: about 5 GPU-hours, one night.
-3. Fill the 12 `\PILOT{}` markers. `harness/README.md` step 4 maps each marker to the file
-   that holds its value.
-4. `python -m actreg2.freeze`, then commit `harness/frozen/design.json` and cite its commit
-   hash in the manuscript.
-5. Settle the 2 `\AUTHOR{}` markers: the anonymous mirror URL, and the draft AI-use
-   disclosure. The disclosure differs from paper 1's on purpose: AI assistance designed
-   and drafted much of this protocol, so paper 1's "no AI designed any experiment" wording
-   would be untrue here.
-6. Switch the class to `svjour3` for EMSE (header comment of `main.tex`), trim toward the
-   page limit, and submit Stage 1.
-7. After in-principle acceptance: `.\run_queue.ps1 -MaxHours 12` nightly (about 91
-   GPU-hours; H1–H5 are complete after the first 54), then `python -m actreg2.analysis`.
+## Open items carried over from 2026-09-28
 
-## Open items the author should know about
 
 - **Paper 1's decoding was not what its docs say.** `ENVIRONMENT.md` states that every
   decoding parameter is pinned in `p3_exp/common.py`. The archived `generate_batch` passes

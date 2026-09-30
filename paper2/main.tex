@@ -4,7 +4,8 @@
 %% plan disagree, the plan wins and this file is wrong.
 %% Red [PILOT: ...] markers are values that the pilot (Sec. 7) will supply before
 %% Stage-1 submission. Red [AUTHOR: ...] markers are points the authors must settle.
-%% No pilot number has been filled in; do not fill any in without the pilot record.
+%% All PILOT markers were filled on 2026-09-30 from runs/ of the pilot (see STATUS.md);
+%% frozen design: harness/frozen/design.json, commit 75536cb.
 %% NOTE: svjour3 (Springer) is not available in this TeX installation, so this draft
 %% uses article. For submission, switch to \documentclass[smallextended]{svjour3},
 %% add \journalname{Empirical Software Engineering}, move \keywords inside the
@@ -71,9 +72,9 @@ prompt alone (H3); and the anchor (H4) and the directive-prompt gain (H5) are eq
 across families within pre-specified bounds. The training run is the unit of analysis;
 the tests are paired $t$-tests, with two one-sided tests for equivalence and Holm
 correction over the five hypotheses. An interpretation grid, four outcome-neutral
-checks and a secondary cross-model block are fixed in advance. The planned sample is 48
-training runs per cell per family, to be confirmed by a pilot variance estimate before
-submission. No confirmatory data have been collected.
+checks and a secondary cross-model block are fixed in advance. The sample is 60
+training runs per cell per family, fixed by a pilot variance estimate under a rule stated
+in advance. No confirmatory data have been collected.
 \end{abstract}
 
 \noindent\textit{Keywords:} registered report; representation fine-tuning; LoRA;
@@ -674,8 +675,11 @@ inner), exactly as in the earlier study's calibration. The selected values
 $\lambda^\ast$ and $\text{lr}^\ast$ are used for every F2 cell, including task-only
 (learning rate only) and sham. The sham's $\lambda$ is pinned explicitly to $\lambda^\ast$,
 because the training script's default for the sham is 1.0, whereas the earlier study's
-runs passed 3.0. The selected values are \PILOT{$\lambda^\ast$, $\text{lr}^\ast$ and the
-full development grid}.
+runs passed 3.0. The pilot selected $\lambda^\ast=0.3$ and $\text{lr}^\ast=3\times10^{-4}$
+(Section~\ref{sec:pilot}, P5). The selection was a tie: five of the twelve combinations
+reached development joint-win 1.000 with the same \lcomm{} reduction (1.118), so the
+choice fell to grid order. The development split is therefore close to saturated for F2,
+and the calibration carries little information about which setting is best.
 
 \subsection{Gate rate fixed by bisection}\label{sec:bisection}
 
@@ -686,8 +690,10 @@ up to 34\% of their norm. The rate 0.19 reproduces the regime of the earlier stu
 frozen probe threshold ($\tau=2.73$, $\gbar\approx0.19$). The rate 0.93 reproduces the
 saturated regime reached by re-fitting $\tau$ on the prompt-wrapped distribution
 ($\gbar\approx0.93$), in which the sweep suggested that direction specificity
-disappears. The bisected values are \PILOT{$\tau$ at $\gbar=0.19$ and $0.93$ for each
-model}.
+disappears. The bisected values ($\gbar=0.19$ / $0.93$) are $2.735$ / $3.884$ for
+Qwen2.5-Coder-3B, $0.933$ / $2.416$ for Qwen2.5-Coder-7B, $-3.236$ / $-0.991$ for
+StarCoder2-3B and $-3.021$ / $-2.115$ for Granite-3B-Code. For the 3B model, $\tau=2.735$
+at $\gbar=0.19$ recovers the earlier study's frozen threshold ($\tau=2.73$).
 
 \subsection{Seeds}\label{sec:seeds}
 
@@ -695,7 +701,7 @@ Confirmatory seeds are drawn from a range disjoint from every seed used in the p
 in the earlier study, starting at 100. Seed $i$ fixes the adapter initialization, the
 data order and, for the sham, the random direction. The same seed indices are used in F1
 and F2, which gives the bookkeeping pairing used in Section~\ref{sec:tests}. The final
-seed range is \PILOT{100 to $100+n-1$, with $n$ fixed from the pilot}.
+seed range is 100 to 159 ($n=60$, fixed from the pilot).
 
 \subsection{Harness and validity rules}\label{sec:harness}
 
@@ -868,27 +874,34 @@ repository (Section~\ref{sec:data}).
 H5, the equivalence bound).}
 \label{tab:power}
 \centering\footnotesize
-\begin{tabular}{llcc}
+\begin{tabular}{llccc}
 \toprule
-Hypothesis & SESOI & Runs needed & At $n=48$ per cell \\
+Hypothesis & SESOI & \multicolumn{2}{c}{Runs needed} & At $n=60$ per cell \\
+ & & before pilot & after pilot & \\
 \midrule
-H1 anchor (F2) & 0.20 & 25 & sufficient \\
-H2 DiD, pooled over two families & 0.25 & 95 & 96 pooled: sufficient, one run of slack \\
-H3 fine-tune minus prompt-only & 0.10 & 20 & sufficient \\
-H4 TOST $\pm0.20$ & 0.20 & 40 per family & sufficient \\
-H5 TOST $\pm0.10$ & 0.10 & 29 per family & sufficient \\
-positive control (F1 anchor, one-sided .05) & 0.20 & 14 & sufficient \\
+H1 anchor (F2) & 0.20 & 25 & 36 & sufficient \\
+H2 DiD, pooled over two families & 0.25 & 95 & 72 & 120 pooled: sufficient \\
+H3 fine-tune minus prompt-only & 0.10 & 20 & 19 & sufficient \\
+H4 TOST $\pm0.20$ & 0.20 & 40 per family & 60 per family & sufficient (binding) \\
+H5 TOST $\pm0.10$ & 0.10 & 29 per family & 29 per family & sufficient \\
+positive control (F1 anchor, one-sided .05) & 0.20 & 14 & 21 & sufficient \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-We plan 48 runs per cell per family. H2 is the binding constraint, with one run of slack.
-If the pilot SD exceeds the current bound, $n$ rises to about 50 for the four gate cells
-only. The pilot (Section~\ref{sec:pilot}) re-estimates the SDs under the frozen neutral
+Before the pilot we planned 48 runs per cell per family, with H2 as the binding
+constraint. The pilot (Section~\ref{sec:pilot}) re-estimates the SDs under the frozen neutral
 prompt and the 66-task benchmark, and $n$ is fixed from that pilot before Stage-1
 submission. The pilot is a pilot of the variance, not a test of any hypothesis. The
-final value is \PILOT{final $n$ per cell, with the pilot SDs and the recomputed
-Table~\ref{tab:power}}.
+final value is $n=60$ runs per cell per family. Pooled with the sweep, the planning SDs
+(one-sided 80\% upper bounds, 14 degrees of freedom) are 0.296 for the anchor and 0.535
+for the DiD; the directive-prompt SD (0.099) is not re-estimated. The binding constraint
+is now H4 (60 runs per family), because the pilot's anchor SD (0.324) exceeds the sweep's
+(0.184): two of the six task-only pilot runs collapsed (neutral pass 0.076 and 0.212),
+which widens the anchor contrast. Table~\ref{tab:power} gives the requirement per
+hypothesis before and after the pilot. The frozen design, including $n$, $\tau$ and every
+calibrated value, is committed to the replication repository as
+\texttt{harness/frozen/design.json} (commit \texttt{75536cb}).
 
 Every row uses one rule: the seed-level SD of the relevant contrast at its one-sided 80\%
 upper bound, taken from the source closest to the present design's regime. The anchor
@@ -904,7 +917,8 @@ earlier neutral prompt, a difference that the pooling accepts in exchange for pr
 alone would inflate the SD by a factor of 1.46 at the 80\% bound. If the pilot SDs equal the
 sweep's, the rule returns $n=48$ (H2 needs 43 per family and H4 36). The planned $n$ is a
 floor; the frozen $n$ is the largest requirement, capped at 96 per cell. A requirement above
-the cap is treated as a reason to revisit the design, not as a larger budget.
+the cap is treated as a reason to revisit the design, not as a larger budget. The pilot
+applied this rule unchanged.
 
 % ===========================================================================
 \section{Pilot Study}\label{sec:pilot}
@@ -912,15 +926,23 @@ the cap is treated as a reason to revisit the design, not as a larger budget.
 
 The pilot is run before Stage-1 submission, is labelled as a pilot, and uses no bench-v3
 outcome of F2. Its seeds are disjoint from the confirmatory seeds
-(Section~\ref{sec:seeds}). It costs about 5 GPU-hours. Its results will be reported in
-this section of the Stage-1 manuscript; none are available at the time of drafting.
+(Section~\ref{sec:seeds}). It was run on 29--30 September 2026 and took 2.9 GPU-hours of
+training and evaluation (60 trainings, 62 evaluation cells), plus model loading. A power
+failure interrupted item P7; every stored adapter and cell was verified against its
+recorded hash, and the run resumed from its cache. Two defects in the harness were found
+and fixed during the pilot, neither of which changed a decision. The vendored inputs
+failed their hash check on a Windows checkout because of line-ending conversion, which
+was fixed by storing them byte-exact. P2's cosine similarity was computed in fp32 and
+returned 1.0013 for a gradient against itself, an error larger than the rule's margin; it is
+now computed in float64, and P2 was rerun before any F2 training.
 
 \paragraph{P1. Decode equivalence.}
 The base model's two deterministic cells from P4 are compared task by task with the
 earlier study's archived base-model cells, which used the same benchmark, prompts,
 precision and generation budget. At least 64 of 66 extracted generations must be
 identical under each prompt, or the difference must be explained before the design is
-frozen. Results: \PILOT{identical generations per prompt and the pass rates of both}.
+frozen. Results: all 66 generations are identical under both prompts, and so are the
+pass rates (neutral 0.591, directive 0.439, in both the pilot and the earlier study).
 
 \paragraph{P2. F2 gradient precision.}
 F2 trains LoRA through the fp16 activations of all 36 layers, whereas F1's gradient reaches
@@ -938,44 +960,85 @@ scale. Five full-objective training steps at the chosen scale, at the most aggre
 calibration setting, must stay finite. The F2 feasibility and calibration runs (P3, P5)
 train at the chosen scale, so the calibrated $\lambda^\ast$ and learning rate are selected in
 the same numerical regime as the confirmatory runs. F1 keeps a scale of 1, which leaves it
-bit-identical to the earlier study. Results: \PILOT{cosine similarity and norm ratio per
-scale against the largest scale and against fp32, the fraction of underflowed entries, the
-full-objective check, and the frozen scale}.
+bit-identical to the earlier study. Results: against the largest scale, scale 1 gives
+cosine similarity 0.99988 and norm ratio 1.00013, and scale $2^{10}$ gives 0.9999997 and
+1.000001. Against fp32, the three scales give cosine similarities of 0.99985, 0.99997 and
+0.99997, with norm ratios of 0.9986 to 0.9985. At scale 1, 1.85\% of the entries that are
+nonzero at the largest scale underflow to zero (0.55\% at $2^{10}$). The five
+full-objective steps stayed finite. The frozen scale is therefore 1: underflow is present
+but does not change the gradient's direction or size beyond the pre-stated tolerance.
 
 \paragraph{P3. F2 feasibility.}
 LoRA with the alignment hook at layer 25 is implemented, and 3 seeds of task-only and of
 probe direction at $\gbar=0.19$ are trained and evaluated on the development split. The
 pilot confirms gate health, a falling $\Lalign$, adapter divergence, peak memory and time
-per run. Results: gate health \PILOT{achieved $\gbar$ per run}; $\Lalign$ trajectory
-\PILOT{initial and final $\Lalign$}; divergence \PILOT{adapter distance per seed}; peak
-memory \PILOT{GB, with or without gradient checkpointing}; training time
-\PILOT{minutes per F2 run}.
+per run. These runs used $\lambda=3$ and learning rate $3\times10^{-4}$, before P5.
+Results: gate health, achieved $\gbar$ of 0.189, 0.191 and 0.192 for the three probe runs
+(target 0.19); $\Lalign$ trajectory, from 0.014, 0.012 and 0.042 in the first steps to
+$2.4\times10^{-6}$, $6.5\times10^{-7}$ and $4.2\times10^{-6}$ at the end; divergence, an
+$L_2$ distance of 8.1, 11.0 and 8.3 between the task-only and probe adapters of each
+seed; peak memory, 11.6\,GB without gradient checkpointing; training time, about
+1.3 minutes per F2 run (78--93\,s). On the development split, task-only reached joint-win
+1.000 for every seed and the probe arm 1.000, 0.875 and 0.958.
 
 \paragraph{P4. SD re-estimate.}
 Six seeds of F1 task-only and of F1 probe direction and sham at both gate rates are
 trained and evaluated on the 66-task benchmark with the frozen neutral prompt. The
 saturated cells are included because the variance of H2, which sets $n$, cannot be
 estimated without them. This
-sets the final $n$ (Section~\ref{sec:samplesize}). The per-seed values will be reported,
-but no hypothesis is tested on them. Results: \PILOT{per-run neutral pass rates for the
-five arms, the SDs of the anchor, of probe minus sham and of the difference-in-differences,
-and their 80\% upper bounds}.
+sets the final $n$ (Section~\ref{sec:samplesize}). The per-seed values are reported,
+but no hypothesis is tested on them. Results: Table~\ref{tab:pilotsd} gives the neutral
+pass rate of every pilot run. The SD of the anchor is 0.324 (80\% upper bound 0.473 from
+the pilot alone, 0.296 pooled with the sweep), of probe minus sham at $\gbar=0.19$ 0.132
+(0.192; 0.412 pooled) and of the difference-in-differences 0.360 (0.526; 0.535 pooled).
+Task-only is the unstable arm: two of its six runs collapsed.
+
+\begin{table}[htb]
+\caption{Pilot P4: neutral pass rate on the 66-task benchmark per run (F1, Qwen2.5-Coder-3B).
+No hypothesis is tested on these values.}
+\label{tab:pilotsd}
+\centering\footnotesize
+\begin{tabular}{lcccccc}
+\toprule
+Arm & s50 & s51 & s52 & s53 & s54 & s55 \\
+\midrule
+task-only & 0.742 & 0.076 & 0.848 & 0.212 & 0.515 & 0.727 \\
+probe, $\gbar=0.19$ & 0.788 & 0.697 & 0.636 & 0.788 & 0.788 & 0.818 \\
+probe, $\gbar=0.93$ & 0.788 & 0.667 & 0.848 & 0.773 & 0.273 & 0.636 \\
+sham, $\gbar=0.19$ & 0.712 & 0.773 & 0.742 & 0.788 & 0.591 & 0.621 \\
+sham, $\gbar=0.93$ & 0.818 & 0.727 & 0.636 & 0.742 & 0.788 & 0.818 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \paragraph{P5. F2 calibration.}
-The F2 grid of Section~\ref{sec:calibration} is run on the development split. Results:
-\PILOT{development joint-win for each of the 12 combinations; $\lambda^\ast$ and
-$\text{lr}^\ast$; ties, if any}.
+The F2 grid of Section~\ref{sec:calibration} is run on the development split. Results
+(development joint-win at learning rates $10^{-4}$, $3\times10^{-4}$ and $10^{-3}$):
+$\lambda=0.3$: 0.958, 1.000, 0.917; $\lambda=1$: 1.000, 0.583, 0.250; $\lambda=3$: 1.000,
+1.000, 0.667; $\lambda=10$: 1.000, 0.917, 0.292. Five combinations tie at 1.000 with the
+same \lcomm{} reduction (1.118), so grid order selects $\lambda^\ast=0.3$ and
+$\text{lr}^\ast=3\times10^{-4}$. The largest learning rate is harmful at every $\lambda$,
+but among the rest the development split does not discriminate.
 
 \paragraph{P6. Full fine-tune fit check.}
 One task-only step of a full fine-tune of the 3B model (bf16 weights, 8-bit Adam,
 gradient checkpointing) is run, and peak memory and time per step are recorded. This
 decides whether the full fine-tune joins the exploratory block. It uses no benchmark
-data. Results: \PILOT{peak memory, time per step, and the resulting decision}.
+data. Results: with bitsandbytes' 8-bit AdamW, the step peaked at 18.8\,GB of the
+card's 25.8\,GB and took 1.3\,s. The full fine-tune fits, so it is eligible for the
+exploratory block. \AUTHOR{The harness does not yet schedule full-fine-tune runs, and
+Tables~\ref{tab:compute} and~\ref{tab:queue} exclude them. Either add them to block~3
+with their seeds and cost, or state here that they are deferred.}
 
 \paragraph{P7. Per-model calibration for RQ3.}
 For each of the three further models, $\lambda$ is chosen on the development split by the
-rule of Section~\ref{sec:calibration}, over $\lambda\in\{0.3,1,3,10\}$ at $\gbar=0.19$. Results:
-\PILOT{development joint-win per grid point and the selected $\lambda$ per model}.
+rule of Section~\ref{sec:calibration}, over $\lambda\in\{0.3,1,3,10\}$ at $\gbar=0.19$. Results
+(development joint-win at $\lambda=0.3,1,3,10$): StarCoder2-3B 0.875, 0.583, 0.417, 0.292,
+selecting $\lambda=0.3$; Granite-3B-Code 1.000, 1.000, 0.875, 0.625, selecting $\lambda=1$
+on \lcomm{} reduction (1.133 against 1.118); Qwen2.5-Coder-7B 0.000 at every $\lambda$,
+selecting $\lambda=1$ on \lcomm{} reduction alone (0.500, against 0.125, 0.396 and
+$-0.104$). The 7B model's calibration is therefore uninformative about joint-win, and its
+RQ3 cells should be read with that in mind.
 
 \paragraph{Pre-existing data.}
 Two sources of outcome data on the benchmark predate this protocol and are disclosed
@@ -1075,15 +1138,15 @@ peak above 20\,GB. Table~\ref{tab:compute} gives the compute budget.
 \toprule
 Block & Runs & GPU-h \\
 \midrule
-F1: 7 cells $\times$ 48 (5 trainings, 7 evaluation cells per seed) & 336 & $\approx25$ \\
-F2: 7 cells $\times$ 48 & 336 & $\approx29$ \\
-RQ3: 3 further models $\times$ 5 cells $\times$ 24 (7B at 2.5$\times$ cost) & 360 & $\approx32$ \\
-F3 exploratory (rank 64): 5 cells $\times$ 12 & 60 & $\approx5$ \\
+F1: 7 cells $\times$ 60 (5 trainings, 7 evaluation cells per seed) & 420 & $\approx31$ \\
+F2: 7 cells $\times$ 60 & 420 & $\approx36$ \\
+RQ3: 3 further models $\times$ 5 cells $\times$ 24 (7B at 2.5$\times$ cost) & 360 & $\approx39$ \\
+F3 exploratory (rank 64): 5 cells $\times$ 12 & 60 & $\approx4$ \\
 in-context data control: 2 deterministic cells & 2 & $<0.2$ \\
 \midrule
-pilot, including F2 and RQ3 calibration on the development split & 62 & $\approx5$ \\
+pilot, including F2 and RQ3 calibration on the development split (measured) & 60 & $\approx3$ \\
 \midrule
-total & & $\approx96$ \\
+total & & $\approx113$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1091,10 +1154,10 @@ total & & $\approx96$ \\
 The card runs one job at a time, so the queue is ordered by priority
 (Table~\ref{tab:queue}). A queue that stops early still leaves the confirmatory core
 complete, and the harness resumes from its per-cell cache, so an interruption costs only
-the cell in flight. Including the pilot, the whole queue is about 96 GPU-hours. Running
-continuously, blocks 1--2 take about 2.5 days and the whole queue about 4 days; at about
-12 hours per night, the confirmatory core takes about 5 nights and the whole queue about
-8.
+the cell in flight. Including the pilot, the whole queue is about 113 GPU-hours. Running
+continuously, blocks 1--2 take about 3 days and the whole queue about 4.6 days; at about
+12 hours per night, the confirmatory core takes about 6 nights and the whole queue about
+10.
 
 \begin{table}[htb]
 \caption{Single-card priority queue.}
@@ -1105,13 +1168,13 @@ continuously, blocks 1--2 take about 2.5 days and the whole queue about 4 days; 
 \toprule
 Order & Block & GPU-h & Cumulative & Complete at this point \\
 \midrule
-0 & pilot (Section~\ref{sec:pilot}), before Stage~1 & $\approx5$ & 5 & $n$, $\tau$, F2 and
-  RQ3 calibration fixed; full-fine-tune feasibility known \\
-1 & F1 core: 7 cells $\times$ 48 & $\approx25$ & 30 & positive control; F1 half of H2,
+0 & pilot (Section~\ref{sec:pilot}), before Stage~1 (done) & $\approx3$ & 3 & $n$, $\tau$,
+  F2 and RQ3 calibration fixed; full-fine-tune feasibility known \\
+1 & F1 core: 7 cells $\times$ 60 & $\approx31$ & 34 & positive control; F1 half of H2,
   H4, H5 \\
-2 & F2 core: 7 cells $\times$ 48 & $\approx29$ & 59 & all of H1--H5 \\
-3 & in-context control; F3 (rank 64) & $\approx5$ & 64 & exploratory decomposition \\
-4 & RQ3: three further models & $\approx32$ & 96 & secondary cross-model block \\
+2 & F2 core: 7 cells $\times$ 60 & $\approx36$ & 70 & all of H1--H5 \\
+3 & in-context control; F3 (rank 64) & $\approx4$ & 74 & exploratory decomposition \\
+4 & RQ3: three further models & $\approx39$ & 113 & secondary cross-model block \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1125,9 +1188,9 @@ is reported as a deviation (Section~\ref{sec:exclusions}).
 \paragraph{Schedule.}
 The harness changes (bisection of $\tau$, the family factor, the F2 LoRA hook) and the
 confirmatory analysis script are implemented and unit-tested on CPU, the latter against
-simulated data with known effects. Weeks~1--2: the pilot (about 5 GPU-hours), freezing $n$,
-$\tau$ and the calibration in a design file, and completing this manuscript's pilot
-section. Week~3: Stage-1 submission. After in-principle acceptance: the confirmatory queue (about 4 days of
+simulated data with known effects. The pilot (about 3 GPU-hours) has been run, and
+$n$, $\tau$ and the calibration are frozen in a design file. Next: Stage-1 submission.
+After in-principle acceptance: the confirmatory queue (about 4.6 days of
 continuous computation), then the Stage-2 report.
 
 % ===========================================================================

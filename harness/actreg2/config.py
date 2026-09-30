@@ -88,7 +88,7 @@ SEEDS = {
     "pilot": list(range(50, 56)),          # SD re-estimate, 6 seeds
     "pilot_f2": list(range(60, 63)),       # F2 feasibility, 3 seeds
     "calib": [0],                          # dev-split calibration (paper 1 used seed 0)
-    "confirm": list(range(100, 148)),      # 48 runs per cell (plan §6)
+    "confirm": list(range(100, 148)),      # start only; n comes from frozen/design.json (60)
     "explore": list(range(100, 112)),      # F3 and full-FT exploratory, 12 runs
     "rq3": list(range(100, 124)),          # RQ3, 24 runs
 }
