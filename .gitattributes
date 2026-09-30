@@ -1,0 +1,2 @@
+# Vendored inputs are hashed byte-for-byte (PROVENANCE.json); never convert line endings.
+harness/assets/** -text
