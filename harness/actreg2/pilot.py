@@ -155,10 +155,13 @@ def _align_grads(model, probe, examples, state=None, loss_scale=1.0):
 
 
 def _agree(g, ref):
-    import torch
+    # float64 throughout: the L_align gradients are tiny, and F.cosine_similarity in fp32
+    # returned 1.0013 for a vector against itself, a larger error than the rule's 0.001 margin
     nz = ref != 0
-    cos = float(torch.nn.functional.cosine_similarity(g, ref, dim=0))
-    ratio = float(g.norm() / ref.norm()) if float(ref.norm()) > 0 else float("nan")
+    g, ref = g.double(), ref.double()
+    gn, rn = float(g.norm()), float(ref.norm())
+    cos = float(g @ ref) / (gn * rn) if gn > 0 and rn > 0 else float("nan")
+    ratio = gn / rn if rn > 0 else float("nan")
     return {"cosine": cos, "norm_ratio": ratio,
             "zero_frac_where_ref_nonzero": float(((g == 0) & nz).sum() / max(int(nz.sum()), 1))}
 

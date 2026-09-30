@@ -218,3 +218,13 @@ def test_loss_scale_rule_picks_the_smallest_adequate_scale():
     # ... but a largest scale that itself underflows is not adequate
     r = grad_agreement({1.0: under, 1024.0: under}, ref)
     assert not r["adequate"] and not r["top_scale_vs_fp32_ok"]
+
+
+def test_grad_agreement_is_exact_for_tiny_gradients():
+    # the real F2 L_align gradients are ~1e-8 per entry over millions of entries; fp32
+    # F.cosine_similarity returned 1.0013 for such a vector against itself
+    from actreg2.pilot import _agree
+    g = torch.randn(3_000_000, generator=torch.Generator().manual_seed(0)) * 1e-9
+    r = _agree(g, g)
+    assert abs(r["cosine"] - 1.0) < 1e-9 and abs(r["norm_ratio"] - 1.0) < 1e-12
+    assert -1.0 - 1e-12 <= _agree(g, torch.flip(g, [0]))["cosine"] <= 1.0 + 1e-12
