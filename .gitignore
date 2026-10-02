@@ -2,3 +2,6 @@ __pycache__/
 .pytest_cache/
 runs/
 *.pt
+
+# Private advisor correspondence: never commit or push
+advisor_package_*/
