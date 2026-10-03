@@ -180,3 +180,56 @@ each. Cell files, which keep every generation for audit, total about 150 MB.
   unused seed; the queue continues and the exclusion is logged.
 - **A confirmatory block with no frozen design,** or an evaluation with a missing
   adapter.
+
+## Exploratory follow-up queue (`actreg2.nextexp`, not pre-registered)
+
+Three open explanations of "plain F1 collapses (neutral pass 0.40), plain F2 does not
+(0.57)": the learning rate (F1 1e-3 vs F2 3e-4), the narrow synthetic training data, and
+the layer the edit acts on. `actreg2/nextexp.py` tests each with 12 runs per cell at seeds
+200-211 (disjoint from every other seed). Every trained cell is evaluated on bench v3
+under the neutral and the directive prompt with the confirmatory decoding and scoring.
+
+| P | cells |
+|---|---|
+| 1 (learning rate) | BASE; D1 F2 task lr 1e-3; D2a/D2b F2 probe lr 1e-3, λ 0.3 / 3; D3 F1 task lr 3e-4; REF1 F1 task lr 1e-3 (paired reference) |
+| 2 (real data) | R1/R2 F1 task / probe (λ 3) lr 1e-3; R3/R4 F2 task / probe (λ 0.3) lr 3e-4; trained on the 170 real pairs |
+| 3 (locus) | L1 F1 task edit at layer 5/15/35; L2 F1 probe edit at 5/15/25 (L_align read at 25); L3 LoRA on {25}, {5}, {20..30}; REF2 all-layer F2 task lr 3e-4 |
+
+228 trainings and 458 evaluations, about 29.5 GPU-hours (7.9 + 7.1 + 14.4), costed at
+the observed 80 s per F2 training, 165 s per F1 bench cell and 1.4x that for any LoRA
+cell. Priority 1 runs first and every priority runs seed by seed, so a partial run is
+still usable.
+
+```
+.\run_next.ps1 -MaxHours 8 -Python python
+.\run_next.ps1 -MaxHours 8 -Priority 1           # one priority only
+python -m actreg2.nextexp --dry-run              # counts and GPU-hours, touches nothing
+python -m actreg2.nextexp --status
+python -m actreg2.nextexp --contamination        # CPU: real corpus vs bench v3
+python -m actreg2.nextexp --report               # <OUT>\NEXT_RESULTS.md and .json
+```
+
+- **Isolation.** Output goes to `ACTREG2_OUT`, default `<repo>\runs_next`; a directory
+  named `runs` is refused. Keys start with `nx__` / `nxbench__`, so nothing can collide with
+  a confirmatory adapter or cell, and `analysis.parse_arm` ignores them. The queue reads
+  `frozen/design.json` (τ, F2 loss scale) and never writes it. `--report` reads the core
+  F2/F1 task-only cells from the main checkout's `runs\` (found via git, or `--core-out`)
+  for the unpaired comparisons, only by opening existing files.
+- **Interventions.** `LocusIntervention` (in `nextexp.py`) adds a free edit layer for the
+  residual family and a layer subset for LoRA. L_align always reads the probe layer 25,
+  so an edit at layer 5 is aligned through the downstream stream. With the edit at layer
+  25, or LoRA on all layers, it builds exactly the confirmatory intervention, and the F1
+  training is bit-identical (tested). `trainer.train_one` takes an optional `make_iv`
+  factory for this; it defaults to the confirmatory intervention.
+- **Real corpus.** `assets/real/corpus_real_170pairs.parquet` is copied verbatim, with its
+  SHA-256 in `assets/PROVENANCE_NEXT.json`; `PROVENANCE.json` is unchanged. Training uses
+  the same prompt template and token budget as the synthetic corpus (truncation counts are
+  recorded). Before training, every pair's `before_code` is compared with every bench task
+  (exact match, a shared class name, normalized-token Jaccard ≥ 0.8), and overlapping pairs
+  are excluded (`<OUT>\qwen3b\real_corpus_contamination.{json,md}`). On 2026-10-02 none of
+  the 170 pairs overlapped (largest Jaccard 0.42; no shared class names).
+- **Real-corpus gate.** R2/R4 first try the frozen τ (bisected on the synthetic corpus) and
+  record the mean gate it achieves on the real pairs. If the gate-health guard refuses it,
+  τ is re-bisected on the real corpus to 0.19 and that is recorded
+  (`<OUT>\qwen3b\gate_real.json`, adapter sidecars, and the report).
+- **Non-finite runs** are excluded and logged, with no replacement seed.

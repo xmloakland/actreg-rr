@@ -5,3 +5,6 @@ runs/
 
 # Private advisor correspondence: never commit or push
 advisor_package_*/
+
+# exploratory follow-up queue output (actreg2.nextexp)
+runs_next/
