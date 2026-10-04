@@ -164,7 +164,8 @@ def test_keys_are_unique_and_disjoint_from_existing_families():
     for j in js:
         if isinstance(j, NX.XTrain):
             assert j.key.startswith("nx__") and parse_arm(j.key) is None
-            assert j.key not in core_arms and j.seed in range(200, 212)
+            assert j.key not in core_arms and j.seed in NX.seeds_of(NX.priority_of(j))
+            assert j.seed in (range(200, 212) if NX.priority_of(j) <= 3 else range(300, 305))
         else:
             assert j.key.startswith("nxbench__")
     assert set(NX.SEEDS).isdisjoint(set().union(*map(set, K.SEEDS.values())))
@@ -184,8 +185,10 @@ def test_dry_run_counts(tmp_path, monkeypatch):
     assert (dr["1"]["train"], dr["1"]["eval"]) == (5 * 12, 5 * 24 + 2)
     assert (dr["2"]["train"], dr["2"]["eval"]) == (4 * 12, 4 * 24)
     assert (dr["3"]["train"], dr["3"]["eval"]) == (10 * 12, 10 * 24)
-    assert dr["total"]["train"] == 228 and dr["total"]["eval"] == 458
-    assert 20 < dr["total"]["gpu_hours"] < 40
+    p13 = {k: sum(dr[p][k] for p in "123") for k in ("train", "eval")}
+    assert p13 == {"train": 228, "eval": 458}            # priorities 1-3 as before
+    assert 20 < sum(dr[p]["gpu_hours"] for p in "123") < 40
+    assert dr["total"]["train"] == sum(dr[p]["train"] for p in "12345")
     assert dr["1"]["remaining"] == {k: dr["1"][k] for k in ("train", "eval", "gpu_hours")}
     assert set(NX.dry_run(None, 2)) == {"2", "total"}
     # priority 1 comes first in the queue and is seed-major

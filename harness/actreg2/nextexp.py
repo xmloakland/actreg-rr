@@ -24,6 +24,19 @@ the probe layer 25, lr 1e-3; F2: all-layer LoRA, lr 3e-4):
                                  layer 5/15/25 (L_align still read at layer 25 with the
                                  frozen probe); L3: LoRA on {25}, {5}, {20..30};
                                  REF2: all-layer F2 task at lr 3e-4 (paired reference)
+  priority 4  E2 (RQ2/RQ4)       qwen7b, sc2_3b, granite3b: F1 edit at the model's probe
+                                 locus, task-only at lr {3e-4, 1e-3} and probe lambda
+                                 {1, 3, 10} x lr {3e-4, 1e-3}; seeds 300-304; plus BASE
+  priority 5  E3 (RQ3/RQ4)       depth: F1 edit at ~72% relative depth (qwen7b, sc2_3b),
+                                 L_align still read at the probe locus; multi-layer: three
+                                 rank-8 edits (qwen3b {16,21,26}, qwen7b {14,20,26},
+                                 sc2_3b {16,22,26}, hidden-state indices); task-only and
+                                 probe lambda 3, lr 1e-3; seeds 300-304
+
+Layer convention. A probe's `l_star` is a hidden-state index; hidden index h is the OUTPUT
+of decoder layer h - 1 (`modeling.Probe.layer = l_star - 1`). Specs, keys and hooks use the
+decoder-layer index (`F1@L25` = an edit on the output of decoder layer 25 = hidden index
+26); sidecars also record the hidden indices.
 
 Every trained cell is evaluated on bench v3 under the neutral and the directive prompt with
 the confirmatory decoding and scoring. Jobs within a priority run seed-major, so a stopped
@@ -61,6 +74,39 @@ PROV_NEXT = os.path.join(K.ASSETS, "PROVENANCE_NEXT.json")
 REAL_OVERRIDE = None                        # tests: path of a toy parquet (no hash check)
 SMOKE_REAL = 6
 
+# Priorities 4-5 (E2/E3): other models, 5 runs per cell at seeds disjoint from all others.
+SEEDS_E = list(range(300, 305))
+PROBE_HIDDEN = {"qwen3b": 26, "qwen7b": 26, "sc2_3b": 26, "granite3b": 16}   # probe l_star
+N_LAYERS = {"qwen3b": 36, "qwen7b": 28, "sc2_3b": 30, "granite3b": 32}      # asserted at load
+DEPTH_REL = 0.72                            # qwen3b's probe depth (hidden 26 of 36)
+E2_MODELS = ("qwen7b", "sc2_3b", "granite3b")
+E2_LAMS = (1.0, 3.0, 10.0)
+E2_LRS = (3e-4, 1e-3)
+E3_DEPTH_MODELS = ("qwen7b", "sc2_3b")
+E3_MULTI_HIDDEN = {"qwen3b": (16, 21, 26), "qwen7b": (14, 20, 26), "sc2_3b": (16, 22, 26)}
+E3_LAM, E3_LR = 3.0, 1e-3
+BUDGET_GPU_H = {4: 20.0, 5: 10.0}            # targets; the dry run flags an overrun
+PRIORITIES = {1, 2, 3, 4, 5}
+
+
+def hidden_to_layer(h: int) -> int:
+    """Hidden-state index h is the output of decoder layer h - 1 (as modeling.Probe)."""
+    return int(h) - 1
+
+
+def read_layer_of(model: str) -> int:
+    return hidden_to_layer(PROBE_HIDDEN[model])
+
+
+def depth_hidden(model: str) -> int:
+    """The hidden index at ~72% relative depth: round(0.72 * num_layers)."""
+    return int(round(DEPTH_REL * N_LAYERS[model]))
+
+
+def _lr_s(lr: float) -> str:
+    return {3e-4: "3e-4", 1e-3: "1e-3"}.get(lr, "%g" % lr)
+
+
 # GPU timing (RTX 3090, observed in the confirmatory queue): F2 training about 80 s, an F1
 # bench cell about 165 s, an F2 bench cell about 1.4x that. F1 training keeps design.py's
 # 0.5 min. Any LoRA (all layers or a subset) is costed as F2, conservatively. Real-corpus
@@ -81,6 +127,7 @@ class Spec:
     edit_layer: int | None = None     # F1: decoder layer whose output is edited
     lora_layers: tuple | None = None  # F2: decoder layers that get LoRA (None = all)
     corpus: str = "syn"               # "syn" (90 synthetic pairs) / "real" (170 real pairs)
+    edit_layers: tuple | None = None  # F1 multi-edit: >= 2 decoder layers, each its own A, B
 
     @property
     def gate(self):
@@ -89,6 +136,8 @@ class Spec:
     @property
     def locus(self) -> str:
         if self.family == "F1":
+            if self.edit_layers is not None:
+                return "L" + ".".join(str(int(x)) for x in sorted(self.edit_layers))
             return "L%d" % self.edit_layer
         if self.lora_layers is None:
             return "all"
@@ -113,6 +162,7 @@ class Cell:
     priority: int
     spec: Spec | None                 # None: the un-intervened base model
     desc: str
+    model: str = MODEL
 
 
 @dataclass(frozen=True)
@@ -143,6 +193,9 @@ class XEval:
 
     @property
     def key(self) -> str:
+        if self.arm == "base" and self.model != MODEL:
+            # model-qualified, so base cells of different models never share a key
+            return "nxbench__base-%s__%s" % (self.model, self.prompt)
         return "nxbench__%s__%s" % (self.arm, self.prompt)
 
     def minutes(self) -> float:
@@ -183,26 +236,130 @@ def all_cells() -> list:
                       "LoRA on layers {%s} only, task-only, lr 3e-4" % _compact(lays)))
     c.append(Cell("REF2", 3, Spec("F2", "task", 0.0, 3e-4),
                   "F2 all-layer LoRA, task-only, lr 3e-4 (= core F2 task-only; paired reference)"))
-    return c
+    return c + e2_cells() + e3_cells()
 
 
-def jobs(priority: int | None = None) -> list:
-    """Priority-ordered; within a priority, seed-major (trainings of seed s, then its evals)."""
+def e2_name(model: str, lam: float, lr: float) -> str:
+    return "E2.%s.%s.lr%s" % (model, "T" if lam == 0 else "P%g" % lam, _lr_s(lr))
+
+
+def e2_cells() -> list:
+    """Priority 4 (E2, RQ2/RQ4): per model, F1 edit at its probe locus, gate 0.19 at the
+    model's frozen tau. Task-only at both lrs; probe at lambda {1, 3, 10} x both lrs."""
+    out = []
+    for m in E2_MODELS:
+        L, h = read_layer_of(m), PROBE_HIDDEN[m]
+        out.append(Cell("E2.%s.BASE" % m, 4, None, "%s un-intervened model" % m, m))
+        for lr in E2_LRS:
+            out.append(Cell(e2_name(m, 0.0, lr), 4, Spec("F1", "task", 0.0, lr, edit_layer=L),
+                            "%s F1 edit at hidden %d (layer %d), task-only, lr %s"
+                            % (m, h, L, _lr_s(lr)), m))
+        for lam in E2_LAMS:
+            for lr in E2_LRS:
+                out.append(Cell(e2_name(m, lam, lr), 4,
+                                Spec("F1", "probe", lam, lr, edit_layer=L),
+                                "%s F1 edit at hidden %d (layer %d), probe lam %g, lr %s"
+                                % (m, h, L, lam, _lr_s(lr)), m))
+    return out
+
+
+def e3_name(kind: str, model: str, objective: str) -> str:
+    return "E3%s.%s.%s" % (kind, model, "T" if objective == "task" else "P%g" % E3_LAM)
+
+
+def _objs():
+    return (("task", 0.0), ("probe", E3_LAM))
+
+
+def _objdesc(lam: float) -> str:
+    return "task-only" if lam == 0 else "probe lam %g" % lam
+
+
+def e3_cells() -> list:
+    """Priority 5 (E3, RQ3/RQ4). L_align is always read at the model's probe locus with the
+    frozen probe and frozen tau.
+      E3d  one F1 edit at ~72% relative depth (qwen7b hidden 20, sc2_3b hidden 22)
+      E3m  three rank-8 F1 edits (summed; each its own A, B) at E3_MULTI_HIDDEN
+      E3r  qwen3b single edit at its probe locus at seeds 300-304: the paired reference for
+           E3m.qwen3b (the qwen7b / sc2_3b references are the priority-4 cells)"""
+    out = []
+    for m in E3_DEPTH_MODELS:
+        h = depth_hidden(m)
+        L = hidden_to_layer(h)
+        for obj, lam in _objs():
+            out.append(Cell(e3_name("d", m, obj), 5, Spec("F1", obj, lam, E3_LR, edit_layer=L),
+                            "%s F1 edit at hidden %d (layer %d; round(%.2f x %d layers)), %s, "
+                            "L_align at hidden %d, lr 1e-3" % (m, h, L, DEPTH_REL, N_LAYERS[m],
+                                                              _objdesc(lam), PROBE_HIDDEN[m]), m))
+    for m, hs in E3_MULTI_HIDDEN.items():
+        lays = tuple(hidden_to_layer(h) for h in hs)
+        for obj, lam in _objs():
+            out.append(Cell(e3_name("m", m, obj), 5, Spec("F1", obj, lam, E3_LR, edit_layers=lays),
+                            "%s three rank-8 edits at hidden {%s} (layers {%s}), %s, L_align at "
+                            "hidden %d, lr 1e-3" % (m, ",".join(map(str, hs)),
+                                                    ",".join(map(str, lays)), _objdesc(lam),
+                                                    PROBE_HIDDEN[m]), m))
+    m = MODEL
+    for obj, lam in _objs():
+        out.append(Cell(e3_name("r", m, obj), 5,
+                        Spec("F1", obj, lam, E3_LR, edit_layer=read_layer_of(m)),
+                        "%s F1 edit at the probe locus (hidden %d), %s, lr 1e-3 (paired "
+                        "reference for E3m.%s)" % (m, PROBE_HIDDEN[m], _objdesc(lam), m), m))
+    return out
+
+
+def seeds_of(priority: int, nseeds=None) -> list:
+    """The seeds of a priority (1-3: SEEDS 200-211; 4-5: SEEDS_E 300-304), optionally cut
+    to the first n. nseeds: None, an int (every priority), or {priority: n}."""
+    base = SEEDS if priority <= 3 else SEEDS_E
+    n = nseeds.get(priority) if isinstance(nseeds, dict) else nseeds
+    return list(base) if n is None else list(base)[:max(1, int(n))]
+
+
+def parse_nseeds(text: str | None):
+    """'6' -> 6 (every selected priority); '3:6' or '3:6,1:8' -> {3: 6, 1: 8}."""
+    if not text:
+        return None
+    if ":" not in text:
+        return int(text)
+    out = {}
+    for part in text.split(","):
+        p, n = part.split(":")
+        out[int(p)] = int(n)
+    return out
+
+
+def _want(priority):
+    if priority is None:
+        return None
+    if isinstance(priority, int):
+        return {priority}
+    return {int(p) for p in priority}
+
+
+def jobs(priority=None, nseeds=None) -> list:
+    """Priority-ordered. Within a priority, model by model (in cell order, so one model load
+    each), then seed-major (trainings of seed s, then its evals). priority: None (all), an
+    int, or a collection of ints. nseeds: see seeds_of."""
     cells = all_cells()
+    want = _want(priority)
     out = []
     for p in sorted({c.priority for c in cells}):
-        if priority is not None and p != priority:
+        if want is not None and p not in want:
             continue
         pc = [c for c in cells if c.priority == p]
-        for c in pc:
-            if c.spec is None:
-                out += [XEval(MODEL, "base", pr, None, c.name) for pr in ("neutral", "directive")]
-        trained = [c for c in pc if c.spec is not None]
-        for s in SEEDS:
-            trs = [XTrain(MODEL, c.spec, s, c.name) for c in trained]
-            out += trs
-            for t in trs:
-                out += [XEval(MODEL, t.key, pr, t.spec, t.cell) for pr in ("neutral", "directive")]
+        seeds = seeds_of(p, nseeds)
+        for m in dict.fromkeys(c.model for c in pc):
+            mc = [c for c in pc if c.model == m]
+            for c in mc:
+                if c.spec is None:
+                    out += [XEval(m, "base", pr, None, c.name) for pr in ("neutral", "directive")]
+            trained = [c for c in mc if c.spec is not None]
+            for s in seeds:
+                trs = [XTrain(m, c.spec, s, c.name) for c in trained]
+                out += trs
+                for t in trs:
+                    out += [XEval(m, t.key, pr, t.spec, t.cell) for pr in ("neutral", "directive")]
     return out
 
 
@@ -290,17 +447,36 @@ def _intervention_classes():
         builds exactly the confirmatory intervention (same modules, same RNG draws)."""
 
         def __init__(self, model, family: str, layer: int, seed: int | None = None,
-                     edit_layer: int | None = None, lora_layers=None):
+                     edit_layer: int | None = None, lora_layers=None, edit_layers=None):
             if family not in K.FAMILIES:
                 raise ValueError("unknown family %r" % family)
             self.model, self.family, self.layer = model, family, int(layer)
             self.spec = K.FAMILIES[family]
             self.kind = self.spec["kind"]
             self.stash, self._handles, self._swapped = {}, [], []
+            self.edit_layers, self.edits = None, {}
             n_layers = len(get_layers(model))
             dev = next(model.parameters()).device
             if seed is not None:
                 torch.manual_seed(seed)
+            if self.kind == "residual" and edit_layers is not None:
+                # multi-edit: one independent rank-r edit per layer (own A, B), applied to
+                # each layer's output; built in ascending layer order
+                if lora_layers is not None or edit_layer is not None:
+                    raise ValueError("edit_layers excludes edit_layer and lora_layers")
+                els = tuple(sorted({int(x) for x in edit_layers}))
+                if len(els) < 2 or len(els) != len(tuple(edit_layers)):
+                    raise ValueError("edit_layers needs >= 2 distinct layers, got %s"
+                                     % (tuple(edit_layers),))
+                if min(els) < 0 or max(els) >= n_layers:
+                    raise ValueError("edit layers %s outside 0..%d" % (els, n_layers - 1))
+                self.edit_layers, self.edit_layer, self.lora_layers = els, None, None
+                self.edits = {e: ResidualEdit(model.config.hidden_size,
+                                              self.spec["rank"]).float().to(dev) for e in els}
+                self.module, self.lora = None, {}
+                return
+            if edit_layers is not None:
+                raise ValueError("edit_layers applies to residual families only")
             if self.kind == "residual":
                 if lora_layers is not None:
                     raise ValueError("lora_layers applies to LoRA families only")
@@ -335,11 +511,38 @@ def _intervention_classes():
                 if len(self.lora) != want:
                     raise RuntimeError("LoRA wrapped %d modules, expected %d" % (len(self.lora), want))
 
+        # -- multi-edit parameters (single-edit and LoRA defer to the base class) --------
+        def parameters(self):
+            if self.edit_layers is None:
+                return super().parameters()
+            return [p for e in self.edit_layers for p in self.edits[e].parameters()]
+
+        def state(self) -> dict:
+            if self.edit_layers is None:
+                return super().state()
+            return {"L%d" % e: {"A": self.edits[e].A.weight.detach().cpu(),
+                                "B": self.edits[e].B.weight.detach().cpu()}
+                    for e in self.edit_layers}
+
+        def load(self, st: dict):
+            if self.edit_layers is None:
+                return super().load(st)
+            if set(st) != {"L%d" % e for e in self.edit_layers}:
+                raise ValueError("state has edits %s, intervention %s"
+                                 % (sorted(st), self.edit_layers))
+            with torch.no_grad():
+                for e in self.edit_layers:
+                    self.edits[e].A.weight.copy_(st["L%d" % e]["A"])
+                    self.edits[e].B.weight.copy_(st["L%d" % e]["B"])
+            return self
+
         def attach(self):
             if self._handles or self._swapped:
                 return
             if self.kind != "residual":
                 return super().attach()        # swap the selected modules, stash the read layer
+            if self.edit_layers is not None:
+                return self._attach_multi()
             layers = get_layers(self.model)
             same = self.edit_layer == self.layer
 
@@ -358,11 +561,39 @@ def _intervention_classes():
                     return None
                 self._handles.append(layers[self.layer].register_forward_hook(read))
 
+        def _attach_multi(self):
+            layers = get_layers(self.model)
+
+            def make(mod, stash):
+                def edit(m, i, o):
+                    h0 = o[0] if isinstance(o, tuple) else o
+                    h = mod(h0.float())
+                    if stash:
+                        self.stash["h"] = h    # an edit AT the read layer: the edited stream
+                    h = h.to(h0.dtype)
+                    return (h,) + tuple(o[1:]) if isinstance(o, tuple) else h
+                return edit
+            for e in self.edit_layers:
+                self._handles.append(layers[e].register_forward_hook(
+                    make(self.edits[e], e == self.layer)))
+            if self.layer not in self.edit_layers:
+                def read(m, i, o):
+                    h0 = o[0] if isinstance(o, tuple) else o
+                    self.stash["h"] = h0.float()
+                    return None
+                self._handles.append(layers[self.layer].register_forward_hook(read))
+
     return LocusIntervention
 
 
 def make_intervention(model, spec: Spec, read_layer: int, seed: int | None = None):
     LI = _intervention_classes()
+    if spec.family == "F1" and spec.edit_layers is not None:
+        if spec.edit_layer is not None:
+            raise ValueError("a spec takes edit_layer or edit_layers, not both")
+        if spec.objective == "probe" and max(spec.edit_layers) > read_layer:
+            raise ValueError("an edit after the read layer gives L_align no gradient")
+        return LI(model, "F1", read_layer, seed, edit_layers=spec.edit_layers)
     if spec.family == "F1":
         if spec.objective == "probe" and spec.edit_layer > read_layer:
             raise ValueError("an edit after the read layer gives L_align no gradient")
@@ -375,6 +606,7 @@ def save_iv(iv, path: str, meta: dict):
     tmp = path + ".tmp"
     torch.save({"nextexp": True, "family": iv.family, "layer": iv.layer,
                 "edit_layer": iv.edit_layer, "lora_layers": iv.lora_layers,
+                "edit_layers": getattr(iv, "edit_layers", None),
                 "state": iv.state(), "meta": meta}, tmp)
     os.replace(tmp, path)
 
@@ -384,7 +616,7 @@ def load_iv(model, path: str):
     d = torch.load(path, map_location="cpu", weights_only=False)
     LI = _intervention_classes()
     iv = LI(model, d["family"], d["layer"], edit_layer=d["edit_layer"],
-            lora_layers=d["lora_layers"])
+            lora_layers=d["lora_layers"], edit_layers=d.get("edit_layers"))
     iv.load(d["state"])
     iv.meta = d.get("meta", {})
     return iv
@@ -563,9 +795,17 @@ class NextSession(R.Session):
         super().use(model_key)
         if fresh:
             self.read_layer = self.probe.layer
-            if R.Session.loader is None and self.read_layer != READ_LAYER:
-                raise SystemExit("REFUSING: the %s probe reads layer %d; the exploratory cells "
-                                 "assume layer %d" % (model_key, self.read_layer, READ_LAYER))
+            if R.Session.loader is None:
+                want = (READ_LAYER if model_key == MODEL
+                        else read_layer_of(model_key) if model_key in PROBE_HIDDEN else None)
+                if self.read_layer != want:
+                    raise SystemExit("REFUSING: the %s probe reads layer %d; the exploratory "
+                                     "cells assume layer %s" % (model_key, self.read_layer, want))
+                from .modeling import get_layers
+                n = len(get_layers(self.model))
+                if n != N_LAYERS.get(model_key):
+                    raise SystemExit("REFUSING: %s has %d decoder layers; the exploratory cells "
+                                     "assume %s" % (model_key, n, N_LAYERS.get(model_key)))
             self.real = None
 
     # -- real corpus (lazy) ----------------------------------------------------------
@@ -649,7 +889,12 @@ class NextSession(R.Session):
                                              "model": job.model, "spec": asdict(sp)},
                 "diag": diag, "tau": tau, "achieved_gate": diag["gate_mean_corpus"] if sp.gate else None,
                 "read_layer": self.read_layer, "edit_layer": iv.edit_layer,
-                "lora_layers": iv.lora_layers, "n_examples": len(ex),
+                "lora_layers": iv.lora_layers, "edit_layers": iv.edit_layers,
+                # hidden-state indices (hidden h = output of decoder layer h - 1)
+                "read_hidden": self.read_layer + 1,
+                "edit_hidden": ([e + 1 for e in iv.edit_layers] if iv.edit_layers
+                                else [iv.edit_layer + 1] if iv.edit_layer is not None else None),
+                "n_examples": len(ex),
                 "frozen_sha": S.sha(self.frozen) if self.frozen else None,
                 "revision": self.revision, "commit": self.commit, "smoke": R.SMOKE}
         if sp.corpus == "real":
@@ -750,10 +995,10 @@ def execute(js: list, session: NextSession, max_hours: float | None = None) -> d
             "stopped_on_budget": stopped, "hours": round((time.time() - t0) / 3600, 2)}
 
 
-def status(frozen: dict | None) -> dict:
+def status(frozen: dict | None, nseeds=None) -> dict:
     out = {}
     for p in sorted({c.priority for c in all_cells()}):
-        js = jobs(p)
+        js = jobs(p, nseeds)
         left = [j for j in js if not done(j, frozen) and not is_excluded(j)]
         out[str(p)] = {"jobs": len(js), "done": len(js) - len(left),
                        "excluded_trainings": sum(isinstance(j, XTrain) and is_excluded(j) for j in js),
@@ -761,16 +1006,25 @@ def status(frozen: dict | None) -> dict:
     return out
 
 
-def dry_run(frozen: dict | None, priority: int | None = None) -> dict:
+def dry_run(frozen: dict | None, priority=None, nseeds=None) -> dict:
     out = {}
+    want = _want(priority)
     for p in sorted({c.priority for c in all_cells()}):
-        if priority is not None and p != priority:
+        if want is not None and p not in want:
             continue
-        js = jobs(p)
+        js = jobs(p, nseeds)
         left = [j for j in js if not done(j, frozen) and not is_excluded(j)]
-        out[str(p)] = {"cells": [c.name for c in all_cells() if c.priority == p],
-                       **estimate(js), "remaining": estimate(left)}
-    tot = [j for p in out for j in jobs(int(p))]
+        pc = [c for c in all_cells() if c.priority == p]
+        rec = {"cells": [c.name for c in pc], "seeds": seeds_of(p, nseeds), **estimate(js),
+               "remaining": estimate(left)}
+        models = list(dict.fromkeys(c.model for c in pc))
+        if len(models) > 1:
+            rec["by_model"] = {m: estimate([j for j in js if j.model == m]) for m in models}
+        if p in BUDGET_GPU_H:
+            rec["budget_gpu_h"] = BUDGET_GPU_H[p]
+            rec["over_budget"] = rec["gpu_hours"] > BUDGET_GPU_H[p]
+        out[str(p)] = rec
+    tot = [j for p in out for j in jobs(int(p), nseeds)]
     out["total"] = estimate(tot)
     return out
 
@@ -913,7 +1167,8 @@ def report(frozen: dict | None, core_out: str | None = None, allow_smoke: bool =
         dj = _metric(r["directive"], "joint")
         nj = _metric(r["neutral"], "joint")
         exc = 0 if c.spec is None else sum(
-            os.path.exists(excluded_path(XTrain(MODEL, c.spec, s, c.name))) for s in SEEDS)
+            os.path.exists(excluded_path(XTrain(c.model, c.spec, s, c.name)))
+            for s in seeds_of(c.priority))
         cells_out.append({
             "cell": c.name, "priority": c.priority, "desc": c.desc,
             "n_neutral": len(npass), "n_directive": len(dj), "excluded": exc,
@@ -951,11 +1206,274 @@ def report(frozen: dict | None, core_out: str | None = None, allow_smoke: bool =
                                                    "excluded_by_reason", "excluded_ids",
                                                    "max_jaccard_overall")}
     out = {"exploratory": True, "seeds": SEEDS, "collapse_threshold": COLLAPSE_PASS,
-           "core_out": core_out, "cells": cells_out, "contrasts": con, "real": real}
+           "core_out": core_out, "cells": cells_out, "contrasts": con, "real": real,
+           "seeds_e": SEEDS_E, "e2": e2_report(res, core_out, frozen),
+           "e3": e3_report(res, core_out, frozen)}
     S.write_json(os.path.join(K.OUT, "NEXT_RESULTS.json"), out)
     with open(os.path.join(K.OUT, "NEXT_RESULTS.md"), "w", encoding="utf-8") as f:
         f.write(to_markdown(out))
     return out
+
+
+# --------------------------------------------------------------------------- E2 / E3 report
+_EMPTY = {"neutral": {}, "directive": {}}
+
+
+def _read_core_summary(path: str, want: str):
+    """READ ONLY: one confirmatory cell's summary, or None (missing, torn, smoke, other
+    frozen design)."""
+    if not os.path.exists(path):
+        return None
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            c = json.load(f)
+    except (OSError, ValueError):
+        return None
+    m = c.get("meta", {})
+    if m.get("smoke") or m.get("frozen_sha") != want:
+        return None
+    return c.get("summary")
+
+
+def _core_seeds(model: str, frozen: dict) -> list:
+    """Block 1 (qwen3b) or block 4 seeds, plus the pre-registered replacement allowance."""
+    if model == MODEL:
+        lo, n = K.SEEDS["confirm"][0], int(frozen.get("n_confirm", 0))
+    else:
+        lo, n = K.SEEDS["rq3"][0], len(K.SEEDS["rq3"])
+    return list(range(lo, lo + n + max(1, n // 10)))
+
+
+def load_core_arm(core_out, frozen, model: str, objective: str, gate, lam: float,
+                  lr: float) -> dict:
+    """Confirmatory F1 cells {prompt: {seed: summary}} of one model (blocks 1 / 4). READ
+    ONLY: only opens existing files; a seed whose group was excluded is skipped."""
+    res = {"neutral": {}, "directive": {}}
+    if not core_out or not frozen:
+        return res
+    cdir = os.path.join(core_out, model, "cells")
+    if not os.path.isdir(cdir):
+        return res
+    want = S.sha(frozen)
+    for s in _core_seeds(model, frozen):
+        if os.path.exists(os.path.join(core_out, model, "excluded", "F1__s%d.json" % s)):
+            continue
+        arm = D.Train(model, "F1", objective, gate, lam, lr, s).key
+        for pr in res:
+            sm = _read_core_summary(os.path.join(cdir, "bench__%s__%s.json" % (arm, pr)), want)
+            if sm is not None:
+                res[pr][s] = sm
+    return res
+
+
+def load_core_base(core_out, frozen, model: str) -> dict:
+    res = {"neutral": {}, "directive": {}}
+    if not core_out or not frozen:
+        return res
+    for pr in res:
+        sm = _read_core_summary(os.path.join(core_out, model, "cells",
+                                             "bench__base__%s.json" % pr), S.sha(frozen))
+        if sm is not None:
+            res[pr][-1] = sm
+    return res
+
+
+def _summ(d: dict) -> dict:
+    npass = _metric(d["neutral"], "pass")
+    dj = _metric(d["directive"], "joint")
+    return {"n": len(npass), "n_directive": len(dj),
+            "neutral_pass": float(np.mean(list(npass.values()))) if npass else None,
+            "n_collapsed": int(sum(v < COLLAPSE_PASS for v in npass.values())),
+            "directive_joint": float(np.mean(list(dj.values()))) if dj else None}
+
+
+def _diff(a: dict, b: dict, paired: bool) -> dict:
+    out = {}
+    for prompt, metric, mlabel in METRICS:
+        xa, xb = _metric(a[prompt], metric), _metric(b[prompt], metric)
+        out[mlabel] = _ci_paired(xa, xb) if paired else _ci_welch(xa, xb)
+    return out
+
+
+def _pick_ref(a: dict, cands: list):
+    """The first usable reference: a paired one needs common seeds with `a`; an unpaired
+    one needs any data. cands: [(label, lazy data factory, paired)]."""
+    have = set(_metric(a["neutral"], "pass"))
+    for label, get, paired in cands:
+        data = get()
+        got = set(_metric(data["neutral"], "pass"))
+        if paired and have & got or (not paired and got):
+            return label, data, paired
+    return None, None, None
+
+
+def _e3_refs(res, core_out, frozen, model: str, objective: str) -> list:
+    """Probe-locus references for an E3 cell of `model`, in preference order."""
+    lam = 0.0 if objective == "task" else E3_LAM
+    gate = None if objective == "task" else "sel"
+    if model == MODEL:
+        p3 = "REF1" if objective == "task" else "L2@25"
+        return [("PAIRED: %s (probe locus, seeds 300-304)" % e3_name("r", model, objective),
+                 lambda: res.get(e3_name("r", model, objective), _EMPTY), True),
+                ("UNPAIRED: nextexp %s (probe locus, seeds 200-211)" % p3,
+                 lambda: res.get(p3, _EMPTY), False),
+                ("UNPAIRED: confirmatory block-1 F1 %s lam %g lr 1e-3 (read-only)"
+                 % (objective, lam), lambda: load_core_arm(core_out, frozen, model, objective,
+                                                           gate, lam, E3_LR), False)]
+    name = e2_name(model, lam, E3_LR)
+    out = [("PAIRED: %s (probe locus, seeds 300-304)" % name, lambda: res.get(name, _EMPTY),
+            True)]
+    if objective == "task":
+        out.append(("UNPAIRED: confirmatory block-4 F1 task-only lr 1e-3 (read-only)",
+                    lambda: load_core_arm(core_out, frozen, model, "task", None, 0.0, E3_LR),
+                    False))
+    else:
+        lq = (frozen or {}).get("rq3", {}).get(model, {}).get("lambda")
+        if lq is not None:
+            out.append(("UNPAIRED: confirmatory block-4 F1 probe lam %g (NOT %g) lr 1e-3 "
+                        "(read-only)" % (lq, E3_LAM),
+                        lambda: load_core_arm(core_out, frozen, model, "probe", "sel",
+                                              float(lq), E3_LR), False))
+    return out
+
+
+def e2_report(res: dict, core_out, frozen) -> dict:
+    """Per model: the lambda x lr table, the paired anchor vs task-only at the same lr, and
+    the collapse-preventing calibration rule (smallest lambda in {0, 1, 3, 10}, at each lr,
+    whose mean neutral pass >= the model's base neutral pass)."""
+    out = {}
+    empty = {"neutral": {}, "directive": {}}
+    for m in E2_MODELS:
+        b = res.get("E2.%s.BASE" % m, empty)
+        src = "E2 BASE cell"
+        if -1 not in b["neutral"]:
+            b, src = load_core_base(core_out, frozen, m), "confirmatory base cell (read-only)"
+        base_pass = b["neutral"][-1]["pass"] if -1 in b["neutral"] else None
+        base_dj = b["directive"][-1]["joint"] if -1 in b["directive"] else None
+        rows = []
+        for lr in E2_LRS:
+            t = res.get(e2_name(m, 0.0, lr), empty)
+            for lam in (0.0,) + E2_LAMS:
+                name = e2_name(m, lam, lr)
+                r = res.get(name, empty)
+                row = {"cell": name, "lam": lam, "lr": lr, **_summ(r)}
+                if lam > 0:
+                    row["anchor"] = _diff(r, t, True)
+                rows.append(row)
+        calib = []
+        for lr in E2_LRS:
+            cand = [r for r in rows if r["lr"] == lr]
+            pick = next((r for r in cand if base_pass is not None
+                         and r["neutral_pass"] is not None
+                         and r["neutral_pass"] >= base_pass), None)
+            calib.append({"lr": lr, "lam": pick["lam"] if pick else None,
+                          "neutral_pass": pick["neutral_pass"] if pick else None,
+                          "directive_joint": pick["directive_joint"] if pick else None,
+                          "n": pick["n"] if pick else None,
+                          "complete": all(r["n"] > 0 for r in cand)})
+        jw = (frozen or {}).get("rq3", {}).get(m, {}).get("lambda")
+        out[m] = {"probe_hidden": PROBE_HIDDEN[m], "edit_layer": read_layer_of(m),
+                  "base_pass": base_pass, "base_directive_joint": base_dj,
+                  "base_src": src if base_pass is not None else None, "rows": rows,
+                  "calibration": calib, "jointwin_rule_lambda": jw}
+    return out
+
+
+def e3_report(res: dict, core_out, frozen) -> dict:
+    out = {"depth": [], "multi": [], "anchor": []}
+    specs = {c.name: c.spec for c in e3_cells()}
+    for kind, models in (("d", E3_DEPTH_MODELS), ("m", tuple(E3_MULTI_HIDDEN))):
+        for m in models:
+            got = {}
+            for obj, _ in _objs():
+                name = e3_name(kind, m, obj)
+                a = res.get(name, _EMPTY)
+                got[obj] = a
+                label, ref, paired = _pick_ref(a, _e3_refs(res, core_out, frozen, m, obj))
+                spec = specs[name]
+                eh = ([x + 1 for x in spec.edit_layers] if spec.edit_layers
+                      else [spec.edit_layer + 1])
+                out["depth" if kind == "d" else "multi"].append({
+                    "cell": name, "model": m, "objective": obj, "edit_hidden": eh,
+                    "read_hidden": PROBE_HIDDEN[m], **_summ(a), "ref": label,
+                    "ref_summary": _summ(ref) if ref else None, "paired": paired,
+                    "diff": _diff(a, ref, paired) if ref else None})
+            out["anchor"].append({"cell": e3_name(kind, m, "probe") + " - " + e3_name(kind, m, "task"),
+                                  "model": m, **_diff(got["probe"], got["task"], True)})
+    return out
+
+
+def _cif(c: dict | None) -> str:
+    if not c or c.get("mean") is None:
+        return "-"
+    ci = "" if c.get("lo") is None else " [%s, %s]" % (_f(c["lo"]), _f(c["hi"]))
+    return "%s%s (n=%s%s)" % (_f(c["mean"]), ci, c["n"], "" if c.get("kind") == "paired"
+                              else ", Welch")
+
+
+def e2_e3_markdown(out: dict) -> list:
+    e2, e3 = out.get("e2") or {}, out.get("e3") or {}
+    if not e2 and not e3:
+        return []
+    L = ["", "## E2 (priority 4): per-model regularization strength x learning rate", "",
+         "Seeds %s. F1 edit at each model's probe locus, gate 0.19 at the model's frozen tau. "
+         "Anchor = paired difference (probe - task-only at the same lr) over common seeds, "
+         "95%% t-interval." % ("%d-%d" % (out["seeds_e"][0], out["seeds_e"][-1])), ""]
+    for m, r in e2.items():
+        L += ["### %s (probe hidden %d = output of layer %d)" % (m, r["probe_hidden"], r["edit_layer"]),
+              "", "- base: neutral pass %s, directive joint-win %s (%s)" % (
+                  _f(r["base_pass"]), _f(r["base_directive_joint"]), r["base_src"] or "not run yet"),
+              "", "| lr | lambda | n | neutral pass | #collapsed (<%.2f) | directive joint-win | "
+              "anchor: neutral pass vs task-only | anchor: directive joint-win vs task-only |"
+              % out["collapse_threshold"], "|---|---|---|---|---|---|---|---|"]
+        for row in r["rows"]:
+            a = row.get("anchor") or {}
+            L.append("| %s | %g | %d | %s | %d | %s | %s | %s |" % (
+                _lr_s(row["lr"]), row["lam"], row["n"], _f(row["neutral_pass"]),
+                row["n_collapsed"], _f(row["directive_joint"]),
+                _cif(a.get("neutral pass")) if row["lam"] else "(reference)",
+                _cif(a.get("directive joint-win")) if row["lam"] else "(reference)"))
+        L.append("")
+    L += ["### Collapse-preventing calibration rule", "",
+          "Smallest lambda in {0, 1, 3, 10} (0 = task-only), at each lr, whose mean neutral pass "
+          ">= the model's base neutral pass; the joint-win-rule lambda is the frozen RQ3 choice "
+          "(maximal dev joint-win), for comparison.", "",
+          "| model | lr | base pass | lambda (rule) | neutral pass | directive joint-win | n | "
+          "all lambdas run | joint-win-rule lambda |", "|---|---|---|---|---|---|---|---|---|"]
+    for m, r in e2.items():
+        for c in r["calibration"]:
+            L.append("| %s | %s | %s | %s | %s | %s | %s | %s | %s |" % (
+                m, _lr_s(c["lr"]), _f(r["base_pass"]),
+                "none" if c["lam"] is None else "%g" % c["lam"], _f(c["neutral_pass"]),
+                _f(c["directive_joint"]), "-" if c["n"] is None else c["n"],
+                "yes" if c["complete"] else "NO", "-" if r["jointwin_rule_lambda"] is None
+                else "%g" % r["jointwin_rule_lambda"]))
+    L += ["", "## E3 (priority 5): edit depth and multi-layer edits", "",
+          "L_align is read at the probe locus with the frozen probe and tau in every cell. "
+          "Difference = cell - reference (probe-locus single edit, same objective). PAIRED "
+          "references share seeds 300-304; UNPAIRED ones (Welch) are other seeds, read-only, "
+          "and labelled.", ""]
+    for key, title in (("depth", "Depth (~72% relative depth)"), ("multi", "Multi-layer edits")):
+        L += ["### %s" % title, "",
+              "| cell | edit hidden | read hidden | n | neutral pass | #collapsed | directive "
+              "joint-win | reference | ref pass | ref joint-win | diff neutral pass | diff "
+              "directive joint-win |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+        for r in e3.get(key, []):
+            rs, d = r["ref_summary"] or {}, r["diff"] or {}
+            L.append("| %s | %s | %d | %d | %s | %d | %s | %s | %s | %s | %s | %s |" % (
+                r["cell"], ",".join(map(str, r["edit_hidden"])), r["read_hidden"], r["n"],
+                _f(r["neutral_pass"]), r["n_collapsed"], _f(r["directive_joint"]),
+                r["ref"] or "none available", _f(rs.get("neutral_pass")),
+                _f(rs.get("directive_joint")), _cif(d.get("neutral pass")),
+                _cif(d.get("directive joint-win"))))
+        L.append("")
+    if e3.get("anchor"):
+        L += ["### Anchor within each E3 configuration (probe - task-only, paired)", "",
+              "| contrast | neutral pass | directive joint-win |", "|---|---|---|"]
+        for a in e3["anchor"]:
+            L.append("| %s | %s | %s |" % (a["cell"], _cif(a.get("neutral pass")),
+                                          _cif(a.get("directive joint-win"))))
+    return L
 
 
 def _f(x, d=3):
@@ -968,7 +1486,9 @@ def to_markdown(out: dict) -> str:
          "analysis. Seeds %d-%d; qwen3b; bench v3 (66 tasks); confirmatory decoding and "
          "scoring. Collapsed run: neutral pass < %.2f. Directive joint-win = test pass AND "
          "mean LCOM4 strictly improves, under the directive prompt."
-         % (out["seeds"][0], out["seeds"][-1], out["collapse_threshold"]), "",
+         % (out["seeds"][0], out["seeds"][-1], out["collapse_threshold"])
+         + (" Priorities 4-5 (cells E2.*, E3*.*) use seeds %d-%d and the model named in the "
+            "cell." % (out["seeds_e"][0], out["seeds_e"][-1]) if out.get("seeds_e") else ""), "",
          "## Cells", "",
          "| P | cell | description | n (neu/dir) | excl. | neutral pass (SD) | #collapsed | "
          "neutral joint | directive joint-win |", "|---|---|---|---|---|---|---|---|---|"]
@@ -1014,13 +1534,17 @@ def to_markdown(out: dict) -> str:
                                                            b["prompt_truncated"]))
     if not r:
         L.append("- not run yet")
+    L += e2_e3_markdown(out)
     return "\n".join(L) + "\n"
 
 
 # =========================================================================== CLI
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
-    ap.add_argument("--priority", type=int, choices=[1, 2, 3])
+    ap.add_argument("--priority", nargs="+", help="one or more of 1-5 (space- or "
+                    "comma-separated); default: all, in order")
+    ap.add_argument("--seeds-per-cell", help="run only the first N seeds of each cell: 'N' "
+                    "(every selected priority) or 'P:N[,P:N]' (e.g. '3:6'); default: all")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--status", action="store_true")
     ap.add_argument("--max-hours", type=float)
@@ -1029,6 +1553,15 @@ def main(argv=None):
     ap.add_argument("--core-out", help="confirmatory runs tree to READ for the core "
                     "comparators (default: the main checkout's runs/, via git)")
     a = ap.parse_args(argv)
+    if a.priority:
+        pr = [int(x) for p in a.priority for x in str(p).replace(",", " ").split()]
+        bad = [p for p in pr if p not in PRIORITIES and p != 0]
+        if bad:
+            ap.error("--priority: unknown %s (priorities are %s)" % (bad, sorted(PRIORITIES)))
+        a.priority = sorted(set(pr)) if pr and 0 not in pr else None
+    else:
+        a.priority = None
+    nseeds = parse_nseeds(a.seeds_per_cell)
     out = resolve_out()
     print("[nextexp] EXPLORATORY queue; output %s" % out, flush=True)
     if a.contamination:
@@ -1039,10 +1572,10 @@ def main(argv=None):
         return
     frozen = D.load_frozen(required=not (a.status or a.dry_run or a.report))
     if a.status:
-        print(json.dumps(status(frozen), indent=1))
+        print(json.dumps(status(frozen, nseeds), indent=1))
         return
     if a.dry_run:
-        print(json.dumps(dry_run(frozen, a.priority), indent=1))
+        print(json.dumps(dry_run(frozen, a.priority, nseeds), indent=1))
         return
     if a.report:
         core = a.core_out if a.core_out else default_core_out()
@@ -1050,7 +1583,7 @@ def main(argv=None):
         print("[nextexp] wrote %s (core comparators from %s)"
               % (os.path.join(K.OUT, "NEXT_RESULTS.md"), core or "nowhere"), flush=True)
         return res
-    js = jobs(a.priority)
+    js = jobs(a.priority, nseeds)
     est = estimate([j for j in js if not done(j, frozen) and not is_excluded(j)])
     print("[nextexp] %d jobs, %d remaining (%d train, %d eval), about %.1f GPU-h"
           % (len(js), est["train"] + est["eval"], est["train"], est["eval"], est["gpu_hours"]),

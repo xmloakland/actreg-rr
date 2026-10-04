@@ -200,10 +200,50 @@ the observed 80 s per F2 training, 165 s per F1 bench cell and 1.4x that for any
 cell. Priority 1 runs first and every priority runs seed by seed, so a partial run is
 still usable.
 
+Priorities 4 and 5 take the question to the other models (RQ2-RQ4), at 5 runs per cell
+(seeds 300-304, disjoint from every other seed). Each F1 edit acts at the model's probe
+locus unless stated, L_align is always read there with the frozen probe, and the gate is
+0.19 at the model's frozen τ (`frozen/design.json` "taus").
+
+| P | cells (all F1 rank 8, both prompts) |
+|---|---|
+| 4 (E2: λ x lr) | for qwen7b (probe hidden 26), sc2_3b (26), granite3b (16): BASE; task-only at lr 3e-4 and 1e-3; probe at λ {1, 3, 10} x lr {3e-4, 1e-3}. 8 trained cells per model, fresh seeds (the block-4 cells are not reused) |
+| 5 (E3: depth) | qwen7b edit at hidden 20, sc2_3b at hidden 22 (= round(0.72 x layers), qwen3b's probe depth); task-only and probe λ 3, lr 1e-3 |
+| 5 (E3: multi-layer) | three summed rank-8 edits, each with its own A, B: qwen3b hidden {16, 21, 26}, qwen7b {14, 20, 26}, sc2_3b {16, 22, 26}; task-only and probe λ 3, lr 1e-3; plus E3r, qwen3b's single probe-locus edit (task-only, probe λ 3) at the same seeds as the paired reference |
+
+Priority 4 is 120 trainings and 246 evaluations, about 18.4 GPU-hours (qwen7b 10.2, sc2_3b
+4.1, granite3b 4.1); priority 5 is 60 and 120, about 9.0 (target 20 and 10). Costed at
+0.5 min per 3B F1 training and 165 s per 3B bench cell, 2.5x both for qwen7b (about 410 s
+per cell). Within a priority the queue runs model by model (one load each), seed by seed.
+
+- **Layer convention.** A probe's `l_star` is a hidden-state index; hidden index h is the
+  output of decoder layer h - 1 (as `modeling.Probe.layer`), so an edit "at hidden h" is a
+  forward hook on `get_layers(model)[h - 1]`. Keys and specs use the decoder layer
+  (`F1@L25` = hidden 26; a multi-edit is `F1@L15.20.25`); sidecars also record
+  `edit_hidden` and `read_hidden`. The session refuses a model whose probe locus or layer
+  count differs from these tables.
+- **Gate.** The gate is computed once per model from the base (un-intervened) model's
+  probe scores at the probe locus (`gate.base_scores`, `run.Session._taus`), so an edit
+  placed before the locus cannot shift it; the gate-health guard sees the same vector as
+  for a probe-locus edit.
+- **Report.** `--report` adds, per model, the λ x lr table (neutral pass, number of runs
+  with pass < 0.30, directive joint-win, the paired anchor against task-only at the same
+  lr), the collapse-preventing calibration rule (smallest λ in {0, 1, 3, 10}, at each lr,
+  with mean neutral pass >= the model's base pass, next to the frozen joint-win-rule λ),
+  and the E3 depth and multi-layer tables against the probe-locus reference. References
+  are paired cells at the same seeds (priority 4 cells; E3r for qwen3b); if those are
+  missing, the confirmatory block-4 (or block-1) cells are read from the main checkout,
+  read-only, and labelled UNPAIRED (Welch).
+- **Fewer seeds.** `--seeds-per-cell 3:6` (or `-SeedsPerCell 3:6`) runs the first 6 seeds
+  of priority 3 instead of 12 (14.4 -> 7.2 GPU-hours); `N` alone applies to every selected
+  priority. The default is unchanged.
+
 ```
 .\run_next.ps1 -MaxHours 8 -Python python
 .\run_next.ps1 -MaxHours 8 -Priority 1           # one priority only
-python -m actreg2.nextexp --dry-run              # counts and GPU-hours, touches nothing
+.\run_next.ps1 -MaxHours 12 -Priority 4,5        # E2 then E3
+.\run_next.ps1 -Priority 3 -SeedsPerCell 3:6     # the locus cells at 6 seeds
+python -m actreg2.nextexp --dry-run --priority 4 5   # counts and GPU-hours, touches nothing
 python -m actreg2.nextexp --status
 python -m actreg2.nextexp --contamination        # CPU: real corpus vs bench v3
 python -m actreg2.nextexp --report               # <OUT>\NEXT_RESULTS.md and .json
@@ -219,7 +259,9 @@ python -m actreg2.nextexp --report               # <OUT>\NEXT_RESULTS.md and .js
   residual family and a layer subset for LoRA. L_align always reads the probe layer 25,
   so an edit at layer 5 is aligned through the downstream stream. With the edit at layer
   25, or LoRA on all layers, it builds exactly the confirmatory intervention, and the F1
-  training is bit-identical (tested). `trainer.train_one` takes an optional `make_iv`
+  training is bit-identical (tested). It also takes `edit_layers` (priority 5): one
+  independent rank-8 edit per listed layer, hooked on each layer's output; with only one
+  of them non-zero it equals that single edit (tested). `trainer.train_one` takes an optional `make_iv`
   factory for this; it defaults to the confirmatory intervention.
 - **Real corpus.** `assets/real/corpus_real_170pairs.parquet` is copied verbatim, with its
   SHA-256 in `assets/PROVENANCE_NEXT.json`; `PROVENANCE.json` is unchanged. Training uses
