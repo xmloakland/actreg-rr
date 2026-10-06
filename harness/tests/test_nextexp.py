@@ -182,11 +182,11 @@ def test_keys_are_unique_and_disjoint_from_existing_families():
 def test_dry_run_counts(tmp_path, monkeypatch):
     monkeypatch.setattr(K, "OUT", str(tmp_path / "nx"))
     dr = NX.dry_run(None)
-    assert (dr["1"]["train"], dr["1"]["eval"]) == (5 * 12, 5 * 24 + 2)
+    assert (dr["1"]["train"], dr["1"]["eval"]) == (6 * 12, 6 * 24 + 2)  # D4 added 2026-10-06
     assert (dr["2"]["train"], dr["2"]["eval"]) == (4 * 12, 4 * 24)
     assert (dr["3"]["train"], dr["3"]["eval"]) == (10 * 12, 10 * 24)
     p13 = {k: sum(dr[p][k] for p in "123") for k in ("train", "eval")}
-    assert p13 == {"train": 228, "eval": 458}            # priorities 1-3 as before
+    assert p13 == {"train": 240, "eval": 482}            # priorities 1-3 (D4 added 2026-10-06)
     assert 20 < sum(dr[p]["gpu_hours"] for p in "123") < 40
     assert dr["total"]["train"] == sum(dr[p]["train"] for p in "12345")
     assert dr["1"]["remaining"] == {k: dr["1"][k] for k in ("train", "eval", "gpu_hours")}

@@ -214,6 +214,8 @@ def all_cells() -> list:
         Cell("D2a", 1, Spec("F2", "probe", f2, 1e-3), "F2 all-layer LoRA, probe lam 0.3, lr 1e-3"),
         Cell("D2b", 1, Spec("F2", "probe", 3.0, 1e-3), "F2 all-layer LoRA, probe lam 3, lr 1e-3"),
         Cell("D3", 1, Spec("F1", "task", 0.0, 3e-4, edit_layer=L), "F1 edit L25, task-only, lr 3e-4"),
+        # added 2026-10-06 after E1: does alignment still help once the learning rate is lowered?
+        Cell("D4", 1, Spec("F1", "probe", f1, 3e-4, edit_layer=L), "F1 edit L25, probe lam 3, lr 3e-4"),
         Cell("REF1", 1, Spec("F1", "task", 0.0, 1e-3, edit_layer=L),
              "F1 edit L25, task-only, lr 1e-3 (= L1 at L=25; paired reference for D3 and the locus cells)"),
         Cell("R1", 2, Spec("F1", "task", 0.0, 1e-3, edit_layer=L, corpus="real"),
@@ -1135,6 +1137,8 @@ CONTRASTS = [
     (1, "D1 - core F2 task-only lr 3e-4 (unpaired; confirmatory cells, read-only)", "D1",
      ("core", "F2", 3e-4), "welch"),
     (1, "D3 - REF1: F1 task-only, lr 3e-4 vs 1e-3", "D3", "REF1", "paired"),
+    (1, "D4 - D3: does alignment still help the F1 edit at lr 3e-4?", "D4", "D3", "paired"),
+    (1, "D4 - L2@25: F1 probe lam 3, lr 3e-4 vs 1e-3", "D4", "L2@25", "paired"),
     (1, "REF1 - core F1 task-only lr 1e-3 (sanity: same config, other seeds; unpaired)", "REF1",
      ("core", "F1", 1e-3), "welch"),
     (2, "R2 - R1: alignment on real data, F1", "R2", "R1", "paired"),

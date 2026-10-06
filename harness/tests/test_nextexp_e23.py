@@ -246,7 +246,7 @@ def test_cli_accepts_priority_lists(tmp_path, monkeypatch, capsys):
     NX.main(["--dry-run", "--priority", "1", "3", "--seeds-per-cell", "3:6"])
     out = capsys.readouterr().out
     dr = json.loads(out[out.index("{"):])
-    assert set(dr) == {"1", "3", "total"} and dr["3"]["train"] == 60 and dr["1"]["train"] == 60
+    assert set(dr) == {"1", "3", "total"} and dr["3"]["train"] == 60 and dr["1"]["train"] == 72
     with pytest.raises(SystemExit):
         NX.main(["--dry-run", "--priority", "7"])
 
