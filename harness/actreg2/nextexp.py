@@ -179,7 +179,7 @@ class XTrain:
             self.model, s.tag, s.corpus, s.objective, s.gate or "nogate", s.lam, s.lr, self.seed)
 
     def minutes(self) -> float:
-        f = REAL_TRAIN_FACTOR if self.spec.corpus == "real" else 1.0
+        f = REAL_TRAIN_FACTOR if self.spec.corpus.startswith("real") else 1.0
         return SEC_TRAIN[self.spec.family] * f * D.SIZE_FACTOR[self.model] / 60.0
 
 
@@ -226,6 +226,17 @@ def all_cells() -> list:
              "REAL corpus: F2 all-layer LoRA, task-only, lr 3e-4"),
         Cell("R4", 2, Spec("F2", "probe", f2, 3e-4, corpus="real"),
              "REAL corpus: F2 all-layer LoRA, probe lam 0.3, lr 3e-4"),
+        # added 2026-10-07: 42 of the 170 real targets are truncated by the 512-token target
+        # budget, so R1-R4 partly train on unfinished classes; these cells use only the
+        # pairs whose target and prompt both fit ("realfit")
+        Cell("R1f", 2, Spec("F1", "task", 0.0, 1e-3, edit_layer=L, corpus="realfit"),
+             "REAL corpus, untruncated pairs only: F1 edit L25, task-only, lr 1e-3"),
+        Cell("R2f", 2, Spec("F1", "probe", f1, 1e-3, edit_layer=L, corpus="realfit"),
+             "REAL corpus, untruncated pairs only: F1 edit L25, probe lam 3, lr 1e-3"),
+        Cell("R3f", 2, Spec("F2", "task", 0.0, 3e-4, corpus="realfit"),
+             "REAL corpus, untruncated pairs only: F2 all-layer LoRA, task-only, lr 3e-4"),
+        Cell("R4f", 2, Spec("F2", "probe", f2, 3e-4, corpus="realfit"),
+             "REAL corpus, untruncated pairs only: F2 all-layer LoRA, probe lam 0.3, lr 3e-4"),
     ]
     for lay in (5, 15, 35):
         c.append(Cell("L1@%d" % lay, 3, Spec("F1", "task", 0.0, 1e-3, edit_layer=lay),
@@ -773,6 +784,13 @@ def contamination_md(res: dict) -> str:
     return "\n".join(L) + "\n"
 
 
+def fits_budget(tok, r) -> bool:
+    """True when neither the target nor the prompt of a row is truncated by the budget."""
+    tgt = len(tok(str(r["after_code"]))["input_ids"])
+    prm = len(tok(K.PROMPT_TRAIN.format(code=str(r["before_code"])))["input_ids"])
+    return tgt <= K.MAX_TOK // 2 and prm <= K.MAX_TOK - tgt
+
+
 def budget_stats(tok, rows) -> dict:
     """How the confirmatory budget (target <= MAX_TOK/2, prompt fills the rest) treats rows."""
     n_t, n_p, lens = 0, 0, []
@@ -809,11 +827,15 @@ class NextSession(R.Session):
                     raise SystemExit("REFUSING: %s has %d decoder layers; the exploratory cells "
                                      "assume %s" % (model_key, n, N_LAYERS.get(model_key)))
             self.real = None
+            self.real_by = {}
 
     # -- real corpus (lazy) ----------------------------------------------------------
-    def real_data(self) -> dict:
-        if getattr(self, "real", None):
-            return self.real
+    def real_data(self, corpus: str = "real") -> dict:
+        """corpus "real": all 170 pairs; "realfit": only the pairs the token budget does not
+        truncate (its own gate file and re-bisected tau)."""
+        by = self.__dict__.setdefault("real_by", {})
+        if by.get(corpus):
+            return by[corpus]
         from . import gate as G
         from .trainer import build_examples
         rows = load_real_corpus(REAL_OVERRIDE)
@@ -822,11 +844,13 @@ class NextSession(R.Session):
         rows = [r for r in rows if r["pair_id"] not in bad]
         if R.SMOKE:
             rows = rows[:SMOKE_REAL]
+        if corpus == "realfit":
+            rows = [r for r in rows if fits_budget(self.tok, r)]
         ex, kept = build_examples(self.tok, rows, self.model.device)
         used = [rows[i] for i in kept]
         ids = [r["pair_id"] for r in used]
         budget = budget_stats(self.tok, used)
-        path = os.path.join(S.mdir(self.model_key, ""), "gate_real.json")
+        path = os.path.join(S.mdir(self.model_key, ""), "gate_%s.json" % corpus)
         scores = None
         if os.path.exists(path) and not R.SMOKE:
             c = S.read_json(path)
@@ -858,14 +882,16 @@ class NextSession(R.Session):
                   "refused); RE-BISECTED tau = %.4f for the real corpus (mean gate %.4f)"
                   % (tau0, g0.mean(), tau1, g1.mean()), flush=True)
         S.write_json(path, rec)
-        self.real = {"examples": ex, "rows": used, "scores": scores, "rec": rec,
-                     "tau": rec["tau_used"], "gates": G.gates_at(scores, rec["tau_used"])}
-        return self.real
+        by[corpus] = {"examples": ex, "rows": used, "scores": scores, "rec": rec,
+                      "tau": rec["tau_used"], "gates": G.gates_at(scores, rec["tau_used"])}
+        if corpus == "real":
+            self.real = by[corpus]
+        return by[corpus]
 
     def _data(self, spec: Spec):
         """(examples, gate vector, tau) for a cell's corpus and objective."""
-        if spec.corpus == "real":
-            rd = self.real_data()
+        if spec.corpus in ("real", "realfit"):
+            rd = self.real_data(spec.corpus)
             if spec.gate is None:
                 return rd["examples"], np.ones(len(rd["examples"])), None
             return rd["examples"], rd["gates"], rd["tau"]
@@ -899,8 +925,8 @@ class NextSession(R.Session):
                 "n_examples": len(ex),
                 "frozen_sha": S.sha(self.frozen) if self.frozen else None,
                 "revision": self.revision, "commit": self.commit, "smoke": R.SMOKE}
-        if sp.corpus == "real":
-            rr = self.real["rec"]
+        if sp.corpus in ("real", "realfit"):
+            rr = self.real_data(sp.corpus)["rec"]
             meta["real"] = {k: rr[k] for k in ("n", "rebisected", "frozen_tau", "tau_used",
                                                "achieved_mean_frozen_tau",
                                                "n_contamination_excluded")}
@@ -1145,6 +1171,12 @@ CONTRASTS = [
     (2, "R4 - R3: alignment on real data, F2", "R4", "R3", "paired"),
     (2, "R1 - REF1: real vs synthetic corpus, F1 task-only lr 1e-3", "R1", "REF1", "paired"),
     (2, "R3 - REF2: real vs synthetic corpus, F2 task-only lr 3e-4", "R3", "REF2", "paired"),
+    (2, "R2f - R1f: alignment on untruncated real data, F1", "R2f", "R1f", "paired"),
+    (2, "R4f - R3f: alignment on untruncated real data, F2", "R4f", "R3f", "paired"),
+    (2, "R1f - REF1: untruncated real vs synthetic corpus, F1 task-only lr 1e-3", "R1f", "REF1", "paired"),
+    (2, "R3f - REF2: untruncated real vs synthetic corpus, F2 task-only lr 3e-4", "R3f", "REF2", "paired"),
+    (2, "R1f - R1: untruncated vs all real pairs, F1 task-only", "R1f", "R1", "paired"),
+    (2, "R3f - R3: untruncated vs all real pairs, F2 task-only", "R3f", "R3", "paired"),
     (3, "L1@5 - REF1: task-only edit at layer 5 vs 25", "L1@5", "REF1", "paired"),
     (3, "L1@15 - REF1: task-only edit at layer 15 vs 25", "L1@15", "REF1", "paired"),
     (3, "L1@35 - REF1: task-only edit at layer 35 vs 25", "L1@35", "REF1", "paired"),
