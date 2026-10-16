@@ -1,0 +1,6 @@
+{
+ "key": "nx__qwen7b__F2@all__syn__probe__sel__lam1__lr0.001__s401",
+ "cell": "sel.lora.P1.lr0.001",
+ "seed": 401,
+ "error": "F2/probe seed 401: non-finite loss at step 187"
+}

@@ -131,7 +131,7 @@ class Spec:
 
     @property
     def gate(self):
-        return "sel" if self.objective == "probe" else None
+        return "sel" if self.objective in ("probe", "sham") else None
 
     @property
     def locus(self) -> str:
@@ -511,16 +511,26 @@ def _intervention_classes():
                     raise ValueError("LoRA layers %s outside 0..%d" % (sorted(sel), n_layers - 1))
                 self.module = None
                 self.lora = {}
+                # "all attention and MLP projections": architectures whose MLP is c_fc/c_proj
+                # (StarCoder2) have no gate/up/down_proj; their MLP projections are used
+                leaves = {n.rsplit(".", 1)[-1] for n, m in model.named_modules()
+                          if isinstance(m, nn.Linear) and _LAYER_RE.search(n)}
+                targets = [t for t in self.spec["targets"] if t in leaves]
+                if "gate_proj" not in leaves:
+                    targets += [t for t in ("c_fc", "c_proj") if t in leaves]
+                self.lora_targets = targets
                 for name, mod in model.named_modules():
                     leaf = name.rsplit(".", 1)[-1]
-                    if leaf not in self.spec["targets"] or not isinstance(mod, nn.Linear):
+                    if leaf not in targets or not isinstance(mod, nn.Linear):
                         continue
                     m = _LAYER_RE.search(name)
                     if m is None:
                         raise RuntimeError("cannot read the layer index of %s" % name)
                     if int(m.group(1)) in sel:
                         self.lora[name] = LoRALinear(mod, self.spec["rank"], self.spec["alpha"])
-                want = len(self.spec["targets"]) * len(sel)
+                want = len(targets) * len(sel)
+                if len(targets) < 6:
+                    raise RuntimeError("LoRA targets %s: attention or MLP projections missing" % targets)
                 if len(self.lora) != want:
                     raise RuntimeError("LoRA wrapped %d modules, expected %d" % (len(self.lora), want))
 
@@ -604,11 +614,11 @@ def make_intervention(model, spec: Spec, read_layer: int, seed: int | None = Non
     if spec.family == "F1" and spec.edit_layers is not None:
         if spec.edit_layer is not None:
             raise ValueError("a spec takes edit_layer or edit_layers, not both")
-        if spec.objective == "probe" and max(spec.edit_layers) > read_layer:
+        if spec.objective != "task" and max(spec.edit_layers) > read_layer:
             raise ValueError("an edit after the read layer gives L_align no gradient")
         return LI(model, "F1", read_layer, seed, edit_layers=spec.edit_layers)
     if spec.family == "F1":
-        if spec.objective == "probe" and spec.edit_layer > read_layer:
+        if spec.objective != "task" and spec.edit_layer > read_layer:
             raise ValueError("an edit after the read layer gives L_align no gradient")
         return LI(model, "F1", read_layer, seed, edit_layer=spec.edit_layer)
     return LI(model, spec.family, read_layer, seed, lora_layers=spec.lora_layers)
@@ -910,7 +920,9 @@ class NextSession(R.Session):
         iv, diag = train_one(
             self.model, ex, gates, self.probe, family=sp.family, objective=sp.objective,
             lam=sp.lam, seed=job.seed, steps=R.SMOKE_STEPS if R.SMOKE else K.TRAIN_STEPS,
-            lr=sp.lr, grad_ckpt=bool(f2.get("grad_ckpt")) and lora,
+            lr=sp.lr,
+            grad_ckpt=(bool(f2.get("grad_ckpt")) or bool(getattr(self, "force_grad_ckpt", False)))
+            and lora,
             loss_scale=float(f2.get("loss_scale", 1.0)) if lora else 1.0,
             make_iv=lambda: make_intervention(self.model, sp, self.read_layer))
         meta = {"exploratory": True, "job": {"key": job.key, "cell": job.cell, "seed": job.seed,

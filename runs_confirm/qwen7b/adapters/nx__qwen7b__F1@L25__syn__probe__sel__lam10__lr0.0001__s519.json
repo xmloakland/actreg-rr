@@ -1,0 +1,68 @@
+{
+ "exploratory": true,
+ "job": {
+  "key": "nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s519",
+  "cell": "test.edit_actreg",
+  "seed": 519,
+  "model": "qwen7b",
+  "spec": {
+   "family": "F1",
+   "objective": "probe",
+   "lam": 10.0,
+   "lr": 0.0001,
+   "edit_layer": 25,
+   "lora_layers": null,
+   "corpus": "syn",
+   "edit_layers": null
+  }
+ },
+ "diag": {
+  "family": "F1",
+  "objective": "probe",
+  "lam": 10.0,
+  "lr": 0.0001,
+  "seed": 519,
+  "steps": 200,
+  "n_params": 57344,
+  "sec": 29.0,
+  "vram_gb": 16.62,
+  "loss0": 0.14874108135700226,
+  "loss_final": 0.048653773963451385,
+  "loss_min": 0.026344219222664833,
+  "l_align_head": 0.1455768369138241,
+  "l_align_tail": 1.9313697839606904e-05,
+  "reg_term_tail": 2.7575984383371907e-05,
+  "gate_mean_used": 0.1830193437264618,
+  "gate_mean_corpus": 0.19,
+  "loss_scale": 1.0,
+  "loss_trace_every20": [
+   0.14874108,
+   0.16818862,
+   0.14443482,
+   0.14085311,
+   0.08217785,
+   0.07158365,
+   0.08795455,
+   0.04261379,
+   0.03690378,
+   0.05150431
+  ],
+  "grad_ckpt": false
+ },
+ "tau": 0.9332682383727173,
+ "achieved_gate": 0.19,
+ "read_layer": 25,
+ "edit_layer": 25,
+ "lora_layers": null,
+ "edit_layers": null,
+ "read_hidden": 26,
+ "edit_hidden": [
+  26
+ ],
+ "n_examples": 90,
+ "frozen_sha": "35cadee5e60feea6",
+ "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+ "commit": "7784c6cb355aafd8a6f79109500043b827b21ad6",
+ "smoke": false,
+ "pt_sha256": "2b4d4bfd914c7fedbcbc0b62de16081c526b1e131cf4dd544e235f3155d93cd0"
+}
