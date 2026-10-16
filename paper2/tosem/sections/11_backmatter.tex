@@ -1,0 +1,27 @@
+%% Back matter of the named build: Data Availability, as an unnumbered section, as in our
+%% earlier study (paper 1). The disclosure of AI use is in the Experimental Setting
+%% (sections/03_setting.tex, paragraph ``Use of AI tools in the conduct of this
+%% research''), where paper 1 places it.
+
+\section*{Data Availability}
+\label{sec:data}
+
+{\sloppy
+The replication package is released through the authors' GitHub account
+\citep{actregrr}; the link to the repository and an archival DOI will be given in the
+final version. The package contains
+the harness, the frozen design of the main study (\path{harness/frozen/design.json},
+commit \texttt{75536cb}), the pre-specified design text, the analysis scripts, the
+replication module (\path{harness/actreg2/confirm.py}) and its second round
+(\path{harness/actreg2/confirm2.py}), and, for the replication and its second round,
+the selection files, the result files, the run ledgers and every per-task record. It
+also contains the 66-task benchmark with its validity self-check, the 90-pair training
+corpus and the generator that produced it, the 24-pair development split, the frozen
+probe and scaler of each model, and the LCOM4 implementation; these files are taken
+from the archive of our earlier study, and the package records the commit and the
+SHA-256 hash of each. The
+analysis of the main study is produced by \path{harness/actreg2/analysis.py}. The
+validation/test analysis is produced by \path{paper2/analysis/select_config.py}, which
+reads the stored per-task records and needs only a CPU. On acceptance, all adapters and
+per-generation records will be deposited with the package in an archival open-science
+repository with a DOI.\par}

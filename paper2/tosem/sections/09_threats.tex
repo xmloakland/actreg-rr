@@ -1,0 +1,201 @@
+\section{Threats to Validity}\label{sec:threats}
+
+The confirmatory replication of Section~\ref{sec:confirm} addresses several of the
+threats below; for each group we say which ones it addresses and which remain.
+
+\subsection{Construct validity}\label{sec:threats-construct}
+
+\paragraph{One quality facet.}
+The study measures one quality facet, LCOM4 class cohesion, on one kind of refactoring,
+Extract Class. Coupling, complexity and readability are not measured, and a model that
+improves \lcomm{} may worsen them.
+
+\paragraph{Behavior is checked by tests of the public interface.}
+A refactoring that passes the test of a task can still change behavior that the test
+does not exercise. The pass rate is an upper bound on behavior preservation.
+
+\paragraph{The neutral pass rate rewards doing nothing.}
+A model that returns its input unchanged passes every test. For this reason the neutral
+pass rate is read only as safety and is reported with the directive joint-win. For
+Granite, whose base model returns its input unchanged, a pass rate of 1.00 is a trivial
+reference, and its result should be read from the directive joint-win.
+
+\paragraph{Safety is measured for one kind of request and one kind of input.}
+The neutral prompt asks for a rewrite, and every task is a low-cohesion class. The study
+does not measure what a fine-tuned model does to cohesive classes or under other
+requests, such as completion or bug fixing. ``Safe'' in this paper means a neutral pass
+rate on the validation tasks within 0.05 of the base model's.
+
+\paragraph{Failures are not all broken code.}
+Outputs that are empty, unparseable or contain no class count as test failures, and
+decoding stops after 448 new tokens. The pass rate does not separate a rewrite that
+changes behavior from one that is cut off or malformed. Both are failures for a user,
+and they may have different causes.
+
+\paragraph{The collapse threshold is a convention.}
+A run is called collapsed if its neutral pass rate is below 0.30. The threshold is
+absolute and does not depend on the base model. On Qwen-7B the base model itself passes
+only 0.20, so a run can count as collapsed without fine-tuning having made it worse.
+We therefore report mean pass rates next to the counts and base the selection rule on the
+difference from the base model.
+
+\paragraph{The sham is one control among several possible.}
+The sham applies alignment pressure along one random orthogonal direction per seed. It
+does not cover all alternatives to the probe direction, and it does not test a restraint
+that uses no direction at all, such as a penalty on the size of the edit.
+
+\subsection{Internal validity}\label{sec:threats-internal}
+
+\paragraph{The learning rate is confounded with the size of the update.}
+The number of training steps was fixed at 200, so a higher learning rate also means a
+larger total update. The data do not show whether the collapse follows the step size or
+the distance traveled.
+
+\paragraph{The grids are coarse.}
+The follow-up experiments use two learning rates and three values of $\lambda$. A best
+learning rate has not been located for any approach, and the claim is only that the
+selected settings are safe among those tried.
+
+\paragraph{The two approaches differ in several ways at once.}
+The all-layer LoRA differs from the small edit in location, parameter space and scale.
+The restricted-LoRA and rank-64 conditions separate these only in part. In the main
+study, LoRA was tuned on the development split while the small edit kept its inherited
+values; the learning-rate swap addresses this for two rates only. Three edits differ
+from one edit in the number of parameters and in the layers touched. LoRA on StarCoder2
+targets six projections per layer against seven on the other models
+(Section~\ref{sec:confirm-res-deviations}).
+
+\paragraph{Decoding parameters differ between models.}
+The models are decoded with the generation parameters shipped with each checkpoint: a
+repetition penalty of 1.05 on Qwen-3B, 1.1 on Qwen-7B and none on StarCoder2 and Granite
+(Section~\ref{sec:data-bench}). We did not vary this parameter. Differences between
+models are therefore also differences in a decoding parameter; Qwen-7B is the only model
+decoded with a penalty of 1.1, and it is the only model on which a single edit at the
+probe layer fails most tasks.
+
+\paragraph{The validation and test tasks differ, and the validation tasks are not new.}
+The validation set $V$ is the benchmark of our earlier study, and the test set $T$
+contains the 36 new tasks, of which 30 are labeled medium or hard
+(Section~\ref{sec:data-bench}). Plain LoRA passed the safety check on $V$ and fell below
+the base model on $T$, although the base model itself passes $T$ about as often as $V$.
+Fine-tuned models may be more sensitive to the difference between the two
+sets than base models are; we have not tested this. A validation set of the same
+composition as the test set would be a better instrument. The tasks of $V$ were also used in our
+earlier study before the present one began, which may favor the inherited settings in
+the selection step; it cannot favor them on $T$.
+
+\paragraph{The rule was defined after the data were seen.}
+The selection rule, its margin of 0.05 and the validation/test split were defined after
+the benchmark-level results of the same runs had been seen. The rule may be fitted to
+these data.
+
+\paragraph{The seeds are shared between selection and evaluation.}
+On the test tasks a setting is evaluated with the training runs that were also scored on
+the validation tasks. The tasks are held out and the seeds are not.
+
+\paragraph{The gate rate was fixed.}
+The gate rate was held at 0.19 for every model. The value reproduces the threshold of
+our earlier study on Qwen-3B and is carried to the other models, the same one-model
+transfer that RQ2 examines for $\lambda$. The main study found the effect of the
+gate rate to differ in sign between the two approaches, so a different gate rate could
+change the selected settings.
+
+\paragraph{The layer was varied on one model.}
+In the exploratory runs the edited layer was moved on Qwen-3B only, with six runs per
+condition. The replication repeats the check on every model, with three runs per cell,
+and the probe layer is the best place for a single edit on Qwen-3B only
+(Section~\ref{sec:confirm-res-layer}). The finding that the alignment term helps only
+when the edit is at the probe layer therefore holds for that model and not in general.
+
+\paragraph{What the replication addresses.}
+The replication fixes the rule before its runs, uses seeds for selection that are
+disjoint from the seeds for testing, adds a third learning rate, and repeats the layer
+check on every model. It does not vary the number of training steps, the gate rate or
+the decoding parameters, and it uses the same validation and test tasks. The rule, its
+margin and its grid were written after the outcomes on $T$ of
+Section~\ref{sec:rq3} had been seen. The replication therefore tests whether the result repeats over
+training runs, not whether it generalizes to new tasks. The replication also exposed a weakness of the
+rule: its safety threshold is relative to the base model, so on Qwen-7B it accepted a
+setting whose validation pass rate only equals the base model's, and the two primary
+tests there compare approaches with different numbers of edits
+(Section~\ref{sec:confirm-res-primary}). The second round, which gave both edits the
+same choice of layers but kept the relative threshold, fixed its design before its
+runs, but the revision was made after the first round's results,
+and it covers one model with one set of 20 test seeds.
+
+\subsection{External validity}\label{sec:threats-external}
+
+\paragraph{Models.}
+The study covers four open code models of 3 to 7 billion parameters. Three of the four
+have about 3 billion parameters, and the one larger model is also the one with a weak
+base model, so no statement about model size is supported. Larger models and
+closed models were not studied.
+
+\paragraph{Training data.}
+All adapters train on one corpus of 90 synthetic behavior-preserving refactorings.
+Whether the findings hold for training data mined from real projects is open
+(Section~\ref{sec:study2}).
+
+\paragraph{Tasks.}
+The benchmark consists of 66 self-contained Python classes. The tasks have no
+dependencies across files, no build system and no project history. Refactoring inside a
+repository may behave differently.
+
+\paragraph{Baselines.}
+One LoRA configuration (rank 8, all layers) was run, on one model in the exploratory runs
+and on all four in the replication. Full fine-tuning was not run, although a memory check showed that it fits
+in the 24\,GB of the GPU. Other parameter-efficient methods were not compared.
+
+\paragraph{Prompts and decoding.}
+Two fixed prompts and greedy decoding were used. The collapse is defined under one
+neutral wording, and other wordings or sampling may change its size.
+
+\paragraph{What the replication addresses.}
+The replication runs the LoRA baseline on all four models. It does
+not add models, corpora, tasks or prompts.
+
+\subsection{Conclusion validity}\label{sec:threats-conclusion}
+
+\paragraph{Only the primary block of the main study is pre-specified and adequately
+powered.}
+Its five hypotheses are tested with 60 runs per condition and a Holm correction. The
+secondary block has 24 runs per condition and no correction. The follow-up cells have 5 to 12 runs, their intervals are not corrected for multiplicity,
+and several are wide. They are reported as descriptive.
+
+\paragraph{The selection step is small.}
+With two to seven settings per model, and five runs behind most of them, the choice
+between neighboring settings is not reliable. On Qwen-3B the rule preferred one
+learning rate over the other on a validation joint-win of 0.69 against 0.68.
+
+\paragraph{Unequal numbers of runs.}
+The rows of Table~\ref{tab:test} rest on 5 to 77 training runs, pooled across blocks
+where the setting is the same (see its caption), so the rows are not equally reliable;
+the intervals reflect this.
+
+\paragraph{Interval method.}
+Pass rates are bounded, and the mean and SD of a condition are related, so the $t$
+intervals are approximate, most of all for conditions near 0 or 1 with five runs.
+
+\paragraph{Floor and ceiling effects, and the resolution of the safety margin.}
+On Granite the base model passes every validation and test task, and on Qwen-7B it
+passes 0.20 of the validation tasks, so a paired comparison with the base model sits at
+a ceiling on one model and near a floor on the other, and the relative safety threshold
+accepts almost any setting on Qwen-7B. Where a condition's outputs are identical across
+seeds, its interval collapses and the seeds are not effective replicates. The safety
+margin of 0.05 on 30 validation tasks corresponds to one and a half tasks, averaged over
+three runs, so the check resolves differences of one or two tasks only.
+
+\paragraph{The run is the unit, and the tasks are fixed.}
+Intervals describe variation over training seeds for a fixed set of tasks. They do not
+describe how the results would vary over a new sample of tasks.
+
+\paragraph{What the replication addresses.}
+The replication tests each condition with 20 new seeds, names eight primary tests in
+advance and corrects them by the Holm procedure. All eight are significant, six in
+favor of the small edit with \actreg{} and two against it. The second round on Qwen-7B,
+with a rule revised after the first round, names two further tests in advance, both in
+favor. The secondary contrasts, the layer
+check and the comparisons added after the first results
+(Section~\ref{sec:confirm-res-additions}) are not corrected for multiplicity, and the
+added comparisons and the rule of the second round were chosen with the first results
+in view.

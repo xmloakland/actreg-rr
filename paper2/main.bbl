@@ -1,0 +1,182 @@
+\begin{thebibliography}{23}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Alain and Bengio(2016)]{alain2016probes}
+Guillaume Alain and Yoshua Bengio.
+\newblock Understanding intermediate layers using linear classifier probes.
+\newblock \emph{arXiv preprint arXiv:1610.01644}, 2016.
+
+\bibitem[Anonymous(2026)]{actreg}
+Anonymous.
+\newblock Prompt-time vs.\ inference-time control of code-refactoring agents:
+  Learning durable, monitorable quality interventions, 2026.
+\newblock Under review.
+
+\bibitem[Biderman et~al.(2024)Biderman, Portes, Ortiz, Paul, Greengard,
+  Jennings, King, Havens, Chiley, Frankle, Blakeney, and
+  Cunningham]{biderman2024lora}
+Dan Biderman, Jacob Portes, Jose Javier~Gonzalez Ortiz, Mansheej Paul, Philip
+  Greengard, Connor Jennings, Daniel King, Sam Havens, Vitaliy Chiley, Jonathan
+  Frankle, Cody Blakeney, and John~P. Cunningham.
+\newblock {LoRA} learns less and forgets less.
+\newblock \emph{Transactions on Machine Learning Research}, 2024.
+\newblock arXiv:2405.09673.
+
+\bibitem[Chambers(2013)]{chambers2013registered}
+Christopher~D. Chambers.
+\newblock Registered reports: A new publishing initiative at {Cortex}.
+\newblock \emph{Cortex}, 49\penalty0 (3):\penalty0 609--610, 2013.
+\newblock \doi{10.1016/j.cortex.2012.12.016}.
+
+\bibitem[Da~Silva et~al.(2025)Da~Silva, Sethuraman, Rajagopal, Hajishirzi, and
+  Kumar]{dasilva2025steeringoff}
+Patrick~Queiroz Da~Silva, Hari Sethuraman, Dheeraj Rajagopal, Hannaneh
+  Hajishirzi, and Sachin Kumar.
+\newblock Steering off course: Reliability challenges in steering language
+  models.
+\newblock In \emph{Proceedings of the 63rd Annual Meeting of the Association
+  for Computational Linguistics (Volume 1: Long Papers)}, pages 19856--19882,
+  Vienna, Austria, 2025.
+
+\bibitem[Goel et~al.(2026)Goel, Maji, and Mazumder]{goel2026staysafe}
+Jyotin Goel, Souvik Maji, and Pratik Mazumder.
+\newblock Learning to stay safe: Adaptive regularization against safety
+  degradation during fine-tuning.
+\newblock \emph{arXiv preprint arXiv:2602.17546}, 2026.
+
+\bibitem[Hayou et~al.(2024)Hayou, Ghosh, and Yu]{hayou2024loraplus}
+Soufiane Hayou, Nikhil Ghosh, and Bin Yu.
+\newblock {LoRA+}: Efficient low rank adaptation of large models.
+\newblock In \emph{Proceedings of the 41st International Conference on Machine
+  Learning (ICML 2024)}, 2024.
+
+\bibitem[Hewitt and Liang(2019)]{hewitt2019control}
+John Hewitt and Percy Liang.
+\newblock Designing and interpreting probes with control tasks.
+\newblock In \emph{Proceedings of the 2019 Conference on Empirical Methods in
+  Natural Language Processing (EMNLP-IJCNLP)}, pages 2733--2743, 2019.
+\newblock \doi{10.18653/v1/D19-1275}.
+
+\bibitem[Hitz and Montazeri(1995)]{hitz1995lcom}
+Martin Hitz and Behzad Montazeri.
+\newblock Measuring coupling and cohesion in object-oriented systems.
+\newblock In \emph{Proceedings of the International Symposium on Applied
+  Corporate Computing (ISACC '95)}, Monterrey, Mexico, 1995.
+
+\bibitem[Holm(1979)]{holm1979simple}
+Sture Holm.
+\newblock A simple sequentially rejective multiple test procedure.
+\newblock \emph{Scandinavian Journal of Statistics}, 6\penalty0 (2):\penalty0
+  65--70, 1979.
+
+\bibitem[Hu et~al.(2022)Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, and
+  Chen]{hu2022lora}
+Edward~J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean
+  Wang, Lu~Wang, and Weizhu Chen.
+\newblock {LoRA}: Low-rank adaptation of large language models.
+\newblock In \emph{The Tenth International Conference on Learning
+  Representations (ICLR 2022)}, 2022.
+\newblock URL \url{https://openreview.net/forum?id=nZeVKeeFYf9}.
+
+\bibitem[Kirkpatrick et~al.(2017)Kirkpatrick, Pascanu, Rabinowitz, Veness,
+  Desjardins, Rusu, Milan, Quan, Ramalho, Grabska-Barwinska, Hassabis, Clopath,
+  Kumaran, and Hadsell]{kirkpatrick2017ewc}
+James Kirkpatrick, Razvan Pascanu, Neil Rabinowitz, Joel Veness, Guillaume
+  Desjardins, Andrei~A. Rusu, Kieran Milan, John Quan, Tiago Ramalho, Agnieszka
+  Grabska-Barwinska, Demis Hassabis, Claudia Clopath, Dharshan Kumaran, and
+  Raia Hadsell.
+\newblock Overcoming catastrophic forgetting in neural networks.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 114\penalty0
+  (13):\penalty0 3521--3526, 2017.
+\newblock \doi{10.1073/pnas.1611835114}.
+
+\bibitem[Lakens(2017)]{lakens2017equivalence}
+Dani{\"e}l Lakens.
+\newblock Equivalence tests: A practical primer for $t$ tests, correlations,
+  and meta-analyses.
+\newblock \emph{Social Psychological and Personality Science}, 8\penalty0
+  (4):\penalty0 355--362, 2017.
+\newblock \doi{10.1177/1948550617697177}.
+
+\bibitem[Mosbach et~al.(2021)Mosbach, Andriushchenko, and
+  Klakow]{mosbach2021stability}
+Marius Mosbach, Maksym Andriushchenko, and Dietrich Klakow.
+\newblock On the stability of fine-tuning {BERT}: Misconceptions, explanations,
+  and strong baselines.
+\newblock In \emph{The Ninth International Conference on Learning
+  Representations (ICLR 2021)}, 2021.
+
+\bibitem[Rimsky et~al.(2024)Rimsky, Gabrieli, Schulz, Tong, Hubinger, and
+  Turner]{rimsky2024caa}
+Nina Rimsky, Nick Gabrieli, Julian Schulz, Meg Tong, Evan Hubinger, and
+  Alexander Turner.
+\newblock Steering {L}lama 2 via contrastive activation addition.
+\newblock In \emph{Proceedings of the 62nd Annual Meeting of the Association
+  for Computational Linguistics (Volume 1: Long Papers)}, pages 15504--15522,
+  Bangkok, Thailand, 2024. Association for Computational Linguistics.
+\newblock \doi{10.18653/v1/2024.acl-long.828}.
+
+\bibitem[Tan et~al.(2024)Tan, Chanin, Lynch, Kanoulas, Paige, Garriga-Alonso,
+  and Kirk]{tan2024steeringreliability}
+Daniel Tan, David Chanin, Aengus Lynch, Dimitrios Kanoulas, Brooks Paige, Adria
+  Garriga-Alonso, and Robert Kirk.
+\newblock Analyzing the generalization and reliability of steering vectors.
+\newblock \emph{arXiv preprint arXiv:2407.12404}, 2024.
+\newblock Published at NeurIPS 2024.
+
+\bibitem[Turner et~al.(2023)Turner, Thiergart, Leech, Udell, Vazquez, Mini, and
+  MacDiarmid]{turner2023actadd}
+Alexander~Matt Turner, Lisa Thiergart, Gavin Leech, David Udell, Juan~J.
+  Vazquez, Ulisse Mini, and Monte MacDiarmid.
+\newblock Steering language models with activation engineering.
+\newblock \emph{arXiv preprint arXiv:2308.10248}, 2023.
+
+\bibitem[Wang et~al.(2026)Wang, Yuan, Zhu, Dong, Liu, Yao, Xie, Xu, Ma, Shao,
+  Zhang, Duan, and Wang]{wang2026rightmakesmight}
+Ziyue Wang, Aomufei Yuan, Yongfu Zhu, Shuai Dong, Wenpu Liu, Yiran Yao, Weichu
+  Xie, Yuqi Xu, Caoyuan Ma, Wenqi Shao, Xiaoying Zhang, Nan Duan, and Jiaqi
+  Wang.
+\newblock Right makes might: Aligning verified hidden states empowers {RL}
+  reasoning.
+\newblock \emph{arXiv preprint arXiv:2606.03234}, 2026.
+
+\bibitem[Wilcoxon(1945)]{wilcoxon1945individual}
+Frank Wilcoxon.
+\newblock Individual comparisons by ranking methods.
+\newblock \emph{Biometrics Bulletin}, 1\penalty0 (6):\penalty0 80--83, 1945.
+\newblock \doi{10.2307/3001968}.
+
+\bibitem[Wu et~al.(2025)Wu, Zhang, Wei, Zhang, Luan, and
+  Sun]{wu2025safetyprobe}
+Chengcan Wu, Zhixin Zhang, Zeming Wei, Yihao Zhang, Xiaokun Luan, and Meng Sun.
+\newblock Secure {LLM} fine-tuning via safety-aware probing.
+\newblock \emph{arXiv preprint arXiv:2505.16737}, 2025.
+
+\bibitem[Wu et~al.(2024)Wu, Arora, Wang, Geiger, Jurafsky, Manning, and
+  Potts]{wu2024reft}
+Zhengxuan Wu, Aryaman Arora, Zheng Wang, Atticus Geiger, Dan Jurafsky,
+  Christopher~D. Manning, and Christopher Potts.
+\newblock {ReFT}: Representation finetuning for language models.
+\newblock In \emph{Advances in Neural Information Processing Systems 37
+  (NeurIPS 2024)}, 2024.
+\newblock \doi{10.52202/079017-2041}.
+
+\bibitem[Zou et~al.(2023)Zou, Phan, Chen, Campbell, Guo, Ren,
+  et~al.]{zou2023repe}
+Andy Zou, Long Phan, Sarah Chen, James Campbell, Phillip Guo, Richard Ren,
+  et~al.
+\newblock Representation engineering: A top-down approach to {AI} transparency.
+\newblock \emph{arXiv preprint arXiv:2310.01405}, 2023.
+
+\bibitem[Zou et~al.(2024)Zou, Phan, Wang, Duenas, Lin, Andriushchenko, Wang,
+  Kolter, Fredrikson, and Hendrycks]{zou2024circuitbreakers}
+Andy Zou, Long Phan, Justin Wang, Derek Duenas, Maxwell Lin, Maksym
+  Andriushchenko, Rowan Wang, Zico Kolter, Matt Fredrikson, and Dan Hendrycks.
+\newblock Improving alignment and robustness with circuit breakers.
+\newblock \emph{arXiv preprint arXiv:2406.04313}, 2024.
+
+\end{thebibliography}

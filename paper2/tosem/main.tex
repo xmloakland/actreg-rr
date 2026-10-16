@@ -1,0 +1,150 @@
+%% Paper 2, named build in the acmart class (working version; venue not decided as of
+%% 2026-10-15). Converted 2026-10-09 from ../main.tex.
+%% Compile: pdflatex main && bibtex main && pdflatex main && pdflatex main
+%% Class: acmart, which loads natbib, hyperref, amsmath, graphicx and xcolor itself.
+%% Sources of the numbers: runs/RESULTS.md (main study), runs_next/NEXT_RESULTS.md
+%% (follow-up experiments), paper2/analysis/select_config.py (validation/test analysis of
+%% the stored runs) and runs_confirm/CONFIRM_RESULTS.json (confirmatory replication; the
+%% table bodies in sections/gen are written by paper2/analysis/fill_confirm.py).
+\documentclass[acmsmall,screen,review,nonacm]{acmart}
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{placeins}
+
+\newcommand{\actreg}{\textsc{ActReg}}
+\newcommand{\lcomm}{mean-LCOM4}
+%% \PCELL marks a table cell that fill_confirm.py could not fill; none remains.
+\newcommand{\PCELL}{\textcolor{red}{[P]}}
+\newcommand{\gbar}{\bar{g}}
+\newcommand{\lstar}{\ell^\ast}
+\newcommand{\Ltask}{L_{\text{task}}}
+\newcommand{\Lalign}{L_{\text{align}}}
+\newcommand{\lr}{\eta}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\citestyle{acmauthoryear}
+\setcopyright{none}
+
+%% expandable \input for generated table bodies (a body may start with \multicolumn)
+\makeatletter\newcommand{\rawinput}[1]{\@@input #1 }\makeatother
+
+\begin{document}
+
+\title[What Breaks Refactored Code, and How to Configure Fine-Tuning per Model]{What
+Breaks Refactored Code, and How to Configure Fine-Tuning per Model to Prevent It}
+\subtitle{An Empirical Study of Activation-Regularized Fine-Tuning on Four Code Models}
+
+\author{Xuemei Li}
+\email{xuemeili@oakland.edu}
+\affiliation{%
+  \department{Department of Computer Science and Engineering}
+  \institution{Oakland University}
+  \city{Rochester}
+  \country{USA}}
+
+\author{Dae-Kyoo Kim}
+\email{kim2@oakland.edu}
+\affiliation{%
+  \department{Department of Computer Science and Engineering}
+  \institution{Oakland University}
+  \city{Rochester}
+  \country{USA}}
+
+\begin{abstract}
+Fine-tuning a code model to refactor classes for cohesion can break the code: its
+rewrites fail the tests that the original passed. Our earlier study reported that an
+activation-alignment term in the training loss (\actreg{}) prevents this failure, which
+we call the collapse, and tested the term on one rank-8 activation edit, at one layer
+and one learning rate, configured for one model. We study the configuration itself on
+four code models and 66 executable refactoring tasks: a pre-specified comparison against
+LoRA (60 training runs per condition), exploratory follow-up experiments (5 to 12 runs),
+and a confirmatory replication whose selection rule, seeds and eight tests were fixed in
+advance (20 new runs per condition). We find:
+(1)~the collapse depends on the learning rate: on Qwen2.5-Coder-3B, LoRA holds the
+base pass rate at $3\times10^{-4}$ (0.56 against 0.59) and collapses at $10^{-3}$ (0.21),
+the rank-8 edit without the term falls in the same way (0.64 to 0.38), the alignment
+term protects that edit at both rates ($+0.19$ and $+0.35$), and on the three other
+models the edit without the term collapses at both rates;
+(2)~the configuration must be chosen per model on executable tasks: a criterion that
+scores candidates on a development split from the training generator, which served for
+one model in our earlier study, gives $+0.02$ to $+0.09$ of protection on the other
+three, because the collapse is not visible on such data, whereas a rule that takes the
+pass rate on 30 executable validation tasks as a constraint and usefulness under a
+directive prompt as the objective selects settings that stay at or above the base pass
+rate on 36 test tasks not used for selection;
+(3)~in the replication, on the three 3B models, the edit with \actreg{} passes more test
+tasks than the same edit without the term ($+0.22$ to $+0.56$) and than LoRA ($+0.09$ to
+$+0.51$), where on StarCoder2-3B and Granite-3B the baselines have no safe setting and
+a random direction is as safe as the term, is non-inferior to the base model within a
+margin of 0.05, and improves on a directive prompt alone on two of them ($+0.21$,
+$+0.08$);
+(4)~the direction of the probe matters: a random direction in its place loses both
+safety and usefulness on Qwen2.5-Coder-3B, usefulness on Granite-3B and part of the
+pass rate on Qwen2.5-Coder-7B, although on StarCoder2-3B it is equally safe at the
+selected setting and loses part of the usefulness gain at the transferred one;
+(5)~on Qwen2.5-Coder-7B one edit at the probe layer is not enough, with or without the
+term. Both tests there are negative for \actreg{} ($-0.38$, $-0.21$) because the rule
+left the term's edit at one layer while escalating the plain edit to three. In a second
+round, designed after these results, that gave both the same options, \actreg{} was selected with three edits and passes more test
+tasks than the plain edit ($+0.29$) and than LoRA ($+0.16$); it costs 0.05 in usefulness
+against the prompt alone, and at three edits each the term and the plain edit are
+equally safe;
+(6)~adding the term to LoRA helps on no model.
+The replication reuses the tasks of the exploratory analysis, so it shows that the
+results repeat over training runs, not that they extend to new tasks.
+\end{abstract}
+
+%% ACM CCS 2012 concepts, reused from the authors' earlier study (paper 1).
+\begin{CCSXML}
+<ccs2012>
+   <concept>
+       <concept_id>10011007.10011006.10011073</concept_id>
+       <concept_desc>Software and its engineering~Software maintenance tools</concept_desc>
+       <concept_significance>500</concept_significance>
+       </concept>
+   <concept>
+       <concept_id>10011007.10011074.10011111.10011113</concept_id>
+       <concept_desc>Software and its engineering~Software evolution</concept_desc>
+       <concept_significance>300</concept_significance>
+       </concept>
+   <concept>
+       <concept_id>10010147.10010257</concept_id>
+       <concept_desc>Computing methodologies~Machine learning</concept_desc>
+       <concept_significance>300</concept_significance>
+       </concept>
+   <concept>
+       <concept_id>10002944.10011123.10010912</concept_id>
+       <concept_desc>General and reference~Empirical studies</concept_desc>
+       <concept_significance>100</concept_significance>
+       </concept>
+ </ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Software and its engineering~Software maintenance tools}
+\ccsdesc[300]{Software and its engineering~Software evolution}
+\ccsdesc[300]{Computing methodologies~Machine learning}
+\ccsdesc[100]{General and reference~Empirical studies}
+
+\keywords{fine-tuning, learning rate, LoRA, representation fine-tuning, activation
+regularization, code refactoring, software maintainability, LCOM4, hyperparameter
+selection}
+
+\maketitle
+
+\input{sections/01_introduction}
+\input{sections/02_background}
+\input{sections/03_setting}
+\input{sections/04_rq1}
+\input{sections/05_rq2}
+\input{sections/06_rq3}
+\input{sections/07_confirmatory}
+\input{sections/08_discussion}
+\input{sections/09_threats}
+\input{sections/10_conclusion}
+\input{sections/11_backmatter}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+
+\end{document}

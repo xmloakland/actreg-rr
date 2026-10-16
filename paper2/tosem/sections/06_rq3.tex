@@ -1,0 +1,144 @@
+\section[RQ3: Under the Same Rule, Does ActReg Still Improve on Its Baselines?]{RQ3: When
+Every Approach Is Configured by the Same Rule, Does \actreg{} Still Improve on Its
+Baselines?}\label{sec:rq3}
+
+Every approach is configured by the rule of
+Section~\ref{sec:rule} on $V$ and evaluated on the 36 test tasks $T$. In this section,
+\emph{pass rate} means the neutral pass rate on $T$ unless another set is named. If no
+setting of an approach is safe, the setting with the highest validation pass rate is
+used and marked. Table~\ref{tab:test} gives the results.
+They come from the validation/test analysis of stored runs (Section~\ref{sec:split}) and
+are exploratory: the test tasks were not used for selection, but the rule was defined
+after the runs, and the training runs scored on $T$ are those that were scored on $V$.
+Contrasts are paired over the seeds that two conditions share; a contrast with the base
+model or with the prompt alone is the mean over runs minus the base model's value. All
+intervals are 95\% $t$ intervals over training runs, without multiplicity correction.
+
+\begin{table}[htb]
+\caption{Test tasks $T$ (36 tasks): each approach at the setting selected on $V$. Mean
+over training runs. $\dagger$: no setting of this approach passed the safety check on
+$V$; the row is the fallback choice of the rule and not a safe setting. ``Inherited'':
+\actreg{} at the setting of the inherited rule (Table~\ref{tab:transfer}). LoRA on all
+layers was run only on Qwen-3B; restricted LoRA and edits at other layers were not
+entered as approaches and are omitted. The candidate sets differ by approach
+(Section~\ref{sec:rule}). Runs: number of training runs behind the row; the row with 77
+runs pools the six pilot runs (seeds 50--55), the 60 main-study runs and 11 follow-up
+runs of the same setting. Bold: highest value per model and column, ties included, with
+the base model counted.}
+\label{tab:test}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lL{5.2cm}rcc}
+\toprule
+Model & Approach (selected setting) & Runs & Neutral pass & Directive joint-win \\
+\midrule
+Qwen-3B & Base model / prompt alone & -- & 0.61 & 0.33 \\
+ & Small edit, plain ($3\times10^{-4}$) & 12 & 0.66 & 0.35 \\
+ & Small edit, \actreg{} ($\lambda=3$, $3\times10^{-4}$) & 12 & \textbf{0.86} & 0.45 \\
+ & LoRA, plain ($3\times10^{-4}$) & 66 & 0.46 & \textbf{0.49} \\
+ & LoRA, \actreg{} ($\lambda=0.3$, $3\times10^{-4}$) & 60 & 0.47 & 0.46 \\
+ & Inherited: small edit, \actreg{} ($\lambda=3$, $10^{-3}$) & 77 & 0.73 & 0.43 \\
+\midrule
+StarCoder2-3B & Base model / prompt alone & -- & 0.78 & \textbf{0.58} \\
+ & Small edit, plain$^\dagger$ ($10^{-3}$) & 29 & 0.13 & 0.34 \\
+ & Small edit, \actreg{} ($\lambda=10$, $3\times10^{-4}$) & 5 & \textbf{0.81} & 0.57 \\
+ & Inherited: small edit, \actreg{} ($\lambda=0.3$, $10^{-3}$) & 24 & 0.28 & 0.33 \\
+\midrule
+Granite-3B & Base model / prompt alone & -- & \textbf{1.00} & 0.69 \\
+ & Small edit, plain$^\dagger$ ($3\times10^{-4}$) & 5 & 0.18 & 0.33 \\
+ & Small edit, \actreg{} ($\lambda=10$, $3\times10^{-4}$) & 5 & \textbf{1.00} & \textbf{0.72} \\
+ & Inherited: small edit, \actreg{} ($\lambda=1$, $10^{-3}$) & 29 & 0.32 & 0.32 \\
+\midrule
+Qwen-7B & Base model / prompt alone & -- & 0.19 & 0.58 \\
+ & Small edit, plain$^\dagger$ ($3\times10^{-4}$) & 5 & 0.16 & \textbf{0.59} \\
+ & Small edit, \actreg{}$^\dagger$ ($\lambda=3$, $3\times10^{-4}$) & 5 & 0.21 & 0.51 \\
+ & Three edits, plain ($10^{-3}$) & 5 & 0.44 & 0.57 \\
+ & Three edits, \actreg{} ($\lambda=3$, $10^{-3}$) & 5 & \textbf{0.45} & 0.57 \\
+ & Inherited: small edit, \actreg{} ($\lambda=1$, $10^{-3}$) & 29 & 0.11 & 0.58 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Safety: the selected settings remain safe on the test tasks.}
+On all four models, the setting selected on $V$ keeps the neutral pass rate on $T$ at or
+above the base model's: 0.86 against 0.61 on Qwen-3B ($+0.25$, $[0.21, 0.28]$), 0.81
+against 0.78 on StarCoder2, 1.00 against 1.00 on Granite, and 0.45 against 0.19 on
+Qwen-7B ($+0.26$, $[0.12, 0.39]$). On StarCoder2 and Granite all five runs give the same
+outcome on $T$ (29 of 36 and 36 of 36 tasks). The margin on StarCoder2 is one
+task, and no interval over runs can be formed for these two models. Identical outcomes
+over seeds suggest that at $\lambda=10$ the edit is nearly inactive under the neutral
+prompt. The settings of the inherited rule, which was designed for Qwen-3B, fall below
+the base model on the three other models (0.28, 0.32 and 0.11).
+
+\paragraph{Against the same edit without the alignment term.}
+On the three 3B models, \actreg{} improves on the plain small edit at its own selected
+setting: by $+0.20$ on Qwen-3B ($[0.08, 0.32]$, 12 paired runs), $+0.63$ on StarCoder2
+($[0.52, 0.75]$, 5 runs) and $+0.82$ on Granite ($[0.75, 0.88]$, 5 runs). The plain
+small edit has no safe setting on StarCoder2, and the fallback setting is $10^{-3}$. At
+$3\times10^{-4}$, the learning rate of the selected \actreg{} setting, the plain small
+edit passes 0.39 of the test tasks, still far below the base model's 0.78. On StarCoder2
+and Granite neither of the two learning rates tested makes the plain small edit safe;
+the replication adds $10^{-4}$, and the plain small edit has no safe setting there
+either, with one edit or with three (Section~\ref{sec:confirm-res-select}). On
+Qwen-7B the alignment term does not matter: with three edits the pass rate is 0.45 with
+it and 0.44 without ($+0.01$, $[-0.08, 0.10]$), and the pass rate is kept by the three
+edits themselves.
+
+\paragraph{Against LoRA}
+On Qwen-3B, plain LoRA at its selected learning rate passes the safety check on the
+validation tasks (0.69 against a base of 0.57) and then falls below the base model on the
+test tasks: 0.46 against 0.61 ($-0.15$, $[-0.19, -0.11]$, 66 runs). The small edit
+with \actreg{} reaches 0.86 on the same tasks ($+0.31$ against plain LoRA,
+$[0.06, 0.56]$, on the six seeds trained in both conditions). On usefulness the order is
+reversed, without a clear difference: plain LoRA has the highest directive joint-win,
+0.49 against 0.45. On the six seeds trained in both conditions the paired difference
+is $-0.12$, $[-0.29, 0.05]$. Adding the alignment term to LoRA changes neither outcome
+at $\lambda=0.3$, the only strength run at this learning rate; in the replication,
+stronger terms on LoRA do not help on any model
+(Section~\ref{sec:confirm-res-secondary}). In these exploratory runs LoRA was not run on the other three models; the replication
+runs it on all four.
+
+\paragraph{Approaches not entered.}
+Restricted LoRA and edits at other layers were not entered as approaches. One of them,
+plain LoRA on layer 5 alone (6 runs, exploratory), is safe on $V$ (0.90) and reaches a
+pass rate of 0.87 and a directive joint-win of 0.52 on $T$. That is level with or above
+the selected small edit with \actreg{} (0.86 and 0.45). The plain edit at layer 5 is also
+safe on $V$ (0.72), with 0.65 and 0.56 on $T$. On Qwen-3B a plain baseline without the
+alignment term is not excluded.
+
+\paragraph{Against the prompt alone.}
+A gain in directive joint-win over the prompt alone is found on Qwen-3B only: $+0.12$ for
+the small edit with \actreg{} ($[0.08, 0.16]$) and $+0.15$ for plain LoRA
+($[0.12, 0.19]$). On StarCoder2, Granite and Qwen-7B the selected settings match the
+prompt alone within the intervals ($-0.01$, $+0.02$ and $-0.02$, differences before
+rounding). On these models the
+selected configuration makes fine-tuning safe, and it does not make it more useful than
+prompting.
+
+\paragraph{Answer to RQ3.}
+With each approach configured by the same rule, the small edit with \actreg{} has the
+highest neutral pass rate on $T$ among the approaches of Table~\ref{tab:test} on the
+three 3B models, and it keeps each of them at or above its base pass rate; on the 7B
+model the three-edit variant does. The statement is limited to the approaches entered in
+the table: on Qwen-3B a plain LoRA restricted to layer 5 is level with it. The small edit
+with \actreg{} improves on the same edit without the alignment term on three of four
+models;
+on the 7B model the gain comes from the number of edited layers. Against LoRA, which was
+compared on one model in these runs, it is safer and not more useful. Against the prompt
+alone, it adds joint-win on one model of four. The replication revises the last two
+statements (Section~\ref{sec:repl-changes}).
+
+This answer is exploratory: most per-model rows rest on five runs, the training seeds
+are shared between selection and evaluation, the rule was defined after the data were
+seen, and the LoRA baseline is missing on three models. The comparison with our earlier
+study is with the setting of the inherited rule on each model; the setting selected for
+Qwen-3B, transferred to the other models, was not compared with each model's own
+setting. The confirmatory replication
+(Section~\ref{sec:confirm}) is designed to remove these limits: 20 new seeds per
+condition, LoRA on every model, a sham and a transferred setting at the test stage, and
+eight primary tests named in advance. It confirms the answer on the three 3B models
+(Section~\ref{sec:confirm-res-primary}); on Qwen-7B a second round with a revised rule
+finds \actreg{} safer than both baselines under that rule, whereas at an equal number of
+edits the term adds nothing, as here (Sections~\ref{sec:confirm-res-additions}
+and~\ref{sec:confirm-round2}).
+

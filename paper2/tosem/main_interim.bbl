@@ -1,0 +1,725 @@
+%%% -*-BibTeX-*-
+%%% Do NOT edit. File created by BibTeX with style
+%%% ACM-Reference-Format-Journals [18-Jan-2012].
+
+\begin{thebibliography}{48}
+
+%%% ====================================================================
+%%% NOTE TO THE USER: you can override these defaults by providing
+%%% customized versions of any of these macros before the \bibliography
+%%% command.  Each of them MUST provide its own final punctuation,
+%%% except for \shownote{} and \showURL{}.  The latter two
+%%% do not use final punctuation, in order to avoid confusing it with
+%%% the Web address.
+%%%
+%%% To suppress output of a particular field, define its macro to expand
+%%% to an empty string, or better, \unskip, like this:
+%%%
+%%% \newcommand{\showURL}[1]{\unskip}   % LaTeX syntax
+%%%
+%%% \def \showURL #1{\unskip}           % plain TeX syntax
+%%%
+%%% ====================================================================
+
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       {\relax}        \fi
+% The following commands are used for tagged output and should be
+% invisible to TeX
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+
+\bibitem[Akter et~al\mbox{.}(2026)]%
+        {akter2026evaluatorstress}
+\bibfield{author}{\bibinfo{person}{Sanjeda Akter}, \bibinfo{person}{Ibne~Farabi
+  Shihab}, {and} \bibinfo{person}{Anuj Sharma}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{Detecting Proxy Gaming in {RL} and {LLM} Alignment
+  via Evaluator Stress Tests}. In \bibinfo{booktitle}{\emph{Findings of the
+  Association for Computational Linguistics: ACL 2026}}.
+  \bibinfo{publisher}{Association for Computational Linguistics},
+  \bibinfo{address}{San Diego, CA, USA}, \bibinfo{pages}{10554--10583}.
+\newblock
+\href{https://doi.org/10.18653/v1/2026.findings-acl.513}{doi:\nolinkurl{10.18653/v1/2026.findings-acl.513}}
+
+
+\bibitem[Alain and Bengio(2016)]%
+        {alain2016probes}
+\bibfield{author}{\bibinfo{person}{Guillaume Alain} {and}
+  \bibinfo{person}{Yoshua Bengio}.} \bibinfo{year}{2016}\natexlab{}.
+\newblock \bibinfo{title}{Understanding Intermediate Layers Using Linear
+  Classifier Probes}.
+\newblock
+\showeprint[arxiv]{1610.01644}
+
+
+\bibitem[AlOmar et~al\mbox{.}(2024)]%
+        {alomar2024refactoring}
+\bibfield{author}{\bibinfo{person}{Eman~Abdullah AlOmar},
+  \bibinfo{person}{Anushkrishna Venkatakrishnan}, \bibinfo{person}{Mohamed~Wiem
+  Mkaouer}, \bibinfo{person}{Christian Newman}, {and} \bibinfo{person}{Ali
+  Ouni}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{How to Refactor this Code? {An} Exploratory Study
+  on Developer-{ChatGPT} Refactoring Conversations}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 21st International Conference on
+  Mining Software Repositories (MSR 2024)}}. \bibinfo{publisher}{ACM},
+  \bibinfo{address}{Lisbon, Portugal}, \bibinfo{pages}{202--206}.
+\newblock
+\href{https://doi.org/10.1145/3643991.3645081}{doi:\nolinkurl{10.1145/3643991.3645081}}
+
+
+\bibitem[Biderman et~al\mbox{.}(2024)]%
+        {biderman2024lora}
+\bibfield{author}{\bibinfo{person}{Dan Biderman}, \bibinfo{person}{Jacob
+  Portes}, \bibinfo{person}{Jose Javier~Gonzalez Ortiz},
+  \bibinfo{person}{Mansheej Paul}, \bibinfo{person}{Philip Greengard},
+  \bibinfo{person}{Connor Jennings}, \bibinfo{person}{Daniel King},
+  \bibinfo{person}{Sam Havens}, \bibinfo{person}{Vitaliy Chiley},
+  \bibinfo{person}{Jonathan Frankle}, \bibinfo{person}{Cody Blakeney}, {and}
+  \bibinfo{person}{John~P. Cunningham}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \bibinfo{title}{{LoRA} Learns Less and Forgets Less}.
+\newblock \bibinfo{howpublished}{Transactions on Machine Learning Research}.
+\newblock
+\showeprint[arxiv]{2405.09673}
+\urldef\tempurl%
+\url{https://openreview.net/forum?id=aloEru2qCG}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Chambers(2013)]%
+        {chambers2013registered}
+\bibfield{author}{\bibinfo{person}{Christopher~D. Chambers}.}
+  \bibinfo{year}{2013}\natexlab{}.
+\newblock \showarticletitle{Registered Reports: A New Publishing Initiative at
+  {Cortex}}.
+\newblock \bibinfo{journal}{\emph{Cortex}} \bibinfo{volume}{49},
+  \bibinfo{number}{3} (\bibinfo{year}{2013}), \bibinfo{pages}{609--610}.
+\newblock
+\href{https://doi.org/10.1016/j.cortex.2012.12.016}{doi:\nolinkurl{10.1016/j.cortex.2012.12.016}}
+
+
+\bibitem[Cordeiro et~al\mbox{.}(2026)]%
+        {cordeiro2024refactoring}
+\bibfield{author}{\bibinfo{person}{Jonathan Cordeiro}, \bibinfo{person}{Shayan
+  Noei}, {and} \bibinfo{person}{Ying Zou}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{An Empirical Study on the Code Refactoring
+  Capability of Large Language Models}.
+\newblock \bibinfo{journal}{\emph{ACM Transactions on Software Engineering and
+  Methodology}} (\bibinfo{year}{2026}).
+\newblock
+\shownote{Just Accepted}.
+\newblock
+\href{https://doi.org/10.1145/3801158}{doi:\nolinkurl{10.1145/3801158}}
+
+
+\bibitem[Da~Silva et~al\mbox{.}(2025)]%
+        {dasilva2025steeringoff}
+\bibfield{author}{\bibinfo{person}{Patrick~Queiroz Da~Silva},
+  \bibinfo{person}{Hari Sethuraman}, \bibinfo{person}{Dheeraj Rajagopal},
+  \bibinfo{person}{Hannaneh Hajishirzi}, {and} \bibinfo{person}{Sachin Kumar}.}
+  \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{Steering off Course: Reliability Challenges in
+  Steering Language Models}. In \bibinfo{booktitle}{\emph{Proceedings of the
+  63rd Annual Meeting of the Association for Computational Linguistics (Volume
+  1: Long Papers)}}. \bibinfo{publisher}{Association for Computational
+  Linguistics}, \bibinfo{address}{Vienna, Austria},
+  \bibinfo{pages}{19856--19882}.
+\newblock
+\href{https://doi.org/10.18653/v1/2025.acl-long.974}{doi:\nolinkurl{10.18653/v1/2025.acl-long.974}}
+
+
+\bibitem[Dodge et~al\mbox{.}(2020)]%
+        {dodge2020finetuning}
+\bibfield{author}{\bibinfo{person}{Jesse Dodge}, \bibinfo{person}{Gabriel
+  Ilharco}, \bibinfo{person}{Roy Schwartz}, \bibinfo{person}{Ali Farhadi},
+  \bibinfo{person}{Hannaneh Hajishirzi}, {and} \bibinfo{person}{Noah Smith}.}
+  \bibinfo{year}{2020}\natexlab{}.
+\newblock \bibinfo{title}{Fine-Tuning Pretrained Language Models: Weight
+  Initializations, Data Orders, and Early Stopping}.
+\newblock
+\showeprint[arxiv]{2002.06305}
+
+
+\bibitem[Fowler(2018)]%
+        {fowler1999refactoring}
+\bibfield{author}{\bibinfo{person}{Martin Fowler}.}
+  \bibinfo{year}{2018}\natexlab{}.
+\newblock \bibinfo{booktitle}{\emph{Refactoring: Improving the Design of
+  Existing Code} (\bibinfo{edition}{2nd} ed.)}.
+\newblock \bibinfo{publisher}{Addison-Wesley}, \bibinfo{address}{Boston, MA,
+  USA}.
+\newblock
+
+
+\bibitem[Gao et~al\mbox{.}(2026)]%
+        {readabilitysteer2026}
+\bibfield{author}{\bibinfo{person}{Huifan Gao}, \bibinfo{person}{Liuhua He},
+  \bibinfo{person}{Yinghui Pan}, \bibinfo{person}{Shenbao Yu},
+  \bibinfo{person}{Yifeng Zeng}, \bibinfo{person}{Shengchao Qin}, {and}
+  \bibinfo{person}{Weidi Sun}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{Towards the Readability of {LLM}-Generated Codes
+  through Multitask Representation Engineering}.
+\newblock
+\showeprint[arxiv]{2606.06214}
+
+
+\bibitem[Goel et~al\mbox{.}(2026)]%
+        {goel2026staysafe}
+\bibfield{author}{\bibinfo{person}{Jyotin Goel}, \bibinfo{person}{Souvik Maji},
+  {and} \bibinfo{person}{Pratik Mazumder}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{Learning to Stay Safe: Adaptive Regularization
+  Against Safety Degradation during Fine-Tuning}.
+\newblock
+\showeprint[arxiv]{2602.17546}
+
+
+\bibitem[Hayou et~al\mbox{.}(2024)]%
+        {hayou2024loraplus}
+\bibfield{author}{\bibinfo{person}{Soufiane Hayou}, \bibinfo{person}{Nikhil
+  Ghosh}, {and} \bibinfo{person}{Bin Yu}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{{LoRA+}: Efficient Low Rank Adaptation of Large
+  Models}. In \bibinfo{booktitle}{\emph{Proceedings of the 41st International
+  Conference on Machine Learning (ICML 2024)}}
+  \emph{(\bibinfo{series}{Proceedings of Machine Learning Research},
+  Vol.~\bibinfo{volume}{235})}. \bibinfo{publisher}{PMLR},
+  \bibinfo{address}{Vienna, Austria}, \bibinfo{pages}{17783--17806}.
+\newblock
+\urldef\tempurl%
+\url{https://proceedings.mlr.press/v235/hayou24a.html}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Hewitt and Liang(2019)]%
+        {hewitt2019control}
+\bibfield{author}{\bibinfo{person}{John Hewitt} {and} \bibinfo{person}{Percy
+  Liang}.} \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{Designing and Interpreting Probes with Control
+  Tasks}. In \bibinfo{booktitle}{\emph{Proceedings of the 2019 Conference on
+  Empirical Methods in Natural Language Processing and the 9th International
+  Joint Conference on Natural Language Processing (EMNLP-IJCNLP)}}.
+  \bibinfo{publisher}{Association for Computational Linguistics},
+  \bibinfo{address}{Hong Kong, China}, \bibinfo{pages}{2733--2743}.
+\newblock
+\href{https://doi.org/10.18653/v1/D19-1275}{doi:\nolinkurl{10.18653/v1/D19-1275}}
+
+
+\bibitem[Hitz and Montazeri(1995)]%
+        {hitz1995lcom}
+\bibfield{author}{\bibinfo{person}{Martin Hitz} {and} \bibinfo{person}{Behzad
+  Montazeri}.} \bibinfo{year}{1995}\natexlab{}.
+\newblock \bibinfo{title}{Measuring Coupling and Cohesion in Object-Oriented
+  Systems}.
+\newblock \bibinfo{howpublished}{In Proceedings of the International Symposium
+  on Applied Corporate Computing (ISACC '95), Monterrey, Mexico}.
+\newblock
+
+
+\bibitem[Holm(1979)]%
+        {holm1979simple}
+\bibfield{author}{\bibinfo{person}{Sture Holm}.}
+  \bibinfo{year}{1979}\natexlab{}.
+\newblock \showarticletitle{A Simple Sequentially Rejective Multiple Test
+  Procedure}.
+\newblock \bibinfo{journal}{\emph{Scandinavian Journal of Statistics}}
+  \bibinfo{volume}{6}, \bibinfo{number}{2} (\bibinfo{year}{1979}),
+  \bibinfo{pages}{65--70}.
+\newblock
+\urldef\tempurl%
+\url{https://www.jstor.org/stable/4615733}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Hong et~al\mbox{.}(2024)]%
+        {metagpt2023}
+\bibfield{author}{\bibinfo{person}{Sirui Hong}, \bibinfo{person}{Mingchen
+  Zhuge}, \bibinfo{person}{Jiaqi Chen}, \bibinfo{person}{Xiawu Zheng},
+  \bibinfo{person}{Yuheng Cheng}, \bibinfo{person}{Ceyao Zhang},
+  \bibinfo{person}{Jinlin Wang}, \bibinfo{person}{Zili Wang},
+  \bibinfo{person}{Steven Ka~Shing Yau}, \bibinfo{person}{Zijuan Lin},
+  \bibinfo{person}{Liyang Zhou}, \bibinfo{person}{Chenyu Ran},
+  \bibinfo{person}{Lingfeng Xiao}, \bibinfo{person}{Chenglin Wu}, {and}
+  \bibinfo{person}{Jürgen Schmidhuber}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \bibinfo{title}{{MetaGPT}: Meta Programming for a Multi-Agent
+  Collaborative Framework}.
+\newblock \bibinfo{howpublished}{In The Twelfth International Conference on
+  Learning Representations (ICLR 2024)}.
+\newblock
+\showeprint[arxiv]{2308.00352}
+\urldef\tempurl%
+\url{https://openreview.net/forum?id=VtmBAGCN7o}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Hu et~al\mbox{.}(2022)]%
+        {hu2022lora}
+\bibfield{author}{\bibinfo{person}{Edward~J. Hu}, \bibinfo{person}{Yelong
+  Shen}, \bibinfo{person}{Phillip Wallis}, \bibinfo{person}{Zeyuan Allen-Zhu},
+  \bibinfo{person}{Yuanzhi Li}, \bibinfo{person}{Shean Wang},
+  \bibinfo{person}{Lu Wang}, {and} \bibinfo{person}{Weizhu Chen}.}
+  \bibinfo{year}{2022}\natexlab{}.
+\newblock \bibinfo{title}{{LoRA}: Low-Rank Adaptation of Large Language
+  Models}.
+\newblock \bibinfo{howpublished}{In The Tenth International Conference on
+  Learning Representations (ICLR 2022)}.
+\newblock
+\urldef\tempurl%
+\url{https://openreview.net/forum?id=nZeVKeeFYf9}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Jimenez et~al\mbox{.}(2024)]%
+        {swebench2023}
+\bibfield{author}{\bibinfo{person}{Carlos~E. Jimenez}, \bibinfo{person}{John
+  Yang}, \bibinfo{person}{Alexander Wettig}, \bibinfo{person}{Shunyu Yao},
+  \bibinfo{person}{Kexin Pei}, \bibinfo{person}{Ofir Press}, {and}
+  \bibinfo{person}{Karthik Narasimhan}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \bibinfo{title}{{SWE}-bench: Can Language Models Resolve Real-World
+  {GitHub} Issues?}
+\newblock \bibinfo{howpublished}{In The Twelfth International Conference on
+  Learning Representations (ICLR 2024)}.
+\newblock
+\showeprint[arxiv]{2310.06770}
+\urldef\tempurl%
+\url{https://openreview.net/forum?id=VTF8yNQM66}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Kirkpatrick et~al\mbox{.}(2017)]%
+        {kirkpatrick2017ewc}
+\bibfield{author}{\bibinfo{person}{James Kirkpatrick}, \bibinfo{person}{Razvan
+  Pascanu}, \bibinfo{person}{Neil Rabinowitz}, \bibinfo{person}{Joel Veness},
+  \bibinfo{person}{Guillaume Desjardins}, \bibinfo{person}{Andrei~A. Rusu},
+  \bibinfo{person}{Kieran Milan}, \bibinfo{person}{John Quan},
+  \bibinfo{person}{Tiago Ramalho}, \bibinfo{person}{Agnieszka
+  Grabska-Barwinska}, \bibinfo{person}{Demis Hassabis},
+  \bibinfo{person}{Claudia Clopath}, \bibinfo{person}{Dharshan Kumaran}, {and}
+  \bibinfo{person}{Raia Hadsell}.} \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{Overcoming Catastrophic Forgetting in Neural
+  Networks}.
+\newblock \bibinfo{journal}{\emph{Proceedings of the National Academy of
+  Sciences}} \bibinfo{volume}{114}, \bibinfo{number}{13}
+  (\bibinfo{year}{2017}), \bibinfo{pages}{3521--3526}.
+\newblock
+\href{https://doi.org/10.1073/pnas.1611835114}{doi:\nolinkurl{10.1073/pnas.1611835114}}
+
+
+\bibitem[Lakens(2017)]%
+        {lakens2017equivalence}
+\bibfield{author}{\bibinfo{person}{Dani{\"e}l Lakens}.}
+  \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{Equivalence Tests: A Practical Primer for $t$
+  Tests, Correlations, and Meta-Analyses}.
+\newblock \bibinfo{journal}{\emph{Social Psychological and Personality
+  Science}} \bibinfo{volume}{8}, \bibinfo{number}{4} (\bibinfo{year}{2017}),
+  \bibinfo{pages}{355--362}.
+\newblock
+\href{https://doi.org/10.1177/1948550617697177}{doi:\nolinkurl{10.1177/1948550617697177}}
+
+
+\bibitem[Li et~al\mbox{.}(2023)]%
+        {li2023iti}
+\bibfield{author}{\bibinfo{person}{Kenneth Li}, \bibinfo{person}{Oam Patel},
+  \bibinfo{person}{Fernanda Vi{\'e}gas}, \bibinfo{person}{Hanspeter Pfister},
+  {and} \bibinfo{person}{Martin Wattenberg}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Inference-Time Intervention: Eliciting Truthful
+  Answers from a Language Model}. In \bibinfo{booktitle}{\emph{Advances in
+  Neural Information Processing Systems 36 (NeurIPS 2023)}}.
+  \bibinfo{publisher}{Curran Associates, Inc.}, \bibinfo{address}{New Orleans,
+  LA, USA}, \bibinfo{pages}{41451--41530}.
+\newblock
+\href{https://doi.org/10.52202/075280-1797}{doi:\nolinkurl{10.52202/075280-1797}}
+
+
+\bibitem[Li and Kim(2026a)]%
+        {actreg}
+\bibfield{author}{\bibinfo{person}{Xuemei Li} {and} \bibinfo{person}{Dae-Kyoo
+  Kim}.} \bibinfo{year}{2026}\natexlab{a}.
+\newblock \bibinfo{title}{Prompt-Time vs.\ Inference-Time Control of
+  Code-Refactoring Agents: Learning Durable, Monitorable Quality
+  Interventions}.
+\newblock
+\shownote{Submitted to ACM Transactions on Software Engineering and
+  Methodology}.
+\newblock
+
+
+\bibitem[Li and Kim(2026b)]%
+        {actregrr}
+\bibfield{author}{\bibinfo{person}{Xuemei Li} {and} \bibinfo{person}{Dae-Kyoo
+  Kim}.} \bibinfo{year}{2026}\natexlab{b}.
+\newblock \bibinfo{title}{Replication package for ``What Breaks Refactored
+  Code, and How to Configure Fine-Tuning per Model''}.
+\newblock \bibinfo{howpublished}{\url{https://github.com/xmloakland}}.
+\newblock
+\shownote{Repository link and archival DOI to be added in the final version}.
+\newblock
+
+
+\bibitem[Liu et~al\mbox{.}(2024)]%
+        {liu2024refining}
+\bibfield{author}{\bibinfo{person}{Yue Liu}, \bibinfo{person}{Thanh Le-Cong},
+  \bibinfo{person}{Ratnadira Widyasari}, \bibinfo{person}{Chakkrit
+  Tantithamthavorn}, \bibinfo{person}{Li Li}, \bibinfo{person}{Xuan-Bach~D.
+  Le}, {and} \bibinfo{person}{David Lo}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Refining {ChatGPT}-Generated Code: Characterizing
+  and Mitigating Code Quality Issues}.
+\newblock \bibinfo{journal}{\emph{ACM Transactions on Software Engineering and
+  Methodology}} \bibinfo{volume}{33}, \bibinfo{number}{5}
+  (\bibinfo{year}{2024}), \bibinfo{pages}{1--26}.
+\newblock
+\href{https://doi.org/10.1145/3643674}{doi:\nolinkurl{10.1145/3643674}}
+
+
+\bibitem[Mosbach et~al\mbox{.}(2021)]%
+        {mosbach2021stability}
+\bibfield{author}{\bibinfo{person}{Marius Mosbach}, \bibinfo{person}{Maksym
+  Andriushchenko}, {and} \bibinfo{person}{Dietrich Klakow}.}
+  \bibinfo{year}{2021}\natexlab{}.
+\newblock \bibinfo{title}{On the Stability of Fine-tuning {BERT}:
+  Misconceptions, Explanations, and Strong Baselines}.
+\newblock \bibinfo{howpublished}{In The Ninth International Conference on
+  Learning Representations (ICLR 2021)}.
+\newblock
+\urldef\tempurl%
+\url{https://openreview.net/forum?id=nzpLWnVAyah}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Qi et~al\mbox{.}(2024)]%
+        {qi2024finetuning}
+\bibfield{author}{\bibinfo{person}{Xiangyu Qi}, \bibinfo{person}{Yi Zeng},
+  \bibinfo{person}{Tinghao Xie}, \bibinfo{person}{Pin-Yu Chen},
+  \bibinfo{person}{Ruoxi Jia}, \bibinfo{person}{Prateek Mittal}, {and}
+  \bibinfo{person}{Peter Henderson}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \bibinfo{title}{Fine-tuning Aligned Language Models Compromises
+  Safety, Even When Users Do Not Intend To!}
+\newblock \bibinfo{howpublished}{In The Twelfth International Conference on
+  Learning Representations (ICLR 2024)}.
+\newblock
+\showeprint[arxiv]{2310.03693}
+\urldef\tempurl%
+\url{https://proceedings.iclr.cc/paper_files/paper/2024/hash/83b7da3ed13f06c13ce82235c8eedf35-Abstract-Conference.html}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Qian et~al\mbox{.}(2024)]%
+        {chatdev2023}
+\bibfield{author}{\bibinfo{person}{Chen Qian}, \bibinfo{person}{Wei Liu},
+  \bibinfo{person}{Hongzhang Liu}, \bibinfo{person}{Nuo Chen},
+  \bibinfo{person}{Yufan Dang}, \bibinfo{person}{Jiahao Li},
+  \bibinfo{person}{Cheng Yang}, \bibinfo{person}{Weize Chen},
+  \bibinfo{person}{Yusheng Su}, \bibinfo{person}{Xin Cong},
+  \bibinfo{person}{Juyuan Xu}, \bibinfo{person}{Dahai Li},
+  \bibinfo{person}{Zhiyuan Liu}, {and} \bibinfo{person}{Maosong Sun}.}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{{ChatDev}: Communicative Agents for Software
+  Development}. In \bibinfo{booktitle}{\emph{Proceedings of the 62nd Annual
+  Meeting of the Association for Computational Linguistics (Volume 1: Long
+  Papers)}}. \bibinfo{publisher}{Association for Computational Linguistics},
+  \bibinfo{address}{Bangkok, Thailand}, \bibinfo{pages}{15174--15186}.
+\newblock
+\href{https://doi.org/10.18653/v1/2024.acl-long.810}{doi:\nolinkurl{10.18653/v1/2024.acl-long.810}}
+
+
+\bibitem[Rahman et~al\mbox{.}(2026)]%
+        {rahman2026langlib}
+\bibfield{author}{\bibinfo{person}{Md~Mahbubur Rahman}, \bibinfo{person}{Arjun
+  Guha}, {and} \bibinfo{person}{Harshitha Menon}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{Steering Code {LLMs} with Activation Directions for
+  Language and Library Control}.
+\newblock
+\showeprint[arxiv]{2603.23629}
+
+
+\bibitem[Rimsky et~al\mbox{.}(2024)]%
+        {rimsky2024caa}
+\bibfield{author}{\bibinfo{person}{Nina Rimsky}, \bibinfo{person}{Nick
+  Gabrieli}, \bibinfo{person}{Julian Schulz}, \bibinfo{person}{Meg Tong},
+  \bibinfo{person}{Evan Hubinger}, {and} \bibinfo{person}{Alexander Turner}.}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Steering {L}lama 2 via Contrastive Activation
+  Addition}. In \bibinfo{booktitle}{\emph{Proceedings of the 62nd Annual
+  Meeting of the Association for Computational Linguistics (Volume 1: Long
+  Papers)}}. \bibinfo{publisher}{Association for Computational Linguistics},
+  \bibinfo{address}{Bangkok, Thailand}, \bibinfo{pages}{15504--15522}.
+\newblock
+\href{https://doi.org/10.18653/v1/2024.acl-long.828}{doi:\nolinkurl{10.18653/v1/2024.acl-long.828}}
+
+
+\bibitem[Sandoval et~al\mbox{.}(2026)]%
+        {sandoval2026surgical}
+\bibfield{author}{\bibinfo{person}{Gustavo Sandoval}, \bibinfo{person}{Brendan
+  Dolan-Gavitt}, {and} \bibinfo{person}{Siddharth Garg}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{Surgical Repair of Insecure Code Generation in
+  {LLMs}}.
+\newblock
+\showeprint[arxiv]{2604.16697}
+
+
+\bibitem[Shirafuji et~al\mbox{.}(2023)]%
+        {shirafuji2023refactoring}
+\bibfield{author}{\bibinfo{person}{Atsushi Shirafuji}, \bibinfo{person}{Yusuke
+  Oda}, \bibinfo{person}{Jun Suzuki}, \bibinfo{person}{Makoto Morishita}, {and}
+  \bibinfo{person}{Yutaka Watanobe}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Refactoring Programs Using Large Language Models
+  with Few-Shot Examples}. In \bibinfo{booktitle}{\emph{2023 30th Asia-Pacific
+  Software Engineering Conference (APSEC)}}. \bibinfo{publisher}{IEEE},
+  \bibinfo{address}{Seoul, Republic of Korea}, \bibinfo{pages}{151--160}.
+\newblock
+\href{https://doi.org/10.1109/APSEC60848.2023.00025}{doi:\nolinkurl{10.1109/APSEC60848.2023.00025}}
+
+
+\bibitem[Siddiq et~al\mbox{.}(2022)]%
+        {siddiq2022smells}
+\bibfield{author}{\bibinfo{person}{Mohammed~Latif Siddiq},
+  \bibinfo{person}{Shafayat~H. Majumder}, \bibinfo{person}{Maisha~R. Mim},
+  \bibinfo{person}{Sourov Jajodia}, {and} \bibinfo{person}{Joanna C.~S.
+  Santos}.} \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{An Empirical Study of Code Smells in
+  Transformer-based Code Generation Techniques}. In
+  \bibinfo{booktitle}{\emph{2022 IEEE 22nd International Working Conference on
+  Source Code Analysis and Manipulation (SCAM)}}. \bibinfo{publisher}{IEEE},
+  \bibinfo{address}{Limassol, Cyprus}, \bibinfo{pages}{71--82}.
+\newblock
+\href{https://doi.org/10.1109/SCAM55253.2022.00014}{doi:\nolinkurl{10.1109/SCAM55253.2022.00014}}
+
+
+\bibitem[Skalse et~al\mbox{.}(2022)]%
+        {skalse2022defining}
+\bibfield{author}{\bibinfo{person}{Joar Skalse}, \bibinfo{person}{Nikolaus
+  H.~R. Howe}, \bibinfo{person}{Dmitrii Krasheninnikov}, {and}
+  \bibinfo{person}{David Krueger}.} \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{Defining and Characterizing Reward Hacking}. In
+  \bibinfo{booktitle}{\emph{Advances in Neural Information Processing Systems
+  35 (NeurIPS 2022)}}. \bibinfo{publisher}{Curran Associates, Inc.},
+  \bibinfo{address}{New Orleans, LA, USA}, \bibinfo{pages}{9460--9471}.
+\newblock
+\href{https://doi.org/10.52202/068431-0687}{doi:\nolinkurl{10.52202/068431-0687}}
+
+
+\bibitem[Sui et~al\mbox{.}(2026)]%
+        {sui2026tact}
+\bibfield{author}{\bibinfo{person}{Yuan Sui}, \bibinfo{person}{Yulin Chen},
+  \bibinfo{person}{Yibo Li}, \bibinfo{person}{Xue Jiang},
+  \bibinfo{person}{Yufei He}, \bibinfo{person}{Yihong Dong},
+  \bibinfo{person}{Xiaoxin He}, \bibinfo{person}{Tianyu Gao}, {and}
+  \bibinfo{person}{Bryan Hooi}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{{TACT}: Mitigating Overthinking and Overacting in
+  Coding Agents via Activation Steering}.
+\newblock
+\showeprint[arxiv]{2605.05980}
+
+
+\bibitem[Tan et~al\mbox{.}(2024)]%
+        {tan2024steeringreliability}
+\bibfield{author}{\bibinfo{person}{Daniel Tan}, \bibinfo{person}{David Chanin},
+  \bibinfo{person}{Aengus Lynch}, \bibinfo{person}{Brooks Paige},
+  \bibinfo{person}{Dimitrios Kanoulas}, \bibinfo{person}{Adri{\`a}
+  Garriga-Alonso}, {and} \bibinfo{person}{Robert Kirk}.}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Analysing the Generalisation and Reliability of
+  Steering Vectors}. In \bibinfo{booktitle}{\emph{Advances in Neural
+  Information Processing Systems 37 (NeurIPS 2024)}}.
+  \bibinfo{publisher}{Curran Associates, Inc.}, \bibinfo{address}{Vancouver,
+  BC, Canada}, \bibinfo{pages}{139179--139212}.
+\newblock
+\href{https://doi.org/10.52202/079017-4417}{doi:\nolinkurl{10.52202/079017-4417}}
+
+
+\bibitem[Turner et~al\mbox{.}(2023)]%
+        {turner2023actadd}
+\bibfield{author}{\bibinfo{person}{Alexander~Matt Turner},
+  \bibinfo{person}{Lisa Thiergart}, \bibinfo{person}{Gavin Leech},
+  \bibinfo{person}{David Udell}, \bibinfo{person}{Juan~J. Vazquez},
+  \bibinfo{person}{Ulisse Mini}, {and} \bibinfo{person}{Monte MacDiarmid}.}
+  \bibinfo{year}{2023}\natexlab{}.
+\newblock \bibinfo{title}{Steering Language Models With Activation
+  Engineering}.
+\newblock
+\showeprint[arxiv]{2308.10248}
+
+
+\bibitem[Wang et~al\mbox{.}(2025)]%
+        {wang2025ibcodeft}
+\bibfield{author}{\bibinfo{person}{Changsheng Wang}, \bibinfo{person}{Xin
+  Chen}, \bibinfo{person}{Sijia Liu}, {and} \bibinfo{person}{Ke Ding}.}
+  \bibinfo{year}{2025}\natexlab{}.
+\newblock \bibinfo{title}{Breaking Memorization Barriers in {LLM} Code
+  Fine-Tuning via Information Bottleneck for Improved Generalization}.
+\newblock
+\showeprint[arxiv]{2510.16022}
+
+
+\bibitem[Wang et~al\mbox{.}(2026a)]%
+        {wang2026taskvectors}
+\bibfield{author}{\bibinfo{person}{Felix Wang}, \bibinfo{person}{Anudeep Das},
+  \bibinfo{person}{Mei Nagappan}, {and} \bibinfo{person}{N. Asokan}.}
+  \bibinfo{year}{2026}\natexlab{a}.
+\newblock \bibinfo{title}{Functional and Secure Code Generation with Task
+  Vectors}.
+\newblock
+\showeprint[arxiv]{2607.07881}
+
+
+\bibitem[Wang et~al\mbox{.}(2026b)]%
+        {wang2026rightmakesmight}
+\bibfield{author}{\bibinfo{person}{Ziyue Wang}, \bibinfo{person}{Aomufei Yuan},
+  \bibinfo{person}{Yongfu Zhu}, \bibinfo{person}{Shuai Dong},
+  \bibinfo{person}{Wenpu Liu}, \bibinfo{person}{Yiran Yao},
+  \bibinfo{person}{Weichu Xie}, \bibinfo{person}{Yuqi Xu},
+  \bibinfo{person}{Caoyuan Ma}, \bibinfo{person}{Wenqi Shao},
+  \bibinfo{person}{Xiaoying Zhang}, \bibinfo{person}{Nan Duan}, {and}
+  \bibinfo{person}{Jiaqi Wang}.} \bibinfo{year}{2026}\natexlab{b}.
+\newblock \bibinfo{title}{Right Makes Might: Aligning Verified Hidden States
+  Empowers {RL} Reasoning}.
+\newblock
+\showeprint[arxiv]{2606.03234}
+
+
+\bibitem[Weyssow et~al\mbox{.}(2026)]%
+        {codeultrafeedback2024}
+\bibfield{author}{\bibinfo{person}{Martin Weyssow}, \bibinfo{person}{Aton
+  Kamanda}, \bibinfo{person}{Xin Zhou}, {and} \bibinfo{person}{Houari
+  Sahraoui}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{{CodeUltraFeedback}: An {LLM}-as-a-Judge Dataset
+  for Aligning Large Language Models to Coding Preferences}.
+\newblock \bibinfo{journal}{\emph{ACM Transactions on Software Engineering and
+  Methodology}} \bibinfo{volume}{35}, \bibinfo{number}{3}
+  (\bibinfo{year}{2026}), \bibinfo{pages}{1--36}.
+\newblock
+\href{https://doi.org/10.1145/3736407}{doi:\nolinkurl{10.1145/3736407}}
+
+
+\bibitem[Wilcoxon(1945)]%
+        {wilcoxon1945individual}
+\bibfield{author}{\bibinfo{person}{Frank Wilcoxon}.}
+  \bibinfo{year}{1945}\natexlab{}.
+\newblock \showarticletitle{Individual Comparisons by Ranking Methods}.
+\newblock \bibinfo{journal}{\emph{Biometrics Bulletin}} \bibinfo{volume}{1},
+  \bibinfo{number}{6} (\bibinfo{year}{1945}), \bibinfo{pages}{80--83}.
+\newblock
+\href{https://doi.org/10.2307/3001968}{doi:\nolinkurl{10.2307/3001968}}
+
+
+\bibitem[Wu et~al\mbox{.}(2025)]%
+        {wu2025safetyprobe}
+\bibfield{author}{\bibinfo{person}{Chengcan Wu}, \bibinfo{person}{Zhixin
+  Zhang}, \bibinfo{person}{Zeming Wei}, \bibinfo{person}{Yihao Zhang},
+  \bibinfo{person}{Xiaokun Luan}, {and} \bibinfo{person}{Meng Sun}.}
+  \bibinfo{year}{2025}\natexlab{}.
+\newblock \bibinfo{title}{Secure {LLM} Fine-Tuning via Safety-Aware Probing}.
+\newblock
+\showeprint[arxiv]{2505.16737}
+
+
+\bibitem[Wu et~al\mbox{.}(2024)]%
+        {wu2024reft}
+\bibfield{author}{\bibinfo{person}{Zhengxuan Wu}, \bibinfo{person}{Aryaman
+  Arora}, \bibinfo{person}{Zheng Wang}, \bibinfo{person}{Atticus Geiger},
+  \bibinfo{person}{Dan Jurafsky}, \bibinfo{person}{Christopher~D. Manning},
+  {and} \bibinfo{person}{Christopher Potts}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{{ReFT}: Representation Finetuning for Language
+  Models}. In \bibinfo{booktitle}{\emph{Advances in Neural Information
+  Processing Systems 37 (NeurIPS 2024)}}. \bibinfo{publisher}{Curran
+  Associates, Inc.}, \bibinfo{address}{Vancouver, BC, Canada},
+  \bibinfo{pages}{63908--63962}.
+\newblock
+\href{https://doi.org/10.52202/079017-2041}{doi:\nolinkurl{10.52202/079017-2041}}
+
+
+\bibitem[Yang et~al\mbox{.}(2024)]%
+        {yang2024sweagent}
+\bibfield{author}{\bibinfo{person}{John Yang}, \bibinfo{person}{Carlos~E.
+  Jimenez}, \bibinfo{person}{Alexander Wettig}, \bibinfo{person}{Kilian
+  Lieret}, \bibinfo{person}{Shunyu Yao}, \bibinfo{person}{Karthik Narasimhan},
+  {and} \bibinfo{person}{Ofir Press}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{{SWE}-agent: Agent-Computer Interfaces Enable
+  Automated Software Engineering}. In \bibinfo{booktitle}{\emph{Advances in
+  Neural Information Processing Systems 37 (NeurIPS 2024)}}.
+  \bibinfo{publisher}{Curran Associates, Inc.}, \bibinfo{address}{Vancouver,
+  BC, Canada}, \bibinfo{pages}{50528--50652}.
+\newblock
+\href{https://doi.org/10.52202/079017-1601}{doi:\nolinkurl{10.52202/079017-1601}}
+
+
+\bibitem[Yu et~al\mbox{.}(2025)]%
+        {securitysteer2025}
+\bibfield{author}{\bibinfo{person}{Weichen Yu}, \bibinfo{person}{Ravi Mangal},
+  \bibinfo{person}{Terry Zhuo}, \bibinfo{person}{Matt Fredrikson}, {and}
+  \bibinfo{person}{Corina~S. Pasareanu}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \bibinfo{title}{A Mixture of Linear Corrections Generates Secure
+  Code}.
+\newblock
+\showeprint[arxiv]{2507.09508}
+
+
+\bibitem[Zhang et~al\mbox{.}(2021)]%
+        {zhang2021revisiting}
+\bibfield{author}{\bibinfo{person}{Tianyi Zhang}, \bibinfo{person}{Felix Wu},
+  \bibinfo{person}{Arzoo Katiyar}, \bibinfo{person}{Kilian~Q. Weinberger},
+  {and} \bibinfo{person}{Yoav Artzi}.} \bibinfo{year}{2021}\natexlab{}.
+\newblock \bibinfo{title}{Revisiting Few-sample {BERT} Fine-tuning}.
+\newblock \bibinfo{howpublished}{In The Ninth International Conference on
+  Learning Representations (ICLR 2021)}.
+\newblock
+\showeprint[arxiv]{2006.05987}
+\urldef\tempurl%
+\url{https://iclr.cc/virtual/2021/poster/2678}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Zou et~al\mbox{.}(2023)]%
+        {zou2023repe}
+\bibfield{author}{\bibinfo{person}{Andy Zou}, \bibinfo{person}{Long Phan},
+  \bibinfo{person}{Sarah Chen}, \bibinfo{person}{James Campbell},
+  \bibinfo{person}{Phillip Guo}, \bibinfo{person}{Richard Ren},
+  \bibinfo{person}{Alexander Pan}, \bibinfo{person}{Xuwang Yin},
+  \bibinfo{person}{Mantas Mazeika}, \bibinfo{person}{Ann-Kathrin Dombrowski},
+  \bibinfo{person}{Shashwat Goel}, \bibinfo{person}{Nathaniel Li},
+  \bibinfo{person}{Michael~J. Byun}, \bibinfo{person}{Zifan Wang},
+  \bibinfo{person}{Alex Mallen}, \bibinfo{person}{Steven Basart},
+  \bibinfo{person}{Sanmi Koyejo}, \bibinfo{person}{Dawn Song},
+  \bibinfo{person}{Matt Fredrikson}, \bibinfo{person}{J.~Zico Kolter}, {and}
+  \bibinfo{person}{Dan Hendrycks}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \bibinfo{title}{Representation Engineering: A Top-Down Approach to
+  {AI} Transparency}.
+\newblock
+\showeprint[arxiv]{2310.01405}
+
+
+\bibitem[Zou et~al\mbox{.}(2024)]%
+        {zou2024circuitbreakers}
+\bibfield{author}{\bibinfo{person}{Andy Zou}, \bibinfo{person}{Long Phan},
+  \bibinfo{person}{Justin Wang}, \bibinfo{person}{Derek Duenas},
+  \bibinfo{person}{Maxwell Lin}, \bibinfo{person}{Maksym Andriushchenko},
+  \bibinfo{person}{Rowan Wang}, \bibinfo{person}{Zico Kolter},
+  \bibinfo{person}{Matt Fredrikson}, {and} \bibinfo{person}{Dan Hendrycks}.}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Improving Alignment and Robustness with Circuit
+  Breakers}. In \bibinfo{booktitle}{\emph{Advances in Neural Information
+  Processing Systems 37 (NeurIPS 2024)}}. \bibinfo{publisher}{Curran
+  Associates, Inc.}, \bibinfo{address}{Vancouver, BC, Canada},
+  \bibinfo{pages}{83345--83373}.
+\newblock
+\href{https://doi.org/10.52202/079017-2651}{doi:\nolinkurl{10.52202/079017-2651}}
+
+
+\end{thebibliography}
