@@ -23,11 +23,20 @@ labeled low-cohesion and the after version cohesive. The probe and the standardi
 of $z$ were fit on the training part of a 120-pair subsample of this corpus, split
 80/20 by pair so that the two versions of a pair never straddle the split. Their
 cross-validated AUCs are 0.976 on Qwen-3B, 0.997 on StarCoder2, 1.000 on Granite and
-0.996 on Qwen-7B~\citep{actreg}. Two controls were required of each probe before it was
-used: with shuffled labels its AUC had to fall to chance (0.976 to 0.517 on Qwen-3B),
-and it had to survive a renaming of all identifiers and a normalization of the code's
-format (0.928), which rules out surface lexical cues. The probe, its scaler and its
-threshold were then frozen. They are never re-fit here, and the 170-pair corpus has no
+0.996 on Qwen-7B~\citep{actreg}. The probe layer was chosen in the same procedure. A
+probe was fit at four candidate depths per model, the outputs of layers 7, 13, 19 and
+25 for the two Qwen models and StarCoder2 and of layers 7, 15, 23 and 29 for Granite,
+and the depth with the highest five-fold cross-validated AUC, grouped by pair, was
+taken; where several depths tie, the shallowest is taken. The AUC rises with depth on
+Qwen-3B (0.888, 0.895, 0.941, 0.976) and on Qwen-7B (0.920, 0.972, 0.988, 0.996); on
+StarCoder2 the two deepest candidates are within 0.001 of each other (0.997); on
+Granite the three deepest reach 1.000, and the shallowest of them, layer 15, is the
+probe layer. Two controls were required of each probe at its layer before it was used:
+with shuffled labels its AUC had to fall to chance (0.517, 0.456, 0.587 and 0.480 on
+Qwen-3B, StarCoder2, Granite and Qwen-7B), and it had to survive a renaming of all
+identifiers and a normalization of the code's format (0.928, 0.987, 0.816 and 0.977),
+which rules out surface lexical cues. The probe, its scaler and its threshold were then
+frozen. They are never re-fit here, and the 170-pair corpus has no
 other use in this paper: the adapters are not trained on it and no result is scored on
 it.
 
@@ -112,8 +121,9 @@ The present study holds the method and its measurement fixed and varies the
 configuration. Table~\ref{tab:relation} lists the two sides. The reused elements are
 taken from our earlier study without change: the probe, the loss, the form of the gate,
 the training corpus, the 30 benchmark tasks and the outcome metric. The one change to a reused
-element is the gate threshold: our earlier study froze the Youden threshold of its probe
-(2.73 on Qwen-3B), and we set the threshold per model so that the gate rate is 0.19,
+element is the gate threshold: our earlier study froze the threshold of its probe at the
+score that maximizes sensitivity plus specificity (Youden's index; 2.73 on Qwen-3B), and
+we set the threshold per model so that the gate rate is 0.19,
 which reproduces the earlier threshold on Qwen-3B. Four entries of the table need a
 remark.
 

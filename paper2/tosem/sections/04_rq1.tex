@@ -80,24 +80,25 @@ equivalence within $\pm0.10$ is not shown.
 \caption{Pre-specified hypotheses of the main study (Holm correction over H1--H5; 60
 runs per condition, 120 for the pooled H2). ``Protection'': \actreg{} minus plain,
 neutral pass. DiD: gate-rate difference of the probe direction minus that of the sham
-(Section~\ref{sec:study1}).}
+(Section~\ref{sec:study1}). $p$: paired $t$-test (two one-sided tests for H4 and H5).
+$p_W$: Wilcoxon signed-rank sensitivity test of the same hypothesis.}
 \label{tab:hyp}
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{L{6.2cm}rcL{4.4cm}}
+\begin{tabular}{L{5.5cm}rccL{3.9cm}}
 \toprule
-Hypothesis & Estimate & $p$ & Outcome \\
+Hypothesis & Estimate & $p$ & $p_W$ & Outcome \\
 \midrule
-H1: protection holds for LoRA & $-0.03$ & .82 & not applicable (no collapse in LoRA) \\
-H2: direction $\times$ gate DiD $>0$, pooled & $-0.00$ & .53 & not supported \\
+H1: protection holds for LoRA & $-0.03$ & .82 & .93 & not applicable (no collapse in LoRA) \\
+H2: direction $\times$ gate DiD $>0$, pooled & $-0.00$ & .53 & .51 & not supported \\
 H3: plain LoRA $>$ prompt only, directive joint-win & $+0.17$ & $7\times10^{-10}$ &
-  supported \\
-H4: protection equivalent across approaches ($\pm0.20$) & $-0.38$ & 1.00 &
+  $7\times10^{-7}$ & supported \\
+H4: protection equivalent across approaches ($\pm0.20$) & $-0.38$ & 1.00 & 1.00 &
   not applicable (no collapse in LoRA) \\
-H5: directive gain equivalent across approaches ($\pm0.10$) & $+0.06$ & .038 &
+H5: directive gain equivalent across approaches ($\pm0.10$) & $+0.06$ & .038 & .27 &
   not supported (Holm threshold .0125) \\
 \midrule
-\multicolumn{4}{l}{Checks: positive control \emph{pass}; collapse exists in LoRA
+\multicolumn{5}{l}{Checks: positive control \emph{pass}; collapse exists in LoRA
   \emph{fail}; gate health \emph{pass}; adapter divergence \emph{pass}.} \\
 \bottomrule
 \end{tabular}

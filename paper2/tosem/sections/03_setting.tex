@@ -15,8 +15,9 @@ revision that is recorded in the frozen design file:
 precision.
 
 The probe layer of each model, and the probe itself, are inherited: our earlier study
-selected, per model, the layer with the most accurate cohesion probe. Layers are counted
-from zero, so ``layer 25'' is the output of the 26th decoder block.
+selected, per model, the most accurate of four candidate depths for the cohesion probe
+(Section~\ref{sec:actreg}). Layers are counted from zero, so ``layer 25'' is the output
+of the 26th decoder block.
 
 \begin{table}[htb]
 \caption{Models, probe layers, and the base model's outcomes on the 66-task benchmark.
@@ -88,9 +89,12 @@ class name and the method signatures and preserves behavior passes it, whatever 
 internal structure; one that breaks the public interface fails. Thirty tasks are those
 of our earlier study, carried over verbatim (one test was reworded to satisfy the last
 validity rule below). The other 36 were authored for the frozen benchmark on 21 August
-2026, as original code without an external corpus and without a language model, after
-the confirmatory protocol of our earlier study had been fixed and before any generation
-of the present study; that protocol had announced the expansion. The benchmark file
+2026, after the confirmatory protocol of our earlier study had been fixed and before
+any generation of the present study; that protocol had announced the expansion. They
+were drafted with an AI coding assistant under author direction, to the construction
+rules above and not from an external corpus (Section~\ref{sec:compute}); none of the
+four models under study took part, and each task was admitted only after passing the
+validity gate below. The benchmark file
 labels 6 of them easy, 15 medium and 15 hard; all
 of the first 30 are labeled easy. The label follows from the structure of the class: an
 easy task has an LCOM4 of 2 and four to six methods, a medium task an LCOM4 of 3 and six
@@ -340,6 +344,10 @@ alone.
 \item[H5.] The directive gain of plain fine-tuning is equivalent across the two
 approaches (bound $\pm0.10$).
 \end{description}
+The two bounds were fixed in the design as the smallest differences between the
+approaches that we judged practically relevant on these outcomes: on the 66-task
+benchmark, 0.10 is about seven tasks and 0.20 about thirteen, and a smaller difference
+is treated as equivalent.
 The four checks decide whether the hypotheses can be interpreted. They are a positive
 control (the protection is positive for the small edit), the existence of a collapse in
 LoRA (plain LoRA is at least 0.15 below the base model in neutral pass), gate health (the
@@ -351,9 +359,11 @@ because there is then nothing to protect.
 \paragraph{Tests and sample size.}
 Directional hypotheses use one-sided paired $t$-tests, equivalence hypotheses use two
 one-sided tests \citep{lakens2017equivalence}, and the five $p$-values are corrected by
-the Holm procedure \citep{holm1979simple} at a family-wise level of 0.05. Wilcoxon
-signed-rank tests \citep{wilcoxon1945individual} were run as sensitivity analyses; their
-values are in the replication package and are not reported here. The sample size of 60
+the Holm procedure \citep{holm1979simple} at a family-wise level of 0.05. Wilcoxon signed-rank tests \citep{wilcoxon1945individual} were run as sensitivity
+analyses, because pass rates are bounded and the mean and the spread of a condition are
+correlated; for H4 and H5 the Wilcoxon form of the two one-sided tests shifts the
+differences by the bound. Their $p$-values are reported beside the $t$-test values in
+Table~\ref{tab:hyp} and lead to the same outcome on every hypothesis. The sample size of 60
 was set by a variance estimate from six pilot runs (seeds 50--55) under a rule stated in
 advance (the equivalence hypothesis H4 required the largest sample, 60, above a floor
 of 48); the pilot runs do not enter the analysis of the main study. Where
@@ -433,8 +443,9 @@ Total & 2{,}360 & 4{,}246 & 254.1 \\
 \end{table}
 
 \paragraph{Use of AI tools in the conduct of this research.}
-Generative AI assistants (Anthropic's Claude, used through the Claude Code CLI) were
-used under author direction at four points in the research lifecycle, disclosed here
+Generative AI assistants (Anthropic's Claude, used through the Claude Code
+command-line interface between September and October 2026) were used under author
+direction at four points in the research lifecycle, disclosed here
 as publishers' policies on authorship require. \emph{(i)~Implementation:} proposing
 design options for the follow-up experiments, the confirmatory replication, the
 comparisons added after its first results and the revised rule of its second round,
@@ -445,8 +456,11 @@ validation/test split, and the selection rule and the runs of the replication.
 behind every reported table. \emph{(iii)~Analysis:} computing the summary statistics,
 confidence intervals and significance tests reported throughout, from the per-task
 records the harness emitted. \emph{(iv)~Figures:} generating the plotting code for
-Figure~\ref{fig:confirm-test}. The authors specified every analysis, reviewed all
-generated code before execution, and verified each reported value against the retained
+Figure~\ref{fig:confirm-test}. \emph{(v)~Benchmark:} drafting the 36 new benchmark
+tasks and their behavior tests, on 21 August 2026, to the construction rules of
+Section~\ref{sec:data-bench}; the four models under study were not involved, and every
+task was admitted only after passing the validity self-check. The authors specified
+every analysis, reviewed all generated code before execution, and verified each reported value against the retained
 per-task records; no numerical result was produced by a language model directly, and
 all derive from executed code released in the replication package
 \citep{actregrr}. AI assistants were also used in drafting and revising the prose of

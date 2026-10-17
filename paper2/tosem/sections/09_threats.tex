@@ -82,7 +82,11 @@ Fine-tuned models may be more sensitive to the difference between the two
 sets than base models are; we have not tested this. A validation set of the same
 composition as the test set would be a better instrument. The tasks of $V$ were also used in our
 earlier study before the present one began, which may favor the inherited settings in
-the selection step; it cannot favor them on $T$.
+the selection step; it cannot favor them on $T$. The 36 tasks of $T$ were drafted with
+an AI coding assistant to fixed construction rules (Section~\ref{sec:data-bench}). They
+may carry the regularities of model-written code, and a model under study may find
+them more or less familiar than hand-written classes; the assistant is not one of the
+four models, and the validity gate checks structure and behavior, not style.
 
 \paragraph{The rule was defined after the data were seen.}
 The selection rule, its margin of 0.05 and the validation/test split were defined after
