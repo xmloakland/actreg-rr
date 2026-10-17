@@ -364,9 +364,11 @@ analyses, because pass rates are bounded and the mean and the spread of a condit
 correlated; for H4 and H5 the Wilcoxon form of the two one-sided tests shifts the
 differences by the bound. Their $p$-values are reported beside the $t$-test values in
 Table~\ref{tab:hyp} and lead to the same outcome on every hypothesis. The sample size of 60
-was set by a variance estimate from six pilot runs (seeds 50--55) under a rule stated in
-advance (the equivalence hypothesis H4 required the largest sample, 60, above a floor
-of 48); the pilot runs do not enter the analysis of the main study. Where
+was set under a rule stated in advance: the variance of each contrast was estimated
+from six pilot runs (seeds 50--55), pooled with the variance of the same contrast in
+the gate sweep of our earlier study, and taken at its one-sided 80\% upper bound; the
+equivalence hypothesis H4 required the largest sample, 60, above a floor of 48. The
+pilot runs do not enter the analysis of the main study. Where
 their setting is that of a stored condition, they are pooled with it in the
 validation/test analysis (Section~\ref{sec:rq3}). A separate feasibility pilot trained
 LoRA, plain and with \actreg{}, with three seeds (60--62) and scored it on the

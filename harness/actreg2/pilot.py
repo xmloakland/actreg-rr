@@ -248,12 +248,13 @@ def f2grad(session_loader=None, n_examples: int = 4) -> dict:
 
 # --------------------------------------------------------------------------- decode
 def decode_check(model: str = K.PRIMARY_MODEL) -> dict:
-    """Compare the pilot's base cells (bench v3, frozen prompts) with paper 1's archived
-    calibrated-run cells, task by task, on the extracted code."""
+    """Compare the pilot's base cells (bench v3, frozen prompts) with the reference base-model
+    cells in assets/decode_reference (the earlier study's archived generations, see
+    assets/PROVENANCE.json), task by task, on the extracted code."""
     out = {"min_match": K.DECODE_MIN_MATCH}
     for prompt, fn in (("neutral", "qwen3b_base_neutral.json"),
                        ("directive", "qwen3b_base_directive.json")):
-        ref = {r["id"]: r for r in json.load(open(os.path.join(K.ASSETS, "paper1_cells", fn),
+        ref = {r["id"]: r for r in json.load(open(os.path.join(K.ASSETS, "decode_reference", fn),
                                                   encoding="utf-8"))}
         cell = S.read_json(S.cell_path(D.Eval(model, "base", prompt)))
         mine = {r["id"]: r for r in cell["recs"]}

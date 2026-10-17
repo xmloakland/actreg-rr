@@ -28,7 +28,7 @@ it does not.
 | `harness/frozen/design.json` | The frozen design of the main study (hypotheses, sample size, seeds, resolved decoding parameters). |
 | `harness/assets/` | The inherited materials, each with the commit and SHA-256 of its source recorded in `PROVENANCE.json`: the 66-task benchmark and its validity self-check, the 90-pair training corpus, the 24-pair development split, the frozen probe and scaler of each model (`probes/`), and the LCOM4 implementation. |
 | `protocol/` | The confirmatory protocol announced in the earlier paper and its amendment. |
-| `stage1/` | Design evidence computed from the earlier paper's data before this study began (power analysis, design decision record). |
+| `stage1/` | The plan of the study and the planning statistics the pilot's report uses. |
 | `paper/` | The Stage-1 registered-report draft that preceded the study. Superseded by `paper2/tosem/`. |
 | `STATUS.md`, `HANDOFF.md` | Dated working notes from the setup of the study (September 2026). Historical. |
 
