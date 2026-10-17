@@ -13,3 +13,4 @@ paper/tosem/*.out
 paper/tosem/*.blg
 paper/tosem/*.bbl
 paper/tosem/build.out
+paper/PLAN_*.md
