@@ -1,7 +1,7 @@
 """Generate the result tables of Section 7 from the confirmatory replication report.
 
 Reads CONFIRM_RESULTS.json (written by `python -m actreg2.confirm --report`) and writes one
-LaTeX table per file to paper2/tosem/sections/gen/. A model whose results are not in the
+LaTeX table per file to paper/tosem/sections/gen/. A model whose results are not in the
 report yet gets red [P] cells, so the script can be rerun as models finish.
 
 Usage: python fill_confirm.py [path/to/CONFIRM_RESULTS.json]

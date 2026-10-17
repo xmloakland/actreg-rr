@@ -5,11 +5,11 @@ runs/
 
 # Private advisor correspondence: never commit or push
 advisor_package_*/
-paper2/tosem/paper2_*.pdf
-paper2/tosem/main_interim.pdf
-paper2/tosem/*.aux
-paper2/tosem/*.log
-paper2/tosem/*.out
-paper2/tosem/*.blg
-paper2/tosem/*.bbl
-paper2/tosem/build.out
+paper/tosem/paper2_*.pdf
+paper/tosem/main_interim.pdf
+paper/tosem/*.aux
+paper/tosem/*.log
+paper/tosem/*.out
+paper/tosem/*.blg
+paper/tosem/*.bbl
+paper/tosem/build.out
