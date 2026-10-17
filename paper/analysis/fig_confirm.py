@@ -1,7 +1,7 @@
 """Figure of the confirmatory replication: test-task outcomes per model and condition.
 
 Reads runs_confirm/CONFIRM_RESULTS.json (the per-run values behind Table
-`tab:confirm-test`) and writes tosem/figs/fig_confirm_test.pdf. CPU only.
+`tab:confirm-test`) and writes manuscript/figs/fig_confirm_test.pdf. CPU only.
 
     python analysis/fig_confirm.py [path/to/CONFIRM_RESULTS.json]
 """
@@ -19,7 +19,7 @@ import numpy as np  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 DEFAULT = Path("D:/actreg_rr_locus/runs_confirm/CONFIRM_RESULTS.json")
-OUT = HERE.parent / "tosem" / "figs" / "fig_confirm_test.pdf"
+OUT = HERE.parent / "manuscript" / "figs" / "fig_confirm_test.pdf"
 
 MODELS = [("qwen3b", "Qwen-3B"), ("sc2_3b", "StarCoder2-3B"),
           ("granite3b", "Granite-3B"), ("qwen7b", "Qwen-7B")]

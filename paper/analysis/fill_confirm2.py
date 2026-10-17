@@ -2,7 +2,7 @@
 
 Reads CONFIRM2_RESULTS.json (written by `python -m actreg2.confirm2 --report`) and the
 per-run result files next to it, and writes two LaTeX table bodies to
-paper/tosem/sections/gen/: confirm2_test.tex (selected settings, validation and test
+paper/manuscript/sections/gen/: confirm2_test.tex (selected settings, validation and test
 outcomes) and confirm2_contrasts.tex (primary tests and secondary contrasts).
 
 Usage: python fill_confirm2.py [path/to/CONFIRM2_RESULTS.json]
@@ -15,7 +15,7 @@ import os
 import sys
 
 SRC = r"D:/actreg_rr_locus/runs_confirm2/CONFIRM2_RESULTS.json"
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tosem", "sections", "gen")
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "manuscript", "sections", "gen")
 ROWS = [("edit_plain", "Small edit, plain"), ("edit_actreg", r"Small edit, \actreg{}"),
         ("edit_sham", "Small edit, sham"), ("lora_plain", "LoRA, plain")]
 CONTRASTS = [("actreg_minus_plain_edit", r"(a) \actreg{} $-$ plain small edit", True),

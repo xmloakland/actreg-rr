@@ -14,14 +14,14 @@ executable refactoring tasks. It asks when fine-tuning a code model to refactor 
 cohesion breaks the code, and how the fine-tuning must be configured per model so that
 it does not.
 
-**Current paper:** [`paper/tosem/main.pdf`](paper/tosem/main.pdf) (build of
+**Current paper:** [`paper/manuscript/main.pdf`](paper/manuscript/main.pdf) (build of
 17 October 2026, 49 pages, venue not yet chosen; ACM template without a journal name).
 
 ## Layout
 
 | Path | What it is |
 |---|---|
-| `paper/tosem/` | The manuscript: `main.tex`, `sections/`, `refs.bib`, `figs/`, generated tables in `sections/gen/`. |
+| `paper/manuscript/` | The manuscript: `main.tex`, `sections/`, `refs.bib`, `figs/`, generated tables in `sections/gen/`. |
 | `paper/analysis/` | CPU-only analysis scripts that read the stored per-task records: `select_config.py` (validation/test analysis, Section 6 of the paper), `fill_confirm.py` and `fill_confirm2.py` (tables of the confirmatory replication), `fig_confirm.py` (its figure). |
 | `paper/archive/` | Superseded drafts, kept for the record: the Stage-1 registered-report draft (27 September 2026), the pre-specified design text of the main study as frozen on 30 September 2026 before data collection, and an earlier article-class draft of the manuscript (9 October 2026). |
 | `harness/` | The experimental harness, Python package `actreg2`: training of the activation edits and LoRA, the alignment term and its gate, scoring on the benchmark, and the pre-specified analysis (`actreg2/analysis.py`). See `harness/README.md` for the runbook. |
@@ -60,7 +60,7 @@ archival repository with a DOI on acceptance.
 ## Building the paper
 
 ```bash
-cd paper/tosem
+cd paper/manuscript
 pdflatex main && bibtex main && pdflatex main && pdflatex main
 ```
 

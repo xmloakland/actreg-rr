@@ -1,7 +1,7 @@
 # Paper 2 harness (`actreg2`): runbook
 
 Everything paper 2 needs to go from the pilot to the Stage-2 results on one RTX 3090. The
-design it implements is `stage1/PAPER2_PLAN.md`; the manuscript is `paper/tosem/main.tex`.
+design it implements is `stage1/PAPER2_PLAN.md`; the manuscript is `paper/manuscript/main.tex`.
 
 ## What was verified before any GPU time (CPU, 2026-09-28)
 
