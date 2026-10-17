@@ -23,13 +23,12 @@ it does not.
 |---|---|
 | `paper2/tosem/` | The manuscript: `main.tex`, `sections/`, `refs.bib`, `figs/`, generated tables in `sections/gen/`. |
 | `paper2/analysis/` | CPU-only analysis scripts that read the stored per-task records: `select_config.py` (validation/test analysis, Section 6 of the paper), `fill_confirm.py` and `fill_confirm2.py` (tables of the confirmatory replication), `fig_confirm.py` (its figure). |
-| `paper2/archive/` | The pre-specified design text of the main study as frozen on 30 September 2026, before data collection. |
+| `paper2/archive/` | Superseded drafts, kept for the record: the Stage-1 registered-report draft (27 September 2026), the pre-specified design text of the main study as frozen on 30 September 2026 before data collection, and an earlier article-class draft of the manuscript (9 October 2026). |
 | `harness/` | The experimental harness, Python package `actreg2`: training of the activation edits and LoRA, the alignment term and its gate, scoring on the benchmark, and the pre-specified analysis (`actreg2/analysis.py`). See `harness/README.md` for the runbook. |
 | `harness/frozen/design.json` | The frozen design of the main study (hypotheses, sample size, seeds, resolved decoding parameters). |
 | `harness/assets/` | The inherited materials, each with the commit and SHA-256 of its source recorded in `PROVENANCE.json`: the 66-task benchmark and its validity self-check, the 90-pair training corpus, the 24-pair development split, the frozen probe and scaler of each model (`probes/`), and the LCOM4 implementation. |
 | `protocol/` | The confirmatory protocol announced in the earlier paper and its amendment. |
 | `stage1/` | The plan of the study and the planning statistics the pilot's report uses. |
-| `paper/` | The Stage-1 registered-report draft that preceded the study. Superseded by `paper2/tosem/`. |
 | `STATUS.md`, `HANDOFF.md` | Dated working notes from the setup of the study (September 2026). Historical. |
 
 ## Branches
