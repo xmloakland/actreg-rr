@@ -1,52 +1,68 @@
-# ActReg — Registered Report (Stage 1)
+# ActReg on four code models: manuscript and replication package
 
-Follow-on study to the exploratory ActReg paper. Where that paper asked *whether*
-the two control surfaces combine and *whether* the activation regularizer acts as
-a correctness anchor, this one is the pre-registered confirmatory test of the
-claims that came out of it underpowered or model-conditional.
+Xuemei Li and Dae-Kyoo Kim
 
-**Status:** Stage-1 protocol. No confirmatory data collected.
-**Target venue:** Empirical Software Engineering (EMSE), Registered Reports track.
-**Fallback:** IEEE TSE, as a pre-registered study without the two-stage mechanics
-(the protocol sections are venue-portable).
+This repository holds the manuscript and the replication package of
+
+> **What Breaks Refactored Code, and How to Configure Fine-Tuning per Model:
+> An Empirical Study of Activation-Regularized Fine-Tuning on Four Code Models**
+
+The study extends our earlier paper on activation-regularized fine-tuning (ActReg),
+submitted to ACM TOSEM, from one model and one setting to four code models
+(Qwen2.5-Coder-3B, StarCoder2-3B, Granite-3B-Code, Qwen2.5-Coder-7B) and 66
+executable refactoring tasks. It asks when fine-tuning a code model to refactor for
+cohesion breaks the code, and how the fine-tuning must be configured per model so that
+it does not.
+
+**Current paper:** [`paper2/tosem/main.pdf`](paper2/tosem/main.pdf) (build of
+17 October 2026, 49 pages, venue not yet chosen; ACM template without a journal name).
 
 ## Layout
 
+| Path | What it is |
+|---|---|
+| `paper2/tosem/` | The manuscript: `main.tex`, `sections/`, `refs.bib`, `figs/`, generated tables in `sections/gen/`. |
+| `paper2/analysis/` | CPU-only analysis scripts that read the stored per-task records: `select_config.py` (validation/test analysis, Section 6 of the paper), `fill_confirm.py` and `fill_confirm2.py` (tables of the confirmatory replication), `fig_confirm.py` (its figure). |
+| `paper2/archive/` | The pre-specified design text of the main study as frozen on 30 September 2026, before data collection. |
+| `harness/` | The experimental harness, Python package `actreg2`: training of the activation edits and LoRA, the alignment term and its gate, scoring on the benchmark, and the pre-specified analysis (`actreg2/analysis.py`). See `harness/README.md` for the runbook. |
+| `harness/frozen/design.json` | The frozen design of the main study (hypotheses, sample size, seeds, resolved decoding parameters). |
+| `harness/assets/` | The inherited materials, each with the commit and SHA-256 of its source recorded in `PROVENANCE.json`: the 66-task benchmark and its validity self-check, the 90-pair training corpus, the 24-pair development split, the frozen probe and scaler of each model (`probes/`), and the LCOM4 implementation. |
+| `protocol/` | The confirmatory protocol announced in the earlier paper and its amendment. |
+| `stage1/` | Design evidence computed from the earlier paper's data before this study began (power analysis, design decision record). |
+| `paper/` | The Stage-1 registered-report draft that preceded the study. Superseded by `paper2/tosem/`. |
+| `STATUS.md`, `HANDOFF.md` | Dated working notes from the setup of the study (September 2026). Historical. |
+
+## Branches
+
+- `main`: manuscript, analysis scripts, harness, frozen design, assets.
+- `exp/locus`: the confirmatory replication module (`harness/actreg2/confirm.py`, its
+  second round `confirm2.py`) and every run record of the replication
+  (`runs_confirm/`, `runs_confirm2/`), as well as the follow-up experiments
+  (`runs_next/`). These will be merged into `main` for the final package.
+
+## Reproducing the analyses
+
+The analyses need only a CPU and the stored per-task records.
+
+```bash
+pip install -r harness/requirements.txt
+python -m pytest -q harness/tests          # about 40 tests, about a minute
+cd harness && python -m actreg2.analysis   # main study: writes runs/RESULTS.md and RESULTS.json
+python paper2/analysis/select_config.py    # validation/test analysis
+python paper2/analysis/fill_confirm.py     # tables of the replication
+python paper2/analysis/fill_confirm2.py    # tables of its second round
 ```
-paper/      main.tex, refs.bib, main.pdf   the Stage-1 report (13 pp.)
-protocol/   PREREG_CONFIRMATORY.md          frozen pre-registration: H1-H5,
-                                            statistics, exclusion and deviation rules
-            AMENDMENT_A1.md                 formal amendment to the above
-            PROTOCOL_P3_activation_regularized_ft.md   the experimental protocol
+
+Training and generation ran on one NVIDIA RTX 3090 with PyTorch 2.6.0,
+`transformers` 5.5.4 and `peft` 0.19.1. Every run writes its own record; nothing is
+overwritten. Trained adapters and per-generation records will be deposited in an
+archival repository with a DOI on acceptance.
+
+## Building the paper
+
+```bash
+cd paper2/tosem
+pdflatex main && bibtex main && pdflatex main && pdflatex main
 ```
 
-The harness, corpora and exploratory results live in the companion repository for
-paper 1; this repository holds the protocol and the report. The confirmatory
-harness will be added here as the study runs.
-
-## What this study tests
-
-The exploratory paper left six threats on the table. The ones that drive this
-design:
-
-1. **The decisive contrast was underpowered.** ActReg + directive prompt against
-   the directive prompt alone. On eight independent training runs it now reaches
-   +0.12 joint-win (p=.004), but that was established after the exploratory phase
-   and on the study model only; the confirmatory test fixes the sample size in
-   advance.
-2. **The anchor is model-conditional.** It is strong on Qwen, attenuated on
-   StarCoder2, absent on Granite - and the exploratory design cannot separate
-   architecture, base-model headroom, and untuned transplanted hyperparameters.
-   Per-model calibration is part of this protocol.
-3. **The construct is one metric deep.** LCOM4 alone, with a demonstrated gaming
-   surface.
-4. **The agentic baselines are weak**, and the trajectory harness is a minimal
-   reviewer loop rather than an agent stack.
-
-## Note for the next editing pass
-
-The report's abstract still quotes the exploratory paper's three-run figures
-(pass 0.80 / 0.08 / 0.40). Those cells are now 0.73 / 0.23 / 0.47 on eight runs.
-The numbers must be reconciled before submission, and the accompanying sentence
-about significance reworded, since the prompt-only contrast is no longer
-non-significant.
+The build uses `acmart` with the `nonacm` option until a venue is chosen.
