@@ -1,0 +1,327 @@
+{
+ "round": 2,
+ "model": "qwen7b",
+ "seeds_selection": [
+  410,
+  411,
+  412
+ ],
+ "seeds_test": [
+  600,
+  601,
+  602,
+  603,
+  604,
+  605,
+  606,
+  607,
+  608,
+  609,
+  610,
+  611,
+  612,
+  613,
+  614,
+  615,
+  616,
+  617,
+  618,
+  619
+ ],
+ "lrs": [
+  0.0001,
+  0.0003
+ ],
+ "lams": [
+  1.0,
+  3.0,
+  10.0
+ ],
+ "delta": 0.05,
+ "n_val": 30,
+ "cells": [
+  [
+   "sel2.probe.T.lr0.0001",
+   "edit_plain",
+   "layer 25",
+   "task",
+   0.0,
+   0.0001
+  ],
+  [
+   "sel2.probe.P1.lr0.0001",
+   "edit_actreg",
+   "layer 25",
+   "probe",
+   1.0,
+   0.0001
+  ],
+  [
+   "sel2.probe.P3.lr0.0001",
+   "edit_actreg",
+   "layer 25",
+   "probe",
+   3.0,
+   0.0001
+  ],
+  [
+   "sel2.probe.P10.lr0.0001",
+   "edit_actreg",
+   "layer 25",
+   "probe",
+   10.0,
+   0.0001
+  ],
+  [
+   "sel2.probe.T.lr0.0003",
+   "edit_plain",
+   "layer 25",
+   "task",
+   0.0,
+   0.0003
+  ],
+  [
+   "sel2.probe.P1.lr0.0003",
+   "edit_actreg",
+   "layer 25",
+   "probe",
+   1.0,
+   0.0003
+  ],
+  [
+   "sel2.probe.P3.lr0.0003",
+   "edit_actreg",
+   "layer 25",
+   "probe",
+   3.0,
+   0.0003
+  ],
+  [
+   "sel2.probe.P10.lr0.0003",
+   "edit_actreg",
+   "layer 25",
+   "probe",
+   10.0,
+   0.0003
+  ],
+  [
+   "sel2.d50.T.lr0.0001",
+   "edit_plain",
+   "layer 13",
+   "task",
+   0.0,
+   0.0001
+  ],
+  [
+   "sel2.d50.P1.lr0.0001",
+   "edit_actreg",
+   "layer 13",
+   "probe",
+   1.0,
+   0.0001
+  ],
+  [
+   "sel2.d50.P3.lr0.0001",
+   "edit_actreg",
+   "layer 13",
+   "probe",
+   3.0,
+   0.0001
+  ],
+  [
+   "sel2.d50.P10.lr0.0001",
+   "edit_actreg",
+   "layer 13",
+   "probe",
+   10.0,
+   0.0001
+  ],
+  [
+   "sel2.d50.T.lr0.0003",
+   "edit_plain",
+   "layer 13",
+   "task",
+   0.0,
+   0.0003
+  ],
+  [
+   "sel2.d50.P1.lr0.0003",
+   "edit_actreg",
+   "layer 13",
+   "probe",
+   1.0,
+   0.0003
+  ],
+  [
+   "sel2.d50.P3.lr0.0003",
+   "edit_actreg",
+   "layer 13",
+   "probe",
+   3.0,
+   0.0003
+  ],
+  [
+   "sel2.d50.P10.lr0.0003",
+   "edit_actreg",
+   "layer 13",
+   "probe",
+   10.0,
+   0.0003
+  ],
+  [
+   "sel2.d25.T.lr0.0001",
+   "edit_plain",
+   "layer 6",
+   "task",
+   0.0,
+   0.0001
+  ],
+  [
+   "sel2.d25.P1.lr0.0001",
+   "edit_actreg",
+   "layer 6",
+   "probe",
+   1.0,
+   0.0001
+  ],
+  [
+   "sel2.d25.P3.lr0.0001",
+   "edit_actreg",
+   "layer 6",
+   "probe",
+   3.0,
+   0.0001
+  ],
+  [
+   "sel2.d25.P10.lr0.0001",
+   "edit_actreg",
+   "layer 6",
+   "probe",
+   10.0,
+   0.0001
+  ],
+  [
+   "sel2.d25.T.lr0.0003",
+   "edit_plain",
+   "layer 6",
+   "task",
+   0.0,
+   0.0003
+  ],
+  [
+   "sel2.d25.P1.lr0.0003",
+   "edit_actreg",
+   "layer 6",
+   "probe",
+   1.0,
+   0.0003
+  ],
+  [
+   "sel2.d25.P3.lr0.0003",
+   "edit_actreg",
+   "layer 6",
+   "probe",
+   3.0,
+   0.0003
+  ],
+  [
+   "sel2.d25.P10.lr0.0003",
+   "edit_actreg",
+   "layer 6",
+   "probe",
+   10.0,
+   0.0003
+  ],
+  [
+   "sel2.three.T.lr0.0001",
+   "edit_plain",
+   "layers 13.19.25",
+   "task",
+   0.0,
+   0.0001
+  ],
+  [
+   "sel2.three.P1.lr0.0001",
+   "edit_actreg",
+   "layers 13.19.25",
+   "probe",
+   1.0,
+   0.0001
+  ],
+  [
+   "sel2.three.P3.lr0.0001",
+   "edit_actreg",
+   "layers 13.19.25",
+   "probe",
+   3.0,
+   0.0001
+  ],
+  [
+   "sel2.three.P10.lr0.0001",
+   "edit_actreg",
+   "layers 13.19.25",
+   "probe",
+   10.0,
+   0.0001
+  ],
+  [
+   "sel2.three.T.lr0.0003",
+   "edit_plain",
+   "layers 13.19.25",
+   "task",
+   0.0,
+   0.0003
+  ],
+  [
+   "sel2.three.P1.lr0.0003",
+   "edit_actreg",
+   "layers 13.19.25",
+   "probe",
+   1.0,
+   0.0003
+  ],
+  [
+   "sel2.three.P3.lr0.0003",
+   "edit_actreg",
+   "layers 13.19.25",
+   "probe",
+   3.0,
+   0.0003
+  ],
+  [
+   "sel2.three.P10.lr0.0003",
+   "edit_actreg",
+   "layers 13.19.25",
+   "probe",
+   10.0,
+   0.0003
+  ],
+  [
+   "sel2.lora.T.lr0.0001",
+   "lora_plain",
+   "all layers (LoRA)",
+   "task",
+   0.0,
+   0.0001
+  ],
+  [
+   "sel2.lora.T.lr0.0003",
+   "lora_plain",
+   "all layers (LoRA)",
+   "task",
+   0.0,
+   0.0003
+  ]
+ ],
+ "tie_break": [
+  "smaller lambda",
+  "lower lr",
+  "option order: probe, 50 %, 25 %, three"
+ ],
+ "primary_tests": [
+  "edit_actreg - edit_plain",
+  "edit_actreg - lora_plain"
+ ],
+ "outcome": "T neutral pass, paired over test seeds, two-sided t, Holm over two",
+ "fixed_at": "2026-10-13T20:05:17"
+}

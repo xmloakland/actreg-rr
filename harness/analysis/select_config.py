@@ -22,7 +22,7 @@ import sys
 from scipy import stats
 
 MAIN = r"D:/actreg_rr/runs"
-NEXT = r"D:/actreg_rr_locus/runs_next"
+NEXT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "runs_next")
 MODELS = ["qwen3b", "sc2_3b", "granite3b", "qwen7b"]
 PROBE = {"qwen3b": "L25", "qwen7b": "L25", "sc2_3b": "L25", "granite3b": "L15"}
 N_VAL = 30          # first 30 tasks of the frozen benchmark = the earlier study's tasks

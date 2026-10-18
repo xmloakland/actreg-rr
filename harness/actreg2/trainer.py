@@ -59,9 +59,15 @@ class NonFiniteError(RuntimeError):
 
 def train_one(model, examples, gates, probe, *, family: str, objective: str, lam: float,
               seed: int, steps: int = K.TRAIN_STEPS, lr: float = K.F1_LR,
-              grad_ckpt: bool = False, loss_scale: float = 1.0) -> tuple[Intervention, dict]:
+              grad_ckpt: bool = False, loss_scale: float = 1.0,
+              make_iv=None) -> tuple[Intervention, dict]:
     """loss_scale: static loss scaling for fp16 activations (F2 only, chosen in the pilot's
-    f2grad item). With 1.0 no scaling op is applied, so F1 stays bit-identical to paper 1."""
+    f2grad item). With 1.0 no scaling op is applied, so F1 stays bit-identical to paper 1.
+
+    make_iv: optional zero-argument factory for the intervention (exploratory locus and
+    layer-subset variants, `actreg2.nextexp`). It is called at exactly the point where the
+    default `Intervention(model, family, probe.layer)` would be built, so the RNG stream is
+    unchanged. None (every confirmatory path) keeps the default."""
     if objective not in K.OBJECTIVES:
         raise ValueError(objective)
     if objective == "task" and lam != 0.0:
@@ -71,7 +77,8 @@ def train_one(model, examples, gates, probe, *, family: str, objective: str, lam
     dev = model.device
     torch.manual_seed(seed)
     np.random.seed(seed)
-    iv = Intervention(model, family, probe.layer)          # init consumes the torch RNG
+    # init consumes the torch RNG
+    iv = make_iv() if make_iv is not None else Intervention(model, family, probe.layer)
     sham_dir = orthonormal_to(probe.w, seed) if objective == "sham" else None
     params = iv.parameters()
     for p in params:

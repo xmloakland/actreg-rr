@@ -14,3 +14,6 @@ paper/manuscript/*.blg
 paper/manuscript/*.bbl
 paper/manuscript/build.out
 paper/PLAN_*.md
+
+# exploratory follow-up queue output (actreg2.nextexp)
+runs_next/

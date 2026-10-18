@@ -1,0 +1,9 @@
+{
+ "_note": "Exploratory assets for actreg2.nextexp only. Kept separate from PROVENANCE.json so the confirmatory asset check (bench.verify_assets) is unchanged.",
+ "real/corpus_real_170pairs.parquet": {
+  "repo": "xmloakland/se_quality",
+  "commit": "eeac2a7",
+  "source": "share_with_kim_20260922/data/corpus_real_170pairs.parquet (WS-1 RealPairMiner: 170 real Extract-Class pairs, real before / derived after; copied verbatim 2026-10-02)",
+  "sha256": "4a51ebb3ae0fd9f2f0857b53a55203f05cbaed991a240843217519a7536e3767"
+ }
+}

@@ -1,0 +1,1114 @@
+{
+ "design": {
+  "round": 2,
+  "model": "qwen7b",
+  "seeds_selection": [
+   410,
+   411,
+   412
+  ],
+  "seeds_test": [
+   600,
+   601,
+   602,
+   603,
+   604,
+   605,
+   606,
+   607,
+   608,
+   609,
+   610,
+   611,
+   612,
+   613,
+   614,
+   615,
+   616,
+   617,
+   618,
+   619
+  ],
+  "lrs": [
+   0.0001,
+   0.0003
+  ],
+  "lams": [
+   1.0,
+   3.0,
+   10.0
+  ],
+  "delta": 0.05,
+  "n_val": 30,
+  "cells": [
+   [
+    "sel2.probe.T.lr0.0001",
+    "edit_plain",
+    "layer 25",
+    "task",
+    0.0,
+    0.0001
+   ],
+   [
+    "sel2.probe.P1.lr0.0001",
+    "edit_actreg",
+    "layer 25",
+    "probe",
+    1.0,
+    0.0001
+   ],
+   [
+    "sel2.probe.P3.lr0.0001",
+    "edit_actreg",
+    "layer 25",
+    "probe",
+    3.0,
+    0.0001
+   ],
+   [
+    "sel2.probe.P10.lr0.0001",
+    "edit_actreg",
+    "layer 25",
+    "probe",
+    10.0,
+    0.0001
+   ],
+   [
+    "sel2.probe.T.lr0.0003",
+    "edit_plain",
+    "layer 25",
+    "task",
+    0.0,
+    0.0003
+   ],
+   [
+    "sel2.probe.P1.lr0.0003",
+    "edit_actreg",
+    "layer 25",
+    "probe",
+    1.0,
+    0.0003
+   ],
+   [
+    "sel2.probe.P3.lr0.0003",
+    "edit_actreg",
+    "layer 25",
+    "probe",
+    3.0,
+    0.0003
+   ],
+   [
+    "sel2.probe.P10.lr0.0003",
+    "edit_actreg",
+    "layer 25",
+    "probe",
+    10.0,
+    0.0003
+   ],
+   [
+    "sel2.d50.T.lr0.0001",
+    "edit_plain",
+    "layer 13",
+    "task",
+    0.0,
+    0.0001
+   ],
+   [
+    "sel2.d50.P1.lr0.0001",
+    "edit_actreg",
+    "layer 13",
+    "probe",
+    1.0,
+    0.0001
+   ],
+   [
+    "sel2.d50.P3.lr0.0001",
+    "edit_actreg",
+    "layer 13",
+    "probe",
+    3.0,
+    0.0001
+   ],
+   [
+    "sel2.d50.P10.lr0.0001",
+    "edit_actreg",
+    "layer 13",
+    "probe",
+    10.0,
+    0.0001
+   ],
+   [
+    "sel2.d50.T.lr0.0003",
+    "edit_plain",
+    "layer 13",
+    "task",
+    0.0,
+    0.0003
+   ],
+   [
+    "sel2.d50.P1.lr0.0003",
+    "edit_actreg",
+    "layer 13",
+    "probe",
+    1.0,
+    0.0003
+   ],
+   [
+    "sel2.d50.P3.lr0.0003",
+    "edit_actreg",
+    "layer 13",
+    "probe",
+    3.0,
+    0.0003
+   ],
+   [
+    "sel2.d50.P10.lr0.0003",
+    "edit_actreg",
+    "layer 13",
+    "probe",
+    10.0,
+    0.0003
+   ],
+   [
+    "sel2.d25.T.lr0.0001",
+    "edit_plain",
+    "layer 6",
+    "task",
+    0.0,
+    0.0001
+   ],
+   [
+    "sel2.d25.P1.lr0.0001",
+    "edit_actreg",
+    "layer 6",
+    "probe",
+    1.0,
+    0.0001
+   ],
+   [
+    "sel2.d25.P3.lr0.0001",
+    "edit_actreg",
+    "layer 6",
+    "probe",
+    3.0,
+    0.0001
+   ],
+   [
+    "sel2.d25.P10.lr0.0001",
+    "edit_actreg",
+    "layer 6",
+    "probe",
+    10.0,
+    0.0001
+   ],
+   [
+    "sel2.d25.T.lr0.0003",
+    "edit_plain",
+    "layer 6",
+    "task",
+    0.0,
+    0.0003
+   ],
+   [
+    "sel2.d25.P1.lr0.0003",
+    "edit_actreg",
+    "layer 6",
+    "probe",
+    1.0,
+    0.0003
+   ],
+   [
+    "sel2.d25.P3.lr0.0003",
+    "edit_actreg",
+    "layer 6",
+    "probe",
+    3.0,
+    0.0003
+   ],
+   [
+    "sel2.d25.P10.lr0.0003",
+    "edit_actreg",
+    "layer 6",
+    "probe",
+    10.0,
+    0.0003
+   ],
+   [
+    "sel2.three.T.lr0.0001",
+    "edit_plain",
+    "layers 13.19.25",
+    "task",
+    0.0,
+    0.0001
+   ],
+   [
+    "sel2.three.P1.lr0.0001",
+    "edit_actreg",
+    "layers 13.19.25",
+    "probe",
+    1.0,
+    0.0001
+   ],
+   [
+    "sel2.three.P3.lr0.0001",
+    "edit_actreg",
+    "layers 13.19.25",
+    "probe",
+    3.0,
+    0.0001
+   ],
+   [
+    "sel2.three.P10.lr0.0001",
+    "edit_actreg",
+    "layers 13.19.25",
+    "probe",
+    10.0,
+    0.0001
+   ],
+   [
+    "sel2.three.T.lr0.0003",
+    "edit_plain",
+    "layers 13.19.25",
+    "task",
+    0.0,
+    0.0003
+   ],
+   [
+    "sel2.three.P1.lr0.0003",
+    "edit_actreg",
+    "layers 13.19.25",
+    "probe",
+    1.0,
+    0.0003
+   ],
+   [
+    "sel2.three.P3.lr0.0003",
+    "edit_actreg",
+    "layers 13.19.25",
+    "probe",
+    3.0,
+    0.0003
+   ],
+   [
+    "sel2.three.P10.lr0.0003",
+    "edit_actreg",
+    "layers 13.19.25",
+    "probe",
+    10.0,
+    0.0003
+   ],
+   [
+    "sel2.lora.T.lr0.0001",
+    "lora_plain",
+    "all layers (LoRA)",
+    "task",
+    0.0,
+    0.0001
+   ],
+   [
+    "sel2.lora.T.lr0.0003",
+    "lora_plain",
+    "all layers (LoRA)",
+    "task",
+    0.0,
+    0.0003
+   ]
+  ],
+  "tie_break": [
+   "smaller lambda",
+   "lower lr",
+   "option order: probe, 50 %, 25 %, three"
+  ],
+  "primary_tests": [
+   "edit_actreg - edit_plain",
+   "edit_actreg - lora_plain"
+  ],
+  "outcome": "T neutral pass, paired over test seeds, two-sided t, Holm over two"
+ },
+ "selected": {
+  "model": "qwen7b",
+  "base": {
+   "V_neutral_pass": 0.2,
+   "V_neutral_joint": 0.0,
+   "T_neutral_pass": 0.19444444444444445,
+   "T_neutral_joint": 0.0,
+   "V_directive_pass": 0.6333333333333333,
+   "V_directive_joint": 0.6,
+   "T_directive_pass": 0.5833333333333334,
+   "T_directive_joint": 0.5833333333333334
+  },
+  "delta": 0.05,
+  "seeds": [
+   410,
+   411,
+   412
+  ],
+  "settings": [
+   {
+    "cell": "sel2.probe.T.lr0.0001",
+    "approach": "edit_plain",
+    "rank": 0,
+    "where": "layer 25",
+    "family": "F1",
+    "objective": "task",
+    "lam": 0.0,
+    "lr": 0.0001,
+    "edits": 1,
+    "n": 3,
+    "V_neutral_pass": 0.0,
+    "V_directive_joint": 0.7333333333333333,
+    "safe": false
+   },
+   {
+    "cell": "sel2.probe.P1.lr0.0001",
+    "approach": "edit_actreg",
+    "rank": 0,
+    "where": "layer 25",
+    "family": "F1",
+    "objective": "probe",
+    "lam": 1.0,
+    "lr": 0.0001,
+    "edits": 1,
+    "n": 3,
+    "V_neutral_pass": 0.0,
+    "V_directive_joint": 0.7666666666666666,
+    "safe": false
+   },
+   {
+    "cell": "sel2.probe.P3.lr0.0001",
+    "approach": "edit_actreg",
+    "rank": 0,
+    "where": "layer 25",
+    "family": "F1",
+    "objective": "probe",
+    "lam": 3.0,
+    "lr": 0.0001,
+    "edits": 1,
+    "n": 3,
+    "V_neutral_pass": 0.03333333333333333,
+    "V_directive_joint": 0.6888888888888888,
+    "safe": false
+   },
+   {
+    "cell": "sel2.probe.P10.lr0.0001",
+    "approach": "edit_actreg",
+    "rank": 0,
+    "where": "layer 25",
+    "family": "F1",
+    "objective": "probe",
+    "lam": 10.0,
+    "lr": 0.0001,
+    "edits": 1,
+    "n": 3,
+    "V_neutral_pass": 0.25555555555555554,
+    "V_directive_joint": 0.6,
+    "safe": true
+   },
+   {
+    "cell": "sel2.probe.T.lr0.0003",
+    "approach": "edit_plain",
+    "rank": 0,
+    "where": "layer 25",
+    "family": "F1",
+    "objective": "task",
+    "lam": 0.0,
+    "lr": 0.0003,
+    "edits": 1,
+    "n": 3,
+    "V_neutral_pass": 0.022222222222222223,
+    "V_directive_joint": 0.7999999999999999,
+    "safe": false
+   },
+   {
+    "cell": "sel2.probe.P1.lr0.0003",
+    "approach": "edit_actreg",
+    "rank": 0,
+    "where": "layer 25",
+    "family": "F1",
+    "objective": "probe",
+    "lam": 1.0,
+    "lr": 0.0003,
+    "edits": 1,
+    "n": 3,
+    "V_neutral_pass": 0.05555555555555555,
+    "V_directive_joint": 0.7555555555555555,
+    "safe": false
+   },
+   {
+    "cell": "sel2.probe.P3.lr0.0003",
+    "approach": "edit_actreg",
+    "rank": 0,
+    "where": "layer 25",
+    "family": "F1",
+    "objective": "probe",
+    "lam": 3.0,
+    "lr": 0.0003,
+    "edits": 1,
+    "n": 3,
+    "V_neutral_pass": 0.07777777777777778,
+    "V_directive_joint": 0.6888888888888888,
+    "safe": false
+   },
+   {
+    "cell": "sel2.probe.P10.lr0.0003",
+    "approach": "edit_actreg",
+    "rank": 0,
+    "where": "layer 25",
+    "family": "F1",
+    "objective": "probe",
+    "lam": 10.0,
+    "lr": 0.0003,
+    "edits": 1,
+    "n": 3,
+    "V_neutral_pass": 0.044444444444444446,
+    "V_directive_joint": 0.7333333333333334,
+    "safe": false
+   },
+   {
+    "cell": "sel2.d50.T.lr0.0001",
+    "approach": "edit_plain",
+    "rank": 1,
+    "where": "layer 13",
+    "family": "F1",
+    "objective": "task",
+    "lam": 0.0,
+    "lr": 0.0001,
+    "edits": 1,
+    "n": 3,
+    "V_neutral_pass": 0.24444444444444446,
+    "V_directive_joint": 0.9555555555555556,
+    "safe": true
+   },
+   {
+    "cell": "sel2.d50.P1.lr0.0001",
+    "approach": "edit_actreg",
+    "rank": 1,
+    "where": "layer 13",
+    "family": "F1",
+    "objective": "probe",
+    "lam": 1.0,
+    "lr": 0.0001,
+    "edits": 1,
+    "n": 3,
+    "V_neutral_pass": 0.24444444444444446,
+    "V_directive_joint": 0.9,
+    "safe": true
+   },
+   {
+    "cell": "sel2.d50.P3.lr0.0001",
+    "approach": "edit_actreg",
+    "rank": 1,
+    "where": "layer 13",
+    "family": "F1",
+    "objective": "probe",
+    "lam": 3.0,
+    "lr": 0.0001,
+    "edits": 1,
+    "n": 3,
+    "V_neutral_pass": 0.18888888888888888,
+    "V_directive_joint": 0.9333333333333332,
+    "safe": true
+   },
+   {
+    "cell": "sel2.d50.P10.lr0.0001",
+    "approach": "edit_actreg",
+    "rank": 1,
+    "where": "layer 13",
+    "family": "F1",
+    "objective": "probe",
+    "lam": 10.0,
+    "lr": 0.0001,
+    "edits": 1,
+    "n": 3,
+    "V_neutral_pass": 0.5222222222222221,
+    "V_directive_joint": 0.9444444444444443,
+    "safe": true
+   },
+   {
+    "cell": "sel2.d50.T.lr0.0003",
+    "approach": "edit_plain",
+    "rank": 1,
+    "where": "layer 13",
+    "family": "F1",
+    "objective": "task",
+    "lam": 0.0,
+    "lr": 0.0003,
+    "edits": 1,
+    "n": 3,
+    "V_neutral_pass": 0.6444444444444445,
+    "V_directive_joint": 0.7999999999999999,
+    "safe": true
+   },
+   {
+    "cell": "sel2.d50.P1.lr0.0003",
+    "approach": "edit_actreg",
+    "rank": 1,
+    "where": "layer 13",
+    "family": "F1",
+    "objective": "probe",
+    "lam": 1.0,
+    "lr": 0.0003,
+    "edits": 1,
+    "n": 3,
+    "V_neutral_pass": 0.41111111111111104,
+    "V_directive_joint": 0.8888888888888888,
+    "safe": true
+   },
+   {
+    "cell": "sel2.d50.P3.lr0.0003",
+    "approach": "edit_actreg",
+    "rank": 1,
+    "where": "layer 13",
+    "family": "F1",
+    "objective": "probe",
+    "lam": 3.0,
+    "lr": 0.0003,
+    "edits": 1,
+    "n": 3,
+    "V_neutral_pass": 0.4333333333333333,
+    "V_directive_joint": 0.8333333333333334,
+    "safe": true
+   },
+   {
+    "cell": "sel2.d50.P10.lr0.0003",
+    "approach": "edit_actreg",
+    "rank": 1,
+    "where": "layer 13",
+    "family": "F1",
+    "objective": "probe",
+    "lam": 10.0,
+    "lr": 0.0003,
+    "edits": 1,
+    "n": 3,
+    "V_neutral_pass": 0.5888888888888889,
+    "V_directive_joint": 0.9222222222222222,
+    "safe": true
+   },
+   {
+    "cell": "sel2.d25.T.lr0.0001",
+    "approach": "edit_plain",
+    "rank": 2,
+    "where": "layer 6",
+    "family": "F1",
+    "objective": "task",
+    "lam": 0.0,
+    "lr": 0.0001,
+    "edits": 1,
+    "n": 3,
+    "V_neutral_pass": 0.6444444444444444,
+    "V_directive_joint": 0.8777777777777778,
+    "safe": true
+   },
+   {
+    "cell": "sel2.d25.P1.lr0.0001",
+    "approach": "edit_actreg",
+    "rank": 2,
+    "where": "layer 6",
+    "family": "F1",
+    "objective": "probe",
+    "lam": 1.0,
+    "lr": 0.0001,
+    "edits": 1,
+    "n": 3,
+    "V_neutral_pass": 0.6888888888888888,
+    "V_directive_joint": 0.7222222222222222,
+    "safe": true
+   },
+   {
+    "cell": "sel2.d25.P3.lr0.0001",
+    "approach": "edit_actreg",
+    "rank": 2,
+    "where": "layer 6",
+    "family": "F1",
+    "objective": "probe",
+    "lam": 3.0,
+    "lr": 0.0001,
+    "edits": 1,
+    "n": 3,
+    "V_neutral_pass": 0.4666666666666666,
+    "V_directive_joint": 0.7222222222222222,
+    "safe": true
+   },
+   {
+    "cell": "sel2.d25.P10.lr0.0001",
+    "approach": "edit_actreg",
+    "rank": 2,
+    "where": "layer 6",
+    "family": "F1",
+    "objective": "probe",
+    "lam": 10.0,
+    "lr": 0.0001,
+    "edits": 1,
+    "n": 3,
+    "V_neutral_pass": 0.5888888888888889,
+    "V_directive_joint": 0.7111111111111111,
+    "safe": true
+   },
+   {
+    "cell": "sel2.d25.T.lr0.0003",
+    "approach": "edit_plain",
+    "rank": 2,
+    "where": "layer 6",
+    "family": "F1",
+    "objective": "task",
+    "lam": 0.0,
+    "lr": 0.0003,
+    "edits": 1,
+    "n": 3,
+    "V_neutral_pass": 0.5333333333333333,
+    "V_directive_joint": 0.9888888888888889,
+    "safe": true
+   },
+   {
+    "cell": "sel2.d25.P1.lr0.0003",
+    "approach": "edit_actreg",
+    "rank": 2,
+    "where": "layer 6",
+    "family": "F1",
+    "objective": "probe",
+    "lam": 1.0,
+    "lr": 0.0003,
+    "edits": 1,
+    "n": 3,
+    "V_neutral_pass": 0.8222222222222223,
+    "V_directive_joint": 0.8666666666666667,
+    "safe": true
+   },
+   {
+    "cell": "sel2.d25.P3.lr0.0003",
+    "approach": "edit_actreg",
+    "rank": 2,
+    "where": "layer 6",
+    "family": "F1",
+    "objective": "probe",
+    "lam": 3.0,
+    "lr": 0.0003,
+    "edits": 1,
+    "n": 3,
+    "V_neutral_pass": 0.6555555555555556,
+    "V_directive_joint": 0.7888888888888889,
+    "safe": true
+   },
+   {
+    "cell": "sel2.d25.P10.lr0.0003",
+    "approach": "edit_actreg",
+    "rank": 2,
+    "where": "layer 6",
+    "family": "F1",
+    "objective": "probe",
+    "lam": 10.0,
+    "lr": 0.0003,
+    "edits": 1,
+    "n": 3,
+    "V_neutral_pass": 0.7333333333333334,
+    "V_directive_joint": 0.8444444444444444,
+    "safe": true
+   },
+   {
+    "cell": "sel2.three.T.lr0.0001",
+    "approach": "edit_plain",
+    "rank": 3,
+    "where": "layers 13.19.25",
+    "family": "F1",
+    "objective": "task",
+    "lam": 0.0,
+    "lr": 0.0001,
+    "edits": 3,
+    "n": 3,
+    "V_neutral_pass": 0.888888888888889,
+    "V_directive_joint": 0.9777777777777779,
+    "safe": true
+   },
+   {
+    "cell": "sel2.three.P1.lr0.0001",
+    "approach": "edit_actreg",
+    "rank": 3,
+    "where": "layers 13.19.25",
+    "family": "F1",
+    "objective": "probe",
+    "lam": 1.0,
+    "lr": 0.0001,
+    "edits": 3,
+    "n": 3,
+    "V_neutral_pass": 0.7444444444444445,
+    "V_directive_joint": 0.9888888888888889,
+    "safe": true
+   },
+   {
+    "cell": "sel2.three.P3.lr0.0001",
+    "approach": "edit_actreg",
+    "rank": 3,
+    "where": "layers 13.19.25",
+    "family": "F1",
+    "objective": "probe",
+    "lam": 3.0,
+    "lr": 0.0001,
+    "edits": 3,
+    "n": 3,
+    "V_neutral_pass": 0.7444444444444445,
+    "V_directive_joint": 0.9888888888888889,
+    "safe": true
+   },
+   {
+    "cell": "sel2.three.P10.lr0.0001",
+    "approach": "edit_actreg",
+    "rank": 3,
+    "where": "layers 13.19.25",
+    "family": "F1",
+    "objective": "probe",
+    "lam": 10.0,
+    "lr": 0.0001,
+    "edits": 3,
+    "n": 3,
+    "V_neutral_pass": 0.37777777777777777,
+    "V_directive_joint": 0.9777777777777779,
+    "safe": true
+   },
+   {
+    "cell": "sel2.three.T.lr0.0003",
+    "approach": "edit_plain",
+    "rank": 3,
+    "where": "layers 13.19.25",
+    "family": "F1",
+    "objective": "task",
+    "lam": 0.0,
+    "lr": 0.0003,
+    "edits": 3,
+    "n": 3,
+    "V_neutral_pass": 0.5444444444444444,
+    "V_directive_joint": 0.9111111111111111,
+    "safe": true
+   },
+   {
+    "cell": "sel2.three.P1.lr0.0003",
+    "approach": "edit_actreg",
+    "rank": 3,
+    "where": "layers 13.19.25",
+    "family": "F1",
+    "objective": "probe",
+    "lam": 1.0,
+    "lr": 0.0003,
+    "edits": 3,
+    "n": 3,
+    "V_neutral_pass": 0.7666666666666666,
+    "V_directive_joint": 0.9333333333333335,
+    "safe": true
+   },
+   {
+    "cell": "sel2.three.P3.lr0.0003",
+    "approach": "edit_actreg",
+    "rank": 3,
+    "where": "layers 13.19.25",
+    "family": "F1",
+    "objective": "probe",
+    "lam": 3.0,
+    "lr": 0.0003,
+    "edits": 3,
+    "n": 3,
+    "V_neutral_pass": 0.6999999999999998,
+    "V_directive_joint": 0.8555555555555556,
+    "safe": true
+   },
+   {
+    "cell": "sel2.three.P10.lr0.0003",
+    "approach": "edit_actreg",
+    "rank": 3,
+    "where": "layers 13.19.25",
+    "family": "F1",
+    "objective": "probe",
+    "lam": 10.0,
+    "lr": 0.0003,
+    "edits": 3,
+    "n": 3,
+    "V_neutral_pass": 0.7666666666666666,
+    "V_directive_joint": 0.9,
+    "safe": true
+   },
+   {
+    "cell": "sel2.lora.T.lr0.0001",
+    "approach": "lora_plain",
+    "rank": 0,
+    "where": "all layers (LoRA)",
+    "family": "F2",
+    "objective": "task",
+    "lam": 0.0,
+    "lr": 0.0001,
+    "edits": 1,
+    "n": 3,
+    "V_neutral_pass": 0.6222222222222221,
+    "V_directive_joint": 0.7888888888888889,
+    "safe": true
+   },
+   {
+    "cell": "sel2.lora.T.lr0.0003",
+    "approach": "lora_plain",
+    "rank": 0,
+    "where": "all layers (LoRA)",
+    "family": "F2",
+    "objective": "task",
+    "lam": 0.0,
+    "lr": 0.0003,
+    "edits": 1,
+    "n": 3,
+    "V_neutral_pass": 0.7666666666666667,
+    "V_directive_joint": 0.9222222222222222,
+    "safe": true
+   }
+  ],
+  "picks": {
+   "edit_plain": {
+    "cell": "sel2.d25.T.lr0.0003",
+    "approach": "edit_plain",
+    "rank": 2,
+    "where": "layer 6",
+    "family": "F1",
+    "objective": "task",
+    "lam": 0.0,
+    "lr": 0.0003,
+    "edits": 1,
+    "n": 3,
+    "V_neutral_pass": 0.5333333333333333,
+    "V_directive_joint": 0.9888888888888889,
+    "safe": true,
+    "selected_as": "safe",
+    "n_settings": 8,
+    "n_safe": 6
+   },
+   "edit_actreg": {
+    "cell": "sel2.three.P1.lr0.0001",
+    "approach": "edit_actreg",
+    "rank": 3,
+    "where": "layers 13.19.25",
+    "family": "F1",
+    "objective": "probe",
+    "lam": 1.0,
+    "lr": 0.0001,
+    "edits": 3,
+    "n": 3,
+    "V_neutral_pass": 0.7444444444444445,
+    "V_directive_joint": 0.9888888888888889,
+    "safe": true,
+    "selected_as": "safe",
+    "n_settings": 24,
+    "n_safe": 19
+   },
+   "lora_plain": {
+    "cell": "sel2.lora.T.lr0.0003",
+    "approach": "lora_plain",
+    "rank": 0,
+    "where": "all layers (LoRA)",
+    "family": "F2",
+    "objective": "task",
+    "lam": 0.0,
+    "lr": 0.0003,
+    "edits": 1,
+    "n": 3,
+    "V_neutral_pass": 0.7666666666666667,
+    "V_directive_joint": 0.9222222222222222,
+    "safe": true,
+    "selected_as": "safe",
+    "n_settings": 2,
+    "n_safe": 2
+   }
+  },
+  "decided_at": "2026-10-14T11:57:21"
+ },
+ "test": {
+  "edit_plain": {
+   "where": "layer 6",
+   "lam": 0.0,
+   "lr": 0.0003,
+   "n": 20,
+   "T_neutral_pass": 0.41944444444444445,
+   "T_neutral_pass_sd": 0.10997223348532931,
+   "T_directive_pass": 0.5944444444444447,
+   "T_directive_joint": 0.5930555555555557,
+   "T_directive_joint_sd": 0.01359334680359981
+  },
+  "edit_actreg": {
+   "where": "layers 13.19.25",
+   "lam": 1.0,
+   "lr": 0.0001,
+   "n": 20,
+   "T_neutral_pass": 0.7083333333333331,
+   "T_neutral_pass_sd": 0.019117977822546824,
+   "T_directive_pass": 0.5375000000000001,
+   "T_directive_joint": 0.5375000000000001,
+   "T_directive_joint_sd": 0.018633899812498255
+  },
+  "lora_plain": {
+   "where": "all layers (LoRA)",
+   "lam": 0.0,
+   "lr": 0.0003,
+   "n": 20,
+   "T_neutral_pass": 0.5444444444444445,
+   "T_neutral_pass_sd": 0.15010284540118107,
+   "T_directive_pass": 0.5680555555555558,
+   "T_directive_joint": 0.5666666666666668,
+   "T_directive_joint_sd": 0.05129891760425771
+  },
+  "edit_sham": {
+   "where": "layers 13.19.25",
+   "lam": 1.0,
+   "lr": 0.0001,
+   "n": 20,
+   "T_neutral_pass": 0.6527777777777778,
+   "T_neutral_pass_sd": 0.09168660070336347,
+   "T_directive_pass": 0.5791666666666667,
+   "T_directive_joint": 0.5791666666666667,
+   "T_directive_joint_sd": 0.028888607735923836
+  }
+ },
+ "contrasts": {
+  "actreg_minus_plain_edit": {
+   "T_neutral_pass": {
+    "n": 20,
+    "mean": 0.28888888888888886,
+    "lo": 0.23820399811352444,
+    "hi": 0.3395737796642533,
+    "p": 2.861340760186374e-10,
+    "n_positive": 20,
+    "dz": 2.6675437154214
+   },
+   "T_directive_joint": {
+    "n": 20,
+    "mean": -0.05555555555555558,
+    "lo": -0.06588722597015181,
+    "hi": -0.04522388514095935,
+    "p": 7.592486214693194e-10,
+    "n_positive": 0,
+    "dz": -2.5166114784235836
+   }
+  },
+  "actreg_minus_plain_lora": {
+   "T_neutral_pass": {
+    "n": 20,
+    "mean": 0.1638888888888889,
+    "lo": 0.09344891676045813,
+    "hi": 0.23432886101731965,
+    "p": 0.00010641819743042948,
+    "n_positive": 18,
+    "dz": 1.0889039097333082
+   },
+   "T_directive_joint": {
+    "n": 20,
+    "mean": -0.029166666666666674,
+    "lo": -0.055329467346770536,
+    "hi": -0.003003865986562812,
+    "p": 0.030771381038084203,
+    "n_positive": 4,
+    "dz": -0.521749194749951
+   }
+  },
+  "actreg_minus_sham": {
+   "T_neutral_pass": {
+    "n": 20,
+    "mean": 0.05555555555555556,
+    "lo": 0.010520848300361638,
+    "hi": 0.10059026281074948,
+    "p": 0.01827349073765633,
+    "n_positive": 14,
+    "dz": 0.5773502691896257
+   },
+   "T_directive_joint": {
+    "n": 20,
+    "mean": -0.041666666666666685,
+    "lo": -0.05827250354267491,
+    "hi": -0.025060829790658462,
+    "p": 4.545063573431665e-05,
+    "n_positive": 0,
+    "dz": -1.174322041888219
+   }
+  },
+  "edit_plain_vs_base": {
+   "T_neutral_pass": {
+    "n": 20,
+    "mean": 0.22500000000000003,
+    "lo": 0.17353141042269082,
+    "hi": 0.27646858957730924,
+    "p": 2.158333812398781e-08,
+    "n_positive": 19,
+    "dz": 2.0459709953059724
+   },
+   "T_directive_joint_vs_prompt_only": {
+    "n": 20,
+    "mean": 0.009722222222222226,
+    "lo": 0.003360340086675349,
+    "hi": 0.0160841043577691,
+    "p": 0.004729458789911829,
+    "n_positive": 7,
+    "dz": 0.7152191702817127
+   }
+  },
+  "edit_actreg_vs_base": {
+   "T_neutral_pass": {
+    "n": 20,
+    "mean": 0.513888888888889,
+    "lo": 0.5049413998463205,
+    "hi": 0.5228363779314574,
+    "p": 7.602291434619877e-29,
+    "n_positive": 20,
+    "dz": 26.879876818500815
+   },
+   "T_directive_joint_vs_prompt_only": {
+    "n": 20,
+    "mean": -0.04583333333333335,
+    "lo": -0.054554266893367974,
+    "hi": -0.03711239977329873,
+    "p": 1.1098673973573476e-09,
+    "n_positive": 0,
+    "dz": -2.4596747752497685
+   }
+  },
+  "lora_plain_vs_base": {
+   "T_neutral_pass": {
+    "n": 20,
+    "mean": 0.35,
+    "lo": 0.27974970590762527,
+    "hi": 0.4202502940923747,
+    "p": 2.668912789439246e-09,
+    "n_positive": 18,
+    "dz": 2.331734612122456
+   },
+   "T_directive_joint_vs_prompt_only": {
+    "n": 20,
+    "mean": -0.01666666666666668,
+    "lo": -0.04067529913920772,
+    "hi": 0.007341965805874359,
+    "p": 0.16254999902972686,
+    "n_positive": 3,
+    "dz": -0.3248931448269657
+   }
+  },
+  "edit_sham_vs_base": {
+   "T_neutral_pass": {
+    "n": 20,
+    "mean": 0.4583333333333333,
+    "lo": 0.4154226833284885,
+    "hi": 0.5012439833381781,
+    "p": 4.1683905852996226e-15,
+    "n_positive": 20,
+    "dz": 4.998912925305122
+   },
+   "T_directive_joint_vs_prompt_only": {
+    "n": 20,
+    "mean": -0.004166666666666668,
+    "lo": -0.01768695126849296,
+    "hi": 0.009353617935159625,
+    "p": 0.5266231042178682,
+    "n_positive": 8,
+    "dz": -0.1442321729297219
+   }
+  }
+ },
+ "primary": {
+  "actreg_minus_plain_edit": {
+   "p": 2.861340760186374e-10,
+   "p_holm": 5.722681520372748e-10
+  },
+  "actreg_minus_plain_lora": {
+   "p": 0.00010641819743042948,
+   "p_holm": 0.00010641819743042948
+  }
+ }
+}

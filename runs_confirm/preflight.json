@@ -1,0 +1,23 @@
+{
+ "ckpt_equivalence_qwen3b": {
+  "cosine": 1.0018515586853027,
+  "rel_diff": 0.0,
+  "vram_plain_gb": 11.58,
+  "vram_ckpt_gb": 7.51,
+  "l_align_tail": [
+   5.000567142587897e-07,
+   5.000567142587897e-07
+  ],
+  "ok": true
+ },
+ "qwen7b_lora_plain": {
+  "fits": true,
+  "vram_gb": 22.2,
+  "sec_20_steps": 9.2
+ },
+ "qwen7b_lora_ckpt": {
+  "fits": true,
+  "vram_gb": 16.67,
+  "sec_20_steps": 13.3
+ }
+}

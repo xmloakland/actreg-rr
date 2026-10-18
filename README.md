@@ -24,23 +24,17 @@ it does not.
 | `paper/manuscript/` | The manuscript: `main.tex`, `sections/`, `refs.bib`, `figs/`, generated tables in `sections/gen/`. |
 | `harness/` | The experimental harness, Python package `actreg2`: training of the activation edits and LoRA, the alignment term and its gate, scoring on the benchmark, and the pre-specified analysis (`actreg2/analysis.py`). See `harness/README.md` for the runbook. |
 | `harness/analysis/` | CPU-only analysis scripts that read the stored per-task records: `select_config.py` (validation/test analysis, Section 6 of the paper), `fill_confirm.py` and `fill_confirm2.py` (tables of the confirmatory replication), `fig_confirm.py` (its figure). |
+| `harness/actreg2/confirm.py`, `confirm2.py` | The confirmatory replication (Section 7 of the paper) and its second round on Qwen2.5-Coder-7B; `nextexp.py` is the exploratory follow-up queue, whose output is not part of the paper. |
+| `runs_confirm/`, `runs_confirm2/` | Every run record of the replication and of its second round: per-cell JSON with the generation, the test outcome and the scores of each task, and the aggregated `CONFIRM_RESULTS.json`. |
 | `harness/frozen/design.json` | The frozen design of the main study (hypotheses, sample size, seeds, resolved decoding parameters). |
 | `harness/assets/` | The inherited materials, each with the commit and SHA-256 of its source recorded in `PROVENANCE.json`: the 66-task benchmark and its validity self-check, the 90-pair training corpus, the 24-pair development split, the frozen probe and scaler of each model (`probes/`), and the LCOM4 implementation. |
 | `protocol/` | The confirmatory protocol announced in the earlier paper and its amendment. |
 | `stage1/` | The plan of the study and the planning statistics the pilot's report uses. |
 | `STATUS.md`, `HANDOFF.md` | Dated working notes from the setup of the study (September 2026). Historical. |
 
-## Branches
-
-- `main`: manuscript, analysis scripts, harness, frozen design, assets.
-- `exp/locus`: the confirmatory replication module (`harness/actreg2/confirm.py`, its
-  second round `confirm2.py`) and every run record of the replication
-  (`runs_confirm/`, `runs_confirm2/`), as well as the follow-up experiments
-  (`runs_next/`). These will be merged into `main` for the final package.
-
 ## Reproducing the analyses
 
-The analyses need only a CPU and the stored per-task records.
+The analyses need only a CPU and the stored per-task records. Everything is on the single branch `main`.
 
 ```bash
 pip install -r harness/requirements.txt

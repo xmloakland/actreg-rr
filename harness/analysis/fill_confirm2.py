@@ -14,7 +14,7 @@ import json
 import os
 import sys
 
-SRC = r"D:/actreg_rr_locus/runs_confirm2/CONFIRM2_RESULTS.json"
+SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "runs_confirm2", "CONFIRM2_RESULTS.json")
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "paper", "manuscript", "sections", "gen")
 ROWS = [("edit_plain", "Small edit, plain"), ("edit_actreg", r"Small edit, \actreg{}"),
         ("edit_sham", "Small edit, sham"), ("lora_plain", "LoRA, plain")]
