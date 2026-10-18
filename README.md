@@ -30,7 +30,6 @@ it does not.
 | `harness/assets/` | The inherited materials, each with the commit and SHA-256 of its source recorded in `PROVENANCE.json`: the 66-task benchmark and its validity self-check, the 90-pair training corpus, the 24-pair development split, the frozen probe and scaler of each model (`probes/`), and the LCOM4 implementation. |
 | `protocol/` | The confirmatory protocol announced in the earlier paper and its amendment. |
 | `stage1/` | The plan of the study and the planning statistics the pilot's report uses. |
-| `STATUS.md`, `HANDOFF.md` | Dated working notes from the setup of the study (September 2026). Historical. |
 
 ## Reproducing the analyses
 

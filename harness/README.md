@@ -56,13 +56,6 @@ Outputs go to `<repo>/runs/` (git-ignored), or to `ACTREG2_OUT` if set.
 
 ## Steps
 
-**0. Get the branch onto the workstation.** On `D:\actreg_rr`:
-
-```
-git fetch origin claude/funny-thompson-tox3m6
-git merge --allow-unrelated-histories origin/claude/funny-thompson-tox3m6
-```
-
 **1. Environment** (paper 1's pinned stack):
 
 ```

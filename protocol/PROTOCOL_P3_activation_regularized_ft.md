@@ -202,7 +202,7 @@ Implementation: `p3_exp/` (common, exec_bench, train, eval_arms [resumable], sta
 
 ## 13. EXTENSION — 2026-07-10 journal-readiness runs (executed this date)
 
-Motivated by (a) the advisor's control-surface framing — *agent behavior changes only at
+Motivated by (a) the control-surface framing of the review — *agent behavior changes only at
 prompt-time and during inference; the fine-tune is a **learned** inference-time intervention,
 trained offline, deployed on a frozen base* — and (b) a journal-readiness review that found
 four blocking gaps. New scripts in `p3_exp/`, all resumable:

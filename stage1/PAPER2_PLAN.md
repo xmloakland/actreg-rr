@@ -1,9 +1,8 @@
 # Paper 2 plan: Stage-1 registered report
 
 **Date:** 2026-09-28. Built on paper 1 as fixed (`xmloakland/actreg` @ `abb4641`).
-This supersedes `DESIGN_DECISION.md` §3–5. That memo's evidence (§2) still stands, but
-its arm choice does not (see §3.2 below). Target venue: EMSE registered report (fallback
-TSE). Design decisions are closed (§11).
+This supersedes the earlier design memo; its evidence still stands, but its arm choice
+does not (see §3.2 below). Design decisions are closed (§11).
 
 ## 1. The paper in one sentence
 
@@ -37,14 +36,14 @@ account of why that stabilizes correctness remains a hypothesis"*) is the mechan
 generic regularizer should not care how often it is switched on, while a
 direction-specific one should.
 
-### 2.1 The advisor's direction, read from his edits to paper 1
+### 2.1 The direction set by the review of paper 1
 
-The advisor made two substantive edits to paper 1: the ablation caveat (commit
+The review of paper 1 made two substantive edits: the ablation caveat (commit
 `715070b`, now the Discussion paragraph "What the ablations isolate, and what they do
 not") and the restated contribution (commit `7bbc79b`, Conclusion). Together they set the
 direction for paper 2:
 
-1. **Separate the architecture from the regularizer.** His caveat says much of the
+1. **Separate the architecture from the regularizer.** The review's caveat says much of the
    improvement over base *may* come from the learned low-rank edit rather than the
    probe-guided regularizer. It also says paper 1 isolates the regularizer's
    *incremental* contribution but not the *causal* contribution of the edit
@@ -58,11 +57,11 @@ direction for paper 2:
    constraint beyond task fine-tuning". Paper 2 carries this forward unchanged in kind:
    the contribution is a controlled decomposition, not a better method. No hypothesis
    should be phrased as "ActReg beats X".
-3. **Say it cautiously.** His wording is "suggest", "may arise", "remains tentative",
+3. **Say it cautiously.** Its wording is "suggest", "may arise", "remains tentative",
    "does not independently establish". A registered report suits this: the Stage-1
    Introduction states the interpretation as a suggestion to be tested, and the Stage-2
    Discussion is bound in advance by the registered hypotheses.
-4. **Style:** his pass removed inline bold throughout paper 1. The paper-2 manuscript
+4. **Style:** the review pass removed inline bold throughout paper 1. The paper-2 manuscript
    should use emphasis sparingly and never bold in running text.
 
 The Introduction paragraph that states this is drafted in `manuscript/motivation.tex`.
@@ -104,9 +103,9 @@ registering is whether the anchor survives in *that*.
 |---|---|---|---|
 | **F1** residual edit | `h + BAh`, r = 8, at L25 only | 3.3 × 10⁴ | paper 1's family; replication and positive control |
 | **F2** standard LoRA | r = 8, α = 16, on q, k, v, o, gate, up, down in all 36 layers | ≈ 1.5 × 10⁷ | practitioner default; the family test |
-| F3 (exploratory, decided) | residual edit `h + BAh` at L25, **r = 64** | 2.6 × 10⁵ | the advisor's "different rank": a within-family dose of the architecture |
+| F3 (exploratory, decided) | residual edit `h + BAh` at L25, **r = 64** | 2.6 × 10⁵ | the "different rank" arm: a within-family dose of the architecture |
 
-A full fine-tune (the advisor's first option) does not fit 24 GB with standard Adam for a 3B
+A full fine-tune (the full fine-tune option) does not fit 24 GB with standard Adam for a 3B
 model. With bf16 weights, an 8-bit optimizer and gradient checkpointing it may. The pilot
 (§8) checks this, and if it fits, a full-fine-tune task-only arm joins F3 as exploratory.
 F2 is the confirmatory stand-in for "a different architecture" because it changes the
@@ -132,7 +131,7 @@ behavior-preserving training pairs as in-context examples, fixed before generati
 deterministic, so it adds one cell per prompt. It separates *the data* from *any weight
 or activation change*. If it matches task-only under the directive, the directive gain
 paper 1 attributes to "an edit trained on behavior-preserving data" is reachable without
-an edit at all. That is the strongest version of the advisor's caveat, and it is nearly
+an edit at all. That is the strongest version of the architecture caveat, and it is nearly
 free to test.
 
 **λ\* and the learning rate for F2** are chosen on the dev split *before* any bench-v3
@@ -167,7 +166,7 @@ Wilcoxon as sensitivity):
   joint-win in F2. F1 already shows +0.146, 8/8, and is reported as replication.
 - **H4, family-invariance of the anchor.** TOST: |anchor(F2) − anchor(F1)| < 0.20.
 - **H5, architecture-invariance of the directive gain.** TOST: |task-only(F2) −
-  task-only(F1)| < 0.10 on directive joint-win. This is the advisor's question made
+  task-only(F1)| < 0.10 on directive joint-win. This is the architecture question made
   testable. If H3 holds in both families and H5 holds, the gain over prompt-only is
   attributable to fine-tuning on behavior-preserving data rather than to the low-rank
   activation-edit architecture specifically. If H5 fails, the architecture matters, and
@@ -179,7 +178,7 @@ The interpretation grid for H1, H3 and H5 is fixed in advance:
 |---|---|---|---|
 | holds | holds | holds | the gain is from the data and the anchor is from the objective; neither is specific to the edit paper 1 used |
 | holds | holds | fails | the gain is architecture-free, but the anchor is a property of the one-layer edit |
-| holds | fails | any | the architecture carries part of the gain; the advisor's caveat is confirmed in its strong form |
+| holds | fails | any | the architecture carries part of the gain; the architecture caveat is confirmed in its strong form |
 | fails | any | any | in F2, fine-tuning does not add to the directive; paper 1's gain is family-specific |
 
 Secondary (no Holm; reported with CIs): the anchor as a preservation rate (runs within
@@ -224,7 +223,7 @@ The rule for non-finite training is added here:
 The same F1 cells on Qwen-3B, Qwen-7B, StarCoder2-3B and Granite-3B, with **ḡ = 0.19 set
 by bisection per model** instead of calibrating τ. Calibrating τ put all four models at
 ḡ = 0.87–1.00 in paper 1's archived run, which is exactly the regime where the sweep
-shows direction specificity disappears (`DESIGN_DECISION.md` §2.1). λ, α from paper 1's
+shows direction specificity disappears (earlier design memo, §2.1). λ, α from paper 1's
 grid, chosen on dev by the same rule as F2 (probe arm at ḡ = 0.19, seed 0). There is no
 steering arm in paper 2, so paper 1's α plays no role. Cells per model and seed (24 seeds):
 task-only under both prompts, probe@0.19 under both prompts, and sham@0.19 under the
@@ -357,7 +356,7 @@ does not, it is dropped with a sentence in Threats, and nothing registered depen
 6. Full fine-tune fit check: one task-only step of a full fine-tune of the 3B model
    (bf16, 8-bit Adam, gradient checkpointing), on the longest examples. Record peak VRAM
    and time per step. This
-   decides whether the advisor's first option joins F3 as exploratory. It uses no
+   decides whether the full fine-tune option joins F3 as exploratory. It uses no
    benchmark data.
 
 7. RQ3 calibration: per-model λ on dev at ḡ = 0.19 (4 grid points × 3 models, seed 0).
@@ -374,7 +373,7 @@ unit, τ by bisection, n from power), and declares each departure.
 
 ## 9. Stage-1 manuscript outline (EMSE RR)
 
-1. Introduction: paper 1's anchor and its two open questions; the advisor's caveat as
+1. Introduction: paper 1's anchor and its two open questions; the architecture caveat as
    the motivating interpretation, stated cautiously (`manuscript/motivation.tex`); the
    contribution as systematic evaluation; why a registered report.
 2. Background: ActReg in one page; paper 1's evidence table (§2 here); gate-sweep result.
@@ -405,15 +404,15 @@ Stage-1 text can state it.
 1. **Second family: standard all-layer LoRA (r = 8, α = 16, q/k/v/o/gate/up/down, all 36
    layers).** It is the family practitioners use and that paper 1's related work concedes
    is stronger on code. It also changes locus, parameter space and scale at once, which
-   is the "different architecture" the advisor's caveat asks for. The same-layer
+   is the "different architecture" the architecture caveat asks for. The same-layer
    `o_proj` LoRA is dropped as too close to F1.
 2. **Keep both the rank-64 arm and the full fine-tune check, as exploratory.** The
-   rank-64 arm (about 5 GPU-h, 12 runs per cell) is the advisor's "different rank". The
+   rank-64 arm (about 5 GPU-h, 12 runs per cell) is the "different rank" arm. The
    full fine-tune check is a single training step in the pilot to measure peak VRAM
    (minutes). If it fits in 24 GB, a task-only full fine-tune arm (12 runs, both prompts)
    joins the exploratory block; if not, it is dropped with one sentence in Threats.
    Neither is in the confirmatory family, so neither can change what is registered.
-3. **H5 is confirmatory.** It is the advisor's question made testable, and it costs no
+3. **H5 is confirmatory.** It is the architecture question made testable, and it costs no
    extra runs (it compares cells that H3 already needs). Holm is over H1–H5 at α = .05,
    and every hypothesis is powered at n = 48 under that correction (§6).
 4. **H2 is pooled over F1 and F2**, with the family × DiD interaction reported as a

@@ -3,10 +3,10 @@ __pycache__/
 runs/
 *.pt
 
-# Private advisor correspondence: never commit or push
+# Local correspondence and notes, not part of the package
 advisor_package_*/
 paper/manuscript/paper2_*.pdf
-paper/manuscript/main_interim.pdf
+paper/manuscript/main_interim.*
 paper/manuscript/*.aux
 paper/manuscript/*.log
 paper/manuscript/*.out

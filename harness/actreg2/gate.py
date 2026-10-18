@@ -4,7 +4,7 @@ Paper 1's gate-rate sweep (confirmatory/diagnostics/gate_sweep) established that
 training only through the gate vector and that the gate mean is strictly increasing in tau,
 so a target gate rate fully specifies the tau degree of freedom. Paper 2 fixes the RATE
 (0.19 selective, 0.93 saturated) instead of re-fitting tau, because re-fitting put all four
-models into the saturated regime (DESIGN_DECISION.md §2.1).
+models into the saturated regime (earlier design memo, §2.1).
 
 s(x) is computed once per training pair from the UN-intervened model on the prompt-wrapped
 input (`PROMPT_TRAIN`), exactly as paper 1's `precompute_gates` does: the gate depends only

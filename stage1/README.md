@@ -2,7 +2,6 @@
 
 - `PAPER2_PLAN.md`: the plan of the study (design, hypotheses, sample size, compute,
   pilot, outline). The harness in `../harness/` implements it; see `../harness/README.md`.
-- `manuscript/motivation.tex`: an early draft of the Introduction's motivation paragraph.
 - `analysis/power.py`: the planning statistics used by the pilot's report (seed-as-unit
   contrasts, noncentral-t power, TOST and Fisher planning). It is imported by
   `harness/actreg2/pilot.py`.

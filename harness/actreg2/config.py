@@ -77,7 +77,7 @@ FAMILIES = {
     "F2": {"kind": "lora", "rank": 8, "alpha": 16.0,
            "targets": ["q_proj", "k_proj", "v_proj", "o_proj",
                        "gate_proj", "up_proj", "down_proj"]},
-    # the advisor's "different rank": residual edit at rank 64 (exploratory)
+    # the "different rank" arm: residual edit at rank 64 (exploratory)
     "F3": {"kind": "residual", "rank": 64},
 }
 OBJECTIVES = ("task", "probe", "sham")

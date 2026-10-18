@@ -46,7 +46,7 @@ GRID = [  # (H3, H5, H1) -> reading; None matches anything; "na" = H1 not applic
     ((True, True, "na"), "The directive gain is architecture-free; the anchor question does "
      "not arise in F2, because F2's task-only arm does not collapse."),
     ((True, "demonstrated", None), "The architecture carries part of the directive gain; "
-     "the advisor's caveat is confirmed in its strong form."),
+     "the architecture caveat is confirmed in its strong form."),
     ((True, "inconclusive", None), "The fine-tune carries the directive gain, but whether it "
      "depends on the architecture is inconclusive at this sample size."),
     ((False, None, None), "In F2, fine-tuning does not add to the directive prompt; "

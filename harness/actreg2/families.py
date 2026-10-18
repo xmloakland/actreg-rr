@@ -2,7 +2,7 @@
 
 F1  residual edit h' = h + B A h at the output of layer l* (paper 1's family), rank 8
 F2  standard LoRA, rank 8, alpha 16, on q/k/v/o/gate/up/down of every decoder layer
-F3  residual edit at rank 64 (exploratory; the advisor's "different rank")
+F3  residual edit at rank 64 (exploratory; the "different rank" arm)
 
 In every family the alignment loss reads the residual stream at the output of layer l*
 (the stream the frozen probe was fit on), so `Intervention.stash["h"]` always holds that
