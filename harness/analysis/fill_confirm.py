@@ -14,7 +14,7 @@ import statistics as st
 import sys
 
 SRC = r"D:/actreg_rr_locus/runs_confirm/CONFIRM_RESULTS.json"
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "manuscript", "sections", "gen")
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "paper", "manuscript", "sections", "gen")
 MODELS = [("qwen3b", "Qwen-3B"), ("sc2_3b", "StarCoder2-3B"),
           ("granite3b", "Granite-3B"), ("qwen7b", "Qwen-7B")]
 APPROACHES = [("edit_plain", "Small edit, plain"), ("edit_actreg", r"Small edit, \actreg{}"),

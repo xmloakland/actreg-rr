@@ -19,7 +19,7 @@ import numpy as np  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 DEFAULT = Path("D:/actreg_rr_locus/runs_confirm/CONFIRM_RESULTS.json")
-OUT = HERE.parent / "manuscript" / "figs" / "fig_confirm_test.pdf"
+OUT = HERE.parent.parent / "paper" / "manuscript" / "figs" / "fig_confirm_test.pdf"
 
 MODELS = [("qwen3b", "Qwen-3B"), ("sc2_3b", "StarCoder2-3B"),
           ("granite3b", "Granite-3B"), ("qwen7b", "Qwen-7B")]
