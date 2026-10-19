@@ -1,0 +1,426 @@
+{
+ "command": "python harness/analysis/cost.py",
+ "ledgers": {
+  "main": "D:\\actreg_rr\\runs\\ledger.jsonl",
+  "confirm": "D:\\actreg_rr\\runs_confirm\\ledger.jsonl",
+  "confirm2": "D:\\actreg_rr\\runs_confirm2\\ledger.jsonl",
+  "next": "D:/actreg_rr_locus/runs_next/ledger.jsonl"
+ },
+ "gpu": {
+  "name": "NVIDIA GeForce RTX 3090",
+  "source": "D:\\actreg_rr\\runs\\pilot_driver_run1.out",
+  "line": 386
+ },
+ "bodies": {
+  "main": {
+   "kinds": {
+    "eval": 1332,
+    "train": 912,
+    "distinct": 213
+   },
+   "n_smoke_skipped": 0,
+   "models": {
+    "qwen3b": {
+     "n_train": 684,
+     "n_eval": 954,
+     "n_eval_by_set": {
+      "A": 936,
+      "dev": 18
+     },
+     "train_sec": 40808.40000000001,
+     "eval_sec": 259983.9999999999,
+     "vram_gb_max": 11.65,
+     "sel_n_train": 0,
+     "sel_n_eval": 0,
+     "sel_train_sec": 0.0,
+     "sel_eval_sec": 0.0,
+     "train_h": 11.335666666666668,
+     "eval_h": 72.21777777777775,
+     "gpu_h": 83.55344444444442,
+     "selection_h": NaN,
+     "selection_note": "V is scored inside the 66-task cells; not separable"
+    },
+    "qwen7b": {
+     "n_train": 76,
+     "n_eval": 126,
+     "n_eval_by_set": {
+      "dev": 4,
+      "A": 122
+     },
+     "train_sec": 2282.2999999999993,
+     "eval_sec": 28952.499999999993,
+     "vram_gb_max": 16.62,
+     "sel_n_train": 0,
+     "sel_n_eval": 0,
+     "sel_train_sec": 0.0,
+     "sel_eval_sec": 0.0,
+     "train_h": 0.633972222222222,
+     "eval_h": 8.04236111111111,
+     "gpu_h": 8.676333333333332,
+     "selection_h": NaN,
+     "selection_note": "V is scored inside the 66-task cells; not separable"
+    },
+    "sc2_3b": {
+     "n_train": 76,
+     "n_eval": 126,
+     "n_eval_by_set": {
+      "dev": 4,
+      "A": 122
+     },
+     "train_sec": 1481.7999999999995,
+     "eval_sec": 15650.700000000004,
+     "vram_gb_max": 6.83,
+     "sel_n_train": 0,
+     "sel_n_eval": 0,
+     "sel_train_sec": 0.0,
+     "sel_eval_sec": 0.0,
+     "train_h": 0.411611111111111,
+     "eval_h": 4.347416666666668,
+     "gpu_h": 4.759027777777779,
+     "selection_h": NaN,
+     "selection_note": "V is scored inside the 66-task cells; not separable"
+    },
+    "granite3b": {
+     "n_train": 76,
+     "n_eval": 126,
+     "n_eval_by_set": {
+      "dev": 4,
+      "A": 122
+     },
+     "train_sec": 2798.6,
+     "eval_sec": 33177.4,
+     "vram_gb_max": 8.63,
+     "sel_n_train": 0,
+     "sel_n_eval": 0,
+     "sel_train_sec": 0.0,
+     "sel_eval_sec": 0.0,
+     "train_h": 0.7773888888888889,
+     "eval_h": 9.215944444444444,
+     "gpu_h": 9.993333333333332,
+     "selection_h": NaN,
+     "selection_note": "V is scored inside the 66-task cells; not separable"
+    }
+   },
+   "all": {
+    "n_train": 912,
+    "n_eval": 1332,
+    "n_eval_by_set": {
+     "A": 1302,
+     "dev": 30
+    },
+    "train_sec": 47371.10000000001,
+    "eval_sec": 337764.5999999999,
+    "vram_gb_max": 16.62,
+    "sel_n_train": 0,
+    "sel_n_eval": 0,
+    "sel_train_sec": 0.0,
+    "sel_eval_sec": 0.0,
+    "train_h": 13.158638888888893,
+    "eval_h": 93.82349999999998,
+    "gpu_h": 106.98213888888887,
+    "selection_h": NaN,
+    "selection_note": "V is scored inside the 66-task cells; not separable"
+   },
+   "n_lines": 2457,
+   "n_duplicate_keys": 2
+  },
+  "confirm": {
+   "kinds": {
+    "nx_eval": 1916,
+    "nx_train": 954,
+    "nx_nonfinite": 2,
+    "cf_selected": 4
+   },
+   "n_smoke_skipped": 0,
+   "models": {
+    "qwen3b": {
+     "n_train": 186,
+     "n_eval": 374,
+     "n_eval_by_set": {
+      "A": 2,
+      "V": 172,
+      "T": 200
+     },
+     "train_sec": 8259.0,
+     "eval_sec": 39743.79999999998,
+     "vram_gb_max": 11.65,
+     "sel_n_train": 86,
+     "sel_n_eval": 172,
+     "sel_train_sec": 4133.499999999998,
+     "sel_eval_sec": 18748.100000000006,
+     "train_h": 2.2941666666666665,
+     "eval_h": 11.039944444444439,
+     "gpu_h": 13.334111111111106,
+     "selection_h": 6.356000000000002,
+     "selection_note": "cfV cells and the training runs they score"
+    },
+    "sc2_3b": {
+     "n_train": 266,
+     "n_eval": 534,
+     "n_eval_by_set": {
+      "A": 2,
+      "V": 252,
+      "T": 280
+     },
+     "train_sec": 7994.500000000003,
+     "eval_sec": 36848.49999999998,
+     "vram_gb_max": 10.77,
+     "sel_n_train": 126,
+     "sel_n_eval": 252,
+     "sel_train_sec": 3779.600000000002,
+     "sel_eval_sec": 17233.699999999993,
+     "train_h": 2.220694444444445,
+     "eval_h": 10.235694444444439,
+     "gpu_h": 12.456388888888885,
+     "selection_h": 5.837027777777776,
+     "selection_note": "cfV cells and the training runs they score"
+    },
+    "granite3b": {
+     "n_train": 237,
+     "n_eval": 476,
+     "n_eval_by_set": {
+      "A": 2,
+      "V": 234,
+      "T": 240
+     },
+     "train_sec": 17717.800000000007,
+     "eval_sec": 114250.59999999993,
+     "vram_gb_max": 11.52,
+     "sel_n_train": 117,
+     "sel_n_eval": 234,
+     "sel_train_sec": 9239.4,
+     "sel_eval_sec": 29366.59999999999,
+     "train_h": 4.921611111111113,
+     "eval_h": 31.736277777777758,
+     "gpu_h": 36.65788888888887,
+     "selection_h": 10.723888888888887,
+     "selection_note": "cfV cells and the training runs they score"
+    },
+    "qwen7b": {
+     "n_train": 265,
+     "n_eval": 532,
+     "n_eval_by_set": {
+      "A": 2,
+      "V": 250,
+      "T": 280
+     },
+     "train_sec": 12915.7,
+     "eval_sec": 73839.60000000002,
+     "vram_gb_max": 22.23,
+     "sel_n_train": 125,
+     "sel_n_eval": 250,
+     "sel_train_sec": 6033.200000000003,
+     "sel_eval_sec": 29059.79999999999,
+     "train_h": 3.5876944444444447,
+     "eval_h": 20.511000000000006,
+     "gpu_h": 24.09869444444445,
+     "selection_h": 9.748055555555554,
+     "selection_note": "cfV cells and the training runs they score"
+    }
+   },
+   "all": {
+    "n_train": 954,
+    "n_eval": 1916,
+    "n_eval_by_set": {
+     "A": 8,
+     "V": 908,
+     "T": 1000
+    },
+    "train_sec": 46887.000000000015,
+    "eval_sec": 264682.49999999994,
+    "vram_gb_max": 22.23,
+    "sel_n_train": 454,
+    "sel_n_eval": 908,
+    "sel_train_sec": 23185.700000000004,
+    "sel_eval_sec": 94408.19999999998,
+    "train_h": 13.024166666666671,
+    "eval_h": 73.52291666666665,
+    "gpu_h": 86.54708333333332,
+    "selection_h": 32.66497222222222,
+    "selection_note": "cfV cells and the training runs they score"
+   },
+   "n_lines": 2876,
+   "n_duplicate_keys": 0
+  },
+  "confirm2": {
+   "kinds": {
+    "nx_eval": 366,
+    "nx_train": 182,
+    "cf2_selected": 1
+   },
+   "n_smoke_skipped": 0,
+   "models": {
+    "qwen7b": {
+     "n_train": 182,
+     "n_eval": 366,
+     "n_eval_by_set": {
+      "A": 2,
+      "V": 204,
+      "T": 160
+     },
+     "train_sec": 9870.599999999993,
+     "eval_sec": 46254.90000000001,
+     "vram_gb_max": 22.2,
+     "sel_n_train": 102,
+     "sel_n_eval": 204,
+     "sel_train_sec": 4434.599999999999,
+     "sel_eval_sec": 19984.7,
+     "train_h": 2.7418333333333313,
+     "eval_h": 12.848583333333336,
+     "gpu_h": 15.590416666666666,
+     "selection_h": 6.783138888888889,
+     "selection_note": "cfV cells and the training runs they score"
+    }
+   },
+   "all": {
+    "n_train": 182,
+    "n_eval": 366,
+    "n_eval_by_set": {
+     "A": 2,
+     "V": 204,
+     "T": 160
+    },
+    "train_sec": 9870.599999999993,
+    "eval_sec": 46254.90000000001,
+    "vram_gb_max": 22.2,
+    "sel_n_train": 102,
+    "sel_n_eval": 204,
+    "sel_train_sec": 4434.599999999999,
+    "sel_eval_sec": 19984.7,
+    "train_h": 2.7418333333333313,
+    "eval_h": 12.848583333333336,
+    "gpu_h": 15.590416666666666,
+    "selection_h": 6.783138888888889,
+    "selection_note": "cfV cells and the training runs they score"
+   },
+   "n_lines": 549,
+   "n_duplicate_keys": 0
+  },
+  "next": {
+   "kinds": {
+    "nx_eval": 776,
+    "nx_train": 384
+   },
+   "n_smoke_skipped": 0,
+   "models": {
+    "unattributed": {
+     "n_train": 0,
+     "n_eval": 2,
+     "n_eval_by_set": {
+      "A": 2
+     },
+     "train_sec": 0.0,
+     "eval_sec": 339.4,
+     "vram_gb_max": 0.0,
+     "sel_n_train": 0,
+     "sel_n_eval": 0,
+     "sel_train_sec": 0.0,
+     "sel_eval_sec": 0.0,
+     "train_h": 0.0,
+     "eval_h": 0.09427777777777777,
+     "gpu_h": 0.09427777777777777,
+     "selection_h": NaN,
+     "selection_note": "V is scored inside the 66-task cells; not separable"
+    },
+    "qwen3b": {
+     "n_train": 224,
+     "n_eval": 448,
+     "n_eval_by_set": {
+      "A": 448
+     },
+     "train_sec": 12420.90000000001,
+     "eval_sec": 120098.39999999994,
+     "vram_gb_max": 18.46,
+     "sel_n_train": 0,
+     "sel_n_eval": 0,
+     "sel_train_sec": 0.0,
+     "sel_eval_sec": 0.0,
+     "train_h": 3.450250000000003,
+     "eval_h": 33.360666666666646,
+     "gpu_h": 36.81091666666665,
+     "selection_h": NaN,
+     "selection_note": "V is scored inside the 66-task cells; not separable"
+    },
+    "qwen7b": {
+     "n_train": 60,
+     "n_eval": 122,
+     "n_eval_by_set": {
+      "A": 122
+     },
+     "train_sec": 1905.1999999999998,
+     "eval_sec": 31325.2,
+     "vram_gb_max": 18.07,
+     "sel_n_train": 0,
+     "sel_n_eval": 0,
+     "sel_train_sec": 0.0,
+     "sel_eval_sec": 0.0,
+     "train_h": 0.5292222222222221,
+     "eval_h": 8.701444444444444,
+     "gpu_h": 9.230666666666666,
+     "selection_h": NaN,
+     "selection_note": "V is scored inside the 66-task cells; not separable"
+    },
+    "sc2_3b": {
+     "n_train": 60,
+     "n_eval": 122,
+     "n_eval_by_set": {
+      "A": 122
+     },
+     "train_sec": 1353.1999999999994,
+     "eval_sec": 17554.4,
+     "vram_gb_max": 7.58,
+     "sel_n_train": 0,
+     "sel_n_eval": 0,
+     "sel_train_sec": 0.0,
+     "sel_eval_sec": 0.0,
+     "train_h": 0.3758888888888887,
+     "eval_h": 4.876222222222222,
+     "gpu_h": 5.252111111111111,
+     "selection_h": NaN,
+     "selection_note": "V is scored inside the 66-task cells; not separable"
+    },
+    "granite3b": {
+     "n_train": 40,
+     "n_eval": 82,
+     "n_eval_by_set": {
+      "A": 82
+     },
+     "train_sec": 1477.4000000000005,
+     "eval_sec": 24178.4,
+     "vram_gb_max": 8.58,
+     "sel_n_train": 0,
+     "sel_n_eval": 0,
+     "sel_train_sec": 0.0,
+     "sel_eval_sec": 0.0,
+     "train_h": 0.410388888888889,
+     "eval_h": 6.716222222222223,
+     "gpu_h": 7.126611111111112,
+     "selection_h": NaN,
+     "selection_note": "V is scored inside the 66-task cells; not separable"
+    }
+   },
+   "all": {
+    "n_train": 384,
+    "n_eval": 776,
+    "n_eval_by_set": {
+     "A": 776
+    },
+    "train_sec": 17156.700000000008,
+    "eval_sec": 193495.79999999993,
+    "vram_gb_max": 18.46,
+    "sel_n_train": 0,
+    "sel_n_eval": 0,
+    "sel_train_sec": 0.0,
+    "sel_eval_sec": 0.0,
+    "train_h": 4.765750000000002,
+    "eval_h": 53.748833333333316,
+    "gpu_h": 58.51458333333332,
+    "selection_h": NaN,
+    "selection_note": "V is scored inside the 66-task cells; not separable"
+   },
+   "n_lines": 1160,
+   "n_duplicate_keys": 0
+  }
+ },
+ "total_gpu_h": 267.6342222222222
+}
