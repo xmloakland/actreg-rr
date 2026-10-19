@@ -145,8 +145,9 @@ over the sham (Section~\ref{sec:confirm-res-secondary}).
 after the probe layer (the number of layers minus the probe layer's index), 3 remain
 on Qwen-7B, against 11 on Qwen-3B, 5 on StarCoder2 and 17 on Granite~\citep{cause}.
 In the companion paper's inventory a single edit at that layer collapses at every
-learning rate, with a small edit (operator norm about 0.8) and with a sham in 19 of 20
-runs, so its collapse goes with the position of the edit~\citep{cause}. The layer
+learning rate, whatever the size of the edit (median operator norms of the plain edit 1.35,
+2.20 and 3.59 at the three rates, in the range of the other models') and with a sham in 19
+of 20 runs, so its collapse goes with the position of the edit~\citep{cause}. The layer
 check agrees in part: one edit with \actreg{} at a quarter or half of the depth passes
 0.62 and 0.58 of the validation tasks, against 0.20 at the probe layer, which equals
 the base model's rate and so counts as safe under the rule
