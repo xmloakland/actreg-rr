@@ -168,3 +168,5 @@ None. Every number in the text was read from a results file named above or from 
 - RESULTS3 section 7 (drift prediction) is still pending and is not cited.
 - The probe-score shift (+27 vs +0.6, RESULTS3 section 3) was removed from the text in
   the length revision.
+
+| 07 ablation sentence: 18 pairs protected, 0.864 vs 0.758; 9 of 18 vs 8 collapsed | D:ctreg3unsblate.md collapse regime (2026-10-19) |
