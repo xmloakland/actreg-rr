@@ -1,0 +1,237 @@
+\section{Discussion}\label{sec:discussion}
+
+\subsection{Relation to our earlier study}\label{sec:relation}
+
+This study extends \citet{actreg} from one model and one setting to four models and a
+space of configurations; Table~\ref{tab:relation-results} states what the present
+evidence adds to each of its results. Our earlier study used 30 tasks and eight
+training runs per condition, and the present study 66 tasks, a reworded neutral prompt
+(Section~\ref{sec:reuse}) and up to 60 runs, so only the direction and rough size of a
+contrast carry over.
+
+\begin{table}[htb]
+\caption{Results of our earlier study \citep{actreg} and what the present study adds to
+each. Every contrast of the earlier study that the present study re-ran replicates in
+direction; the right-hand column gives the conditions and the models over which the
+present study extends it. Values are neutral pass rates unless stated.}
+\label{tab:relation-results}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{L{4.6cm}L{7.9cm}}
+\toprule
+Result of our earlier study & Evidence of the present study \\
+\midrule
+Removing the alignment term from the small edit collapses the pass rate (Qwen-3B). &
+  Replicates in the pre-specified main study: 0.74 with the term, 0.40 without ($+0.35$,
+  $[0.27, 0.42]$, 60 runs, $\lr=10^{-3}$; Table~\ref{tab:transfer}). The term also protects
+  at $3\times10^{-4}$ ($+0.19$, 12 runs, exploratory; Section~\ref{sec:grid}), where the
+  plain edit mostly does not collapse. \\
+The edit with a directive prompt gains joint-win over the directive prompt alone
+  (Qwen-3B). & Replicates: 0.56 against 0.44 on 66 tasks ($+0.12$, $[0.09, 0.14]$) and
+  $+0.12$ on the test tasks at the selected setting. In the replication the gain appears
+  on Qwen-3B ($+0.21$) and on Granite ($+0.08$); on the other two models the edit is at
+  the prompt's level (Sections~\ref{sec:explore} and~\ref{sec:repl-changes}). \\
+Under the directive prompt, the edit with and without the alignment term cannot be
+  ordered. & Replicates at $\lr=10^{-3}$ (directive joint-win 0.56 against 0.55). At
+  $3\times10^{-4}$ the term adds $+0.08$ ($[0.05, 0.12]$, 12 runs, exploratory). \\
+Plain fine-tuning of the edit collapses. & Replicates at $\lr=10^{-3}$ on Qwen-3B and at
+  both learning rates on the three other models. At $3\times10^{-4}$ the plain edit
+  reaches 0.64 on Qwen-3B and LoRA does not collapse (Section~\ref{sec:grid}), so on this
+  model the collapse of the plain edit depends on the learning rate. \\
+The alignment term is a ``correctness anchor'' tied to the probe's cohesion direction.
+  & Supported at the settings the replication selects: a random direction in place of
+  the probe's loses the benefit on three of four models
+  (Section~\ref{sec:repl-changes}). At $\lambda=3$ and $\lr=10^{-3}$ on Qwen-3B the
+  restraint component dominates: the sham recovers 79\% of the protection and the
+  direction adds $+0.07$ ($[0.01, 0.13]$; Table~\ref{tab:transfer}); the companion
+  paper separates the two components~\citep{cause}. \\
+The edit improves cohesion under the neutral prompt. & Replicates in direction: neutral
+  joint-win 0.04 ($[0.02, 0.06]$, 60 runs) against 0.00 for the base model. Levels are
+  not comparable across the two benchmarks (Section~\ref{sec:reuse}). \\
+\midrule
+One reading offered for the graded protection across models: a base model that passes
+  every task (Granite) leaves nothing to protect. & Settled by the per-model grid: plain
+  fine-tuning lowers Granite from 1.00 to 0.25, and with $\lambda=10$ at
+  $3\times10^{-4}$ it stays at 1.00 (Table~\ref{tab:grid}, 5 runs, exploratory). The
+  protection follows the setting. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The contrast that our earlier study put first, that the small edit breaks code without
+the alignment term and does not with it, holds in a pre-specified test with more than
+seven times the runs; the condition the present study adds is on the plain edit's
+collapse, which depends on the learning rate on Qwen-3B, and not on the term's
+protection. Of the two readings our earlier study offered for the graded protection
+across models, the per-model grid settles the choice for StarCoder2 and Granite: the
+protection follows the setting. Our earlier study also conjectured that the protection
+arises because the update must keep one probe-readable coordinate active. The
+replication supports this conjecture at the settings the rule selects, where a random
+direction loses the benefit on three of four models (Section~\ref{sec:repl-changes}).
+At the setting of the main study the sham recovers 79\% of the protection on Qwen-3B,
+so there the term acts mostly as a restraint and the probe direction adds $+0.07$. Its
+open question whether the small edit can be separated from the data and objective it
+was trained with is answered by the main study, which varies the approach with the data
+fixed: plain LoRA reaches a directive joint-win of 0.61 against 0.55 for the plain
+small edit (Section~\ref{sec:study1}), so the directive gain is not specific to the
+small edit and LoRA's is at least as large. Its results on activation steering,
+best-of-$N$ selection, the iterated reviewer loop and the probe as a runtime monitor
+were not run again, and this study neither supports nor weakens them.
+
+\subsection{What the replication confirms and what it changes}\label{sec:repl-changes}
+
+\emph{Confirmed on the three 3B models:} the rule selects, for the small edit with
+\actreg{}, a setting that is safe on the test tasks, non-inferior to the base model,
+never collapsed in 60 runs, and above the plain small edit and plain LoRA in all six
+primary tests, whereas the baselines, configured by the same rule, still break the code
+on StarCoder2 and Granite. \emph{Changed, usefulness:} the exploratory analysis found a
+gain over the directive prompt alone on one model; the replication finds it on two at
+the selected setting (Qwen-3B, $+0.21$; Granite, $+0.08$) and on StarCoder2 at the
+setting transferred from Qwen-3B ($+0.08$), which the rule did not select, so the
+benefit is not safety alone, though the rule does not always find the more useful
+setting and RQ3 confines the gains to the easy and medium tasks. \emph{Changed, the
+role of the direction:} at the setting of the main study a random direction recovered
+most of the protection on Qwen-3B; at the settings the rule selects it loses the
+benefit on three of four models (Qwen-3B in both outcomes, Granite in usefulness,
+Qwen-7B in neutral pass in both rounds), and on StarCoder2 it loses nothing at the
+selected setting and about two thirds of the gain over the prompt at the transferred
+setting; what the direction does that a random direction does not is the companion
+paper's question~\citep{cause}. \emph{Qwen-7B, safer in a second round, at a cost:}
+under a rule that gives both edits the same options, \actreg{} passes more test tasks
+than both baselines ($+0.29$ and $+0.16$), with all 20 runs between 0.67 and 0.72; the
+margin over the plain edit reflects the setting the rule chose for each approach
+rather than the term, since at three edits each the plain edit is as safe (0.70
+against 0.71), and \actreg{} is 0.05 less useful than the directive prompt alone.
+\emph{New, LoRA on every model:} plain LoRA is safe on the two Qwen models and breaks
+the code on StarCoder2 and Granite at the setting the rule selected for it, and adding
+\actreg{} to LoRA helps on no model, so the term is useful on a small edit at or before
+the probe layer, not as a general regularizer of fine-tuning.
+
+\subsection{RQ4: Why the settings suit the models}\label{sec:whysettings}
+
+Relative to the inherited setting ($\lambda=3$, $\lr=10^{-3}$), the rule on the stored
+runs selects a stronger term ($\lambda=10$) at a lower learning rate ($3\times10^{-4}$)
+on StarCoder2 and Granite, where only two of seven and one of six one-edit settings
+were safe (Table~\ref{tab:select}), and three edits on Qwen-7B, where none was; on
+Qwen-3B every stored setting was safe (two of two; nine of nine in the replication).
+The replication repeats the choice on StarCoder2 and selects $\lambda=3$ at $10^{-4}$
+on Granite, again stronger and lower than the inherited setting; on Qwen-3B, however,
+it selects $\lambda=10$ at $10^{-4}$, the strongest term at the lowest rate of its grid
+(Table~\ref{tab:confirm-select}), so what distinguishes StarCoder2 and Granite is not
+that they alone receive a strong term at a low rate but that only such settings are
+safe on them. We set these facts beside the per-model profile of the companion
+paper~\citep{cause}, which measures the same stored adapters and base models without
+the test tasks; that study is under preparation, the values below are its working
+results, and every statement is an association over four models.
+
+\emph{Where only a strong term at a low rate is safe, the term's protection is largest
+at the lowest rate.} On the 30 validation tasks, the protection (\actreg{} minus
+plain, pooled over the stored one-edit runs at the probe layer) at $\lr=10^{-4}$ is
+0.48 on StarCoder2 and 0.63 on Granite, against 0.10 on Qwen-3B and 0.09 on Qwen-7B; at
+$\lr=10^{-3}$ it is 0.13 and 0.16 on the former two and 0.31 on
+Qwen-3B~\citep{cause}. On StarCoder2 and Granite the protection grows as the rate
+falls; on Qwen-3B it is largest at the inherited rate, and there the plain edit is safe
+at the lower rate as well (0.64 at $3\times10^{-4}$, Section~\ref{sec:grid}), so the rule's
+choice between rates on that model is not a safety choice.
+
+\emph{On those two models the term shrinks the edit; on Qwen-3B it does not.} The
+companion paper compares the size of the trained edit, $\|BA\|_F$, with and without the
+term at the same learning rate and seed: at $\lr=10^{-4}$ the edit with \actreg{} is
+0.29 times the plain edit on StarCoder2 and 0.59 times on Granite, against 0.88 on
+Qwen-3B and 0.72 on Qwen-7B; at $\lr=10^{-3}$ the ratios are 0.85, 0.95, 1.00 and
+0.96~\citep{cause}. Where the rule selects a strong term at a low rate on StarCoder2
+and Granite, then, the term goes with a much smaller edit, which agrees with the inert
+behavior of those settings in RQ3. On Qwen-3B at $\lr=10^{-3}$ the two edits are of the
+same size and the term still protects ($+0.35$), so there the protection goes with
+something other than size: wherever the edit sits at the probe layer, the term writes a
+large share of the edit's output along the probe direction (0.35 to 0.72 of its energy,
+against 0.005 to 0.020 for the plain edit), and on Qwen-3B the edit with the term moves
+the probe score of the mean activation by $+27$ where the plain edit moves it by
+$+0.6$~\citep{cause}. Which of the two, the smaller edit or the direction, produces the
+safety at a given setting is what the companion paper's matched-size controls are
+designed to test; they are not complete at the time of writing, and this paper claims
+neither.
+
+\emph{Three edits on Qwen-7B go with the position of its probe layer.} Counting the
+number of layers minus the probe layer's index, 3 layers remain after Qwen-7B's probe
+layer, against 11 on Qwen-3B, 5 on StarCoder2 and 17 on Granite~\citep{cause}. In the
+companion paper's inventory, a single edit at that layer collapses at every learning
+rate with a small edit (operator norm about 0.8) and its sham collapses in 19 of 20
+runs, so its collapse goes with the position of the edit and not with the edit's size
+or direction~\citep{cause}; this agrees with the layer check, where one edit at a
+quarter or half of the depth is safe on $V$ and the probe layer is not
+(Section~\ref{sec:confirm-res-layer}), and with the second round. Why a single edit
+fails at that position is not established here; the rule treats the number of edits as
+a per-model choice because on the two 3B models three edits are worse than one
+(Section~\ref{sec:layer}). \emph{The base model's neutral pass rate sets what the rule
+can see.} The base models pass 0.59, 0.76, 1.00 and 0.20 of the tasks under the
+neutral prompt (Table~\ref{tab:models}): on Granite a setting is safe only at 0.95 or
+above on $V$, which the strong-term settings meet by leaving the code unchanged, and
+on Qwen-7B the threshold is 0.15, which one single-edit setting met by equaling the
+base model.
+
+\subsection{Implications for practitioners}\label{sec:practice}
+
+For a practitioner the result is modest and specific: a fine-tuned refactoring model
+can be configured so that a request to rewrite a class, without a request to refactor
+it, does not break the class more often than the base model does, which plain
+fine-tuning does not guarantee; and on two of the four models in the replication a
+directive prompt to the base model is as useful as the selected setting, or more
+useful, at no training cost. The rule as a procedure, with this study's numbers:
+\begin{enumerate}
+\item \emph{Assemble a validation set of executable tasks from outside the training
+distribution,} 30 here, and run the base model on it under a prompt that does not ask
+for the trained behavior; its pass rate $p_0$ (0.57, 0.73, 1.00 and 0.20 on $V$) is the
+reference. A development split from the training generator does not show the collapse:
+on StarCoder2 the setting with the highest development joint-win (0.88) had a neutral
+pass rate of 0.23 on the benchmark.
+\item \emph{Train a small grid for every approach,} including the baselines: three
+learning rates, three alignment strengths and three seeds per setting, 72 runs per model
+in the replication, scored on the validation tasks under both prompts; 5.8 to 10.7
+GPU-hours per model on one RTX~3090, most of it evaluation (Section~\ref{sec:selcost}).
+\item \emph{Keep the settings within 0.05 of $p_0$} and, where $p_0$ is low, require an
+absolute pass rate as well: with $p_0=0.20$ the relative threshold accepted a setting
+that only equaled the base model, and the first round then compared one edit against
+three.
+\item \emph{Among the safe settings, choose by directive joint-win,} not by a single
+neutral-prompt score, which rewards unrequested rewriting; on the stored runs the choice
+did not change with the margin (0 to 0.1) or the objective, and it changed with the
+size of the validation set where two safe candidates were within 0.01 and where no
+candidate was safe and the fallback chose among settings of similar pass rate
+(Section~\ref{sec:sensitivity}).
+\item \emph{Give every approach the same choice of how many layers to edit:} the second
+round, which did, reversed the first round's result on Qwen-7B ($+0.29$ against $-0.38$
+for the same contrast).
+\item \emph{Before deploying, measure the gain over the prompt alone and the share of
+unchanged outputs on held-out tasks.} In the replication the gains were $+0.21$
+(Qwen-3B), $+0.08$ (Granite), $-0.01$ (StarCoder2) and $-0.05$ (Qwen-7B, three edits),
+and the selected edits on StarCoder2 and Granite left 89\% and 97\% of the neutral
+outputs unchanged; a setting that is safe because it is inert is a different product
+from one that rewrites safely.
+\item \emph{Do not expect the safest approach to be the most useful:} on Qwen-3B plain
+LoRA is as useful as the selected edit ($+0.23$ against $+0.21$) and less safe (0.82
+against 0.91) in the replication, and a plain LoRA restricted to layer 5 is level with
+the selected edit in the exploratory runs, so on Qwen-3B a baseline without the
+alignment term is not excluded.
+\end{enumerate}
+The rule needs a validation set with executable tests and a few training runs per
+candidate setting; it gives no help to a project without such tests, and its validation
+tasks, all easy in this study, do not show the loss on hard tasks that RQ3 reports.
+
+\subsection{Implications for researchers}\label{sec:research}
+
+A comparison between methods trained at different learning rates cannot be read as a
+comparison between the methods: the main study compared two approaches at the rates
+each had inherited and found a difference that the learning-rate swap largely removed
+(Section~\ref{sec:grid}). A control on the content of a representation constraint,
+such as our sham, is needed at each selected setting, since its answer depends on the
+setting (79\% of the protection recovered at the inherited setting on Qwen-3B; the
+benefit lost on three of four models at the selected settings); studies that train
+with such objectives \citep{zou2024circuitbreakers,wu2025safetyprobe,wang2026rightmakesmight}
+and ablate their content at one setting characterize that setting. Probe accuracy
+selects a workable layer and does not configure the method
+\citep{hewitt2019control}: the strength of the term, the learning rate and, on one
+model, the number of edits had to be chosen by outcome on executable tasks. The need
+for several edited layers (Qwen-7B) and a selected edit that both rewrites and gains
+over the prompt (Qwen-3B) were each observed on one model and are hypotheses for
+others.

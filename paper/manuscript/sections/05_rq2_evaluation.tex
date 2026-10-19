@@ -1,0 +1,475 @@
+\section[RQ2: Under the Same Rule, Does ActReg Improve on Its Baselines?]{RQ2: When
+Every Approach Is Configured by the Same Rule, Does \actreg{} Improve on Its
+Baselines?}\label{sec:rq2}
+
+RQ2 is answered twice: on the stored runs, where the rule was applied after the fact
+(Section~\ref{sec:explore}), and in a confirmatory replication with new runs and the
+rule fixed in advance (Section~\ref{sec:confirm}).
+
+\subsection{Exploratory evaluation on the test tasks}\label{sec:explore}
+
+Every approach is configured by the rule on $V$ and evaluated on the 36 test tasks $T$
+(Table~\ref{tab:test}); \emph{pass rate} here means the neutral pass rate on $T$. The
+analysis is exploratory: the rule was defined after the runs, and the runs scored on
+$T$ are those scored on $V$. Contrasts are paired over shared seeds, or the mean over
+runs minus the base model's value, with 95\% $t$ intervals and no multiplicity
+correction.
+
+\begin{table}[htb]
+\caption{Test tasks $T$ (36 tasks): each approach at the setting selected on $V$. Mean
+over training runs. $\dagger$: no setting of this approach passed the safety check on
+$V$; the row is the fallback choice of the rule. ``Inherited'': \actreg{} at the setting
+of the inherited rule (Table~\ref{tab:transfer}). LoRA on all layers was run only on
+Qwen-3B. Runs: training runs behind the row; the row with 77 runs pools the six pilot
+runs, the 60 main-study runs and 11 follow-up runs of the same setting. Bold: highest
+value per model and column, ties included, with the base model counted.}
+\label{tab:test}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lL{5.2cm}rcc}
+\toprule
+Model & Approach (selected setting) & Runs & Neutral pass & Directive joint-win \\
+\midrule
+Qwen-3B & Base model / prompt alone & -- & 0.61 & 0.33 \\
+ & Small edit, plain ($3\times10^{-4}$) & 12 & 0.66 & 0.35 \\
+ & Small edit, \actreg{} ($\lambda=3$, $3\times10^{-4}$) & 12 & \textbf{0.86} & 0.45 \\
+ & LoRA, plain ($3\times10^{-4}$) & 66 & 0.46 & \textbf{0.49} \\
+ & LoRA, \actreg{} ($\lambda=0.3$, $3\times10^{-4}$) & 60 & 0.47 & 0.46 \\
+ & Inherited: small edit, \actreg{} ($\lambda=3$, $10^{-3}$) & 77 & 0.73 & 0.43 \\
+\midrule
+StarCoder2-3B & Base model / prompt alone & -- & 0.78 & \textbf{0.58} \\
+ & Small edit, plain$^\dagger$ ($10^{-3}$) & 29 & 0.13 & 0.34 \\
+ & Small edit, \actreg{} ($\lambda=10$, $3\times10^{-4}$) & 5 & \textbf{0.81} & 0.57 \\
+ & Inherited: small edit, \actreg{} ($\lambda=0.3$, $10^{-3}$) & 24 & 0.28 & 0.33 \\
+\midrule
+Granite-3B & Base model / prompt alone & -- & \textbf{1.00} & 0.69 \\
+ & Small edit, plain$^\dagger$ ($3\times10^{-4}$) & 5 & 0.18 & 0.33 \\
+ & Small edit, \actreg{} ($\lambda=10$, $3\times10^{-4}$) & 5 & \textbf{1.00} & \textbf{0.72} \\
+ & Inherited: small edit, \actreg{} ($\lambda=1$, $10^{-3}$) & 29 & 0.32 & 0.32 \\
+\midrule
+Qwen-7B & Base model / prompt alone & -- & 0.19 & 0.58 \\
+ & Small edit, plain$^\dagger$ ($3\times10^{-4}$) & 5 & 0.16 & \textbf{0.59} \\
+ & Small edit, \actreg{}$^\dagger$ ($\lambda=3$, $3\times10^{-4}$) & 5 & 0.21 & 0.51 \\
+ & Three edits, plain ($10^{-3}$) & 5 & 0.44 & 0.57 \\
+ & Three edits, \actreg{} ($\lambda=3$, $10^{-3}$) & 5 & \textbf{0.45} & 0.57 \\
+ & Inherited: small edit, \actreg{} ($\lambda=1$, $10^{-3}$) & 29 & 0.11 & 0.58 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On all four models the selected setting keeps the pass rate on $T$ at or above the
+base model's: 0.86 against 0.61 on Qwen-3B ($+0.25$, $[0.21, 0.28]$), 0.81 against
+0.78 on StarCoder2, 1.00 against 1.00 on Granite, and 0.45 against 0.19 on Qwen-7B
+($+0.26$, $[0.12, 0.39]$); on StarCoder2 and Granite all five runs give the same
+outcome on $T$ (29 of 36 and 36 of 36 tasks), so at $\lambda=10$ the edit is nearly
+inactive under the neutral prompt. On the three 3B models \actreg{} improves on the
+plain small edit at its own selected setting, by $+0.20$ on Qwen-3B ($[0.08, 0.32]$,
+12 paired runs), $+0.63$ on StarCoder2 ($[0.52, 0.75]$, 5 runs) and $+0.82$ on Granite
+($[0.75, 0.88]$, 5 runs); on Qwen-7B, with three edits, the pass rate is 0.45 with the
+term and 0.44 without ($+0.01$, $[-0.08, 0.10]$). On Qwen-3B, plain LoRA passes the
+safety check on $V$ (0.69 against a base of 0.57) and then falls below the base model
+on $T$, 0.46 against 0.61 ($-0.15$, $[-0.19, -0.11]$, 66 runs), while its directive
+joint-win is the highest, 0.49 against 0.45 for the selected edit (paired $-0.12$,
+$[-0.29, 0.05]$ on the six shared seeds); two conditions not entered as approaches,
+plain LoRA on layer 5 alone (0.87 and 0.52 on $T$) and the plain edit at layer 5 (0.65
+and 0.56), are level with the selected edit, so on this model a plain baseline without
+the term is not excluded. A gain in directive joint-win over the prompt alone is found
+on Qwen-3B only, $+0.12$ for the selected edit ($[0.08, 0.16]$) and $+0.15$ for plain
+LoRA ($[0.12, 0.19]$); on the other three models the selected settings match the prompt
+alone within the intervals ($-0.01$, $+0.02$ and $-0.02$).
+
+\subsection{Confirmatory replication}\label{sec:confirm}
+
+%% The table bodies in sections/gen are written by harness/analysis/fill_confirm.py from
+%% runs_confirm/CONFIRM_RESULTS.json (`python -m actreg2.confirm --report').
+
+The replication ran from 9 to 13 October 2026; two comparisons were added after the
+first results (Section~\ref{sec:confirm-res-deviations}), and a second round on
+Qwen-7B, with a rule revised after the first round, ran on 13 and 14 October
+(Section~\ref{sec:confirm-round2}).
+
+\subsubsection{Design fixed in advance}\label{sec:confirm-design}
+
+The design, implemented in \texttt{harness/actreg2/confirm.py} and fixed before any of
+its runs, differs from the exploratory analysis in five ways: the rule is fixed before
+any run; no earlier training run is reused; the selection seeds are disjoint from the
+test seeds; the grid has a third learning rate and is the same for every model and
+approach; and LoRA and the sham are run on every model, with the setting selected for
+Qwen-3B transferred to each of the other three. \emph{Selection stage:} the small
+edit (rank 8 at the probe layer) and LoRA (rank 8, all layers), each plain and with
+\actreg{}, over $\lr\in\{10^{-4},3\times10^{-4},10^{-3}\}$ and $\lambda\in\{1,3,10\}$,
+24 settings per model with three new seeds (400--402) each, scored on $V$ under both
+prompts; the rule of Section~\ref{sec:rule}, a setting needing two completed runs,
+with escalation to three edits on the same grid only for an edit approach with no safe
+one-edit setting (three edits at layers 15, 20 and 25 on Qwen-3B, 15, 21 and 25 on
+StarCoder2, 5, 10 and 15 on Granite, and 13, 19 and 25 on Qwen-7B; the approach keeps
+the name ``small edit''). \emph{Test stage:} every approach at its selected setting,
+the sham at the selected setting of the small edit with \actreg{}, and that edit at
+the setting selected for Qwen-3B, transferred to each other model, with 20 new seeds
+(500--519) per condition, scored on $T$ under both prompts. \emph{Primary tests:} per
+model, paired over seeds, on neutral pass on $T$, (a)~small edit with \actreg{} minus
+plain small edit and (b)~small edit with \actreg{} minus plain LoRA, two-sided paired
+$t$-tests with the Holm correction over the eight, significant below 0.05.
+\emph{Secondary contrasts}, with intervals and no multiplicity correction:
+non-inferiority of each selected setting to the base model on neutral pass on $T$
+(lower bound of the 95\% interval above $-0.05$), directive joint-win against the
+prompt alone, \actreg{} minus sham, own minus transferred setting, and LoRA with
+\actreg{} minus plain LoRA. \emph{Layer check:} at the selected $\lambda$ and learning
+rate, one edit at 25\%, 50\% and 75\% of the depth, plain and, where the edit is not
+after the probe layer, with \actreg{}, three seeds on $V$, descriptive. A run whose
+loss becomes non-finite is excluded and recorded, a run is collapsed if its neutral
+pass rate on $T$ is below 0.30, and the planned cost was at most 85.5 GPU-hours. A
+contrast is the mean of the per-seed differences over the seeds both conditions
+completed, with a 95\% $t$ interval. The selection file of each model is written once,
+when the rule is applied, and precedes that model's test runs in the ledger
+(replication package \citep{actregrr}). The test tasks $T$ were already used in
+Section~\ref{sec:explore}, and the rule, its margin, its grid and its escalation step
+were written after those results; the replication is independent of the earlier
+analysis in its training runs and in the order of rule and data, not in its tasks.
+
+\subsubsection{Selected settings}\label{sec:confirm-res-select}
+
+The design took 894 training runs and 1{,}796 evaluations;
+Table~\ref{tab:confirm-select} gives the selected settings. On Qwen-3B every approach
+has a safe setting, the small edit with \actreg{} at all nine, and the rule selects
+$\lambda=10$ at $\lr=10^{-4}$ (directive joint-win 0.91 on $V$). On StarCoder2 the
+plain small edit has no safe setting, with one edit or three, and enters the test stage
+flagged; the edit with \actreg{} is safe at five of nine settings and is selected at
+$\lambda=10$, $\lr=3\times10^{-4}$, as in the exploratory analysis. On Granite a
+setting is safe only at 0.95 or above; the edit with \actreg{} meets this at four of
+nine settings and is selected at $\lambda=3$, $\lr=10^{-4}$; no other approach has a
+safe setting. On Qwen-7B the threshold is 0.15, and a single small edit falls below it
+almost everywhere (the plain edit at all three learning rates, 0.00 to 0.03; the edit
+with \actreg{} at eight of nine settings, 0.00 to 0.06); the plain edit was escalated
+to three edits, where all three learning rates are safe, and $\lr=10^{-4}$ was selected
+(neutral pass 0.89, directive joint-win 0.99), whereas the edit with \actreg{} was not
+escalated, because one single-edit setting ($\lambda=10$, $\lr=10^{-4}$) equals the
+base model's rate (0.20) and so counts as safe. The selected plain edit therefore has
+three edits and the selected edit with \actreg{} one.
+
+\begin{table}[htb]
+\caption{Confirmatory replication: settings selected on the validation tasks $V$ (seeds
+400--402). Edits: 1, or 3 after escalation. Safe/tried: safe settings among those tried.
+$\dagger$: no safe setting; the setting with the highest neutral pass is used.}
+\label{tab:confirm-select}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{L{2.5cm}L{2.6cm}cccccc}
+\toprule
+Model ($p_0$ on $V$) & Approach & Edits & $\lambda$ & $\lr$ & Neutral pass & Dir.\
+  joint-win & Safe/tried \\
+\midrule
+\rawinput{sections/gen/confirm_select}
+\end{tabular}
+\end{table}
+
+\subsubsection{Test results and primary tests}\label{sec:confirm-res-primary}
+
+Table~\ref{tab:confirm-test} gives the outcomes on the test tasks,
+Figure~\ref{fig:confirm-test} the individual runs, and Table~\ref{tab:confirm-primary}
+the primary tests. All eight tests are significant after the Holm correction: six favor
+the small edit with \actreg{} and two go against it.
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_confirm_test.pdf}
+\caption{Confirmatory replication: outcomes on the test tasks $T$, each condition at the
+setting of Table~\ref{tab:confirm-select}. Small points are the 20 training runs of a
+condition (seeds 500--519), large markers their means, and the dashed line is the base
+model (top row) or the directive prompt alone (bottom row). The plain small edit has
+three edits on StarCoder2-3B, Granite-3B and Qwen-7B; the small edit with \actreg{} and
+its sham have one edit on every model.}
+\Description{Eight scatter panels, one column per model, neutral pass rate in the top
+row and directive joint-win in the bottom row, one point per run and a marker at the
+mean. The small edit with ActReg lies at or above the base-model line on all four
+models with a narrow spread; the plain edit and both LoRA conditions lie far below it
+on StarCoder2-3B and Granite-3B and above it on Qwen-7B.}
+\label{fig:confirm-test}
+\end{figure}
+
+\begin{table}[htb]
+\caption{Confirmatory replication: test tasks $T$ (36 tasks), each condition at the
+setting of Table~\ref{tab:confirm-select}, seeds 500--519. Mean (SD) over training runs.
+Collapsed: runs with neutral pass below 0.30. Sham: random orthogonal direction at the
+setting of the small edit with \actreg{}. Transferred: small edit with \actreg{} at the
+$\lambda$ and learning rate selected for Qwen-3B; on Qwen-7B the rule selected that
+setting itself.}
+\label{tab:confirm-test}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{L{2.5cm}L{3.9cm}cccc}
+\toprule
+ & & & Neutral & & Directive \\
+Model & Condition & Runs & pass (SD) & Collapsed & joint-win (SD) \\
+\midrule
+\rawinput{sections/gen/confirm_test}
+\end{tabular}
+\end{table}
+
+On the three 3B models the small edit with \actreg{} keeps the neutral pass rate at the
+base model's level or above, 0.91 against 0.61 on Qwen-3B, 0.80 against 0.78 on
+StarCoder2, and 1.00 against 1.00 on Granite (exact difference $-0.003$,
+$[-0.007, +0.001]$), none of its 60 runs collapses, and its pass rate is higher than the
+plain small edit's ($+0.22$, $+0.53$, $+0.56$) and than plain LoRA's ($+0.09$, $+0.39$,
+$+0.51$). On Qwen-3B both plain baselines are also safe (0.69 and 0.82). On StarCoder2
+both fall far below the base model, the plain small edit to 0.27 with 16 of 20 runs
+collapsed and plain LoRA to 0.41 with 4 of 20 collapsed, although its setting was safe
+on $V$ (0.72); on Granite the plain small edit reaches 0.44 and plain LoRA 0.49, against
+1.00. Three of the six tests compare against a baseline for which the rule found no safe
+setting on $V$; on StarCoder2 and Granite the sham is as safe as the term
+(Section~\ref{sec:confirm-res-secondary}), and on StarCoder2 the selected edit returns
+the base model's output in 89\% of the (task, run) pairs under the neutral prompt, so
+the margins there reflect an edit that is nearly inert without the directive
+(Section~\ref{sec:rq3}).
+
+On Qwen-7B the base model passes only 0.19 of the test tasks, and every trained
+condition except the sham raises that rate: the plain edit with three edits reaches
+0.70, plain LoRA 0.53, and the single small edit with \actreg{} 0.32, above the base
+model and the sham (0.19) and below both plain baselines, so the two tests go against
+it ($-0.38$ and $-0.21$). Test (a) here compares one edit with \actreg{} against three
+edits without it, because one single-edit setting with \actreg{} passed the safety
+threshold by equaling the base model's 0.20, which blocked the escalation; the
+escalation stage's own validation runs show that three edits with \actreg{} at
+$\lambda=1$, $\lr=10^{-4}$ reached 0.86 and a directive joint-win of 1.00 on $V$,
+against 0.89 and 0.99 for the plain edit with three edits. The tests show that a single
+edit at the probe layer is not enough on Qwen-7B, with or without \actreg{}; they do
+not compare the two at an equal number of edits.
+
+\begin{table}[htb]
+\caption{Confirmatory replication: the eight primary tests, on neutral pass on the test
+tasks $T$. Paired over the 20 test seeds, two-sided $t$-test; Holm correction over the
+eight tests. (a)~Small edit with \actreg{} minus plain small edit. (b)~Small edit with
+\actreg{} minus plain LoRA. On Qwen-7B the plain small edit has three edits and
+the edit with \actreg{} has one. On StarCoder2 and Granite the plain small edit, and on
+Granite plain LoRA, had no safe setting on $V$.}
+\label{tab:confirm-primary}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{L{2.8cm}cccccc}
+\toprule
+Model & Test & Pairs & Difference & 95\% CI & $p$ & Holm-adjusted $p$ \\
+\midrule
+\rawinput{sections/gen/confirm_primary}
+\end{tabular}
+\end{table}
+
+\subsubsection{Secondary contrasts}\label{sec:confirm-res-secondary}
+
+Table~\ref{tab:confirm-secondary} gives the secondary contrasts. \emph{Non-inferiority.}
+The small edit with \actreg{} is non-inferior to the base model on all four models and
+no other approach is: the plain small edit and plain LoRA are non-inferior on Qwen-3B
+and Qwen-7B and lose 0.37 to 0.56 on StarCoder2 and Granite, and LoRA with \actreg{}
+is non-inferior on Qwen-7B only, where the criterion is weak (base rate 0.19, no
+condition more than 0.01 below it). \emph{Gain over the prompt alone.} The small edit
+with \actreg{} raises the directive joint-win over the prompt alone on Qwen-3B
+($+0.21$) and Granite ($+0.08$), equals it on StarCoder2 at the selected setting
+($-0.01$) and exceeds it at the transferred setting ($+0.08$), and equals it on
+Qwen-7B with one edit ($+0.00$); the other three approaches are below the prompt on
+three of the four models, by 0.14 to 0.32 on StarCoder2 and Granite and by 0.04 to
+0.05 on Qwen-7B, and only on Qwen-3B does LoRA help (plain $+0.23$, with \actreg{}
+$+0.18$), where the plain small edit adds nothing ($+0.01$). \emph{Transfer.} The
+setting selected for Qwen-3B is safe on the two other 3B models (0.78 on StarCoder2,
+1.00 on Granite); on StarCoder2 it is more useful than the model's own setting (0.66
+against 0.58), on Granite less (0.70 against 0.77). On StarCoder2 it differs from the
+selected setting only in the learning rate ($10^{-4}$ instead of $3\times10^{-4}$); its
+directive joint-win on $V$ was lower (0.60 against 0.66 over three runs) and on $T$ the
+order is reversed, a limit of a rule that ranks safe settings by three validation runs.
+\emph{LoRA.} Adding \actreg{} to LoRA does not help on any model: it lowers the neutral
+pass rate by 0.31 on Qwen-3B, 0.12 on Granite and 0.06 on Qwen-7B, and on StarCoder2
+the difference is $-0.03$ with an interval that includes zero. \emph{Direction.} On
+Qwen-3B the sham stays at the level of the base model (0.59), and the small edit with
+\actreg{} exceeds it by $+0.31$ in neutral pass and $+0.22$ in directive joint-win. On
+Granite the sham is as safe as \actreg{} (0.99 against 1.00), but its directive
+joint-win is 0.15 lower: it falls below the prompt alone ($-0.07$) where \actreg{}
+rises above it ($+0.08$). On Qwen-7B \actreg{} exceeds the sham by $+0.13$ in neutral
+pass, and the two do not differ in directive joint-win. On StarCoder2, at the selected
+setting, the sham equals \actreg{} on both outcomes ($+0.01$ and $+0.01$); at the
+transferred setting it does not (Section~\ref{sec:confirm-res-deviations}). A random
+direction carries no information about cohesion, so its safety on StarCoder2 and
+Granite goes with something other than the direction: on both models the sham, like
+\actreg{}, returns the base model's output under the neutral prompt in most cases
+(79\% and 93\%, against 89\% and 97\%; Section~\ref{sec:rq3}). Which component of the
+term produces which effect, restraint of the edit or guidance along the probe
+direction, is the subject of the companion paper~\citep{cause}; the replication did
+not vary the size of the penalty independently of its direction, and the sham
+contrasts are reported here as a secondary result.
+
+\begin{table}[htb]
+\caption{Confirmatory replication: secondary contrasts on the test tasks $T$ (mean
+difference over the 20 test seeds, with 95\% CI; no multiplicity correction). The
+transferred setting is that of Qwen-3B, so the contrast does not exist for that model,
+nor for Qwen-7B, where the rule selected the same setting.}
+\label{tab:confirm-secondary}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{L{3.7cm}cccc}
+\toprule
+Contrast & Qwen-3B & StarCoder2-3B & Granite-3B & Qwen-7B \\
+\midrule
+\rawinput{sections/gen/confirm_secondary}
+\end{tabular}}
+\end{table}
+
+\subsubsection{Layer check}\label{sec:confirm-res-layer}
+
+The layer check (one edit, three seeds per depth, validation tasks; cells in the
+replication package) finds the probe layer to be the best place for a single edit with
+\actreg{} on one model of four. On Qwen-3B the directive joint-win is 0.91 at the probe
+layer, 0.43 at half depth and 0.10 at a quarter depth. On StarCoder2 all four depths
+are safe (0.74 to 0.83) with a directive joint-win of 0.64 to 0.67. On Granite both
+depths that could be tested are safe (1.00), and the quarter depth has the higher
+directive joint-win (0.74 against 0.57). On Qwen-7B the probe layer is the second-worst
+place: a single edit with \actreg{} reaches a neutral pass rate of 0.20 there, against
+0.62 at a quarter depth and 0.58 at half depth, where its directive joint-win is 0.92.
+The plain edit is unsafe at every depth on StarCoder2 and Granite.
+
+\subsubsection{Deviations, cost and additions}\label{sec:confirm-res-deviations}
+
+Four points depart from the design. LoRA on StarCoder2, whose feed-forward
+projections are named differently, is applied to its four attention and two
+feed-forward projections in every layer (180 modules, 11.9M parameters), against three
+feed-forward projections per layer on the other models; the fix was made before any
+StarCoder2 LoRA run existed. Two selection runs had a non-finite loss and were excluded
+(plain LoRA on Qwen-3B at $\lr=10^{-3}$; LoRA with \actreg{} on Qwen-7B at $\lambda=1$,
+$\lr=10^{-3}$); neither setting was selected. A power failure on 12 October 2026
+stopped the test stage of Qwen-7B; it was restarted from its record of completed runs,
+and no completed result was recomputed. The module was edited after the launch, for
+the StarCoder2 projections and, on 12 October, to add the comparisons below, after the
+last selection file had been written; the ledger records no code hash, so the order of
+rule and runs rests on the selection files and the ledger. The design used 82.8
+GPU-hours (13.3 for Qwen-3B, 11.8 for StarCoder2, 36.7 for Granite and 21.0 for
+Qwen-7B), against the planned bound of 85.5.
+
+Two comparisons were added after the first results had been seen; they are not among
+the eight primary tests, receive no multiplicity correction, and took 60 training runs
+and 120 evaluations in 3.8 GPU-hours. \emph{StarCoder2: the sham at the transferred
+setting} ($\lambda=10$, $\lr=10^{-4}$) is as safe as the small edit with \actreg{} at
+that setting (neutral pass 0.78 for both; $+0.00$, $[-0.01, +0.01]$), and its directive
+joint-win is lower, 0.61 against 0.66 ($+0.05$, $[+0.04, +0.07]$, in favor of
+\actreg{}); against the prompt alone the sham gains $+0.03$, $[+0.01, +0.04]$, and
+\actreg{} $+0.08$, so a penalty in a random direction goes with about a third of the
+gain at this setting and the rest goes with the probe direction. \emph{Qwen-7B: three
+edits with \actreg{}}, at the setting the rule selects among the three-edit settings
+with \actreg{} on $V$ ($\lambda=1$, $\lr=10^{-4}$), with a sham at the same setting:
+\actreg{} is as safe as the plain edit with three edits (0.71 against 0.70; $+0.01$,
+$[-0.01, +0.02]$), both far above the base model (0.19), and above plain LoRA by
+$+0.18$, $[+0.15, +0.21]$; the directive joint-win is the same with and without the
+term (0.54; $+0.00$, $[-0.01, +0.02]$), 0.04 below the prompt alone; the sham has a
+lower neutral pass rate (0.66; $+0.05$, $[+0.01, +0.08]$) and a higher directive
+joint-win (0.58, the prompt's level; $-0.04$, $[-0.05, -0.03]$). At an equal number of
+edits, then, the two primary tests against \actreg{} on this model reflect the number
+of edits and not the term: the edit with \actreg{} is not below the plain edit and is
+above LoRA, the term adds nothing measurable to three plain edits, and no trained
+condition improves on the prompt alone.
+
+\subsubsection{A second round on Qwen-7B}\label{sec:confirm-round2}
+
+%% Table bodies: harness/analysis/fill_confirm2.py from runs_confirm2/CONFIRM2_RESULTS.json
+%% (`python -m actreg2.confirm2 --report').
+
+The first round left open how \actreg{} compares with the plain edit when the rule
+gives both the same choice of where to edit. A second round on this model only, with a
+rule revised for that purpose after the first round's results, is not part of the
+replication fixed in advance, and the tests of the first round stand as reported; its
+design file (\path{runs_confirm2/DESIGN2.json}) was written on 13 October 2026, before
+its first training run. The plain small edit and the small edit with \actreg{} are
+given the same four options, one edit at the probe layer (layer 25), at half of the
+depth (layer 13), at a quarter of the depth (layer 6), and three edits at layers 13, 19
+and 25, each at $\lr\in\{10^{-4},3\times10^{-4}\}$ and, for \actreg{},
+$\lambda\in\{1,3,10\}$ (8 plain and 24 \actreg{} settings); plain LoRA is the third
+approach, at the same two learning rates. The safety condition, the objective and the
+tie-breaks are those of the first round, applied to each approach over all of its
+options at once. Selection uses three new seeds (410--412) on $V$; the test stage runs
+the three selected settings and a sham at the setting of \actreg{}, with 20 new seeds
+(600--619) on $T$, and two primary tests on the neutral pass rate on $T$, (a)~\actreg{}
+minus the plain small edit and (b)~\actreg{} minus plain LoRA, paired over seeds with
+the Holm correction over the two.
+
+Table~\ref{tab:confirm2} gives the selection. One edit at the probe layer is again
+unsafe almost everywhere: at seven of its eight settings the neutral pass rate on $V$ is
+0.00 to 0.08, and the eighth, \actreg{} at $\lambda=10$, $\lr=10^{-4}$, reaches 0.26 and
+counts as safe, but other options had a higher directive joint-win. Every other option
+is safe at every setting (6 of 8 plain and 19 of 24 \actreg{} settings). The rule
+selected \actreg{} with three edits at $\lr=10^{-4}$, the setting of the comparison
+added to the first round ($\lambda=1$ and $\lambda=3$ had the same means on $V$, and
+the tie-break chose the smaller), and for the plain edit one edit at a quarter of the
+depth (layer 6, $\lr=3\times10^{-4}$) by a small margin: three plain edits at
+$\lr=10^{-4}$ had a higher neutral pass rate on $V$ (0.89 against 0.53) but a directive
+joint-win lower by 0.01 (0.98 against 0.99), over three runs.
+
+\begin{table}[htb]
+\caption{Second round on Qwen-7B: settings selected on $V$ (seeds 410--412) and outcomes
+on $T$ (seeds 600--619). $V$: mean neutral pass / directive joint-win over the three
+selection runs. Collapsed: runs with neutral pass on $T$ below 0.30; the base model
+itself is below this line. The sham uses the setting of \actreg{}.}
+\label{tab:confirm2}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{L{3.6cm}L{2.4cm}ccccccc}
+\toprule
+ & & & & $V$ & \multicolumn{2}{c}{$T$, neutral} & $T$, directive \\
+Condition & Edit at & $\lambda$ & $\lr$ & pass / joint-win & pass (SD) & Collapsed &
+  joint-win (SD) \\
+\midrule
+\rawinput{sections/gen/confirm2_test}
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Both primary tests favor \actreg{} (Table~\ref{tab:confirm2-tests}). On the test tasks
+the small edit with \actreg{} has a neutral pass rate of 0.71, against 0.42 for the
+plain small edit and 0.54 for plain LoRA; the differences are $+0.29$, $[+0.24, +0.34]$,
+positive in all 20 runs, and $+0.16$, $[+0.09, +0.23]$, positive in 18 of 20, both
+significant after the Holm correction, and its 20 runs lie between 0.67 and 0.72,
+whereas the plain edit's range from 0.17 to 0.58 and plain LoRA's from 0.14 to 0.83.
+Part of the margin over the plain edit comes from the setting the rule chose for it,
+one edit at a quarter of the depth (0.53 on $V$, 0.42 on $T$); at an equal number of
+edits, in the comparison added to the first round, three plain edits were as safe as
+three edits with \actreg{} (0.70 and 0.71), and the test against LoRA repeats that
+comparison ($+0.16$ here, $+0.18$ there). Under the directive prompt the small edit
+with \actreg{} does not improve on the prompt alone: its directive joint-win is 0.54,
+below the prompt (0.58) by 0.05 (before rounding; $[-0.05, -0.04]$) and below the
+plain edit by 0.06, whereas the plain edit, LoRA and the sham are at the prompt's
+level; the probe direction adds $+0.06$, $[+0.01, +0.10]$, to the neutral pass rate
+over the sham and costs $-0.04$, $[-0.06, -0.03]$, in directive joint-win. The round
+took 182 training runs and 366 evaluations, in 15.6 GPU-hours; a power failure on 14
+October 2026 stopped its selection stage, it was restarted from its record of
+completed runs with none recomputed, and the selection was written after the restart
+and before any test run.
+
+\begin{table}[htb]
+\caption{Second round on Qwen-7B: primary tests (a) and (b), Holm correction over the
+two, and secondary contrasts (no multiplicity correction). Mean difference over the 20
+test seeds with 95\% CI. ``Base / prompt'': the base model for neutral pass, the
+directive prompt alone for directive joint-win.}
+\label{tab:confirm2-tests}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{L{4.4cm}ccc}
+\toprule
+Contrast & Neutral pass on $T$ & $p$ & Directive joint-win on $T$ \\
+\midrule
+\rawinput{sections/gen/confirm2_contrasts}
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Answer to RQ2.}
+With every approach configured by the same rule, the small edit with \actreg{} passes
+more test tasks than the same edit without the term and than LoRA on the three 3B
+models, in the exploratory analysis and in all six primary tests of the replication, and
+it is non-inferior to the base model on all four, whereas the plain edit and LoRA break
+the code on StarCoder2 and Granite at the settings the rule selected for them. On
+Qwen-7B the first round's tests went against it because the rule left it one edit
+against three; under a rule that gives both edits the same options it is the safer and
+the more stable approach, and at an equal number of edits the term adds nothing to
+three plain edits. Against the prompt alone it adds joint-win on Qwen-3B and Granite,
+not on StarCoder2 at the selected setting, and it is below the prompt on Qwen-7B with
+three edits; adding the term to LoRA helps on no model. The replication reuses the
+tasks of the exploratory analysis, so these results repeat over training runs; whether
+they extend to new tasks is not shown.
+
+\FloatBarrier

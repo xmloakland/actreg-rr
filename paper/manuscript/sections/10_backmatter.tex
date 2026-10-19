@@ -1,7 +1,7 @@
-%% Back matter of the named build: Data Availability, as an unnumbered section, as in our
-%% earlier study (paper 1). The disclosure of AI use is in the Experimental Setting
-%% (sections/03_setting.tex, paragraph ``Use of AI tools in the conduct of this
-%% research''), where paper 1 places it.
+%% Back matter of the configuration paper (Paper K): Data Availability, as an unnumbered
+%% section, as in our earlier study (paper 1). The disclosure of AI use is in the
+%% Experimental Setting (sections/03_setting.tex, paragraph ``Use of AI tools in the
+%% conduct of this research''), where paper 1 places it.
 
 \section*{Data Availability}
 \label{sec:data}
@@ -21,7 +21,10 @@ probe and scaler of each model, and the LCOM4 implementation; these files are ta
 from the archive of our earlier study, and the package records the commit and the
 SHA-256 hash of each. The
 analysis of the main study is produced by \path{harness/actreg2/analysis.py}. The
-validation/test analysis is produced by \path{harness/analysis/select_config.py}, which
-reads the stored per-task records and needs only a CPU. On acceptance, all adapters and
+validation/test analysis is produced by \path{harness/analysis/select_config.py}, the
+sensitivity and cost analyses of RQ1 by \path{harness/analysis/rule_sensitivity.py}
+and \path{harness/analysis/cost.py}, and the effectiveness analysis of RQ3 by
+\path{harness/analysis/effectiveness.py}; all read the stored per-task records and run
+ledgers and need only a CPU. On acceptance, all adapters and
 per-generation records will be deposited with the package in an archival open-science
 repository with a DOI.\par}

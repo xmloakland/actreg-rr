@@ -1,0 +1,123 @@
+\section{Threats to Validity}\label{sec:threats}
+
+\subsection{What this paper does and does not claim}\label{sec:threats-scope}
+
+Five weaknesses of an earlier version of this work, which combined the present
+questions with the question of what causes the collapse, bound what is claimed here.
+
+\emph{Scope.} This paper asks one question, how the fine-tuning is configured per model
+and what the configured model is worth, in four parts; it does not ask what causes the
+collapse, and uses the main study and the follow-up experiments only as the source of
+the stored runs on which the rule is developed.
+
+\emph{Causes.} Why a lower learning rate helps the plain edit on Qwen-3B and not on
+StarCoder2 and Granite, which model characteristics go with the differences, and
+whether the failure sits in particular layers or activations are the companion paper's
+questions~\citep{cause}; where this paper touches them (RQ4), it reports associations
+over four models and labels them as such.
+
+\emph{Explanation of the selected settings.} The rule is empirical and its settings
+differ by model; RQ4 relates them to measured properties of the models with the
+companion paper's working values and says what remains open. An account that predicts
+the setting from the model before any run is not claimed.
+
+\emph{Isolation of \actreg{}'s contribution.} The term is isolated where the design
+allows it: against the same edit without the term at the setting the rule chose for
+each, against a sham direction at the same setting on every model, and against LoRA
+with and without the term. Two limits remain: the number of edited layers differed
+between the two edits in the first round on Qwen-7B, and at an equal number of edits
+the term added nothing there; and a random direction is as safe as the probe direction
+on StarCoder2 and Granite, so there the safety margin over the baselines is not
+attributed to the learned direction. The replication did not vary the size of the
+penalty independently of its direction.
+
+\emph{Effectiveness.} Preserving the pass rate shows that a setting does no harm, not
+that the model refactors better; RQ3 separates the two, and the claim is that the
+selected edit is safe on every model and useful on some, and never on the hard tasks.
+
+\subsection{Construct validity}\label{sec:threats-construct}
+
+The study measures one quality facet, LCOM4 class cohesion, on one kind of refactoring,
+Extract Class. A refactoring that passes the test of a task can still change behavior
+that the test does not exercise, so the pass rate is an upper bound on behavior
+preservation. A model that returns its input unchanged passes every test; the neutral
+pass rate is therefore read only as safety, with the directive joint-win and, in RQ3,
+the share of unchanged outputs, and for Granite a pass rate of 1.00 is a trivial
+reference. Every task is a low-cohesion class, so what a fine-tuned model does to
+cohesive classes or under other requests is not measured. Empty, unparseable or
+classless outputs count as failures, and decoding stops after 448 new tokens, so the
+pass rate does not separate a rewrite that changes behavior from one that is cut off.
+The collapse threshold of 0.30 is absolute, so on Qwen-7B, whose base model passes
+0.20, a run can count as collapsed without fine-tuning having made it worse. The sham
+does not test a restraint that uses no direction at all, such as a penalty on the size
+of the edit. The difficulty label is structural, not measured, and the 6 easy test
+tasks are few.
+
+\subsection{Internal validity}\label{sec:threats-internal}
+
+The stored runs use two learning rates and three values of $\lambda$, the replication
+three and three; a best learning rate has not been located for any approach, and the
+claim is only that the selected settings are safe among those tried. Training steps
+were fixed at 200, so a higher learning rate also means a larger total update. The
+all-layer LoRA differs from the small edit in location, parameter space and scale,
+three edits differ from one in the number of parameters and the layers touched, and
+LoRA on StarCoder2 targets six projections per layer against seven on the other
+models. Qwen-7B is the only model decoded with a repetition penalty of 1.1, and the
+only one on which a single edit at the probe layer fails most tasks. The validation set
+$V$ is the benchmark of our earlier study, all of it labeled easy, and $T$ contains the
+36 new tasks, of which 30 are labeled medium or hard; plain LoRA passed the safety check
+on $V$ and fell below the base model on $T$, and RQ3 shows that the trained models fail
+the hard tasks that $V$ does not contain, so a validation set of the same composition
+as the test set would be a better instrument. The tasks of $V$ were used in our earlier
+study, which may favor the inherited settings in the selection step but cannot favor
+them on $T$; the 36 tasks of $T$ were drafted with an AI coding assistant to fixed
+construction rules and may carry the regularities of model-written code. On the stored
+runs the rule, its margin and the split were defined after the benchmark-level results
+had been seen, the training seeds are shared between selection and evaluation, and the
+sensitivity analysis is post hoc on the same runs; the replication fixes the rule
+before its runs and separates the seeds, but its rule, margin and grid were written
+after the outcomes on $T$ had been seen, so it tests whether the result repeats over
+training runs, not whether it generalizes to new tasks. The gate rate was held at 0.19
+for every model. The rule's relative safety threshold accepted, on Qwen-7B, a setting
+whose validation pass rate only equals the base model's, so that the two primary tests
+there compare approaches with different numbers of edits; the second round's revision
+was made after the first round's results, and it covers one model with one set of 20
+test seeds.
+
+\subsection{External validity}\label{sec:threats-external}
+
+The study covers four open code models of 3 to 7 billion parameters; three have about
+3 billion, and the larger one is also the one with a weak base model, so no statement
+about model size is supported, and RQ4's associations are over four models. All
+adapters train on one corpus of 90 synthetic refactorings, and the benchmark consists
+of 66 self-contained Python classes without dependencies across files, a build system
+or a project history; whether the findings hold for data mined from real projects, or
+for refactoring inside a repository, is open. One LoRA configuration (rank 8, all
+layers) was run, full fine-tuning and other parameter-efficient methods were not. Two
+fixed prompts and greedy decoding were used; the collapse is defined under one neutral
+wording, and other wordings or sampling may change its size.
+
+\subsection{Conclusion validity}\label{sec:threats-conclusion}
+
+The follow-up cells have 5 to 12 runs, their intervals are not corrected for
+multiplicity, and several are wide; with two to seven settings per model and five runs
+behind most of them, the choice between neighboring settings is not reliable (on
+Qwen-3B the rule preferred one learning rate on a validation joint-win of 0.69 against
+0.68), and the rows of Table~\ref{tab:test} rest on 5 to 77 runs. Pass rates are
+bounded, so the $t$ intervals are approximate, most of all near 0 or 1 with few runs.
+On Granite the base model passes every validation and test task, and on Qwen-7B it
+passes 0.20 of the validation tasks, so a paired comparison with the base model sits at
+a ceiling on one model and near a floor on the other, and the relative safety threshold
+accepts almost any setting on Qwen-7B; where a condition's outputs are identical across
+seeds, its interval collapses and the seeds are not effective replicates; the safety
+margin of 0.05 on 30 validation tasks corresponds to one and a half tasks, averaged
+over three runs. Intervals describe variation over training seeds for a fixed set of
+tasks, not over a new sample of tasks; RQ3 gives the over-task intervals for the gain
+over the prompt, and three of the four gains include zero under them. The replication
+names eight primary tests in advance and corrects them by the Holm procedure, all
+eight significant, six in favor of the small edit with \actreg{} and two against it;
+the second round names two further tests in advance, both in favor. The secondary
+contrasts, the layer check, the comparisons added after the first results, the
+sensitivity analysis and the whole of RQ3 are descriptive and not corrected for
+multiplicity, and the added comparisons and the rule of the second round were chosen
+with the first results in view.

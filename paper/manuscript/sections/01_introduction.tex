@@ -2,13 +2,13 @@
 
 Code models are widely used to write and rewrite code. As in our earlier
 study~\citep{actreg}, we start from the concern that the code they produce works but is
-hard to maintain, a concern that studies of generated code support
-\citep{siddiq2022smells,liu2024refining}. A natural remedy is to fine-tune a model on
-examples of good refactorings, so that it restructures a class into more cohesive parts.
-The remedy has a cost that is easy to miss. A model that has been fine-tuned to refactor
-tends to rewrite everything it is given, and the rewrites can fail the tests that the
-original code passed. We call this the \emph{collapse}: a fine-tuned model whose
-behavior-test pass rate falls far below that of the model it was trained from.
+hard to maintain \citep{siddiq2022smells,liu2024refining}. A natural remedy is to
+fine-tune a model on examples of good refactorings, so that it restructures a class
+into more cohesive parts. The remedy has a cost that is easy to miss: a model that has
+been fine-tuned to refactor tends to rewrite everything it is given, and the rewrites
+can fail the tests that the original code passed. We call this the \emph{collapse}: a
+fine-tuned model whose behavior-test pass rate falls far below that of the model it was
+trained from.
 
 \paragraph{Our earlier study.}
 Our earlier study~\citep{actreg} compared the two points at which a deployed refactoring
@@ -22,139 +22,100 @@ directive prompt alone. Second, the alignment term prevented the collapse. Under
 neutral prompt, which does not ask for refactoring, the edit trained with the term kept a
 pass rate of 0.73, close to the base model's 0.77; the same edit trained without the term
 fell to 0.23. That study called the term a correctness anchor, and that result is the
-one the present study builds on.
+one the present study builds on. We write Qwen-3B, StarCoder2, Granite and Qwen-7B for
+the four models of that study (Qwen2.5-Coder-3B-Instruct, StarCoder2-3B,
+Granite-3B-Code-Instruct and Qwen2.5-Coder-7B-Instruct) where no confusion arises.
 
-\paragraph{What that evidence left open.}
-The second result was established on one configuration, and four questions follow from
-extending it. First, every trained condition used one kind of edit: rank 8, at one
-layer, the layer at which the probe is most accurate. Second, every trained condition
-used one learning rate. Third, only one model was configured. The result had eight
-training runs per condition on Qwen2.5-Coder-3B; the three other models had three runs
-each, with the alignment strength of Qwen2.5-Coder-3B, as a cross-architecture check.
-On those three models the protection was graded: 0.47 against 0.22 on StarCoder2-3B,
-0.29 against 0.29 on Granite-3B, and on Qwen2.5-Coder-7B bounded by a base model that
-fails most tests under the neutral prompt. Our earlier study named the per-model
-calibration that would separate architecture from base-model headroom as work for a
-confirmatory study; that calibration is RQ2 here. Fourth, a random direction in place of
-the probe direction recovered about half of the protection, so the share that belongs
-to the probe direction was not yet established. We write Qwen-3B, StarCoder2, Granite and Qwen-7B for the four models
-(Qwen2.5-Coder-3B-Instruct, StarCoder2-3B, Granite-3B-Code-Instruct and
-Qwen2.5-Coder-7B-Instruct) where no confusion arises.
+\paragraph{The starting fact.}
+The present study began as a pre-specified comparison, with 60 training runs per
+condition on Qwen-3B and 66 executable tasks, of that small edit against standard
+all-layer LoRA~\citep{hu2022lora}, each trained plain and with the alignment term
+(Section~\ref{sec:study1}). Its positive control is the fact this paper starts from. At
+the learning rate of our earlier study, $\lr=10^{-3}$, the plain small edit passed the
+tests on 0.40 of the tasks under the neutral prompt, below the base model's 0.59, and 26
+of its 60 runs collapsed; the same edit trained with \actreg{} passed 0.74, and one run
+collapsed. The paired difference is $+0.35$ (95\% CI $[0.27, 0.42]$; positive in 57 of
+60 runs), so the result of our earlier study replicates with more than seven times the
+runs. The same comparison showed that the configuration was not settled: LoRA, trained
+at a lower learning rate chosen on a development split, stayed within 0.03 of the base
+model, so there was nothing for the term to protect; and on the three other models the
+selection criterion of our earlier study, applied per model, chose settings with
+$+0.02$ to $+0.09$ of protection although the plain edit collapsed there in more runs
+than on Qwen-3B. Whether the term helps thus depends on the learning rate, the
+alignment strength and the edited layers, which had been chosen once, for one model. A
+companion paper studies the cause and the mechanism of the collapse
+itself~\citep{cause}; this paper studies how the fine-tuning is configured per model,
+and what the configured model is worth.
 
-Our earlier study named two things that remained for confirmatory work: ``the per-model
-calibration that would separate architecture from base-model headroom'', and ``an arm
-that varies the intervention family while holding the data fixed''~\citep{actreg}. The
-first is the graded protection; the second is a different gap: every trained condition
-shared the same edit, so the edit could not be separated from the data and objective it
-was trained with.
-
-\paragraph{From a pre-specified comparison to a study of configuration.}
-We began with the second of these, as a pre-specified study: the same data, objective and
-training budget, applied to the small edit of our earlier study and to standard all-layer
-LoRA~\citep{hu2022lora}, with 60 training runs per condition. Its results reframed the
-study. The small edit again collapsed without the alignment term and was protected with
-it, whereas LoRA's mean pass rate stayed within 0.03 of the base model's, so by the
-check fixed in advance there was nothing for the term to protect. On the three other
-models the development-split criterion of our earlier study, applied per model,
-selected settings with little protection ($+0.02$ to $+0.09$), although the plain edit
-collapsed there in more runs than on Qwen-3B. The two approaches had been trained at
-different learning rates, and the other models had received a weaker alignment term,
-neither by design.
-
-We therefore study the configuration itself, and ask three research questions.
-
+\paragraph{Research questions.}
 \begin{description}
-\item[RQ1 (cause).] What causes the collapse? We examine the configuration choices that
-can make fine-tuning for refactoring break the code: the learning rate, the capacity and
-the placement of the trained parameters, the model, the prompt, and the evaluation
-data.
-\item[RQ2 (configuration).] How can a configuration be chosen per model? The
-configuration is the learning rate, the strength of the alignment term and the edited
-layer or layers, and it must be chosen without using the test tasks.
-\item[RQ3 (evaluation).] When every approach is configured by the same rule, does
-\actreg{} still improve on its baselines? The baselines are the same edit without the
-alignment term, standard LoRA, the prompt alone, and \actreg{} at the setting chosen by
-the selection rule of our earlier study.
+\item[RQ1 (rule).] How can the learning rate, the alignment strength and the edited
+layers be chosen per model without using the test tasks, and why does the rule inherited
+from our earlier study fail on the other models?
+\item[RQ2 (evaluation).] When every approach is configured by the same rule, does
+\actreg{} improve on the plain edit, on LoRA and on the prompt alone, in the exploratory
+analysis and in the pre-registered replication?
+\item[RQ3 (effectiveness).] Does the selected model refactor better, and not only
+safely: its cohesion gain against the prompt alone, the size of its LCOM4 reductions, the
+share of outputs it leaves unchanged, how much code it rewrites, and how this varies
+with task difficulty?
+\item[RQ4 (why the settings).] Which properties of a model go with the settings the rule
+selects, a stronger term at a lower learning rate than the inherited setting on
+StarCoder2 and Granite and three edits on Qwen-7B, drawing on the companion paper?
 \end{description}
 
 \paragraph{Findings.}
-\emph{RQ1.} On Qwen-3B the collapse follows the learning rate in both approaches, at
-the two rates tested. LoRA holds the base pass rate at $3\times10^{-4}$ (0.56 against
-0.59) and collapses at $10^{-3}$ (0.21); the small edit collapses at $10^{-3}$ (0.38) and
-mostly does not at $3\times10^{-4}$ (0.64). The alignment term protects the small edit at
-both rates ($+0.35$ at $10^{-3}$ in the pre-specified study, $+0.19$ at
-$3\times10^{-4}$), and it does not rescue LoRA trained at the high rate. A lower learning
-rate is not sufficient on the other three models, where the small edit collapses at both
-rates. Apart from the pre-specified contrast, this evidence is exploratory.
+\emph{RQ1.} The inherited rule fails on the other models because the collapse is not
+visible on data from the training generator and because neutral-prompt joint-win is
+highest when the model rewrites unasked, so the criterion selects the weakest term. A
+rule that constrains the neutral pass rate on 30 executable validation tasks and
+optimizes the directive joint-win selects, on the stored runs, a stronger term at the
+lower learning rate for StarCoder2 and Granite and three edited layers for Qwen-7B. Its
+choice does not change with the safety margin or the objective; with the size of the
+validation set it changes where two safe candidates are within 0.01 (Qwen-3B) and where
+no candidate is safe and the fallback picks among settings of similar pass rate
+(Qwen-7B, and the plain edit on Granite); its selection step costs 5.8 to 10.7
+GPU-hours per model.
+\emph{RQ2.} In a replication with the rule, the seeds and the tests fixed in advance
+and 20 new runs per condition, the small edit with \actreg{} passes more test tasks
+than the same edit without the term ($+0.22$ to $+0.56$) and than LoRA ($+0.09$ to
+$+0.51$) on the three 3B models, in all six tests, and is non-inferior to the base model
+on all four. On Qwen-7B the first round went against it, because its rule left
+\actreg{} one edit against three for the plain edit; a second round that gave both edits
+the same choice of layers selected \actreg{} with three edits, ahead of the plain edit
+($+0.29$) and of LoRA ($+0.16$). Adding the term to LoRA helps on no model.
+\emph{RQ3.} Safety and usefulness come apart by model. On Qwen-3B the selected edit
+rewrites every input and raises the directive joint-win over the prompt alone by $+0.21$,
+with an interval that excludes zero over runs and over tasks. On StarCoder2 and Granite
+it returns the base model's output under the neutral prompt in 89\% and 97\% of the
+cases: it is safe because it is nearly inert; it adds joint-win on Granite ($+0.08$ over
+runs, with an interval over tasks that includes zero) and not on StarCoder2 ($-0.01$).
+On Qwen-7B with three edits it is $-0.05$ below the prompt. Every condition that rewrites
+the code fails the hard tasks almost entirely.
+\emph{RQ4.} In the companion paper's profile, StarCoder2 and Granite, for which the
+stored runs select a stronger term at a lower rate than the inherited setting, are the
+two models on which the term's protection is largest at the lowest rate and shrinks
+the edit most there; Qwen-7B, for which the rule selects three edits, has the fewest
+layers after its probe layer, where a single edit collapses at every learning rate.
+These are associations over four models, not a causal account, and the replication's
+own selection on Qwen-3B does not follow the first of them.
 
-\emph{RQ2.} The criterion of our earlier study, joint-win on a development split, which
-we call the \emph{inherited rule}, was fitted on Qwen-3B. Applied per model, it gives
-$+0.02$ to $+0.09$ of protection on the other three, because the collapse is not visible
-on data from the training generator and because neutral-prompt joint-win is highest when
-the model rewrites unasked. A rule that checks the pass
-rate on a small set of executable validation tasks selects a stronger alignment term at
-the lower learning rate for StarCoder2 and Granite, and three edited layers for
-Qwen-7B.
-
-\emph{RQ3.} In the exploratory analysis the selected settings keep the neutral-prompt
-pass rate on test tasks not used for selection at or above the base model's on all four
-models. A
-single edit without the alignment term does so on one. The benefit is mainly safety: a
-gain in joint-win over the prompt alone appears on Qwen-3B only, and on Qwen-7B the pass
-rate is kept by the three edited layers and not by the alignment term. The replication
-confirms the safety part of this answer on the three 3B models, where the small edit
-with \actreg{} passes more test tasks than both baselines in all six tests, and revises
-the usefulness part: the edit improves on the prompt alone on two of them. On Qwen-7B the first round did not confirm it, because one edit at the
-probe layer is not enough, with or without the term. In a second round, whose rule gave
-the plain edit and \actreg{} the same choice of layers, \actreg{} was selected with
-three edits; it passes more test tasks than the plain edit and than LoRA, and it is
-less useful than the directive prompt alone (Section~\ref{sec:confirm-round2}).
-
-\paragraph{Contributions.}
-Our contributions are empirical:
-\begin{enumerate}
-\item \emph{A controlled account of what makes fine-tuning for refactoring break code
-(RQ1).} It includes a pre-specified comparison of the small edit and LoRA with 60
-training runs per condition, follow-up experiments that separate the learning rate from
-the placement of the trained parameters, and a rank-64 edit that tests capacity.
-\item \emph{A selection rule for the learning rate, the alignment strength and the edited
-layers (RQ2).} The rule needs only a small validation set of tasks with executable tests.
-It treats the neutral pass rate as a constraint and the directive joint-win
-as the objective, and it applies unchanged to the baselines.
-\item \emph{An evaluation of that rule on four models (RQ3),} on test tasks that the rule
-did not see, against baselines configured by the same rule.
-\item \emph{The conditions under which the result of our earlier study holds.} Its
-central contrast, between the small edit with the alignment term and the same edit
-without it, replicates in the pre-specified main study with more than seven times the
-runs. The present study adds its conditions: on Qwen-3B the collapse of the plain edit
-depends on the learning rate, and the share of the protection carried by the probe's
-direction depends on the setting (Section~\ref{sec:repl-changes}).
-Section~\ref{sec:relation} states what the present evidence adds to each result of
-the earlier study.
-\item \emph{A confirmatory replication fixed before its runs}
-(Section~\ref{sec:confirm}), in which the rule, the seeds and the tests are set in
-advance, on all four models and with LoRA as a baseline on each, followed by a second
-round on Qwen-7B in which both edits are given the same choice of layers.
-\end{enumerate}
-
-\paragraph{Status of the evidence.}
-The paper combines four kinds of evidence, and each result is labeled. The main study
-(Section~\ref{sec:study1}) was pre-specified: its hypotheses, sample size and analysis
-were fixed and committed before data collection. The follow-up experiments
-(Section~\ref{sec:study2}) were designed after the main study and are exploratory. The
-validation/test analysis behind RQ2 and RQ3 (Section~\ref{sec:split}) re-scores stored
-runs with a rule defined after the benchmark-level results had been seen. A confirmatory
-replication with new seeds (Section~\ref{sec:confirm}) was specified before its runs,
-with its rule attested by its selection files and run ledger
-(Section~\ref{sec:confirm-res-deviations}), and is complete. Six of its eight primary tests, those on the three 3B models, favor the
-small edit with \actreg{}; the two on the 7B model go against it, for a reason that lies
-in the selection rule (Section~\ref{sec:confirm-res-primary}). A second round on that
-model, with the rule revised after the first and fixed before its own runs, gives two
-tests in favor of \actreg{} (Section~\ref{sec:confirm-round2}).
-
-\paragraph{Organization.}
-Section~\ref{sec:background} summarizes the method, what is reused from our earlier
-study and the related work; Section~\ref{sec:method} gives the setting.
-Sections~\ref{sec:rq1}--\ref{sec:rq3} answer the research questions,
-Section~\ref{sec:confirm} reports the confirmatory replication, and
-Sections~\ref{sec:discussion}--\ref{sec:conclusion} discuss, qualify and conclude.
+\paragraph{Contributions and status of the evidence.}
+(1)~A selection rule for the learning rate, the alignment strength and the edited
+layers, which needs only a small validation set of tasks with executable tests, with
+its sensitivity and its cost (RQ1). (2)~An evaluation of that rule on four models, on
+test tasks the rule did not see, against baselines configured by the same rule,
+exploratory and then in a replication fixed before its runs (RQ2). (3)~An
+effectiveness analysis that separates a model that refactors safely from one that has
+stopped refactoring (RQ3). (4)~A per-model account of the selected settings, as
+associations with properties measured in the companion paper (RQ4). Only the positive
+control and the LoRA check of the pre-specified main study are used here; the
+follow-up experiments are exploratory; the validation/test analysis re-scores stored
+runs with a rule defined after the benchmark-level results had been seen; the
+replication was specified before its runs, and its second round on Qwen-7B was fixed
+before its own runs but designed after the first round's results; RQ3 is post hoc; RQ4
+rests on the companion paper. Section~\ref{sec:background} summarizes the method and
+the related work, Section~\ref{sec:method} the setting and the selection protocol,
+Sections~\ref{sec:rq1}--\ref{sec:rq3} answer RQ1 to RQ3, Section~\ref{sec:discussion}
+relates the results to our earlier study, answers RQ4 and draws the implications, and
+Sections~\ref{sec:threats} and~\ref{sec:conclusion} qualify and conclude.

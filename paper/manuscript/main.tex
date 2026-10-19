@@ -1,5 +1,8 @@
-%% Paper 2, named build in the acmart class (working version; venue not decided as of
-%% 2026-10-15). Converted 2026-10-09 from ../main.tex.
+%% Configuration paper (Paper K), restructured 2026-10-18 from paper 2's manuscript;
+%% acmart (nonacm), venue not decided. The cause and mechanism material moved to the
+%% companion paper (cited as \citep{cause}). NUMBERS_K.md lists the source of every
+%% number in the rewritten text; the RQ3, sensitivity and cost table bodies are written
+%% by harness/analysis/{effectiveness,rule_sensitivity,cost}.py.
 %% Compile: pdflatex main && bibtex main && pdflatex main && pdflatex main
 %% Class: acmart, which loads natbib, hyperref, amsmath, graphicx and xcolor itself.
 %% Sources of the numbers: runs/RESULTS.md (main study), runs_next/NEXT_RESULTS.md
@@ -31,9 +34,9 @@
 
 \begin{document}
 
-\title[What Breaks Refactored Code, and How to Configure Fine-Tuning per Model]{What
-Breaks Refactored Code, and How to Configure Fine-Tuning per Model to Prevent It}
-\subtitle{An Empirical Study of Activation-Regularized Fine-Tuning on Four Code Models}
+\title[Configuring Activation-Regularized Fine-Tuning per Model]{Configuring
+Activation-Regularized Fine-Tuning per Model: A Test-Free Selection Rule and Its
+Confirmatory Evaluation on Four Code Models}
 
 \author{Xuemei Li}
 \email{xuemeili@oakland.edu}
@@ -56,29 +59,31 @@ Fine-tuning a code model to refactor classes for cohesion can break the code: it
 rewrites fail the tests that the original passed. Our earlier study reported that an
 activation-alignment term in the training loss (\actreg{}) prevents this failure, which
 we call the collapse, and tested the term on one rank-8 activation edit, at one layer
-and one learning rate, configured for one model. We study the configuration itself on
-four code models and 66 executable refactoring tasks: a pre-specified comparison against
-LoRA (60 training runs per condition), exploratory follow-up experiments (5 to 12 runs),
-and a confirmatory replication whose selection rule, seeds and tests were fixed in
-advance (20 new runs per condition).
-The collapse depends on the learning rate: on Qwen2.5-Coder-3B, LoRA and the plain edit
-hold the base pass rate at $3\times10^{-4}$ and fall at $10^{-3}$, the alignment term
-protects the edit at both rates ($+0.19$, $+0.35$), and on the three other models the
-plain edit collapses at both.
-The configuration must be chosen per model on executable tasks: a development split
-from the training generator does not show the collapse, whereas a rule that constrains
-the pass rate on 30 validation tasks and optimizes usefulness under a directive prompt
-selects settings that hold the base pass rate on 36 held-out test tasks.
-In the replication, on the three 3B models, the edit with \actreg{} passes more test
-tasks than the same edit without the term ($+0.22$ to $+0.56$) and than LoRA ($+0.09$
-to $+0.51$) and is non-inferior to the base model, although on two of them a random
-direction is as safe as the probe's; on the other two models a random direction loses
-safety or usefulness. On Qwen2.5-Coder-7B one edit is not enough: the first round was
-negative for \actreg{}, whose rule left it one layer against three for the plain edit;
-with three edits each, \actreg{} passes more test tasks than the plain edit ($+0.29$)
-and than LoRA ($+0.16$). Adding the term to LoRA helps on no model.
-The replication reuses the tasks of the exploratory analysis, so it shows that the
-results repeat over training runs, not that they extend to new tasks.
+and one learning rate, configured for one model. We study the configuration itself:
+how the learning rate, the alignment strength and the edited layers can be chosen per
+model without the test tasks, on four code models and 66 executable refactoring tasks.
+The rule inherited from our earlier study, joint-win on a development split from the
+training generator, gives $+0.02$ to $+0.09$ of protection on the three other models,
+because the collapse is not visible on such data and because that criterion rewards the
+setting that rewrites most. A rule that constrains the neutral-prompt pass rate on 30
+validation tasks and chooses by directive joint-win selects, on the stored runs, a
+stronger term at a lower learning rate for StarCoder2-3B and Granite-3B and three
+edited layers for Qwen2.5-Coder-7B; its choice does not depend on its margin or its
+objective, and its selection step costs 5.8 to 10.7 GPU-hours per model. In a
+replication with the rule, the seeds and eight tests fixed in advance and 20 new runs
+per condition, the edit with \actreg{} passes more test tasks than the same edit without
+the term ($+0.22$ to $+0.56$) and than LoRA ($+0.09$ to $+0.51$) on the three 3B models
+and is non-inferior to the base model on all four; on Qwen2.5-Coder-7B a second round
+that gave both edits the same choice of layers selected it with three edits, ahead of
+the plain edit ($+0.29$) and of LoRA ($+0.16$). Adding the term to LoRA helps on no
+model. Safety and usefulness come apart by model: on Qwen2.5-Coder-3B the selected edit
+rewrites every input and gains $+0.21$ in joint-win over the prompt alone; on
+StarCoder2-3B and Granite-3B it leaves 89\% and 97\% of the neutral outputs unchanged
+and is safe because it is nearly inert; every condition that rewrites fails the hard
+tasks. The selected settings go with measured properties of the models, which a
+companion paper on the cause of the collapse reports. The replication reuses the tasks
+of the exploratory analysis, so it shows that the results repeat over training runs, not
+that they extend to new tasks.
 \end{abstract}
 
 %% ACM CCS 2012 concepts, reused from the authors' earlier study (paper 1).
@@ -112,23 +117,22 @@ results repeat over training runs, not that they extend to new tasks.
 \ccsdesc[300]{Computing methodologies~Machine learning}
 \ccsdesc[100]{General and reference~Empirical studies}
 
-\keywords{fine-tuning, learning rate, LoRA, representation fine-tuning, activation
-regularization, code refactoring, software maintainability, LCOM4, hyperparameter
-selection}
+\keywords{fine-tuning, configuration selection, validation set, LoRA, representation
+fine-tuning, activation regularization, code refactoring, software maintainability,
+LCOM4, hyperparameter selection}
 
 \maketitle
 
 \input{sections/01_introduction}
 \input{sections/02_background}
 \input{sections/03_setting}
-\input{sections/04_rq1}
-\input{sections/05_rq2}
-\input{sections/06_rq3}
-\input{sections/07_confirmatory}
-\input{sections/08_discussion}
-\input{sections/09_threats}
-\input{sections/10_conclusion}
-\input{sections/11_backmatter}
+\input{sections/04_rq1_rule}
+\input{sections/05_rq2_evaluation}
+\input{sections/06_rq3_effectiveness}
+\input{sections/07_discussion}
+\input{sections/08_threats}
+\input{sections/09_conclusion}
+\input{sections/10_backmatter}
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{refs}
