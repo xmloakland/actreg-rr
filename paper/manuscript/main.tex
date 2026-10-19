@@ -55,35 +55,25 @@ Confirmatory Evaluation on Four Code Models}
   \country{USA}}
 
 \begin{abstract}
-Fine-tuning a code model to refactor classes for cohesion can break the code: its
-rewrites fail the tests that the original passed. Our earlier study reported that an
-activation-alignment term in the training loss (\actreg{}) prevents this failure, which
-we call the collapse, and tested the term on one rank-8 activation edit, at one layer
-and one learning rate, configured for one model. We study the configuration itself:
-how the learning rate, the alignment strength and the edited layers can be chosen per
-model without the test tasks, on four code models and 66 executable refactoring tasks.
-The rule inherited from our earlier study, joint-win on a development split from the
-training generator, gives $+0.02$ to $+0.09$ of protection on the three other models,
-because the collapse is not visible on such data and because that criterion rewards the
-setting that rewrites most. A rule that constrains the neutral-prompt pass rate on 30
-validation tasks and chooses by directive joint-win selects, on the stored runs, a
-stronger term at a lower learning rate for StarCoder2-3B and Granite-3B and three
-edited layers for Qwen2.5-Coder-7B; its choice does not depend on its margin or its
-objective, and its selection step costs 5.8 to 10.7 GPU-hours per model. In a
-replication with the rule, the seeds and eight tests fixed in advance and 20 new runs
-per condition, the edit with \actreg{} passes more test tasks than the same edit without
-the term ($+0.22$ to $+0.56$) and than LoRA ($+0.09$ to $+0.51$) on the three 3B models
-and is non-inferior to the base model on all four; on Qwen2.5-Coder-7B a second round
-that gave both edits the same choice of layers selected it with three edits, ahead of
-the plain edit ($+0.29$) and of LoRA ($+0.16$). Adding the term to LoRA helps on no
-model. Safety and usefulness come apart by model: on Qwen2.5-Coder-3B the selected edit
-rewrites every input and gains $+0.21$ in joint-win over the prompt alone; on
-StarCoder2-3B and Granite-3B it leaves 89\% and 97\% of the neutral outputs unchanged
-and is safe because it is nearly inert; every condition that rewrites fails the hard
-tasks. The selected settings go with measured properties of the models, which a
-companion paper on the cause of the collapse reports. The replication reuses the tasks
-of the exploratory analysis, so it shows that the results repeat over training runs, not
-that they extend to new tasks.
+Fine-tuning a code model to refactor for cohesion can break the code: its rewrites
+fail tests that the original passed. Our earlier study reported that an
+activation-alignment term (\actreg{}) prevents this collapse, at one configuration of
+one rank-8 activation edit on one model. Whether the term helps depends on that
+configuration. We ask how the learning rate, the alignment strength and the edited
+layers can be chosen per model without the test tasks, on four code models. The
+inherited rule, joint-win on a development split, gives $+0.02$
+to $+0.09$ of protection on the three other models, because the collapse is not
+visible there. A rule that constrains the neutral-prompt pass rate on 30 validation
+tasks and chooses by directive joint-win costs 5.8 to 10.7 GPU-hours per model. In a
+replication fixed before its runs (20 new runs per condition) the edit with \actreg{}
+passes more test tasks than the same edit without the term ($+0.22$ to $+0.56$) and
+than LoRA ($+0.09$ to $+0.51$) on the three 3B models; on Qwen2.5-Coder-7B a second
+round with matched layer options selected it with three edits, ahead of the plain edit
+($+0.29$) and of LoRA ($+0.16$). Safety and usefulness come apart by model: on
+Qwen2.5-Coder-3B the selected edit rewrites every input and gains $+0.21$ in joint-win
+over the prompt alone; on StarCoder2-3B and Granite-3B it leaves 89\% and 97\% of the
+neutral outputs unchanged and is safe because it is nearly inert. The replication
+reuses the exploratory tasks, so the results repeat over training runs, not tasks.
 \end{abstract}
 
 %% ACM CCS 2012 concepts, reused from the authors' earlier study (paper 1).

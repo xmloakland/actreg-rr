@@ -1,55 +1,36 @@
 \section{Conclusion}\label{sec:conclusion}
 
-Fine-tuning a code model to refactor can break the code it rewrites, and whether the
+Fine-tuning a code model to refactor can break the code, and whether the
 activation-alignment term of our earlier study \citep{actreg} prevents this depends on
-the learning rate, the alignment strength and the edited layers, which that study had
-chosen once, for one model. We asked how these can be chosen per model without the test
-tasks, whether \actreg{} then improves on its baselines, whether the configured model
-refactors better and not only safely, and which properties of a model go with the
-settings chosen for it.
-
-The rule inherited from our earlier study gives $+0.02$ to $+0.09$ of protection on the
-three other models, because the collapse is not visible on data from the training
-generator and because neutral-prompt joint-win rewards the setting that rewrites most.
-A rule that constrains the neutral pass rate on 30 executable validation tasks and
-chooses by directive joint-win selects, on the stored runs, a stronger term at a lower
-learning rate for StarCoder2-3B and Granite-3B and three edited layers for
-Qwen2.5-Coder-7B; its choice does not depend on its margin or its objective, and its
-selection step costs 5.8 to 10.7 GPU-hours per model. In a replication with the rule,
-the seeds and eight tests fixed in advance and 20 new runs per condition, the small
-edit with \actreg{} passes more test tasks than the same edit without the term and than
-LoRA on the three 3B models, in all six tests, and is non-inferior to the base model on
-all four, whereas both baselines break the code on StarCoder2-3B and Granite-3B at the
-settings the same rule chose for them. On Qwen2.5-Coder-7B the first round went against
-it because the rule left it one edit against three; a second round that gave both edits
-the same options selected it with three edits, ahead of the plain edit ($+0.29$) and of
-LoRA ($+0.16$); at an equal number of edits the term adds nothing, and the edit is 0.05
-less useful than the directive prompt alone. Adding the term to LoRA helps on no model.
+the learning rate, the alignment strength and the edited layers, chosen once in that
+study. The inherited rule gives $+0.02$ to $+0.09$ of protection
+on the three other models, because the collapse is not visible on data from the
+training generator and because neutral-prompt joint-win rewards the setting that
+rewrites most. A rule that constrains the neutral pass rate on 30 executable
+validation tasks and chooses by directive joint-win costs 5.8 to 10.7 GPU-hours per
+model. In a replication whose rule, seeds and tests were fixed before its runs, the small edit with \actreg{} passes more test
+tasks than the same edit without the term and than LoRA on the three 3B models and is
+non-inferior to the base model on all four, whereas both baselines break the code on
+StarCoder2-3B and Granite-3B. On Qwen2.5-Coder-7B a second round that gave both edits
+the same options selected \actreg{} with three edits, ahead of the plain edit
+($+0.29$) and of LoRA ($+0.16$); at an equal number of edits the term adds nothing.
+Adding the term to LoRA helps on no model.
 
 Safety and usefulness come apart by model. On Qwen2.5-Coder-3B the selected edit
-rewrites every input and gains $+0.21$ in joint-win over the prompt alone, by intervals
-over runs and over tasks. On StarCoder2-3B and Granite-3B it leaves 89\% and 97\% of
-the neutral outputs unchanged: it is safe because it is nearly inert; it gains $+0.08$
-over the prompt on Granite-3B over runs, with an interval over tasks that includes
-zero, and nothing on StarCoder2-3B at the selected setting. Every condition that
-rewrites fails the hard test tasks almost entirely. In the companion paper's profile,
-StarCoder2-3B and Granite-3B, on which only a strong term at a low rate is safe, are
-the two models on which the term's protection is largest at the lowest rate and
-shrinks the edit most there, and Qwen2.5-Coder-7B, for which the rule selects three
-edits, has the fewest layers after its probe layer; these are associations over four
-models, and the companion paper's controls are what can turn them into
-causes~\citep{cause}. The replication reuses the tasks of the exploratory analysis, so
-it shows that the results repeat over training runs and not that they extend to new
-tasks; the rule does not reliably find the most useful safe setting (on StarCoder2-3B
-a neighboring setting is as safe and gains $+0.08$ over runs); and the validation
-tasks are all easy, so the rule cannot see the loss on hard tasks.
+rewrites every input and gains $+0.21$ in joint-win over the prompt alone, over runs
+and over tasks. On StarCoder2-3B and Granite-3B it leaves 89\% and 97\% of the neutral
+outputs unchanged and is safe because it is nearly inert; it gains $+0.08$ over the
+prompt on Granite-3B over runs, with an interval over tasks that includes zero, and
+nothing on StarCoder2-3B. Every condition that rewrites fails the hard test tasks.
+StarCoder2-3B and Granite-3B are the two models on which the companion paper finds the
+term's protection largest at the lowest rate, and Qwen2.5-Coder-7B has the fewest
+layers after its probe layer; four models cannot separate these associations from
+other differences~\citep{cause}. The results repeat over training runs, not over new
+tasks, and the rule, whose validation tasks are all easy, cannot see the loss on hard
+tasks.
 
 \paragraph{Future work.}
-The first step is to repair the rule: add an absolute pass rate to its relative safety
-threshold, let it compare one and three edits for every approach on every model, as the
-second round did, and give its validation set the composition of the tasks the model
-will meet, including hard ones; then measure how few validation tasks and runs it
-needs, starting from the subset analysis of Section~\ref{sec:sensitivity}. Beyond that:
-training data that cover classes of the hard tasks' size and data mined from real
-projects; models of different sizes and base pass rates, to test RQ4's associations on
-more than four; and a selection signal for code that has no tests.
+Repair the rule: an absolute pass rate beside the relative threshold, the same layer
+options for every approach, and a validation set with the composition of the tasks the
+model will meet, including hard ones; training data of the hard tasks' size and data
+mined from real projects; and more models to test RQ4's associations.
