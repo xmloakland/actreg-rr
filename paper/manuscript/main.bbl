@@ -2,7 +2,7 @@
 %%% Do NOT edit. File created by BibTeX with style
 %%% ACM-Reference-Format-Journals [18-Jan-2012].
 
-\begin{thebibliography}{48}
+\begin{thebibliography}{47}
 
 %%% ====================================================================
 %%% NOTE TO THE USER: you can override these defaults by providing
@@ -365,18 +365,6 @@
 \newblock \bibinfo{howpublished}{\url{https://github.com/xmloakland}}.
 \newblock
 \shownote{Repository link and archival DOI to be added in the final version}.
-\newblock
-
-
-\bibitem[Li and Kim(2026c)]%
-        {cause}
-\bibfield{author}{\bibinfo{person}{Xuemei Li} {and} \bibinfo{person}{Dae-Kyoo
-  Kim}.} \bibinfo{year}{2026}\natexlab{c}.
-\newblock \bibinfo{title}{Why Fine-Tuning for Refactoring Breaks the Code:
-  Learning-Rate, Layer and Activation Mechanisms of Collapse in Edited Code
-  Models}.
-\newblock
-\shownote{Companion paper, under preparation}.
 \newblock
 
 

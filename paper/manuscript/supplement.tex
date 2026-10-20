@@ -1,0 +1,200 @@
+%% Supplementary material of the configuration paper (Paper K): the detail tables moved
+%% out of main.tex in the length pass of 2026-10-19 (Tables S1--S6, original captions).
+%% Same preamble and bibliography as main.tex; the generated table bodies in sections/gen
+%% are shared with it. The main text cites these tables by their hardcoded S-numbers.
+%% Compile: pdflatex supplement && bibtex supplement && pdflatex supplement && pdflatex supplement
+\documentclass[acmsmall,screen,review,nonacm]{acmart}
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{placeins}
+
+\newcommand{\actreg}{\textsc{ActReg}}
+\newcommand{\lcomm}{mean-LCOM4}
+\newcommand{\PCELL}{\textcolor{red}{[P]}}
+\newcommand{\gbar}{\bar{g}}
+\newcommand{\lstar}{\ell^\ast}
+\newcommand{\Ltask}{L_{\text{task}}}
+\newcommand{\Lalign}{L_{\text{align}}}
+\newcommand{\lr}{\eta}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\citestyle{acmauthoryear}
+\setcopyright{none}
+
+%% expandable \input for generated table bodies (a body may start with \multicolumn)
+\makeatletter\newcommand{\rawinput}[1]{\@@input #1 }\makeatother
+
+\begin{document}
+
+\title[Supplementary material]{Supplementary material: Configuring
+Activation-Regularized Fine-Tuning per Model: A Test-Free Selection Rule and Its
+Confirmatory Evaluation on Four Code Models}
+
+\author{Xuemei Li}
+\email{xuemeili@oakland.edu}
+\affiliation{%
+  \department{Department of Computer Science and Engineering}
+  \institution{Oakland University}
+  \city{Rochester}
+  \country{USA}}
+
+\author{Dae-Kyoo Kim}
+\email{kim2@oakland.edu}
+\affiliation{%
+  \department{Department of Computer Science and Engineering}
+  \institution{Oakland University}
+  \city{Rochester}
+  \country{USA}}
+
+\maketitle
+
+\renewcommand{\thetable}{S\arabic{table}}
+
+This supplement holds six detail tables of the main paper, numbered S1 to S6 in the
+order in which the main text refers to them: the compute of every body of evidence
+(Table~\ref{tab:compute}, Sections~3.5 and~3.7 of the main paper), the sensitivity of
+the selection rule on the stored runs (Table~\ref{tab:sens}, Section~4.5), the design
+of the confirmatory replication (Table~\ref{tab:confirm}, Section~5.2.1), its secondary
+contrasts (Table~\ref{tab:confirm-secondary}, Section~5.2.4), the tests of the second
+round on Qwen-7B (Table~\ref{tab:confirm2-tests}, Section~5.2.7) and the directive
+joint-win by task difficulty (Table~\ref{tab:eff-diff}, Section~6). Table bodies are
+written by the analysis scripts of the replication package \citep{actregrr};
+abbreviations and settings are those of the main paper.
+
+\begin{table}[htb]
+\caption{Compute per model and body of evidence, from the run ledgers. Evaluations:
+one model on one task set under one prompt. Selection: GPU-hours of the replication's
+selection stage; elsewhere the validation tasks are scored inside the 66-task
+evaluations and the step cannot be separated.}
+\label{tab:compute}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{L{2.4cm}L{3.0cm}rrrrrr}
+\toprule
+ & & Training & & Training & Evaluation & GPU- & Selection \\
+Model & Body & runs & Evaluations & hours & hours & hours & hours \\
+\midrule
+\rawinput{sections/gen/cost}
+\end{tabular}
+\end{table}
+
+\begin{table}[htb]
+\caption{Sensitivity of the selection on the stored runs. Margin and objective rows:
+whether the selected setting is the paper's (``same'') and its neutral pass rate on
+$T$. $|V|$ rows: share of 50 random subsets of $V$ of that size on which the rule
+selects the paper's setting / median neutral pass on $T$ of the selected setting.
+Dash: approach not stored on that model.}
+\label{tab:sens}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{L{2.2cm}L{2.9cm}cccccc}
+\toprule
+Model & Variation & Edit, plain & Edit, \actreg{} & LoRA, plain & LoRA, \actreg{} &
+  Three edits, plain & Three edits, \actreg{} \\
+\midrule
+\rawinput{sections/gen/rule_sensitivity}
+\end{tabular}}
+\end{table}
+
+\begin{table}[htb]
+\caption{Design of the confirmatory replication, as implemented
+(\texttt{harness/actreg2/confirm.py}), fixed before any of its runs.}
+\label{tab:confirm}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{L{2.4cm}L{10.6cm}}
+\toprule
+Element & Specification \\
+\midrule
+Selection stage & Small edit (rank 8 at the probe layer) and LoRA (rank 8, all layers),
+  each plain and with \actreg{}. $\lr\in\{10^{-4},3\times10^{-4},10^{-3}\}$;
+  $\lambda\in\{1,3,10\}$; 24 settings per model. Three new seeds (400--402) per setting,
+  scored on the 30 validation tasks $V$ only, under both prompts. \\
+Rule & That of Section~3.6 of the main paper, with one implementation condition: a
+  setting needs two completed runs to be eligible. The selection file of each model is
+  written once, when the rule is applied, and precedes that model's test runs in the
+  ledger (replication package \citep{actregrr}). \\
+Escalation & Only if the small edit, plain or with \actreg{}, has no safe one-edit
+  setting: three rank-8 edits are trained on the same grid (layers 15, 20, 25 on
+  Qwen-3B; 15, 21, 25 on StarCoder2; 5, 10, 15 on Granite; 13, 19, 25 on Qwen-7B), and
+  that approach is selected over its one-edit and three-edit settings together. \\
+Test stage & Every approach at its selected setting; the sham at the selected setting
+  of the small edit with \actreg{}; and that edit at the setting selected for Qwen-3B,
+  transferred to each other model. 20 new seeds (500--519) per condition, scored on
+  the 36 test tasks $T$ only, under both prompts. \\
+Layer check & At the selected $\lambda$ and learning rate, one edit at 25\%, 50\% and
+  75\% of the depth; plain at every depth, with \actreg{} only where the edit is not
+  after the probe layer. Three seeds, validation tasks, descriptive. \\
+Primary tests & Per model, paired over seeds, on neutral pass on $T$: (a)~small edit
+  with \actreg{} minus plain small edit; (b)~small edit with \actreg{} minus plain
+  LoRA. Two-sided paired $t$-tests, Holm correction over the eight, significant below
+  0.05. \\
+Secondary & With intervals, no correction: non-inferiority of each selected setting to
+  the base model on neutral pass on $T$ (lower bound above $-0.05$); directive joint-win
+  against the prompt alone; \actreg{} minus sham; own minus transferred setting; LoRA
+  with \actreg{} minus plain LoRA. \\
+Conventions & A run with a non-finite loss is excluded and recorded; a run is collapsed
+  if its neutral pass on $T$ is below 0.30; a contrast is the mean of the per-seed
+  differences over the seeds both conditions completed, with a 95\% $t$ interval. \\
+Cost & At most 85.5 GPU-hours on one RTX~3090 (planned); 82.8 were used. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htb]
+\caption{Confirmatory replication: secondary contrasts on $T$ (mean difference over the
+20 test seeds, 95\% CI, no correction). The transferred setting is that of Qwen-3B, so
+the contrast does not exist for that model, nor for Qwen-7B, where the rule selected
+the same setting.}
+\label{tab:confirm-secondary}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{L{3.7cm}cccc}
+\toprule
+Contrast & Qwen-3B & StarCoder2-3B & Granite-3B & Qwen-7B \\
+\midrule
+\rawinput{sections/gen/confirm_secondary}
+\end{tabular}}
+\end{table}
+
+\begin{table}[htb]
+\caption{Second round on Qwen-7B: primary tests (a) and (b), Holm correction over the
+two, and secondary contrasts (no correction). Mean difference over the 20 test seeds
+with 95\% CI. ``Base / prompt'': the base model for neutral pass, the directive prompt
+alone for directive joint-win.}
+\label{tab:confirm2-tests}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{L{4.4cm}ccc}
+\toprule
+Contrast & Neutral pass on $T$ & $p$ & Directive joint-win on $T$ \\
+\midrule
+\rawinput{sections/gen/confirm2_contrasts}
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[htb]
+\caption{Directive joint-win on the test tasks by difficulty label (6 easy, 15 medium
+and 15 hard tasks; mean (SD) over the 20 runs), at the selected settings of
+Table~10 of the main paper.}
+\label{tab:eff-diff}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{L{2.5cm}L{4.4cm}ccc}
+\toprule
+Model & Condition & Easy & Medium & Hard \\
+\midrule
+\rawinput{sections/gen/effectiveness_difficulty}
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+
+\end{document}

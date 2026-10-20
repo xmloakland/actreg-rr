@@ -84,36 +84,22 @@ difference in neutral pass rate between
 
 \subsection{Approaches, training and statistics}\label{sec:approaches}
 
-Table~\ref{tab:families} lists the approaches. The small edit is inherited; the others
-are new. LoRA \citep{hu2022lora} differs from the small edit in three ways at once: it
-changes the weights and not the residual stream, it acts on all layers, and it has
-several hundred times as many trainable parameters. Each trained approach is run
+Four approaches are compared (parameter counts for Qwen2.5-Coder-3B): the \emph{small
+edit}, $h+BAh$ at rank 8 at the probe layer, Eq.~\eqref{eq:edit}, the only approach
+inherited from our earlier study ($3.3\times10^{4}$); \emph{three edits}, the same
+edit at three layers, the last being the probe layer ($9.8\times10^{4}$); \emph{LoRA}
+\citep{hu2022lora}, rank 8, $\alpha=16$, on the q, k, v, o, gate, up and down
+projections of all layers ($\approx1.5\times10^{7}$), which differs from the small edit
+in three ways at once, since it changes the weights and not the residual stream, acts
+on all layers, and has several hundred times as many trainable parameters; and the
+\emph{prompt only}, the base model with the directive prompt, which trains nothing.
+Each trained approach is run
 \emph{plain} and with \actreg{}, and in the main study and the replication also with
 the \emph{sham}. In every approach the alignment term is computed on the residual
 output of the probe layer with the frozen probe, at a gate rate of 0.19 (the main
 study adds a nearly saturated gate rate of 0.93). Every adapter trains for 200 steps
 with Adam and a batch size of one, as in our earlier study; one seed fixes the adapter
 initialization, the data order and the sham direction.
-
-\begin{table}[htb]
-\caption{Approaches. Parameter counts are for Qwen2.5-Coder-3B. Only the small edit is
-inherited from our earlier study.}
-\label{tab:families}
-\centering\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{L{3.2cm}L{6.6cm}c}
-\toprule
-Approach & What trains & Parameters \\
-\midrule
-Small edit & $h+BAh$, rank 8, at the probe layer, Eq.~\eqref{eq:edit} & $3.3\times10^{4}$ \\
-Three edits & the same edit at three layers, the last being the probe layer &
-  $9.8\times10^{4}$ \\
-LoRA & rank 8, $\alpha=16$, on the q, k, v, o, gate, up and down projections of all
-  layers & $\approx1.5\times10^{7}$ \\
-Prompt only & nothing; the base model with the directive prompt & 0 \\
-\bottomrule
-\end{tabular}
-\end{table}
 
 \label{sec:unit}The unit of analysis is the training run, as in our earlier study.
 Base models are deterministic under greedy decoding, so each contributes one value and
@@ -127,7 +113,8 @@ correction is applied; the intervals are descriptive.
 The rule is developed (RQ1) and first evaluated (RQ2) on the stored runs of the main
 study and of four exploratory follow-up experiments, every run evaluated on the 66
 benchmark tasks with no seeds shared between blocks; the replication is specified in
-Section~\ref{sec:confirm}; Table~\ref{tab:compute} counts the runs of each body.
+Section~\ref{sec:confirm}; Table~S1 of the supplementary material counts the runs of
+each body.
 
 \paragraph{Main study (pre-specified).}\label{sec:study1}
 The main study compares the small edit and LoRA on Qwen-3B, each plain, with \actreg{}
@@ -202,26 +189,9 @@ runs.
 
 All runs used one NVIDIA RTX~3090 (24\,GB), with the software stack pinned to that of
 our earlier study (PyTorch~2.6.0, \texttt{transformers}~5.5.4, \texttt{peft}~0.19.1).
-Table~\ref{tab:compute} gives the cost of the stored runs per model and body of
-evidence from the run ledgers; the four ledgers total 267.6 GPU-hours. The selection
-column is taken up in Section~\ref{sec:selcost}.
-
-\begin{table}[htb]
-\caption{Compute per model and body of evidence, from the run ledgers. Evaluations:
-one model on one task set under one prompt. Selection: GPU-hours of the replication's
-selection stage; elsewhere the validation tasks are scored inside the 66-task
-evaluations and the step cannot be separated.}
-\label{tab:compute}
-\centering\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{L{2.4cm}L{3.0cm}rrrrrr}
-\toprule
- & & Training & & Training & Evaluation & GPU- & Selection \\
-Model & Body & runs & Evaluations & hours & hours & hours & hours \\
-\midrule
-\rawinput{sections/gen/cost}
-\end{tabular}
-\end{table}
+Table~S1 of the supplementary material gives the cost of the stored runs per model and
+body of evidence from the run ledgers; the four ledgers total 267.6 GPU-hours. The
+selection cost is taken up in Section~\ref{sec:selcost}.
 
 \paragraph{Use of AI tools in the conduct of this research.}
 Generative AI assistants (Anthropic's Claude, through the Claude Code command-line

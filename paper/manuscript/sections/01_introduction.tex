@@ -34,9 +34,9 @@ within 0.03 of the base model, so there was nothing for the term to protect; and
 three other models the selection criterion of our earlier study, applied per model,
 chose settings with only $+0.02$ to $+0.09$ of protection. Whether the term helps thus depends on the learning
 rate, the alignment strength and the edited layers, which had been chosen once, for one
-model. A companion paper studies the cause and the mechanism of the
-collapse~\citep{cause}; this paper studies how the fine-tuning is configured per model,
-and what the configured model is worth.
+model. The cause and the mechanism of the collapse are outside this paper's scope;
+this paper studies how the fine-tuning is configured per model, and what the
+configured model is worth.
 
 \paragraph{Research questions.}
 \begin{description}
@@ -48,8 +48,6 @@ on the other models?
 \item[RQ3 (effectiveness).] Does the selected model refactor better, and not only
 safely: its cohesion gain against the prompt alone, the size of its LCOM4 reductions, the
 share of outputs it leaves unchanged, and its results by task difficulty?
-\item[RQ4 (why the settings).] Which properties of a model go with the settings the rule
-selects, drawing on the companion paper?
 \end{description}
 
 \paragraph{Findings.}
@@ -57,48 +55,37 @@ selects, drawing on the companion paper?
 the training generator and because neutral-prompt joint-win rewards the setting that
 rewrites most, so the criterion selects the weakest term. A rule that constrains the neutral pass rate on 30 executable validation tasks and
 optimizes the directive joint-win selects, on the stored runs, a stronger term at the
-lower learning rate for StarCoder2 and Granite and three edited layers for Qwen-7B. Its
-choice does not change with the safety margin or the objective. With the size of the
-validation set it changes where two safe candidates are within 0.01 (Qwen-3B) and where
-no candidate is safe and the fallback picks among unsafe settings of similar pass rate
-(the one-edit \actreg{} fallback on Qwen-7B, selected on 20\% to 56\% of the subsets;
-the plain edit on Granite, 48\% to 62\%). Its selection step costs 5.8 to 10.7 GPU-hours
-per model.
+lower learning rate for StarCoder2 and Granite and three edited layers for Qwen-7B; its
+choice does not change with the safety margin or the objective, changes with the size
+of the validation set only where two safe candidates are within 0.01 (Qwen-3B) or no
+candidate is safe (Qwen-7B, Granite), and costs 5.8 to 10.7 GPU-hours per model.
 \emph{RQ2.} In a replication with the rule, the seeds and the tests fixed in advance
 and 20 new runs per condition, the small edit with \actreg{} passes more test tasks
 than the same edit without the term ($+0.22$ to $+0.56$) and than LoRA ($+0.09$ to
 $+0.51$) on the three 3B models and is non-inferior to the base model on all four. On
 Qwen-7B the first round went against it, because the rule gave it one edit against
-three; a second round that gave both edits the same
-choice of layers selected \actreg{} with three edits, ahead of the plain edit ($+0.29$)
-and of LoRA ($+0.16$). Adding the term to LoRA helps on no model.
+three; a second round with the same choice of layers for both edits selected \actreg{}
+with three edits, ahead of the plain edit ($+0.29$) and of LoRA ($+0.16$). Adding the
+term to LoRA helps on no model.
 \emph{RQ3.} Safety and usefulness come apart by model. On Qwen-3B the selected edit
 rewrites every input and gains $+0.21$ in directive joint-win over the prompt alone, by
 intervals over runs and over tasks. On StarCoder2 and Granite it returns the base
-model's output under the neutral prompt in 89\% and 97\% of the cases: it is safe
-because it is nearly inert; it adds joint-win on Granite ($+0.08$ over runs, with an
-interval over tasks that includes zero) and not on StarCoder2 ($-0.01$). On Qwen-7B with
-three edits it is $-0.05$ below the prompt. Every condition that rewrites fails the hard
-tasks almost entirely.
-\emph{RQ4.} The selected settings go with two properties measured in the companion
-paper: StarCoder2 and Granite, on which the edit is safe only at a learning rate below
-the inherited one, are the two models on which the term's protection is largest at the
-lowest rate, and
-Qwen-7B, for which the rule selects three edits, has the fewest layers after its probe
-layer. Four models cannot separate these associations from other differences between
-the models.
+model's output under the neutral prompt in 89\% and 97\% of the cases, so it is safe
+because it is nearly inert, and it adds joint-win on Granite ($+0.08$ over runs, with
+an interval over tasks that includes zero) and not on StarCoder2 ($-0.01$); on Qwen-7B
+with three edits it is $-0.05$ below the prompt. Every condition that rewrites fails
+the hard tasks almost entirely.
 
 \paragraph{Contributions and status of the evidence.}
 (1)~A selection rule for the three quantities, which needs only a small validation set
 with executable tests, with its sensitivity and its cost (RQ1). (2)~Its evaluation on
 four models, on held-out test tasks, against baselines configured by the same rule,
 exploratory and then in a replication fixed before its runs (RQ2). (3)~An effectiveness analysis that separates a model that refactors safely
-from one that has stopped refactoring (RQ3). (4)~A per-model account of the selected
-settings, as associations with properties measured in the companion paper (RQ4). The
-validation/test analysis re-scores stored runs with a rule defined after the
-benchmark-level results had been seen; the replication was specified before its runs;
-its second round was designed after the first round's results; RQ3 is post hoc.
-Sections~\ref{sec:background} and~\ref{sec:method} give the background and the
-setting, Sections~\ref{sec:rq1}--\ref{sec:rq3} answer RQ1 to RQ3,
-Section~\ref{sec:discussion} answers RQ4 and draws the implications, and Sections~\ref{sec:threats} and~\ref{sec:conclusion} qualify
-and conclude.
+from one that has stopped refactoring (RQ3). The validation/test analysis re-scores
+stored runs with a rule defined after the benchmark-level results had been seen; the
+replication was specified before its runs; its second round was designed after the
+first round's results; RQ3 is post hoc. Sections~\ref{sec:background}
+and~\ref{sec:method} give the background and the setting,
+Sections~\ref{sec:rq1}--\ref{sec:rq3} answer the three questions,
+Section~\ref{sec:discussion} draws the implications, and Sections~\ref{sec:threats}
+and~\ref{sec:conclusion} qualify and conclude.

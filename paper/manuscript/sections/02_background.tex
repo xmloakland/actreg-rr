@@ -55,14 +55,13 @@ $w$, at the same $\lambda$.
 \subsection{What our earlier study established}\label{sec:p1}
 
 Our earlier study~\citep{actreg} evaluated the small edit on a 30-task benchmark with
-Qwen2.5-Coder-3B and eight training runs per trained condition. \emph{The edit adds to
-the prompt:} with a directive prompt, the edit trained with \actreg{} reached a
-joint-win rate of 0.65, against 0.53 for the prompt alone; the plain edit reached 0.68,
-so the term was not the source of this gain, and that study claimed no ordering between
-the two. \emph{The alignment term prevents the collapse:} under the neutral prompt, the
-edit trained with \actreg{} passed the tests at a rate of 0.73, the plain edit at 0.23,
-and the sham at 0.47; the base model passed at 0.77. This result is the one the
-present paper examines.
+Qwen2.5-Coder-3B and eight training runs per trained condition, with the two results
+quoted in Section~\ref{sec:intro}. \emph{The edit adds to the prompt:} the joint-win
+of 0.65 against 0.53 for the prompt alone was reached by the plain edit as well
+(0.68), so the term was not the source of this gain, and that study claimed no
+ordering between the two. \emph{The alignment term prevents the collapse:} the neutral pass rate of 0.73
+with the term against 0.23 without it, with the sham at 0.47 and the base model at
+0.77, is the result the present paper examines.
 
 The open questions that motivate the present study: every condition used the same
 rank-8 edit at the probe layer and the learning rate $\lr=10^{-3}$, so no contrast
@@ -87,11 +86,10 @@ three-edit variant, 36 new benchmark tasks, a run-level definition of the collap
 and the selection rule. The neutral prompt is the reworded version that our earlier
 study fixed for confirmatory work; under it the base model's neutral pass rate on the
 30 shared tasks is 0.57 against 0.77 under the original wording, so levels are not
-compared across the two papers. The earlier study's results on activation steering, best-of-$N$ selection, a
-reviewer loop and the probe as a runtime monitor are outside this paper's scope. The
-companion paper~\citep{cause} asks what
-causes the collapse and how the term protects the edit; RQ4 takes its findings as
-given (Section~\ref{sec:whysettings}).
+compared across the two papers. The earlier study's results on activation steering,
+best-of-$N$ selection, a reviewer loop and the probe as a runtime monitor, and the
+question of what causes the collapse and how the term protects the edit, are outside
+this paper's scope.
 
 \subsection{Related work}\label{sec:related}
 

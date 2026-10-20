@@ -155,29 +155,10 @@ $\lambda=10$ at $10^{-4}$ on Qwen-3B and $\lambda=3$ at $10^{-4}$ on Granite.
 
 \subsection{Sensitivity of the selection}\label{sec:sensitivity}
 
-Table~\ref{tab:sens} varies the safety margin $\delta$, the objective and the size of
-$V$ on the stored runs of this section (the candidate sets of Table~\ref{tab:select};
-64 settings and 1,194 training runs), post hoc and descriptively.
-
-\begin{table}[htb]
-\caption{Sensitivity of the selection on the stored runs. Margin and objective rows:
-whether the selected setting is the paper's (``same'') and its neutral pass rate on
-$T$. $|V|$ rows: share of 50 random subsets of $V$ of that size on which the rule
-selects the paper's setting / median neutral pass on $T$ of the selected setting.
-Dash: approach not stored on that model.}
-\label{tab:sens}
-\centering\footnotesize
-\setlength{\tabcolsep}{3pt}
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{L{2.2cm}L{2.9cm}cccccc}
-\toprule
-Model & Variation & Edit, plain & Edit, \actreg{} & LoRA, plain & LoRA, \actreg{} &
-  Three edits, plain & Three edits, \actreg{} \\
-\midrule
-\rawinput{sections/gen/rule_sensitivity}
-\end{tabular}}
-\end{table}
-
+Table~S2 of the supplementary material varies the safety margin $\delta$, the
+objective and the size of $V$ (50 random subsets of 10 to 25 tasks) on the stored runs
+of this section (the candidate sets of Table~\ref{tab:select}; 64 settings and 1,194
+training runs), post hoc and descriptively.
 With $\delta$ at 0, 0.025, 0.05 or 0.1, the rule selects the same setting for every
 approach on every model, and so does the objective ``directive pass rate'' in place of
 directive joint-win. The size of $V$ matters in three places. On StarCoder2 and
@@ -201,7 +182,8 @@ plain edit had no safe one-edit setting, the three-edit grid for both edits (3 p
 and 9 \actreg{} settings, three seeds each); only the plain edit escalated, so only its
 three-edit settings entered the selection. From the run ledger this stage took 6.4
 GPU-hours on Qwen-3B, 5.8 on StarCoder2, 10.7 on Granite and 9.7 on Qwen-7B on one RTX
-3090 (Table~\ref{tab:compute}); the second round on Qwen-7B, with 8 plain, 24 \actreg{}
+3090 (Table~S1 of the supplementary material); the second round on Qwen-7B, with 8
+plain, 24 \actreg{}
 and 2 LoRA settings, took 6.8. The evaluation dominates: over the replication, training
 took 13.0 of its 86.6 GPU-hours and evaluation 73.5.
 
@@ -212,12 +194,10 @@ as the objective; the inherited rule fails because the collapse is not visible o
 from the training generator and because neutral-prompt joint-win rewards the setting
 that rewrites most. On the stored runs the rule selects the lower learning rate on
 three of four models, on StarCoder2 and Granite a stronger term than the inherited
-rule did, and on Qwen-7B three edits. Its choice is insensitive to the margin and the
-objective. It is sensitive to the size of $V$ in two situations: where two safe
-candidates are within 0.01 (Qwen-3B, the paper's setting on 46\% to 64\% of the
-subsets), and where no candidate is safe and the fallback picks among unsafe settings
-of similar pass rate (the one-edit \actreg{} fallback on Qwen-7B, 20\% to 56\%; the
-plain edit on Granite, 48\% to 62\%). It costs 5.8 to 10.7 GPU-hours per model in the
+rule did, and on Qwen-7B three edits; its choice is insensitive to the margin and the
+objective, and sensitive to the size of $V$ only where two safe candidates are within
+0.01 or no candidate is safe (Section~\ref{sec:sensitivity}); it costs 5.8 to 10.7
+GPU-hours per model in the
 replication. The safety check is not a guarantee on $T$: plain LoRA passed it on $V$
 and fell below the base model on $T$ on Qwen-3B (0.46 against 0.61,
 Table~\ref{tab:test}) and, in the replication, on StarCoder2 (0.41 against 0.78,

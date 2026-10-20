@@ -22,15 +22,11 @@ and over tasks. On StarCoder2-3B and Granite-3B it leaves 89\% and 97\% of the n
 outputs unchanged and is safe because it is nearly inert; it gains $+0.08$ over the
 prompt on Granite-3B over runs, with an interval over tasks that includes zero, and
 nothing on StarCoder2-3B. Every condition that rewrites fails the hard test tasks.
-StarCoder2-3B and Granite-3B are the two models on which the companion paper finds the
-term's protection largest at the lowest rate, and Qwen2.5-Coder-7B has the fewest
-layers after its probe layer; four models cannot separate these associations from
-other differences~\citep{cause}. The results repeat over training runs, not over new
-tasks, and the rule, whose validation tasks are all easy, cannot see the loss on hard
-tasks.
+The results repeat over training runs, not over new tasks, and the rule, whose
+validation tasks are all easy, cannot see the loss on hard tasks.
 
 \paragraph{Future work.}
 Repair the rule: an absolute pass rate beside the relative threshold, the same layer
 options for every approach, and a validation set with the composition of the tasks the
 model will meet, including hard ones; training data of the hard tasks' size and data
-mined from real projects; and more models to test RQ4's associations.
+mined from real projects; and more models.

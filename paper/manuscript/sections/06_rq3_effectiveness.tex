@@ -4,13 +4,12 @@
 %% runs_confirm and runs_confirm2 (effectiveness.md lists the source cell of every number).
 
 A neutral pass rate at the base model's level shows that a selected setting does no
-harm, not that the model refactors: a model that returns its input unchanged passes
-every test, and one that passes may improve cohesion no more than the prompt alone.
-This section asks what the selected models do when asked to refactor, from the stored
-per-task records of the replication (20 test seeds, 36 test tasks, both rounds); it is
-post hoc and descriptive, with no test.
+harm, not that the model refactors (Section~\ref{sec:outcomes}). This section asks what
+the selected models do when asked to refactor, from the stored per-task records of the
+replication (20 test seeds, 36 test tasks, both rounds); it is post hoc and
+descriptive, with no test.
 Table~\ref{tab:eff} gives the measures per condition at its selected setting and
-Table~\ref{tab:eff-diff} the directive joint-win by task difficulty.
+Table~S6 of the supplementary material the directive joint-win by task difficulty.
 
 \begin{table}[htb]
 \caption{Effectiveness on the test tasks $T$ at the selected settings (replication, 20
@@ -84,7 +83,8 @@ as much as the base model does (0.65 against 0.66) and passes the test more ofte
 (directive pass 0.80 against 0.72), which is where its gain comes from.
 
 \paragraph{By task difficulty.}
-Table~\ref{tab:eff-diff} shows that the trained conditions gain on the easy and medium
+Table~S6 of the supplementary material (directive joint-win on the 6 easy, 15 medium
+and 15 hard test tasks) shows that the trained conditions gain on the easy and medium
 tasks and lose on the hard ones. On Qwen-3B the selected edit raises the directive
 joint-win from 0.33 to 0.89 on the easy tasks and from 0.47 to 0.91 on the medium ones,
 and lowers it from 0.20 to 0.04 on the hard ones; plain LoRA behaves alike (0.91, 0.89,
@@ -98,21 +98,6 @@ eleven methods with a chain of calls and an exception path, whereas the training
 corpus has classes of two or three clusters with four or six methods; the loss on hard
 tasks goes with this gap, in every trained approach, and the selection rule, whose
 validation tasks are all easy, cannot see it.
-
-\begin{table}[htb]
-\caption{Directive joint-win on the test tasks by difficulty label (6 easy, 15 medium
-and 15 hard tasks; mean (SD) over the 20 runs), at the selected settings of
-Table~\ref{tab:eff}.}
-\label{tab:eff-diff}
-\centering\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{L{2.5cm}L{4.4cm}ccc}
-\toprule
-Model & Condition & Easy & Medium & Hard \\
-\midrule
-\rawinput{sections/gen/effectiveness_difficulty}
-\end{tabular}
-\end{table}
 
 \paragraph{Answer to RQ3.}
 Safety and usefulness come apart by model. On Qwen-3B the selected edit is both safe

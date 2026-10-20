@@ -170,3 +170,109 @@ None. Every number in the text was read from a results file named above or from 
   the length revision.
 
 | 07 ablation sentence: 18 pairs protected, 0.864 vs 0.758; 9 of 18 vs 8 collapsed | D:ctreg3unsblate.md collapse regime (2026-10-19) |
+
+## Independence and length pass (2026-10-19)
+
+Main text 31 -> 26 pages; new `supplement.tex` -> `supplement.pdf`, 6 pages (same
+preamble and `refs.bib`; detail tables S1--S6 with their original captions; the main
+text cites them by hardcoded S-number). Both builds: 0 lines starting with `!`,
+0 `Overfull`. No number was computed or written anew; every number below was moved or
+dropped verbatim.
+
+### Part A: independence from the companion paper
+
+- Removed: all 14 `\citep{cause}` (01, 02, 07 x10, 08, 09) and the bib entry `cause` (plus
+  its comment line) from `refs.bib`. `grep -rn -i "companion\|cause}\|cause paper\|
+  mechanism paper" sections main.tex` is empty.
+- RQ4 removed as a research question: RQ list, Findings and Contributions (01); "RQ4
+  takes its findings as given" (02); "Causes" and "Explanation of the selected
+  settings" paragraphs (08); companion sentence and "RQ4's associations" (09).
+- `sec:whysettings` (07, 66 lines) replaced by the paragraph "Why the settings differ by
+  model" at the end of `sec:repl-changes`, labelled as associations over four models.
+  Numbers it keeps, all from this paper: 2 of 2 and 9 of 9 safe one-edit ActReg settings
+  on Qwen-3B (tab:select, tab:confirm-select); 0.64 at 3e-4 for the plain edit on
+  Qwen-3B (sec:grid); 2 of 7, 1 of 6 (stored) and 5 of 9, 4 of 9 (replication) on
+  StarCoder2 and Granite, all at lr <= 3e-4, lambda=1 at 1e-4 included, none at 1e-3;
+  three edits on Qwen-7B; layers after the probe layer 3 / 11 / 5 / 17 = layers minus
+  probe layer from tab:models (28-25, 36-25, 30-25, 32-15).
+- Numbers dropped with RQ4 (all from the companion paper's working results; their
+  NUMBERS_K rows above are now historical): protections at 1e-4 0.48 / 0.63 / 0.10 /
+  0.09 and at 1e-3 0.13 / 0.16 / 0.31; edit-size ratios 0.29 / 0.59 / 0.88 / 0.72 and
+  0.85 / 0.95 / 1.00 / 0.96; energy shares 0.35--0.72 vs 0.005--0.020; matched-size
+  controls 0.765 vs 0.788 (p = 0.13, 0 of 12) and 0.538; projection ablation 0.864 vs
+  0.758, 18 pairs, 9 of 18 vs 8; operator norms 1.35 / 2.20 / 3.59; sham 19 of 20 runs;
+  "offset along the probe direction". Kept (this paper's own): the sham's 79% and
+  +0.07 [0.01, 0.13] (tab:transfer, tab:relation-results, sec:research).
+- Rewritten sentences (before -> after):
+  - 01 l.37: "A companion paper studies the cause and the mechanism of the collapse
+    [cause]; this paper studies how the fine-tuning is configured per model, and what
+    the configured model is worth." -> "The cause and the mechanism of the collapse
+    are outside this paper's scope; this paper studies how the fine-tuning is
+    configured per model, and what the configured model is worth."
+  - 01 Contributions: "(4) A per-model account of the selected settings, as
+    associations with properties measured in the companion paper (RQ4)." -> dropped;
+    "Section 7 answers RQ4 and draws the implications" -> "Section 7 draws the
+    implications"; "answer RQ1 to RQ3" -> "answer the three questions".
+  - 02 sec:reuse: "The companion paper [cause] asks what causes the collapse and how
+    the term protects the edit; RQ4 takes its findings as given (Section
+    sec:whysettings)." -> folded into the scope sentence: "..., and the question of
+    what causes the collapse and how the term protects the edit, are outside this
+    paper's scope."
+  - 07 tab:relation-results, anchor row: "; the companion paper separates the two
+    components [cause]" -> dropped (row ends at "Table tab:transfer").
+  - 08 "Five weaknesses ... bound what is claimed here." -> intro sentence dropped;
+    "Scope" and "Causes" merged: "It does not ask what causes the collapse: why a lower
+    learning rate helps ... are outside its scope; where it touches them (Section
+    sec:repl-changes), it reports associations over four models and labels them as
+    such." "Explanation of the selected settings": "RQ4 relates them to measured
+    properties of the models with the companion paper's working values. An account
+    that predicts the setting from the model before any run is not claimed." -> "An
+    account of why they differ by model, one that would predict the setting from the
+    model before any run, is outside this paper's scope and is not claimed."
+  - 08 Isolation: "; the companion paper's matched-size control does so on Qwen-3B at
+    one setting (Section sec:whysettings)" -> dropped.
+  - 08 External: "RQ4's associations are over four models" -> "the associations of
+    Section sec:repl-changes are over four models".
+  - 09: "StarCoder2-3B and Granite-3B are the two models on which the companion paper
+    finds the term's protection largest at the lowest rate, and Qwen2.5-Coder-7B has
+    the fewest layers after its probe layer; four models cannot separate these
+    associations from other differences [cause]." -> dropped. "more models to test
+    RQ4's associations" -> "more models".
+  - main.tex header comment: companion-paper note -> independence note.
+- Sentences on our earlier study: untouched except 02 sec:p1 first paragraph and 07
+  post-table paragraph, shortened with the same numbers and claims (0.65 / 0.53 /
+  0.68 / 0.73 / 0.23 / 0.47 / 0.77 kept in 02; 79% and +0.07 remain in the table row
+  directly above the 07 paragraph).
+
+### Part B: length
+
+- Moved to `supplement.tex` (original captions; bodies still read from
+  `sections/gen/`): S1 tab:compute (03), S2 tab:sens (04), S3 tab:confirm (05), S4
+  tab:confirm-secondary (05), S5 tab:confirm2-tests (05), S6 tab:eff-diff (06). Two
+  cross-references inside moved tables are hardcoded: tab:confirm "Section
+  \ref{sec:rule}" -> "Section 3.6 of the main paper"; tab:eff-diff "Table \ref{tab:eff}"
+  -> "Table 10 of the main paper" (checked against main.aux). tab:compute and
+  tab:eff-diff were not in the task's candidate list; moved because the text carries
+  every number a claim rests on (267.6; 5.8--10.7; 82.8 / 85.5; 86.6 / 13.0 / 73.5;
+  the difficulty values quoted in sec:rq3).
+- tab:families (03) inlined as one sentence in sec:approaches with all its content
+  (3.3e4, 9.8e4, ~1.5e7; LoRA rank 8, alpha=16, q/k/v/o/gate/up/down).
+- The replication design (former tab:confirm) restated in prose in
+  sec:confirm-design, numbers verbatim (grid, seeds 400--402 / 500--519 appear in the
+  kept captions, escalation layers, 25/50/75% depth, Holm over eight, 0.05, -0.05
+  bound, 0.30).
+- fig:confirm-test moved after the two result paragraphs of 5.2.3; placement [tb].
+- Shortened (numbers dropped from one place, still in the text elsewhere):
+  - 01 Findings RQ1: "selected on 20% to 56% of the subsets; ... 48% to 62%" and "the
+    one-edit ActReg fallback" (still in sec:sensitivity); RQ3 reflowed.
+  - 04 Answer to RQ1: "46% to 64%", "20% to 56%", "48% to 62%" (still in
+    sec:sensitivity, which now also states "50 random subsets" from the moved caption).
+  - 07 sec:repl-changes "role of the direction": "+0.31", "+0.13", "+0.15" (still in
+    sec:confirm-res-secondary, now cited); "Confirmed" item reworded.
+  - 07 post-table paragraph: 79% and +0.07 [0.01, 0.13] now only in the table row.
+  - 07 practice item 4: the two fallback names (still in sec:sensitivity).
+  - 06 intro: definition of the two outcomes replaced by a reference to sec:outcomes.
+  - 05 Answer to RQ2 last sentence and 03 sec:compute sentence shortened.
+- Dropped sentences (no claim lost): 08 "Four/Five weaknesses of an earlier version
+  ..." intro sentence; 09 future-work clause on RQ4. No sentence was dropped because it
+  would have needed a number not already in the text.

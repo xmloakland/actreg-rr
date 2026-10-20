@@ -2,26 +2,20 @@
 
 \subsection{What this paper does and does not claim}\label{sec:threats-scope}
 
-Five weaknesses of an earlier version of this work, which combined the present
-questions with the question of what causes the collapse, bound what is claimed here.
-
 \paragraph{Scope.}
 This paper asks one question, how the fine-tuning is configured per model and what the
-configured model is worth; it does not ask what causes the collapse, and uses the main
-study and the follow-up experiments only as the source of the stored runs on which the
-rule is developed.
-
-\paragraph{Causes.}
-Why a lower learning rate helps the plain edit on Qwen-3B and not on StarCoder2 and
-Granite, which model characteristics go with the differences, and whether the failure
-sits in particular layers or activations are the companion paper's
-questions~\citep{cause}; where this paper touches them (RQ4), it reports associations
-over four models and labels them as such.
+configured model is worth, and uses the main study and the follow-up experiments only
+as the source of the stored runs on which the rule is developed. It does not ask what
+causes the collapse: why a lower learning rate helps the plain edit on Qwen-3B and not
+on StarCoder2 and Granite, which model characteristics go with the differences, and
+whether the failure sits in particular layers or activations are outside its scope;
+where it touches them (Section~\ref{sec:repl-changes}), it reports associations over
+four models and labels them as such.
 
 \paragraph{Explanation of the selected settings.}
-The rule is empirical and its settings differ by model; RQ4 relates them to measured
-properties of the models with the companion paper's working values. An account that
-predicts the setting from the model before any run is not claimed.
+The rule is empirical and its settings differ by model. An account of why they differ
+by model, one that would predict the setting from the model before any run, is outside
+this paper's scope and is not claimed.
 
 \paragraph{Isolation of \actreg{}'s contribution.}
 The term is isolated where the design allows it: against the same edit without the
@@ -31,9 +25,7 @@ the number of edited layers differed between the two edits in the first round on
 Qwen-7B; and a random
 direction is as safe as the probe direction on StarCoder2 and Granite, so there the
 safety margin over the baselines is not attributed to the learned direction. The
-replication did not vary the size of the penalty independently of its direction; the
-companion paper's matched-size control does so on Qwen-3B at one setting
-(Section~\ref{sec:whysettings}).
+replication did not vary the size of the penalty independently of its direction.
 
 \paragraph{Effectiveness.}
 Preserving the pass rate shows that a setting does no harm, not that the model
@@ -79,7 +71,8 @@ revision was made after the first round's results.
 
 The study covers four open code models of 3 to 7 billion parameters; three have about
 3 billion, and the larger one is also the one with a weak base model, so no statement
-about model size is supported, and RQ4's associations are over four models. All
+about model size is supported, and the associations of Section~\ref{sec:repl-changes}
+are over four models. All
 adapters train on one corpus of 90 synthetic refactorings, and the benchmark consists
 of 66 self-contained Python classes without dependencies across files or a project
 history; whether the findings hold for data mined from real projects, or for
