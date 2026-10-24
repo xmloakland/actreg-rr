@@ -1,15 +1,9 @@
-%% Configuration paper (Paper K), restructured 2026-10-18 from paper 2's manuscript;
-%% acmart (nonacm), venue not decided. The cause and mechanism material is outside this
-%% paper's scope (independence pass, 2026-10-19). NUMBERS_K.md lists the source of every
-%% number in the rewritten text; the RQ3, sensitivity and cost table bodies are written
-%% by harness/analysis/{effectiveness,rule_sensitivity,cost}.py. Detail tables S1--S6
-%% are in supplement.tex (same preamble), built separately.
+%% acmart (nonacm). NUMBERS_K.md lists the source of every number in the text; the
+%% generated table bodies in sections/gen are written by the analysis scripts named in
+%% their headers. Detail tables S1--S9 are in supplement.tex (same preamble), built
+%% separately.
 %% Compile: pdflatex main && bibtex main && pdflatex main && pdflatex main
 %% Class: acmart, which loads natbib, hyperref, amsmath, graphicx and xcolor itself.
-%% Sources of the numbers: runs/RESULTS.md (main study), runs_next/NEXT_RESULTS.md
-%% (follow-up experiments), harness/analysis/select_config.py (validation/test analysis of
-%% the stored runs) and runs_confirm/CONFIRM_RESULTS.json (confirmatory replication; the
-%% table bodies in sections/gen are written by harness/analysis/fill_confirm.py).
 \documentclass[acmsmall,screen,review,nonacm]{acmart}
 
 \usepackage{booktabs}
@@ -26,6 +20,7 @@
 \newcommand{\Lalign}{L_{\text{align}}}
 \newcommand{\lr}{\eta}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\raggedbottom
 
 \citestyle{acmauthoryear}
 \setcopyright{none}
@@ -59,25 +54,31 @@ Confirmatory Evaluation on Four Code Models}
 Fine-tuning a code model to refactor for cohesion can break the code: its rewrites
 fail tests that the original passed. Our earlier study reported that an
 activation-alignment term (\actreg{}) prevents this collapse, at one configuration of
-one rank-8 activation edit on one model. Whether the term helps depends on that
-configuration. We ask how the learning rate, the alignment strength and the edited
-layers can be chosen per model without the test tasks, on four code models. The
-inherited rule, joint-win on a development split, gives $+0.02$
-to $+0.09$ of protection on the three other models, because the collapse is not
-visible there. A rule that constrains the neutral-prompt pass rate on 30 validation
-tasks and chooses by directive joint-win costs 5.8 to 10.7 GPU-hours per model. In a
-replication fixed before its runs (20 new runs per condition) the edit with \actreg{}
-passes more test tasks than the same edit without the term ($+0.22$ to $+0.56$) and
-than LoRA ($+0.09$ to $+0.51$) on the three 3B models; on Qwen2.5-Coder-7B a second
-round with matched layer options selected it with three edits, ahead of the plain edit
-($+0.29$) and of LoRA ($+0.16$). Safety and usefulness come apart by model: on
-Qwen2.5-Coder-3B the selected edit rewrites every input and gains $+0.21$ in joint-win
-over the prompt alone; on StarCoder2-3B and Granite-3B it leaves 89\% and 97\% of the
-neutral outputs unchanged and is safe because it is nearly inert. The replication
-reuses the exploratory tasks, so the results repeat over training runs, not tasks.
+one rank-8 activation edit, with its main result on one model and an untuned transfer
+to three others. Whether the term helps depends on that configuration. We ask how the
+learning rate, the alignment strength and the edited layers can be chosen per model
+without the held-out test tasks (test-free in this sense: the rule needs executable
+tests on a validation set), on four code models. The inherited rule, joint-win on a
+development split, gives $+0.02$ to $+0.09$ of protection on the three other models,
+because the collapse is not visible there. A rule that constrains the neutral-prompt
+pass rate on 30 validation tasks and chooses by directive joint-win costs 5.8 to 10.7
+GPU-hours per model. In a replication whose rule, seeds and tests were written before
+its runs (20 new runs per condition) the edit with \actreg{} passes more test tasks
+than the plain edit ($+0.22$ to $+0.56$) and than LoRA ($+0.09$ to $+0.51$) on the
+three 3B models; on StarCoder2-3B and Granite-3B the baselines had no safe setting and
+the winning edit is nearly inert, so the margin there is one of doing no harm. On
+Qwen2.5-Coder-7B the two pre-specified tests went against it ($-0.38$, $-0.21$),
+because the rule gave it one edit against three; a post hoc second round with the same
+layer options for both edits selected it with three edits, ahead of the plain edit
+($+0.29$) and of LoRA ($+0.16$), while at an equal number of edits the term added
+nothing. Safety and usefulness come apart by model: on Qwen2.5-Coder-3B the selected
+edit rewrites every input and gains $+0.21$ in joint-win over the prompt alone; on
+StarCoder2-3B and Granite-3B it leaves 89\% and 97\% of the neutral outputs unchanged.
+The replication reuses the exploratory tasks, so the results repeat over training runs,
+not tasks.
 \end{abstract}
 
-%% ACM CCS 2012 concepts, reused from the authors' earlier study (paper 1).
+%% ACM CCS 2012 concepts, reused from the authors' earlier study.
 \begin{CCSXML}
 <ccs2012>
    <concept>

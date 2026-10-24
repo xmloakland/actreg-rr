@@ -1,6 +1,5 @@
-%% Supplementary material of the configuration paper (Paper K): the detail tables moved
-%% out of main.tex in the length pass of 2026-10-19 (Tables S1--S6, original captions).
-%% Same preamble and bibliography as main.tex; the generated table bodies in sections/gen
+%% Supplementary material: the detail tables of the main paper (Tables S1--S9). Same
+%% preamble and bibliography as main.tex; the generated table bodies in sections/gen
 %% are shared with it. The main text cites these tables by their hardcoded S-numbers.
 %% Compile: pdflatex supplement && bibtex supplement && pdflatex supplement && pdflatex supplement
 \documentclass[acmsmall,screen,review,nonacm]{acmart}
@@ -51,14 +50,17 @@ Confirmatory Evaluation on Four Code Models}
 
 \renewcommand{\thetable}{S\arabic{table}}
 
-This supplement holds six detail tables of the main paper, numbered S1 to S6 in the
-order in which the main text refers to them: the compute of every body of evidence
-(Table~\ref{tab:compute}, Sections~3.5 and~3.7 of the main paper), the sensitivity of
-the selection rule on the stored runs (Table~\ref{tab:sens}, Section~4.5), the design
-of the confirmatory replication (Table~\ref{tab:confirm}, Section~5.2.1), its secondary
-contrasts (Table~\ref{tab:confirm-secondary}, Section~5.2.4), the tests of the second
-round on Qwen-7B (Table~\ref{tab:confirm2-tests}, Section~5.2.7) and the directive
-joint-win by task difficulty (Table~\ref{tab:eff-diff}, Section~6). Table bodies are
+This supplement holds nine detail tables of the main paper: the compute of every body
+of evidence (Table~\ref{tab:compute}, Sections~3.5 and~3.7 of the main paper), the
+sensitivity of the selection rule on the stored runs (Table~\ref{tab:sens},
+Section~4.5), the design of the confirmatory replication (Table~\ref{tab:confirm},
+Section~5.2.1), its secondary contrasts (Table~\ref{tab:confirm-secondary},
+Section~5.2.4), the tests of the second round on Qwen-7B
+(Table~\ref{tab:confirm2-tests}, Section~5.2.7), the directive joint-win by task
+difficulty (Table~\ref{tab:eff-diff}, Section~6), the replication's layer check
+(Table~\ref{tab:layer}, Section~5.2.5), the two comparisons added to the replication
+(Table~\ref{tab:added}, Section~5.2.6) and the five pre-registered hypotheses of the
+main study (Table~\ref{tab:hyp}, Section~3.5). Table bodies are
 written by the analysis scripts of the replication package \citep{actregrr};
 abbreviations and settings are those of the main paper.
 
@@ -100,7 +102,9 @@ Model & Variation & Edit, plain & Edit, \actreg{} & LoRA, plain & LoRA, \actreg{
 
 \begin{table}[htb]
 \caption{Design of the confirmatory replication, as implemented
-(\texttt{harness/actreg2/confirm.py}), fixed before any of its runs.}
+(\texttt{harness/actreg2/confirm.py}), written before any of its runs; the
+time-stamped evidence is the run ledger, in which each model's selection line
+(\texttt{cf\_selected}) precedes its first test run, and no code hash was recorded.}
 \label{tab:confirm}
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -112,8 +116,8 @@ Selection stage & Small edit (rank 8 at the probe layer) and LoRA (rank 8, all l
   each plain and with \actreg{}. $\lr\in\{10^{-4},3\times10^{-4},10^{-3}\}$;
   $\lambda\in\{1,3,10\}$; 24 settings per model. Three new seeds (400--402) per setting,
   scored on the 30 validation tasks $V$ only, under both prompts. \\
-Rule & That of Section~3.6 of the main paper, with one implementation condition: a
-  setting needs two completed runs to be eligible. The selection file of each model is
+Rule & That of Section~3.6 of the main paper (three seeds per setting; a setting needs
+  two completed runs to be eligible). The selection file of each model is
   written once, when the rule is applied, and precedes that model's test runs in the
   ledger (replication package \citep{actregrr}). \\
 Escalation & Only if the small edit, plain or with \actreg{}, has no safe one-edit
@@ -191,6 +195,67 @@ Model & Condition & Easy & Medium & Hard \\
 \midrule
 \rawinput{sections/gen/effectiveness_difficulty}
 \end{tabular}
+\end{table}
+
+\begin{table}[htb]
+\caption{Confirmatory replication, layer check (Section~5.2.5 of the main paper): one
+small edit at the probe layer and at 25\%, 50\% and 75\% of the depth, at the $\lambda$
+and learning rate selected for the edit with \actreg{} on that model; three seeds,
+validation tasks $V$, descriptive. Each cell gives neutral pass / directive joint-win.
+Layer: decoder index, counted from 0, whose output is hidden state
+$\mathrm{round}(f L)$ for the depth fraction $f$ and $L$ layers. n/a: the edit with
+\actreg{} is not run after the probe layer. On Granite-3B the half depth is the probe
+layer itself.}
+\label{tab:layer}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{L{2.4cm}L{3.0cm}ccc}
+\toprule
+Model & Position & Layer & Plain & \actreg{} \\
+\midrule
+\rawinput{sections/gen/confirm_layer}
+\end{tabular}
+\end{table}
+
+\begin{table}[htb]
+\caption{The two comparisons added to the replication after its first results
+(Section~5.2.6 of the main paper): test tasks $T$, 20 runs per condition, mean (SD).
+$^{*}$: condition added; the other rows repeat conditions of the first round
+(Table~7 of the main paper) for comparison.}
+\label{tab:added}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{L{2.4cm}L{4.6cm}cccc}
+\toprule
+Model & Condition & $\lambda$, $\lr$ & Runs & Neutral pass (SD) & Directive joint-win (SD) \\
+\midrule
+\rawinput{sections/gen/confirm_supplement}
+\end{tabular}}
+\end{table}
+
+\begin{table}[htb]
+\caption{The five pre-registered hypotheses of the main study (Section~3.5 of the main
+paper), as computed by the main study's frozen analysis module and recorded in its
+results file. Small edit and LoRA on Qwen-3B, 60 runs per condition; one-sided paired $t$-tests for
+H1--H3 and equivalence tests (TOST) for H4 and H5, whose $p$ is the larger of the two
+one-sided $p$-values; Holm correction over the five at 0.05, all five counted even
+when declared not applicable. Estimate: mean paired difference over runs with its
+95\% $t$ interval. Gate rate 0.19 is the selected gate and 0.93 the nearly saturated
+one. The outcome-neutral check that a collapse exists in LoRA failed (plain LoRA 0.56
+against the base model's 0.59), so H1 and H4 were declared not applicable by the
+pre-registered rule; a failed H5 is read as a demonstrated difference when the 95\%
+interval excludes zero.}
+\label{tab:hyp}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lL{5.4cm}cccL{2.6cm}}
+\toprule
+H & Statement & Estimate [95\% CI] & $p$ & Holm level & Status \\
+\midrule
+\rawinput{sections/gen/hypotheses}
+\end{tabular}}
 \end{table}
 
 \FloatBarrier

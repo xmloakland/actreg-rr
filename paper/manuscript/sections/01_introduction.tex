@@ -5,7 +5,9 @@ works but is hard to maintain \citep{siddiq2022smells,liu2024refining}. A natura
 remedy is to fine-tune the model on examples of good refactorings, but a model
 fine-tuned to refactor tends to rewrite everything it is given, and the rewrites can
 fail tests that the original passed. We call this the \emph{collapse}: a fine-tuned model
-whose behavior-test pass rate falls far below that of the model it was trained from.
+whose behavior-test pass rate falls far below that of the model it was trained from
+(operationally, a training run whose neutral-prompt pass rate is below 0.30;
+Section~\ref{sec:outcomes}).
 
 \paragraph{Our earlier study.}
 Our earlier study~\citep{actreg} evaluated, on 30 executable refactoring tasks, a
@@ -58,18 +60,25 @@ optimizes the directive joint-win selects, on the stored runs, a stronger term a
 lower learning rate for StarCoder2 and Granite and three edited layers for Qwen-7B; its
 choice does not change with the safety margin or the objective, changes with the size
 of the validation set only where two safe candidates are within 0.01 (Qwen-3B) or no
-candidate is safe (Qwen-7B, Granite), and costs 5.8 to 10.7 GPU-hours per model.
-\emph{RQ2.} In a replication with the rule, the seeds and the tests fixed in advance
-and 20 new runs per condition, the small edit with \actreg{} passes more test tasks
-than the same edit without the term ($+0.22$ to $+0.56$) and than LoRA ($+0.09$ to
-$+0.51$) on the three 3B models and is non-inferior to the base model on all four. On
-Qwen-7B the first round went against it, because the rule gave it one edit against
-three; a second round with the same choice of layers for both edits selected \actreg{}
-with three edits, ahead of the plain edit ($+0.29$) and of LoRA ($+0.16$). Adding the
-term to LoRA helps on no model.
+candidate is safe (Qwen-7B, Granite), and costs 5.8 to 10.7 GPU-hours per model. With
+a third learning rate in the replication the rule chose a different setting on Qwen-3B
+and Granite, in both cases the lowest rate: the selected settings were safe on the
+test tasks in both analyses, but the choice between neighboring safe settings is not
+stable (Section~\ref{sec:selected}).
+\emph{RQ2.} In a replication with the rule, the seeds and the tests written before its
+runs and 20 new runs per condition, the small edit with \actreg{} passes more test
+tasks than the plain edit ($+0.22$ to $+0.56$) and than LoRA ($+0.09$ to $+0.51$) on
+the three 3B models and is non-inferior to the base model on all four; on StarCoder2
+and Granite the baselines had no safe setting, so three of these six tests are margins
+of doing no harm. On Qwen-7B the first round's two tests went against it ($-0.38$,
+$-0.21$), because the rule gave it one edit against three; a second round, designed
+after those results, with the same choice of layers for both edits selected \actreg{}
+with three edits, ahead of the plain edit ($+0.29$) and of LoRA ($+0.16$), and at an
+equal number of edits the term added nothing. Adding the term to LoRA helps on no
+model.
 \emph{RQ3.} Safety and usefulness come apart by model. On Qwen-3B the selected edit
 rewrites every input and gains $+0.21$ in directive joint-win over the prompt alone, by
-intervals over runs and over tasks. On StarCoder2 and Granite it returns the base
+intervals over runs and over tasks (the latter $[+0.01, +0.41]$). On StarCoder2 and Granite it returns the base
 model's output under the neutral prompt in 89\% and 97\% of the cases, so it is safe
 because it is nearly inert, and it adds joint-win on Granite ($+0.08$ over runs, with
 an interval over tasks that includes zero) and not on StarCoder2 ($-0.01$); on Qwen-7B
@@ -78,9 +87,10 @@ the hard tasks almost entirely.
 
 \paragraph{Contributions and status of the evidence.}
 (1)~A selection rule for the three quantities, which needs only a small validation set
-with executable tests, with its sensitivity and its cost (RQ1). (2)~Its evaluation on
+with executable tests and is test-free in the sense of not using the held-out test
+tasks, with its sensitivity and its cost (RQ1). (2)~Its evaluation on
 four models, on held-out test tasks, against baselines configured by the same rule,
-exploratory and then in a replication fixed before its runs (RQ2). (3)~An effectiveness analysis that separates a model that refactors safely
+exploratory and then in a replication written before its runs (RQ2). (3)~An effectiveness analysis that separates a model that refactors safely
 from one that has stopped refactoring (RQ3). The validation/test analysis re-scores
 stored runs with a rule defined after the benchmark-level results had been seen; the
 replication was specified before its runs; its second round was designed after the

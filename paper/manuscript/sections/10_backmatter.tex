@@ -1,20 +1,26 @@
-%% Back matter of the configuration paper (Paper K): Data Availability, as an unnumbered
-%% section, as in our earlier study (paper 1). The disclosure of AI use is in the
-%% Experimental Setting (sections/03_setting.tex, paragraph ``Use of AI tools in the
-%% conduct of this research''), where paper 1 places it.
+%% Back matter: Data Availability, as an unnumbered section, as in the authors' earlier
+%% study. The disclosure of AI use is in the Experimental Setting
+%% (sections/03_setting.tex, paragraph ``Use of AI tools in the conduct of this
+%% research'').
 
 \section*{Data Availability}
 \label{sec:data}
 
 {\sloppy
-The replication package is released through the authors' GitHub account
-\citep{actregrr}; the link to the repository and an archival DOI will be given in the
-final version. The package contains
+The replication package is the repository \url{https://github.com/xmloakland/actreg-rr}
+\citep{actregrr}; an archival DOI will be given in the final version. The package
+contains
 the harness, the frozen design of the main study (\path{harness/frozen/design.json},
-commit \texttt{75536cb}), the pre-specified design text, the analysis scripts, the
-replication module (\path{harness/actreg2/confirm.py}) and its second round
+commit \texttt{9d7439e}, tag \texttt{design-freeze-2026-09-30}; the hash
+\texttt{07e9609} recorded inside the file names the commit that was current when the
+design was frozen, the parent of the freeze commit, in the history before the rewrite
+of 17 October 2026), the pre-specified design text, the analysis scripts,
+the replication module (\path{harness/actreg2/confirm.py}) and its second round
 (\path{harness/actreg2/confirm2.py}), and, for the replication and its second round,
-the selection files, the result files, the run ledgers and every per-task record. It
+the selection files, the result files, the run ledgers and every per-task record. In
+the replication's ledger (\path{runs_confirm/ledger.jsonl}) the line of kind
+\texttt{cf\_selected} of each model is the time-stamped record of its selection and
+precedes that model's first test-stage training line. It
 also contains the 66-task benchmark with its validity self-check, the 90-pair training
 corpus and the generator that produced it, the 24-pair development split, the frozen
 probe and scaler of each model, and the LCOM4 implementation; these files are taken

@@ -47,7 +47,8 @@ joint-win is highest when the model rewrites unasked: on StarCoder2 the developm
 \subsection{Alignment strength and learning rate, per model}\label{sec:grid}
 
 On Qwen-3B the rule's candidates are the stored settings of the small edit and of
-LoRA at $10^{-3}$ and $3\times10^{-4}$. The collapse goes with the learning rate in both approaches: at $10^{-3}$
+LoRA at $10^{-3}$ and $3\times10^{-4}$. Both approaches collapse at $10^{-3}$ and
+mostly do not at $3\times10^{-4}$: at $10^{-3}$
 plain LoRA's neutral pass rate is 0.21 with 9 of 12 runs collapsed, against 0.56 (7 of
 60 collapsed; directive joint-win 0.61) at $3\times10^{-4}$ ($-0.35$,
 $[-0.51, -0.19]$); the plain small edit reaches 0.64 (1 of 12 collapsed) at
@@ -108,8 +109,9 @@ one edited layer: with three edits at
 layers 13, 19 and 25 ($\lr=10^{-3}$, $\lambda=3$, 5 runs) its neutral pass rate rises
 from 0.02 to 0.51 (paired $+0.49$, $[0.18, 0.81]$), above the base model's 0.20, with a
 directive joint-win of 0.72 against 0.59, and the term adds nothing on top (0.48 with
-it; $-0.03$, $[-0.21, 0.16]$). On the two 3B models three edits are worse than one edit with
-\actreg{}: 0.37 against 0.75 on Qwen-3B (layers 15, 20, 25) and 0.36 against 0.55 on
+it; $-0.03$, $[-0.21, 0.16]$). On the two 3B models three edits with \actreg{} at the
+same $\lambda=3$ and $\lr=10^{-3}$ are worse than one edit with \actreg{} at that
+setting: 0.37 against 0.75 on Qwen-3B (layers 15, 20, 25) and 0.36 against 0.55 on
 StarCoder2 (layers 15, 21, 25). The number of edited layers is therefore a per-model
 choice, which is why the rule treats it as an escalation step.
 
@@ -151,7 +153,9 @@ Qwen-7B none of the six one-edit settings
 with \actreg{} is safe, and the rule escalates to three edits. The replication
 (Section~\ref{sec:confirm-res-select}) applies the same rule to new runs on a common
 grid with a third learning rate; it selects the same setting on StarCoder2,
-$\lambda=10$ at $10^{-4}$ on Qwen-3B and $\lambda=3$ at $10^{-4}$ on Granite.
+$\lambda=10$ at $10^{-4}$ on Qwen-3B and $\lambda=3$ at $10^{-4}$ on Granite, in both
+cases the lowest rate in place of $3\times10^{-4}$. The selected settings are safe on
+$T$ in both analyses, but the choice between neighboring safe settings is not stable.
 
 \subsection{Sensitivity of the selection}\label{sec:sensitivity}
 
@@ -196,8 +200,11 @@ that rewrites most. On the stored runs the rule selects the lower learning rate 
 three of four models, on StarCoder2 and Granite a stronger term than the inherited
 rule did, and on Qwen-7B three edits; its choice is insensitive to the margin and the
 objective, and sensitive to the size of $V$ only where two safe candidates are within
-0.01 or no candidate is safe (Section~\ref{sec:sensitivity}); it costs 5.8 to 10.7
-GPU-hours per model in the
+0.01 or no candidate is safe (Section~\ref{sec:sensitivity}); with a third learning
+rate in the replication it chose a different setting on Qwen-3B and Granite, in both
+cases the lowest rate, so the selected settings were safe in both analyses but the
+choice between neighboring safe settings is not stable
+(Section~\ref{sec:selected}); it costs 5.8 to 10.7 GPU-hours per model in the
 replication. The safety check is not a guarantee on $T$: plain LoRA passed it on $V$
 and fell below the base model on $T$ on Qwen-3B (0.46 against 0.61,
 Table~\ref{tab:test}) and, in the replication, on StarCoder2 (0.41 against 0.78,

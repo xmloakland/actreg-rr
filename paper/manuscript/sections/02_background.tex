@@ -3,8 +3,9 @@
 \subsection{Activation-regularized fine-tuning}\label{sec:actreg}
 
 We summarize the method of our earlier study~\citep{actreg}, whose base model is
-frozen. $h_\ell(x,t)\in\mathbb{R}^d$ is the residual stream after decoder layer $\ell$
-for input $x$ at position $t$. The probe and the alignment loss act at one layer
+frozen. Decoder layers are indexed from 0, and $h_\ell(x,t)\in\mathbb{R}^d$ is the
+residual stream output by decoder layer $\ell$, the $(\ell+1)$-th layer, for input $x$
+at position $t$. The probe and the alignment loss act at one layer
 $\lstar$, the \emph{probe layer}, where a linear cohesion probe is most accurate.
 
 \paragraph{Probe.}
@@ -14,10 +15,12 @@ logistic probe gives
 \Pr[\text{cohesive}\mid x] = \sigma\big(s(x)\big),\qquad s(x) = w^\top z(x) + b .
 \label{eq:probe}
 \end{equation}
-The probes were fit in our earlier study, one per model, on 170 refactoring pairs of
-real Python classes (cross-validated AUCs 0.976 on Qwen-3B, 0.997 on StarCoder2,
-1.000 on Granite and 0.996 on Qwen-7B)~\citep{actreg}, then frozen with their scaler
-and threshold; they are never re-fit here.
+The probes were fit in our earlier study, one per model, on the training part of a
+120-pair subsample of a 170-pair corpus of real Python classes (96 training pairs,
+80/20 split by pair; cross-validated AUCs 0.976 on Qwen-3B, 0.997 on StarCoder2,
+1.000 on Granite and 0.996 on Qwen-7B)~\citep{actreg}, then frozen with their scaler;
+they are never re-fit here, and the gate threshold is set per model as described in
+Section~\ref{sec:reuse}.
 
 \paragraph{Edit.}
 The \emph{small edit} is one rank-8 edit of the residual stream at one layer, at every
@@ -84,9 +87,11 @@ gives on Qwen-3B. New are the
 per-model choice of $\lambda$, the learning rate and the edited layers, LoRA and the
 three-edit variant, 36 new benchmark tasks, a run-level definition of the collapse,
 and the selection rule. The neutral prompt is the reworded version that our earlier
-study fixed for confirmatory work; under it the base model's neutral pass rate on the
-30 shared tasks is 0.57 against 0.77 under the original wording, so levels are not
-compared across the two papers. The earlier study's results on activation steering,
+study fixed for confirmatory work, and the decoding configuration differs as well
+(Section~\ref{sec:data-bench}); under this prompt wording and decoding the base
+model's neutral pass rate on the 30 shared tasks is 0.57, against 0.77 under the
+original wording in our earlier study, so levels are not compared across the two
+papers. The earlier study's results on activation steering,
 best-of-$N$ selection, a reviewer loop and the probe as a runtime monitor, and the
 question of what causes the collapse and how the term protects the edit, are outside
 this paper's scope.
@@ -116,18 +121,21 @@ be configured per model, the gap of RQ1 and RQ2. The choice of layer rests on pr
 
 On the software-engineering side, generated code carries code smells
 \citep{siddiq2022smells} and maintainability issues \citep{liu2024refining}; language
-models refactor programs when shown examples
-\citep{shirafuji2023refactoring,alomar2024refactoring}, and a share of their rewrites
+models refactor programs on request \citep{alomar2024refactoring} or when shown
+examples \citep{shirafuji2023refactoring}, and a share of their rewrites
 changes behavior and is caught only by tests
 \citep{shirafuji2023refactoring,cordeiro2024refactoring}, the failure this paper
 measures. Extract Class is the standard refactoring for a class with too many
 responsibilities \citep{fowler1999refactoring}, and LCOM4 \citep{hitz1995lcom} counts
 them deterministically. Adaptation of code models for quality has mostly worked
-without the model's internals \citep{codeultrafeedback2024,wang2025ibcodeft};
-activation-level control of code models has been applied at inference time
+without the model's internals \citep{codeultrafeedback2024}; one code fine-tuning
+method penalizes the hidden representations, for generalization against memorization
+rather than for a quality direction \citep{wang2025ibcodeft}; activation-level control
+of code models has been applied at inference time
 \citep{securitysteer2025,sandoval2026surgical,readabilitysteer2026,rahman2026langlib,sui2026tact}
-and in weight space \citep{wang2026taskvectors}; none trains the intervention with a
-loss on the activations and scores it by executing tests; benchmarks and agents
+and in weight space \citep{wang2026taskvectors}; none trains the intervention to keep
+a probe-defined quality direction readable and scores the result on a design metric
+under executable tests; benchmarks and agents
 \citep{swebench2023,yang2024sweagent,chatdev2023,metagpt2023} score whether an issue
 is resolved, not the design. A structural metric that rewards a rewrite which breaks
 behavior is a proxy optimized in place of the goal

@@ -113,9 +113,10 @@
 \newblock \showarticletitle{An Empirical Study on the Code Refactoring
   Capability of Large Language Models}.
 \newblock \bibinfo{journal}{\emph{ACM Transactions on Software Engineering and
-  Methodology}} (\bibinfo{year}{2026}).
+  Methodology}}, Article \bibinfo{articleno}{3801158} (\bibinfo{year}{2026}).
 \newblock
-\shownote{Just Accepted}.
+\shownote{Just Accepted; published online 10 March 2026, volume and issue not
+  yet assigned (Crossref record checked 2026-10-24)}.
 \newblock
 \href{https://doi.org/10.1145/3801158}{doi:\nolinkurl{10.1145/3801158}}
 
@@ -352,7 +353,8 @@
   Interventions}.
 \newblock
 \shownote{Submitted to ACM Transactions on Software Engineering and
-  Methodology}.
+  Methodology; under review, manuscript supplied as supplementary material for
+  review}.
 \newblock
 
 
@@ -360,11 +362,13 @@
         {actregrr}
 \bibfield{author}{\bibinfo{person}{Xuemei Li} {and} \bibinfo{person}{Dae-Kyoo
   Kim}.} \bibinfo{year}{2026}\natexlab{b}.
-\newblock \bibinfo{title}{Replication package for ``What Breaks Refactored
-  Code, and How to Configure Fine-Tuning per Model''}.
-\newblock \bibinfo{howpublished}{\url{https://github.com/xmloakland}}.
+\newblock \bibinfo{title}{Replication package for ``Configuring
+  Activation-Regularized Fine-Tuning per Model: A Test-Free Selection Rule and
+  Its Confirmatory Evaluation on Four Code Models''}.
 \newblock
-\shownote{Repository link and archival DOI to be added in the final version}.
+  \bibinfo{howpublished}{\url{https://github.com/xmloakland/actreg-rr}}.
+\newblock
+\shownote{Archival DOI to be added in the final version}.
 \newblock
 
 

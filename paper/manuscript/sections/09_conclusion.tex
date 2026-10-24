@@ -8,20 +8,25 @@ on the three other models, because the collapse is not visible on data from the
 training generator and because neutral-prompt joint-win rewards the setting that
 rewrites most. A rule that constrains the neutral pass rate on 30 executable
 validation tasks and chooses by directive joint-win costs 5.8 to 10.7 GPU-hours per
-model. In a replication whose rule, seeds and tests were fixed before its runs, the small edit with \actreg{} passes more test
-tasks than the same edit without the term and than LoRA on the three 3B models and is
-non-inferior to the base model on all four, whereas both baselines break the code on
-StarCoder2-3B and Granite-3B. On Qwen2.5-Coder-7B a second round that gave both edits
-the same options selected \actreg{} with three edits, ahead of the plain edit
-($+0.29$) and of LoRA ($+0.16$); at an equal number of edits the term adds nothing.
-Adding the term to LoRA helps on no model.
+model. In a replication whose rule, seeds and tests were written before its runs, the
+small edit with \actreg{} passes more test tasks than the plain edit and than LoRA on
+the three 3B models and is non-inferior to the base model on all four, whereas both
+baselines break the code on StarCoder2-3B and Granite-3B, where they had no safe
+setting and the selected edit is nearly inert, so the margin there is one of doing no
+harm. On Qwen2.5-Coder-7B the two pre-specified tests went against \actreg{} ($-0.38$,
+$-0.21$), because the rule gave it one edit against three; a post hoc second round
+that gave both edits the same options selected \actreg{} with three edits, ahead of
+the plain edit ($+0.29$) and of LoRA ($+0.16$), and at an equal number of edits the
+term adds nothing. Adding the term to LoRA helps on no model.
 
 Safety and usefulness come apart by model. On Qwen2.5-Coder-3B the selected edit
 rewrites every input and gains $+0.21$ in joint-win over the prompt alone, over runs
-and over tasks. On StarCoder2-3B and Granite-3B it leaves 89\% and 97\% of the neutral
+and over tasks ($[+0.01, +0.41]$). On StarCoder2-3B and Granite-3B it leaves 89\% and
+97\% of the neutral
 outputs unchanged and is safe because it is nearly inert; it gains $+0.08$ over the
 prompt on Granite-3B over runs, with an interval over tasks that includes zero, and
-nothing on StarCoder2-3B. Every condition that rewrites fails the hard test tasks.
+nothing on StarCoder2-3B. Every condition that rewrites fails almost all of the hard
+test tasks (directive joint-win 0.00 to 0.09).
 The results repeat over training runs, not over new tasks, and the rule, whose
 validation tasks are all easy, cannot see the loss on hard tasks.
 

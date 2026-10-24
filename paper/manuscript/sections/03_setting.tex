@@ -9,21 +9,23 @@ probe are inherited (Section~\ref{sec:actreg}).
 
 \begin{table}[htb]
 \caption{Models, probe layers, and the base model's outcomes on the 66-task benchmark.
-Depth: position of the probe layer as a fraction of the number of layers. Granite-3B
+Probe layer: its index $\lstar$, decoder layers counted from 0
+(Section~\ref{sec:actreg}); Depth: $\lstar/L$ for $L$ layers; From probe layer:
+$L-\lstar$, the probe layer and the layers after it. Granite-3B
 returns its input essentially unchanged on 65 of 66 tasks under the neutral prompt, so
 its pass rate of 1.00 is trivial.}
 \label{tab:models}
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{lcccccc}
+\begin{tabular}{lccccccc}
 \toprule
- & & Probe & & Neutral & Directive & Directive \\
-Model & Layers & layer & Depth & pass & pass & joint-win \\
+ & & Probe & & From probe & Neutral & Directive & Directive \\
+Model & Layers & layer & Depth & layer & pass & pass & joint-win \\
 \midrule
-Qwen2.5-Coder-3B-Instruct & 36 & 25 & 72\% & 0.59 & 0.44 & 0.44 \\
-StarCoder2-3B & 30 & 25 & 87\% & 0.76 & 0.74 & 0.62 \\
-Granite-3B-Code-Instruct & 32 & 15 & 50\% & 1.00 & 0.59 & 0.56 \\
-Qwen2.5-Coder-7B-Instruct & 28 & 25 & 93\% & 0.20 & 0.61 & 0.59 \\
+Qwen2.5-Coder-3B-Instruct & 36 & 25 & 69\% & 11 & 0.59 & 0.44 & 0.44 \\
+StarCoder2-3B & 30 & 25 & 83\% & 5 & 0.76 & 0.74 & 0.62 \\
+Granite-3B-Code-Instruct & 32 & 15 & 47\% & 17 & 1.00 & 0.59 & 0.56 \\
+Qwen2.5-Coder-7B-Instruct & 28 & 25 & 89\% & 3 & 0.20 & 0.61 & 0.59 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -57,14 +59,19 @@ as the first 30: 0.61 against 0.57 on Qwen-3B, 0.78 against 0.73 on StarCoder2, 
 against 1.00 on Granite and 0.19 against 0.20 on Qwen-7B. Every task passes a validity
 self-check.
 
-\paragraph{Prompts and decoding (inherited).}
+\paragraph{Prompts and decoding.}
 The \emph{neutral} prompt is ``Rewrite the following Python code'' and does not mention
 cohesion; the \emph{directive} prompt is ``Refactor the following Python to reduce
 class coupling and improve cohesion (split unrelated responsibilities into separate
-classes). Keep the public class name and public method signatures unchanged.''
-Decoding is greedy, with a budget of 448 new tokens and the generation parameters
-shipped with each checkpoint (a repetition penalty of 1.05 for Qwen-3B and 1.1 for
-Qwen-7B, none for the other two).
+classes). Keep the public class name and public method signatures unchanged.'' Both
+prompts are those our earlier study fixed for confirmatory work
+(Section~\ref{sec:reuse}). Decoding is greedy, with a budget of 448 new tokens and the
+repetition penalty shipped with each checkpoint, recorded in the frozen design: 1.05
+for Qwen-3B, 1.10 for Qwen-7B and 1.0 for the other two. This differs from our earlier
+study, which set every decoding parameter explicitly, with the repetition penalty at
+1.0, after a shipped penalty had perturbed an earlier run of its factorial; the
+consequence for the comparison of levels is taken up in Sections~\ref{sec:reuse}
+and~\ref{sec:threats-construct}.
 
 \subsection{Outcomes}\label{sec:outcomes}
 
@@ -80,7 +87,10 @@ reach a high neutral pass rate by changing nothing, as the Granite base model do
 training run is \emph{collapsed} (new) if its neutral pass rate is below 0.30; the
 difference in neutral pass rate between
 \actreg{} and plain fine-tuning of the same approach at the same learning rate is the
-\emph{protection}.
+\emph{protection}. A setting is \emph{safe} on the validation tasks by the criterion of
+Section~\ref{sec:rule}; we also call a condition safe on the test tasks when its
+neutral pass rate is within 0.05 of the base model's, the non-inferiority criterion of
+Section~\ref{sec:confirm-design}.
 
 \subsection{Approaches, training and statistics}\label{sec:approaches}
 
@@ -127,14 +137,25 @@ benchmark generation (five settings tied, and the tie-break gave the weakest ter
 secondary block runs the small edit on the three other models (24 runs per
 condition, seeds 100--123, $\lr=10^{-3}$), with $\lambda$ chosen per model by the
 inherited rule. Five hypotheses, four outcome-neutral checks, the sample size and the
-analysis were committed to the replication repository (commit \texttt{75536cb}) before
-data collection \citep{chambers2013registered,lakens2017equivalence,holm1979simple}.
-Two of its results are used here: its positive control, the protection of the small edit, passed
+analysis were committed to the replication repository before data collection
+(commit \texttt{9d7439e}, tag \texttt{design-freeze-2026-09-30}; the repository's
+history was rewritten on 17 October 2026 to correct the author identity, so the hash
+recorded inside the frozen design file, \texttt{07e9609}, names the commit that was
+current when the design was frozen, the parent of the freeze commit, in the
+pre-rewrite history)
+\citep{chambers2013registered,lakens2017equivalence,holm1979simple}. The five
+hypotheses were one-sided $t$-tests (paired where both arms vary; two of them
+equivalence tests) with Holm
+correction at 0.05; Table~S9 of the supplementary material gives every outcome. Two
+of its results are used here: its positive control, that the protection of the small
+edit exceeds zero (one-sided paired $t$-test), passed with $p<10^{-13}$
 (Section~\ref{sec:intro}); its check that a collapse exists in LoRA failed (plain LoRA
 0.56 against the base model's 0.59, not 0.15 below it), so by a rule stated in advance
-the two hypotheses on protecting LoRA were not applicable. Six pilot runs (seeds
-50--55) are pooled with the stored condition of the same setting in the
-validation/test analysis.
+the two hypotheses on protecting LoRA were not applicable. Of the other three, the
+directive gain of plain LoRA over the prompt alone was supported, and the gate
+contrast and the equivalence of the two plain approaches in directive joint-win were
+not (Table~S9). Six pilot runs (seeds 50--55) are pooled with the stored condition of
+the same setting in the validation/test analysis.
 
 \paragraph{Follow-up experiments (exploratory).}
 Four experiments were designed after the main study, none pre-specified, each changing
@@ -143,8 +164,8 @@ one factor, all with new seeds (200--211 and 300--304): a learning-rate swap on 
 \actreg{}; 12 runs per condition), the small edit at layers 5, 15, 25 and 35 on
 Qwen-3B with the term always read at layer 25 (6 runs), a per-model grid on the three
 other models ($\lambda\in\{0,1,3,10\}$, $\lr\in\{3\times10^{-4},10^{-3}\}$; 5 runs per
-cell), and one edit at 72\% depth and three edits on Qwen-3B, StarCoder2 and Qwen-7B
-(5 runs).
+cell), and one edit at the relative depth of Qwen-3B's probe layer (layers 21 and 19 on
+StarCoder2 and Qwen-7B) and three edits on Qwen-3B, StarCoder2 and Qwen-7B (5 runs).
 
 \paragraph{Validation/test analysis.}\label{sec:split}
 The 66 tasks are split by provenance: the 30 tasks inherited from our earlier study
@@ -166,31 +187,37 @@ way as \actreg{}.
 \item \emph{Reference.} Run the base model on the validation tasks; record its neutral
 pass rate $p_0$.
 \item \emph{Layer.} Edit at the probe layer.
-\item \emph{Candidates.} Train a few runs for each learning rate in the grid and, for
-\actreg{}, each $\lambda$ in the grid.
+\item \emph{Candidates.} Train three runs for each learning rate in the grid and, for
+\actreg{}, each $\lambda$ in the grid; a setting is eligible with at least two
+completed runs.
 \item \emph{Safety.} A setting is \emph{safe} if its mean neutral pass rate on the
-validation tasks is at least $p_0-\delta$, with $\delta=0.05$.
+validation tasks is at least $p_0-\delta$, with $\delta=0.05$: one to two of the 30
+validation tasks, and a third of the 0.15 by which the main study required a collapse
+to show (Section~\ref{sec:study1}).
 \item \emph{Choice.} Among the safe settings, choose the one with the highest
-directive joint-win on the validation tasks. Break ties by the smaller $\lambda$
-and then the lower learning rate.
+directive joint-win on the validation tasks, means compared to six decimals. Break
+ties by the smaller $\lambda$ and then the lower learning rate; a tie that remains
+between a one-edit and a three-edit setting (step 6) falls to the one-edit setting,
+which is listed first.
 \item \emph{Escalation.} If an edit approach (the small edit, plain or with \actreg{})
 has no safe one-edit setting, train three edits ending at the probe layer on the same
 grid, and apply steps 4 and 5 over its one-edit and three-edit settings together.
 \item \emph{Fallback.} If an approach still has no safe setting, take its setting with
-the highest validation neutral pass rate and flag it.
+the highest validation neutral pass rate, with the same tie-break, and flag it.
 \end{enumerate}
 
-The neutral pass rate is a constraint and the directive joint-win the objective; a
-flagged setting is used for reporting only. The rule was written after the stored
-runs, so on them it may be fitted to them; the replication fixes it before any of its
-runs.
+The neutral pass rate is a constraint and the directive joint-win the objective. A
+flagged setting is still run in the test stage, so that the comparison is reported,
+and the flag is carried with it. The rule was written after the stored runs, so on
+them it may be fitted to them; the replication wrote it down before any of its runs
+(Section~\ref{sec:confirm-design}).
 
 \subsection{Compute and environment}\label{sec:compute}
 
 All runs used one NVIDIA RTX~3090 (24\,GB), with the software stack pinned to that of
 our earlier study (PyTorch~2.6.0, \texttt{transformers}~5.5.4, \texttt{peft}~0.19.1).
-Table~S1 of the supplementary material gives the cost of the stored runs per model and
-body of evidence from the run ledgers; the four ledgers total 267.6 GPU-hours. The
+Table~S1 of the supplementary material gives the cost of every body of evidence per
+model from the run ledgers; the four ledgers total 267.6 GPU-hours. The
 selection cost is taken up in Section~\ref{sec:selcost}.
 
 \paragraph{Use of AI tools in the conduct of this research.}

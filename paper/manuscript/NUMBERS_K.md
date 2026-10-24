@@ -26,7 +26,8 @@ Abbreviations (paths relative to `D:\actreg_rr` unless given):
   `sens.md` = `harness/analysis/rule_sensitivity.md`; `cost.md` =
   `harness/analysis/cost.md`.
 - `profile` = `D:\actreg3\runs\profile.md`; `RESULTS3` = `D:\actreg3\RESULTS.md`
-  (companion paper, working results; sections 2 and 6).
+  (Paper C, a separate manuscript that this paper does not cite; working results,
+  sections 2 and 6; historical rows only, see below).
 - `design.json` = `harness/frozen/design.json` (main study: seeds, grids, taus, gate
   rates, prompts, decoding budget); `confirm.py` = `harness/actreg2/confirm.py`
   (replication design constants); `config.py` = `harness/actreg2/config.py` (models,
@@ -77,7 +78,7 @@ Abbreviations (paths relative to `D:\actreg_rr` unless given):
 | 0.30 (collapse threshold) | confirm.py / select_config.py COLLAPSE |
 | parameters 3.3×10^4, 9.8×10^4, ≈1.5×10^7; rank 8, α = 16 | harness parameter counts (edit: 2rd; three edits: 3×2rd; LoRA: peft `trainable parameters` as recorded in RESULTS.md design section) |
 | 200 steps; batch size one; gate rate 0.19 and 0.93 | design.json |
-| 60 runs, seeds 100--159; λ = 3, lr = 1e-3; LoRA λ = 0.3, lr = 3e-4; grid λ ∈ {0.3, 1, 3, 10}, lr ∈ {1e-4, 3e-4, 1e-3}; five settings tied; 24 runs, seeds 100--123; five hypotheses, four checks; commit 75536cb; 0.15; 0.56 vs 0.59; seeds 50--55 | design.json; RESULTS.md (design and hypothesis table, LoRA collapse check, development-split table for the tie) |
+| 60 runs, seeds 100--159; λ = 3, lr = 1e-3; LoRA λ = 0.3, lr = 3e-4; grid λ ∈ {0.3, 1, 3, 10}, lr ∈ {1e-4, 3e-4, 1e-3}; five settings tied; 24 runs, seeds 100--123; five hypotheses, four checks; commit 9d7439e, tag design-freeze-2026-09-30, pre-rewrite hash 07e9609 (2026-10-24: 75536cb named the pre-rewrite commit and no longer resolves; `git cat-file -t 9d7439e` = commit, `git tag -n` lists the tag, pushed); 0.15; 0.56 vs 0.59; seeds 50--55 | design.json (`commit` field 07e9609e...); `git log` of D:\actreg_rr (9d7439e, 2026-09-30 10:52:59 -0400, "feat: freeze the paper-2 design from the pilot"); RESULTS.md (design and hypothesis table, LoRA collapse check, development-split table for the tie) |
 | follow-up blocks: seeds 200--211, 300--304; 12, 6, 5 runs; layers 5, 15, 25, 35; λ ∈ {0, 1, 3, 10}; lr ∈ {3e-4, 1e-3}; 72% depth | NEXT.md cell list (REF1/L1/L2 12 and 6 runs; E2.* 5 runs; E3d/E3m 5 runs) |
 | δ = 0.05 | select_config.py DELTA; confirm.py |
 | 267.6 GPU-hours; tab:compute body | cost.md "Grand total GPU hours over the four ledgers: 267.63"; gen/cost |
@@ -162,14 +163,18 @@ None. Every number in the text was read from a results file named above or from 
 
 ## Numbers deliberately not used
 
-- `profile` rel_depth (0.6944, 0.8333, 0.4688, 0.8929) uses a zero-based index over the
-  number of layers, a convention that differs from Table tab:models (72%, 87%, 50%,
-  93%); only `layers_after` is cited, with its definition stated in the text.
+- (Superseded 2026-10-24, finding 84/99.) `profile` rel_depth (0.6944, 0.8333, 0.4688,
+  0.8929) uses the zero-based decoder index over the number of layers; Table tab:models
+  now uses this convention (69%, 83%, 47%, 89%) and states it, together with
+  `layers_after` (11, 5, 17, 3 = layers minus index, the probe layer and those after
+  it) as the column "From probe layer".
 - RESULTS3 section 7 (drift prediction) is still pending and is not cited.
 - The probe-score shift (+27 vs +0.6, RESULTS3 section 3) was removed from the text in
   the length revision.
 
-| 07 ablation sentence: 18 pairs protected, 0.864 vs 0.758; 9 of 18 vs 8 collapsed | D:ctreg3unsblate.md collapse regime (2026-10-19) |
+| 07 ablation sentence: 18 pairs protected, 0.864 vs 0.758; 9 of 18 vs 8 collapsed (historical, not in the text since 2026-10-19) | `D:\actreg3\runs\ablate.md` collapse regime (2026-10-19) |
+
+Rows sourced from RESULTS3 in the Discussion table above (+0.07 beside the matched-size control and p = 0.13; protections at 1e-4 / 1e-3; norm ratios; 0.35 to 0.72 and 0.005 to 0.020; 0.765 vs 0.788, 0 of 12, 0.538; operator norm about 0.8, 19 of 20) are historical: the numbers left the text in the independence pass of 2026-10-19 (Part A below) and the rows are kept only as the audit trail.
 
 ## Independence and length pass (2026-10-19)
 
@@ -276,3 +281,79 @@ dropped verbatim.
 - Dropped sentences (no claim lost): 08 "Four/Five weaknesses of an earlier version
   ..." intro sentence; 09 future-work clause on RQ4. No sentence was dropped because it
   would have needed a number not already in the text.
+
+## Review fixes (2026-10-24)
+
+Independent review of 2026-10-23 (findings_sorted.json, Paper K list of TRIAGE.md).
+Places are named by file and section/label (line numbers shifted in this pass). Builds
+after the pass: main.pdf 28 pages, supplement.pdf 8 pages; both logs 0 lines starting
+with `!`, 0 `Overfull`; main.log 0 `Underfull` (after `\raggedbottom`, finding 86).
+Title unchanged (user's decision on 52/70/93); the clause "test-free in the sense of
+not using the held-out test tasks" was added to the abstract and to contribution (1)
+in 01.
+
+| idx | file / place | before -> after |
+|---|---|---|
+| 50 | 03 sec:study1; 10 Data Availability; this file l.80 | "commit 75536cb" -> "commit 9d7439e, tag design-freeze-2026-09-30; the hash 07e9609 inside design.json names the parent of the freeze commit, the commit current when the design was frozen, in the pre-rewrite history (history rewritten 17 October 2026 for the author identity)". Checked: `git cat-file -t 9d7439e` = commit; the tag exists locally and on origin (`git ls-remote --tags`). |
+| 51, 67, 89 | main.tex abstract; 01 Findings RQ2; 09 first paragraph; 07 practice item 5 | Abstract: "at one configuration of one rank-8 activation edit on one model" -> "..., with its main result on one model and an untuned transfer to three others" (paper 1 tab:crossmodel: four models, lambda and alpha "untuned"); "In a replication fixed before its runs" -> "whose rule, seeds and tests were written before its runs"; "than the same edit without the term" -> "than the plain edit"; added "on StarCoder2-3B and Granite-3B the baselines had no safe setting and the winning edit is nearly inert, so the margin there is one of doing no harm" (gen/confirm_select daggers; eff.md same_neutral 0.890 / 0.969); Qwen-7B sentence now "the two pre-specified tests went against it (-0.38, -0.21) [gen/confirm_primary], because the rule gave it one edit against three; a post hoc second round ... (+0.29) ... (+0.16), while at an equal number of edits the term added nothing" [gen/confirm_supplement 0.71 vs 0.70]; "and is safe because it is nearly inert" dropped from the last sentence (said earlier). 07 item 5: "reversed the first round's result" -> "the sign of the test against the plain edit was the opposite of the first round's (+0.29 against -0.38), with the first round's result standing as reported and the margin reflecting the settings the rule chose". |
+| 53, 55, 59, 72, 76 | refs.bib actregrr; 10 Data Availability | title -> "Replication package for ``Configuring Activation-Regularized Fine-Tuning per Model: A Test-Free Selection Rule and Its Confirmatory Evaluation on Four Code Models''"; howpublished -> https://github.com/xmloakland/actreg-rr (the repository's `origin`); note -> "Archival DOI to be added in the final version"; Data Availability names the repository URL. |
+| 54 | 02 sec:related | wang2025ibcodeft moved out of "without the model's internals" to "one code fine-tuning method penalizes the hidden representations, for generalization against memorization rather than for a quality direction" (arXiv 2510.16022 abstract, checked 2026-10-24); novelty clause -> "none trains the intervention to keep a probe-defined quality direction readable and scores the result on a design metric under executable tests". |
+| 56 | 05 sec:confirm-res-primary; tab:confirm-primary caption; 08 Isolation; abstract and Answer to RQ2 | New sentence: on StarCoder2 and Granite the plain edit entered the test stage at its fallback, a three-edit setting, 0.57 and 0.72 on V against p0 0.73 and 1.00, plain LoRA on Granite flagged as well (0.79) [all gen/confirm_select]; the layer check finds the plain single edit unsafe at every depth there [gen/confirm_layer]. Caption: "On Qwen-7B" -> "On StarCoder2-3B, Granite-3B and Qwen-7B the plain small edit has three edits". 08: "differed ... on Qwen-7B" -> "on StarCoder2, Granite and Qwen-7B ..., and only on Qwen-7B did this reverse the sign". |
+| 57 | 07 "Why the settings differ by model" | "what sets these two models apart is not the strength of the term but that safety needs a learning rate below the inherited one" -> "among the settings with the term, what separates safe from unsafe on these two models is the learning rate rather than lambda, while the plain edit is unsafe at every rate tried (Table tab:grid), so the term is necessary there and its strength secondary". |
+| 58 | 07 sec:repl-changes, LoRA item | "useful on a small edit at or before the probe layer" -> "at the probe layer ...; before the probe layer the result depends on the model (it helps on StarCoder2 and Qwen-7B in the layer check and hurts on Qwen-3B)". |
+| 60 | 07 tab:relation-results anchor row; post-table paragraph | "the restraint component dominates: the sham recovers 79% ..." -> "the sham recovers 79% of the protection and the probe direction adds +0.07 ([0.01, 0.13]); why is not asked here"; "where the term acts mostly as a restraint" -> "where a random direction recovers most of it". |
+| 61 | 05 sec:confirm-round2; 08 Internal validity | "The one design change" -> "Three design changes: ... the learning rate 1e-3 is dropped from the grid; and LoRA with ActReg and the transferred setting are not re-run" (DESIGN2); 08 adds the same two. (A first wording "at which no option had been safe" was removed before the build: three plain edits on Qwen-7B were safe at every rate in round 1, gen/confirm_select.) |
+| 62, 90 | 02 sec:actreg, Probe paragraph | "on 170 refactoring pairs of real Python classes" -> "on the training part of a 120-pair subsample of a 170-pair corpus of real Python classes (96 training pairs, 80/20 split by pair ...)" (paper 1 main.tex l.351-352). |
+| 63 | 07 tab:relation-results last row | Left: "One reading offered, and qualified as not covering the whole pattern, ...; per-model tuning was named as the way to separate it from the untuned setting." Right: "Settled by the per-model grid" -> "The per-model grid supports the alternative that study named" (paper 1 main.tex l.678-688). |
+| 64 | 03 sec:study1; supplement Table S9 (tab:hyp); new sections/gen/hypotheses.tex | Outcomes of all five hypotheses now reported (new traced rows below). |
+| 65 | 03 rule step 4; 05 sec:confirm-design; 05 sec:confirm-res-secondary | delta = 0.05 rationale: "one to two of the 30 validation tasks, and a third of the 0.15 by which the main study required a collapse to show"; non-inferiority margin "one to two of the 36 test tasks"; "These conclusions do not depend on the margin: the lower bound for the small edit with ActReg is -0.01 or above on every model, and the approaches that fail the criterion do so by 0.10 (LoRA with ActReg on Qwen-3B) to 0.63" (gen/confirm_secondary: ActReg lower bounds +0.28, +0.02, -0.01, +0.09; failing: -0.10, -0.51, -0.37, -0.40, -0.56, -0.51, -0.63). |
+| 66 | abstract; 01 (Findings RQ2, contribution 2); 03 sec:rule; 05 sec:confirm-design (twice); 09; S3 caption and Rule row; 10 Data Availability; 08 Internal validity | "fixed before any run / in advance" -> "written before any run; the time-stamped evidence is the run ledger, in which each model's selection line (`cf_selected`) precedes its first test run, and no code hash was recorded" (runs_confirm/ledger.jsonl kind `cf_selected`: 2026-10-09T23:01:31 qwen3b, 2026-10-10T12:17:12 sc2_3b, ...). 08: the module entered version control after the runs. |
+| 68 | 01 Findings RQ1; 04 sec:selected; 04 Answer to RQ1 | Added: with a third learning rate the replication chose a different setting on Qwen-3B and Granite, in both cases the lowest rate (lambda 10 at 1e-4; lambda 3 at 1e-4, gen/confirm_select, against lambda 3 / lambda 10 at 3e-4 in tab:select); safe on T in both analyses; the choice between neighboring safe settings is not stable. |
+| 69 | 03 rule steps 3, 5, 7 | Step 3 "Train a few runs" -> "Train three runs ...; a setting is eligible with at least two completed runs" (confirm.py MIN_SEEDS); step 5 "means compared to six decimals. Break ties by the smaller lambda and then the lower learning rate; a tie that remains between a one-edit and a three-edit setting falls to the one-edit setting, which is listed first" (confirm.py pick(): max over key (round(V_directive_joint, 6), -lam, -lr); rows = select_cells then escalate_cells); step 7 "with the same tie-break". |
+| 71 | refs.bib cordeiro2024refactoring | articleno = 3801158 added; note "Just Accepted; published online 10 March 2026, volume and issue not yet assigned" (Crossref record 10.1145/3801158, 2026-10-24). BibTeX still warns about missing pages/numpages, which ACM has not assigned. |
+| 73 | refs.bib akter2026evaluatorstress | ACL Anthology record 2026.findings-acl.513 checked 2026-10-24: authors Akter, Shihab, Sharma; Findings of ACL 2026, pp. 10554-10583. Entry unchanged; comment updated. |
+| 74 | 02 sec:related | "refactor programs when shown examples [shirafuji, alomar]" -> "on request [alomar] or when shown examples [shirafuji]". |
+| 75 | 07 sec:research | hewitt2019control now cited for "consistent with the caution that probe accuracy can overstate what a layer encodes". |
+| 77 | refs.bib | wilcoxon1945individual deleted (uncited). |
+| 78 | refs.bib header | comment corrected ("upgraded to the published record where one exists; keys kept, so some keys carry a preprint year"). |
+| 79 | 02 Probe paragraph | "frozen with their scaler and threshold" -> "frozen with their scaler; ... the gate threshold is set per model as described in Section sec:reuse". |
+| 80 | supplement Tables S7 (gen/confirm_layer) and S8 (gen/confirm_supplement); 05 sec:confirm-res-layer and sec:confirm-res-deviations cite them | Opening sentence "six detail tables" -> "nine detail tables". S8 caption refers to Table 7 of the main paper (tab:confirm-test = 7 in main.aux). |
+| 81 | 08 Internal validity | "two learning rates and three values of lambda" -> "and, for the small edit, three values of lambda (four for LoRA on Qwen-3B)" (tab:test LoRA ActReg lambda 0.3; grid {0.3, 1, 3, 10}). |
+| 82 | 09 | "Every condition that rewrites fails the hard test tasks." -> "fails almost all of the hard test tasks (directive joint-win 0.00 to 0.09)" (gen/effectiveness_difficulty). |
+| 83 | this file | l.28-29 "companion paper" -> "Paper C, a separate manuscript that this paper does not cite"; the ablation row's path repaired (it held a BEL and a CR byte in place of two backslashes; removed, so the file is LF throughout); RESULTS3 rows marked historical. |
+| 84, 99 | 02 sec:actreg first sentence; tab:models; 07 associations; 03 follow-up paragraph; S7 caption | Convention stated: decoder layers indexed from 0, h_l the output of layer l (the (l+1)-th); the probes' npz `l_star` = 26 is the hidden-state index = decoder index 25 + 1 (modeling.py `self.layer = l_star - 1`). tab:models Depth 72/87/50/93% -> 69/83/47/89% (= 25/36, 25/30, 15/32, 25/28; profile rel_depth 0.6944, 0.8333, 0.4688, 0.8929); new column "From probe layer" 11/5/17/3 (profile layers_after = L - index: the probe layer and those after it). 07: "fewest layers after its probe layer" -> "fewest layers from its probe layer to the output (3, against 11, 5, 17)". 03: "one edit at 72% depth" -> "one edit at the relative depth of Qwen-3B's probe layer (layers 21 and 19 on StarCoder2 and Qwen-7B)" (NEXT.md E3d rows: hidden 22 = layer 21 on sc2_3b, hidden 20 = layer 19 on qwen7b, round(0.72 x L)). S7 caption: layer = decoder index whose output is hidden state round(fL) (confirm.py depth_layers / hidden_to_layer). |
+| 85 | 01 first paragraph; 03 sec:outcomes | collapse "(operationally, a training run whose neutral-prompt pass rate is below 0.30)"; "we also call a condition safe on the test tasks when its neutral pass rate is within 0.05 of the base model's". |
+| 86 | main.tex preamble | `\raggedbottom` added; Underfull vbox warnings 8 -> 0, page count unchanged. |
+| 87, 88 | 05 sec:explore | "+0.63 on StarCoder2 ([0.52, 0.75], 5 runs)" -> "..., paired over the 5 seeds the two settings share, whereas the table's plain value of 0.13 averages all 29 runs" (select.json sc2_3b "edit plain" n 29, seeds 100-123 and 300-304; "edit + ActReg" seeds 300-304). The 5-seed plain mean is not printed because no results file holds it. |
+| 91 | 03 sec:study1 | Added: "The five hypotheses were one-sided paired t-tests (two of them equivalence tests) with Holm correction at 0.05"; positive control "that the protection of the small edit exceeds zero (one-sided paired t-test), passed with p < 1e-13" (RESULTS.json checks.1_positive_control p 7.75e-14; analysis.py ttest_1samp alternative="greater"). |
+| 92 | tab:eff caption; 06 "Cohesion gain" paragraph; 01 Findings RQ3; 09 | Both intervals defined: over runs = one-sample 95% t interval of the 20 run means around the prompt's deterministic value; over tasks = each of the 36 tasks averaged over the 20 runs, 95% t interval over tasks (eff.md header). 01 and 09 add "[+0.01, +0.41]" (eff.md qwen3b tasks interval). |
+| 94 | 08 Conclusion validity | "three of the four gains include zero" -> "three of the four (Granite, StarCoder2 at the transferred setting, Qwen-7B) include zero". |
+| 95 | 05 sec:confirm-round2 | "0.54 against 0.58, -0.05 before rounding ([-0.05, -0.04])" -> "0.54 against 0.58 (paired difference -0.05, [-0.05, -0.04]; the rounded means differ by 0.04)". |
+| 96 | 04 sec:layer | "three edits are worse than one edit with ActReg" -> "three edits with ActReg at the same lambda = 3 and lr = 1e-3 are worse than one edit with ActReg at that setting" (NEXT.md E3m P3 cells). |
+| 97 | 03 sec:compute | "the cost of the stored runs per model and body of evidence" -> "the cost of every body of evidence per model". |
+| 98 | 03 "Prompts and decoding"; 02 sec:reuse; 08 Construct validity | "(inherited)" dropped; "the repetition penalty shipped with each checkpoint, recorded in the frozen design: 1.05 for Qwen-3B, 1.10 for Qwen-7B and 1.0 for the other two" (design.json repetition_penalty 1.05 / 1.1 / null / null); "This differs from our earlier study, which set every decoding parameter explicitly, with the repetition penalty at 1.0, after a shipped penalty had perturbed an earlier run of its factorial" (paper 1 main.tex l.456-460; its harness common.py GREEDY_SPEC repetition_penalty=1.0). 02: 0.57 vs 0.77 now attributed to "this prompt wording and decoding". 08: Qwen-7B's base of 0.20 and every result on that model are under the 1.10 penalty; the earlier study's harness audit records that the shipped penalty lowers that model's base neutral pass rate substantially (common.py l.473-485: 0.200 -> 0.567 without it; the value is not printed in the paper because it is not in a results file of this repository). |
+| 100 | 04 sec:grid | "The collapse goes with the learning rate in both approaches:" -> "Both approaches collapse at 1e-3 and mostly do not at 3e-4:". |
+| 101 | main.tex header and CCS comment; 10 header; supplement header; refs.bib comments | sister-paper and "paper 1 / paper 2" comments scrubbed ("from the authors' earlier study"). grep -i "companion\|cause}\|cause paper\|mechanism paper\|75536cb" over sections, main.tex, supplement.tex: empty. |
+| 102 | refs.bib actreg | note -> "Submitted to ACM Transactions on Software Engineering and Methodology; under review, manuscript supplied as supplementary material for review". |
+
+New traced numbers. Table S9's body `sections/gen/hypotheses.tex` is rendered from
+`runs/RESULTS.json` (`hypotheses`, written by `harness/actreg2/analysis.py`) by a
+formatter that rounds the JSON values (`harness/analysis/fill_hypotheses.py`, added to the repository on 2026-10-24; run it to regenerate sections/gen/hypotheses.tex); the
+statements paraphrase the docstring of analysis.py (F1 = small edit, F2 = LoRA,
+probe@sel = ActReg at gate rate 0.19, probe@sat = at 0.93, task-only = plain, anchor =
+protection).
+
+| number | source |
+|---|---|
+| H1 -0.03 [-0.10, +0.03], p 0.825, Holm level 0.025, not applicable | RESULTS.json hypotheses.H1 (mean -0.03056, ci95 [-0.0955, 0.0344], p 0.8247, holm_threshold 0.025, status "not applicable (outcome-neutral check 2 failed: no F2 collapse)") |
+| H2 -0.00 [-0.08, +0.07], p 0.535, 0.0167, not supported (n = 120) | hypotheses.H2 (mean -0.00316, ci95 [-0.0751, 0.0688], p 0.5345, holm_threshold 0.01667) |
+| H3 +0.17 [+0.12, +0.22], p 6.7e-10, 0.01, supported | hypotheses.H3 (mean 0.1687, ci95 [0.1217, 0.2157], p 6.72e-10, holm_threshold 0.01) |
+| H4 -0.38 [-0.47, -0.28], p 1.000, 0.05, not applicable (bound 0.20) | hypotheses.H4 (mean -0.3785, ci95 [-0.4732, -0.2838], p 0.99981, holm_threshold 0.05) |
+| H5 +0.06 [+0.01, +0.10], p 0.038, 0.0125, not supported; difference demonstrated (bound 0.10) | hypotheses.H5 (mean 0.05505, ci95 [0.00514, 0.10496], p 0.03832, holm_threshold 0.0125, difference "demonstrated") |
+| positive control p < 1e-13 | RESULTS.json checks.1_positive_control p 7.7518e-14 |
+| 0.57, 0.72, 0.79 (V neutral pass of the flagged fallbacks: plain three edits on StarCoder2 and Granite, plain LoRA on Granite) | gen/confirm_select (CONFIRM.json selection) |
+| -0.01 (lowest non-inferiority lower bound of the selected edit, Granite); 0.10 to 0.63 (failing approaches) | gen/confirm_secondary, first block |
+| layers 21 and 19 (edit at Qwen-3B's relative probe depth on StarCoder2 and Qwen-7B) | harness/actreg2/nextexp.py (DEPTH_REL = 0.72, depth_hidden, hidden_to_layer: hidden 22 / layer 21, hidden 20 / layer 19) and harness/tests/test_nextexp_e23.py |
+| 69%, 83%, 47%, 89%; 11, 5, 17, 3 | profile rel_depth and layers_after (see the superseded entry under "Numbers deliberately not used") |
+
+| verifier 2026-10-24 | 03, 10, this file | the clause on 07e9609 corrected: it is the hash of the parent of the freeze commit (design.json was added by 9d7439e and already contained 07e9609, written by freeze.py as HEAD at freeze time); 07 layer-check sentence now names Granite and qualifies Qwen-3B (joint-win); 03 'one-sided paired t-tests' -> 'one-sided t-tests (paired where both arms vary)'; this file normalized to LF; E3d source row points at nextexp.py and its test; harness/tests/test_fill_hypotheses.py added |

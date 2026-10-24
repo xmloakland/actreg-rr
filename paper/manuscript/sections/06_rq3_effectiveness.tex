@@ -14,7 +14,10 @@ Table~S6 of the supplementary material the directive joint-win by task difficult
 \begin{table}[htb]
 \caption{Effectiveness on the test tasks $T$ at the selected settings (replication, 20
 runs per condition; mean (SD) over runs). Joint-win: directive joint-win. $\Delta$ prompt:
-minus the directive prompt alone, paired over runs, 95\% CI. Reduction: median [IQR] of
+minus the directive prompt alone, a one-sample 95\% $t$ interval of the 20 run means
+around the prompt's deterministic value (``over runs''); the text also gives
+intervals ``over tasks'', each of the 36 tasks averaged over the 20 runs and a 95\%
+$t$ interval taken over tasks. Reduction: median [IQR] of
 the \lcomm{} reduction over passing directive outputs, pooled over runs and tasks, and
 the share of them above zero. Same: share of neutral outputs identical to the base
 model's. Similarity: mean similarity of output to input under the neutral / directive
@@ -41,7 +44,8 @@ $[+0.07, +0.09]$); on StarCoder2 it is at the prompt's level ($-0.01$,
 $[-0.03, +0.01]$) at the selected setting and above it at the transferred setting
 ($+0.08$, $[+0.07, +0.08]$); on Qwen-7B it is at the prompt's level with one edit
 ($+0.00$, $[-0.01, +0.02]$) and below it with three edits in both rounds ($-0.04$,
-$[-0.05, -0.03]$ in round 1; $-0.05$, $[-0.05, -0.04]$ in round 2). Over tasks the
+$[-0.05, -0.03]$ in round 1; $-0.05$, $[-0.05, -0.04]$ in round 2). Over tasks (each
+of the 36 tasks averaged over the 20 runs, 95\% $t$ interval over tasks) the
 intervals are much wider: the gain
 on Qwen-3B is $+0.21$, $[+0.01, +0.41]$, and excludes zero; the gain on Granite
 ($+0.08$, $[-0.04, +0.20]$), that at the transferred setting on StarCoder2 ($+0.08$,
