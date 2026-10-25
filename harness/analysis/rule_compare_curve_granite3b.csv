@@ -1,0 +1,74 @@
+# python -X utf8 harness/analysis/rule_compare.py; inputs D:/actreg_rr/runs and D:/actreg_rr_locus/runs_next; model granite3b; budget curve: k candidates drawn without replacement, 2000 draws, seed 0
+group,k,rule,n_draws,n_valid,E_T_neutral,E_T_directive
+edit plain,1,R-inherited,2000,971,0.220307,0.326628
+edit plain,1,R-proposed,2000,2000,0.201284,0.330078
+edit plain,1,R-rewrite,2000,2000,0.201284,0.330078
+edit plain,1,R-safety,2000,2000,0.201284,0.330078
+edit plain,1,R-usefulness,2000,2000,0.201284,0.330078
+edit plain,1,R-lowlr,2000,2000,0.201284,0.330078
+edit plain,1,R-none,2000,2000,0.201284,0.330078
+edit plain,1,oracle_pass,2000,2000,0.201284,0.330078
+edit plain,1,oracle_joint,2000,2000,0.201284,0.330078
+edit plain,2,R-inherited,2000,2000,0.220307,0.326628
+edit plain,2,R-proposed,2000,2000,0.183333,0.333333
+edit plain,2,R-rewrite,2000,2000,0.183333,0.333333
+edit plain,2,R-safety,2000,2000,0.183333,0.333333
+edit plain,2,R-usefulness,2000,2000,0.183333,0.333333
+edit plain,2,R-lowlr,2000,2000,0.183333,0.333333
+edit plain,2,R-none,2000,2000,0.201820,0.329981
+edit plain,2,oracle_pass,2000,2000,0.220307,0.326628
+edit plain,2,oracle_joint,2000,2000,0.183333,0.333333
+edit + ActReg,1,R-inherited,2000,343,0.318008,0.317050
+edit + ActReg,1,R-proposed,2000,2000,0.682277,0.394813
+edit + ActReg,1,R-rewrite,2000,2000,0.682277,0.394813
+edit + ActReg,1,R-safety,2000,2000,0.682277,0.394813
+edit + ActReg,1,R-usefulness,2000,2000,0.682277,0.394813
+edit + ActReg,1,R-lowlr,2000,2000,0.682277,0.394813
+edit + ActReg,1,R-none,2000,2000,0.682277,0.394813
+edit + ActReg,1,oracle_pass,2000,2000,0.682277,0.394813
+edit + ActReg,1,oracle_joint,2000,2000,0.682277,0.394813
+edit + ActReg,2,R-inherited,2000,652,0.318008,0.317050
+edit + ActReg,2,R-proposed,2000,2000,0.844303,0.491533
+edit + ActReg,2,R-rewrite,2000,2000,0.844303,0.491533
+edit + ActReg,2,R-safety,2000,2000,0.844303,0.491533
+edit + ActReg,2,R-usefulness,2000,2000,0.564209,0.335736
+edit + ActReg,2,R-lowlr,2000,2000,0.841756,0.492625
+edit + ActReg,2,R-none,2000,2000,0.692588,0.403433
+edit + ActReg,2,oracle_pass,2000,2000,0.844303,0.491533
+edit + ActReg,2,oracle_joint,2000,2000,0.829565,0.496983
+edit + ActReg,3,R-inherited,2000,990,0.318008,0.317050
+edit + ActReg,3,R-proposed,2000,2000,0.906433,0.558356
+edit + ActReg,3,R-rewrite,2000,2000,0.906433,0.558356
+edit + ActReg,3,R-safety,2000,2000,0.906433,0.558356
+edit + ActReg,3,R-usefulness,2000,2000,0.494328,0.312126
+edit + ActReg,3,R-lowlr,2000,2000,0.902506,0.560039
+edit + ActReg,3,R-none,2000,2000,0.690368,0.401022
+edit + ActReg,3,oracle_pass,2000,2000,0.906433,0.558356
+edit + ActReg,3,oracle_joint,2000,2000,0.902506,0.560039
+edit + ActReg,4,R-inherited,2000,1315,0.318008,0.317050
+edit + ActReg,4,R-proposed,2000,2000,0.948394,0.619267
+edit + ActReg,4,R-rewrite,2000,2000,0.948394,0.619267
+edit + ActReg,4,R-safety,2000,2000,0.948394,0.619267
+edit + ActReg,4,R-usefulness,2000,2000,0.445243,0.315085
+edit + ActReg,4,R-lowlr,2000,2000,0.945828,0.620367
+edit + ActReg,4,R-none,2000,2000,0.690038,0.401048
+edit + ActReg,4,oracle_pass,2000,2000,0.948394,0.619267
+edit + ActReg,4,oracle_joint,2000,2000,0.945828,0.620367
+edit + ActReg,5,R-inherited,2000,1671,0.318008,0.317050
+edit + ActReg,5,R-proposed,2000,2000,0.979236,0.673333
+edit + ActReg,5,R-rewrite,2000,2000,0.979236,0.673333
+edit + ActReg,5,R-safety,2000,2000,0.979236,0.673333
+edit + ActReg,5,R-usefulness,2000,2000,0.387243,0.318815
+edit + ActReg,5,R-lowlr,2000,2000,0.979236,0.673333
+edit + ActReg,5,R-none,2000,2000,0.689487,0.401520
+edit + ActReg,5,oracle_pass,2000,2000,0.979236,0.673333
+edit + ActReg,5,oracle_joint,2000,2000,0.979236,0.673333
+edit + ActReg,6,R-inherited,2000,2000,0.318008,0.317050
+edit + ActReg,6,R-proposed,2000,2000,1.000000,0.716667
+edit + ActReg,6,R-rewrite,2000,2000,1.000000,0.716667
+edit + ActReg,6,R-safety,2000,2000,1.000000,0.716667
+edit + ActReg,6,R-usefulness,2000,2000,0.318008,0.317050
+edit + ActReg,6,R-lowlr,2000,2000,1.000000,0.716667
+edit + ActReg,6,R-none,2000,2000,0.689112,0.400990
+edit + ActReg,6,oracle_pass,2000,2000,1.000000,0.716667
+edit + ActReg,6,oracle_joint,2000,2000,1.000000,0.716667

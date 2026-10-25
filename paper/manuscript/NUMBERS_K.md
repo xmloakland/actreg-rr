@@ -357,3 +357,68 @@ protection).
 | 69%, 83%, 47%, 89%; 11, 5, 17, 3 | profile rel_depth and layers_after (see the superseded entry under "Numbers deliberately not used") |
 
 | verifier 2026-10-24 | 03, 10, this file | the clause on 07e9609 corrected: it is the hash of the parent of the freeze commit (design.json was added by 9d7439e and already contained 07e9609, written by freeze.py as HEAD at freeze time); 07 layer-check sentence now names Granite and qualifies Qwen-3B (joint-win); 03 'one-sided paired t-tests' -> 'one-sided t-tests (paired where both arms vary)'; this file normalized to LF; E3d source row points at nextexp.py and its test; harness/tests/test_fill_hypotheses.py added |
+
+## Advisor round 2 (2026-10-26)
+
+Rewrite for the advisor's instruction of 2026-10-25 (general framing, independent of
+ActReg; ActReg one of six approaches). Builds after the pass: main.pdf 30 pages,
+supplement.pdf 14 pages; both logs 0 lines starting with `!`, 0 `Overfull`, 0 undefined
+references. `rule_compare.md` = `harness/analysis/rule_compare.md` (+ `.json`), written by
+`python -X utf8 harness/analysis/rule_compare.py` from the main and next trees (hashes in
+its header); `curve_<m>.csv` = `harness/analysis/rule_compare_curve_<model>.csv`. Table
+bodies `sections/gen/rule_compare_{summary,qwen3b,sc2_3b,granite3b,qwen7b}.tex` are
+written by the same script and are not repeated here. Every number below is new to the
+text; every other number in the text keeps its row above.
+
+### Section map (old -> new)
+
+| old | new |
+|---|---|
+| title "Configuring Activation-Regularized Fine-Tuning per Model: A Test-Free Selection Rule and Its Confirmatory Evaluation on Four Code Models" | working title "Choosing Fine-Tuning Configurations per Code Model from Validation Tasks: A Correctness-Constrained Selection Rule, Its Alternatives and Its Pre-Specified Evaluation on Six Approaches and Four Code Models" (marked %% working title in main.tex and supplement.tex; the user decides) |
+| 01 "Our earlier study" / "The starting fact" paragraphs | 01 "The configuration problem" / "This study"; new "Status of the evidence" paragraph (labels pre-specified / exploratory / post hoc / new re-analysis) |
+| 02 sec:actreg "Activation-regularized fine-tuning" | 02 sec:approaches-bg "Approaches: residual edits, LoRA and an activation-alignment regularizer" (same equations) |
+| 02 sec:related (two paragraphs) | 02 sec:related: "Choosing a fine-tuning configuration" (new; Dodge 2019, Lee 2026, Weyssow 2025, Biderman 2024), "Training on internal representations", "Refactoring with language models" |
+| 03 sec:approaches "Four approaches" | "Six approaches, three kinds of trained intervention each run plain and with ActReg" (same counts) |
+| 04 title "RQ1: How Can the Configuration Be Chosen per Model?" | "RQ1: How Can the Configuration Be Chosen per Model, and How Does the Rule Compare with Alternatives?"; 4.1 "The inherited rule on the other models" -> "The development-split criterion on the other models"; 4.2 "Alignment strength" -> "Regularization strength"; new 4.6 sec:rules "Alternative selection rules on the same candidates" (tab:rules, Table 4); 4.7 sec:selcost |
+| 05 title "RQ2: ... Does ActReg Improve on Its Baselines?" | "RQ2: Under the Rule, How Do the Six Approaches Compare on Held-Out Tasks?"; 5.2 "Confirmatory replication" -> "Pre-specified replication"; 5.2.7 "A second round on Qwen-7B" -> "A post hoc second round on Qwen-7B" |
+| 06 title "RQ3: Does the Selected Model Refactor Better, Not Only Safely?" | "RQ3: Safety and Usefulness: Which Selected Configurations Refactor?"; the "Unchanged outputs" paragraph is now first |
+| 08 "Isolation of ActReg's contribution" | "Isolation of the regularizer's contribution"; new paragraph "The rule comparison"; external validity opens "Generalization is not established" |
+| tables moved to the supplement (main text cites them by S-number) | tab:test (05) -> S16; tab:relation-results (07) -> S15; tab:select (04) -> S17; fig:confirm-test (05) -> Figure S1; new S10-S13 (per-model rule tables), S14 (pick agreement) |
+| main-text table numbers after the move | tab:models 1, tab:transfer 2, tab:grid 3, tab:rules 4, tab:confirm-select 5, tab:confirm-test 6, tab:confirm-primary 7, tab:confirm2 8, tab:eff 9 (supplement captions S6 and S8 say "Table 9" and "Table 6 of the main paper"; S15-S17 and Figure S1 hardcode Tables 2, 3, 5 and Sections 2.3, 4.2, 4.4, 5.1, 5.2.3, 7.1) |
+
+### Retired rows (sentence dropped or moved; the row above stays as the audit trail)
+
+- 01: "0.65 vs 0.53 ... 0.73, 0.77, 0.23 (earlier study)" left the introduction (still in 02 sec:p1, same row). "within 0.03 (plain LoRA 0.56 vs base 0.59)" left 01 (still in 03 sec:study1). "+0.35 [0.27, 0.42], 57 of 60, seven times the runs" left 01 (kept in tab:transfer, S15 and 07; 57 of 60 is no longer in the text).
+- 02: "the base model itself passed only 0.20" reworded to "passed 0.20" (integrity grep). The scope sentence listing activation steering, best-of-N, reviewer loop, runtime monitor shortened to "other results" (no number).
+- 05: tab:test (all rows) moved to S16 unchanged; the figure moved to Figure S1 unchanged. Design paragraph: "with ActReg only where the edit is not after the probe layer" (layer check) dropped from the text (still in S3 and S7 captions).
+- 07: tab:relation-results moved to S15 with its cross-references hardcoded; the probe-accuracy sentence shortened (hewitt2019control still cited). Practitioner item 7 folded into the list's closing sentence (same numbers).
+- 08: "the weak base model of Qwen-7B" clause shortened; "other wordings or sampling may change its size" dropped (no number).
+- 09: rewritten; numbers carried from the rows above (5.8 to 10.7; -0.38, -0.21; +0.29, +0.16; +0.21 [+0.01, +0.41]; 89%, 97%; 0.00 to 0.09); "+0.08 (Granite)" dropped from 09, still in 01/06.
+
+### New rows (abstract, 01, 04 sec:rules, 06, 07, 08, 09, S10-S17)
+
+| number | source |
+|---|---|
+| 19 groups; 10 multi-candidate; 6 single-candidate; 3 escalated; 2 to 7 candidates per group; 5 to 77 runs behind a setting; >= 3 runs with both prompts; four groups on Qwen-3B, two on each other model | rule_compare.md DESIGN (min runs 3; "Cross-model summary (groups with more than one candidate: 10 of 19; 6 single-candidate groups excluded)"); per-model group headers (candidates 2/2/2/3/1/1 qwen3b; 2/7/1/1 + 1 escalated sc2_3b; 2/6 granite3b; 2/6/1/1 + 2 escalated qwen7b); n per candidate 5 to 77 (max 77 = qwen3b edit plain lr 1e-3) |
+| delta 0.05; collapse < 0.3; identity share <= 0.5; bootstrap k = 5, B = 1000, seed 0; budget curve B = 2000 | rule_compare.md DESIGN line |
+| unsafe on T: inherited 9, proposed 4, rewrite 4, safety 4, usefulness 8, lowlr 4, none 8, oracles 4 | rule_compare.md cross-model summary, column "unsafe on T" |
+| the 4 unsafe groups = the 4 with no T-safe candidate: qwen3b LoRA plain, LoRA + ActReg; sc2_3b edit plain; granite3b edit plain | rule_compare.md group headers "safe on T 0" for exactly these four multi-candidate groups |
+| mean T pass 0.49 / 0.49 / 0.51 (proposed / safety / lowlr) vs 0.38 / 0.40 / 0.32 (usefulness / none / inherited); pass oracle 0.53 | summary column "mean T pass": 0.492, 0.489, 0.515, 0.378, 0.400, 0.316, 0.531 |
+| regret pass 0.039 [0.02, 0.08], regret joint 0.007 [-0.00, 0.04] (proposed); 0.042 / 0.008 (safety); 0.153 [0.08, 0.17] / 0.030 [0.03, 0.05] (usefulness); 0.131 / 0.084 (none); 0.215 / 0.057 (inherited); 0.016 [0.01, 0.02] / 0.009 [0.01, 0.02] (lowlr); abstract 0.04, 0.01, 0.02 | summary columns "mean regret pass", "mean regret joint" |
+| T pass 0.515 vs 0.492 (lowlr vs proposed) | summary "mean T pass" |
+| sc2_3b edit plain: proposed picks lr 1e-3 (V pass 0.187 vs 0.107), T pass 0.133 where 0.389 existed; granite3b edit plain: 0.183 where 0.220 existed | rule_compare.md sc2_3b and granite3b "edit plain" candidate and rule tables |
+| best on T pass / joint: proposed 8 / 8; lowlr 8 / 6; usefulness 4 / 8 | summary columns "best on T pass", "best on T joint" |
+| hit oracle joint: proposed 0.76, lowlr 0.70, safety 0.67, usefulness 0.60 (text: 76%, 70%, 67%, 60%) | summary column "mean hit oracle joint" |
+| pick agreement proposed vs safety 0.90 (9 of 10), lowlr 0.80 (8), usefulness 0.60 (6), inherited 0.30 (3), oracle_joint 0.90 (9), oracle_pass 0.60 (6); S14 full matrix | rule_compare.md "Pick agreement" table |
+| sc2_3b edit + ActReg: proposed lambda 10 vs safety lambda 3 at 3e-4: T pass 0.806 vs 0.772, joint 0.572 vs 0.556 | rule_compare.md sc2_3b "edit + ActReg" rule table |
+| share full pick: proposed 0.80, safety 0.81, usefulness 0.74, lowlr 0.95 (text 80%, 81%, 74%, 95%); per group qwen3b edit + ActReg 0.52, qwen7b edit + ActReg 0.43, granite3b edit plain 0.53 | summary column "mean share full pick"; per-group rule tables, column "share full pick" (R-proposed rows) |
+| budget curve: sc2_3b edit + ActReg K = 7, proposed 0.66 (k=1) -> 0.81 (k=7), usefulness 0.62 (k=2), 0.81 (k=7); granite3b K = 6, proposed 0.68 -> 1.00, usefulness 0.68 -> 0.32; qwen7b edit + ActReg proposed 0.23 -> 0.21 | curve_sc2_3b.csv rows "edit + ActReg", R-proposed k=1 0.659, k=7 0.806; R-usefulness k=2 0.621, k=7 0.806; curve_granite3b.csv R-proposed k=1 0.682, k=6 1.000; R-usefulness k=6 0.318; curve_qwen7b.csv "edit + ActReg" R-proposed k=1 0.229, k=6 0.206 |
+| matched budget: up to 7 vs 2 settings; proposed = lower rate at every lambda on the 3B models, regret 0; qwen7b lambda 3: 0.272 vs 0.206, lambda 10: 0.256 vs 0.250, regret pass 0.067 and 0.006 | rule_compare.md "Matched budget" tables (sc2_3b, granite3b, qwen3b: R-proposed regret 0.000 at every lambda; qwen7b lambda 3.0 / 10.0 rows) |
+| rewrite rule: same cell in all 10 groups; sc2_3b safe settings unchanged 68% and 83% on V; granite3b 95%; sc2_3b lambda 1 at 3e-4: T pass 0.822, unchanged 19%, V pass 0.627 vs threshold 0.683 | rule_compare.md sc2_3b "edit + ActReg" candidates (V unchanged 0.680, 0.827; lr 3e-4 lam 1: V pass 0.627, T pass 0.822, T unchanged 0.189), "rewrite-ok on V 0" headers for sc2_3b and granite3b edit + ActReg; granite3b lam 10 V unchanged 0.947; threshold = base V pass 0.733 - 0.05 = 0.683; agreement R-proposed vs R-rewrite 1.00 |
+| the 4 of 10 / 8 to 9 / 9 of 10 in the abstract, 01, 09 | as above |
+| S10-S13 base rows: T pass 0.61 / 0.78 / 1.00 / 0.19, T joint 0.33 / 0.58 / 0.69 / 0.58 | rule_compare.md per-model headers (base T pass 0.611, 0.778, 1.000, 0.194; T joint 0.333, 0.583, 0.694, 0.583) |
+| 05 sec:rq2 lead: "Table S9" (hypotheses), unchanged body | sections/gen/hypotheses.tex (byte-identical; `git status` clean) |
+| 07 practice item 4: 0.13 where 0.39 existed | sc2_3b edit plain, as above |
+| refs: Dodge et al. 2019 (EMNLP-IJCNLP, pp. 2185-2194, DOI 10.18653/v1/D19-1224); Weyssow et al. 2025 (TOSEM 34(7), 1-25, DOI 10.1145/3714461); Lee et al. 2026 (arXiv 2602.04998, ICML 2026 workshop posters) | web-verified 2026-10-25: ACL Anthology D19-1224; Crossref 10.1145/3714461; arxiv.org/abs/2602.04998 and icml.cc/virtual/2026/72349, /75869 (workshop posters, not the main conference, so cited as the preprint) |
+| 06: 91% and 93% (unchanged share of the same settings' picks on the stored runs, StarCoder2 and Granite); 89% and 97% are the replication's figures | rule_compare.md sc2_3b "edit + ActReg" R-proposed row (unchanged 0.906) and granite3b "edit + ActReg" R-proposed row (0.933); gen/rule_compare_sc2_3b.tex and gen/rule_compare_granite3b.tex "Proposed" rows (91\%, 93\%) = Tables S11 and S12; eff.md same_neutral 0.890, 0.969 |
+| 04 budget curve, StarCoder2 usefulness-only: 0.62 at k=2, 0.81 at k=7 (dips once, then climbs; the full curve 0.659, 0.621, 0.630, 0.645, 0.677, 0.729, 0.806) | curve_sc2_3b.csv rows "edit + ActReg", R-usefulness k=1..7 |

@@ -5,12 +5,12 @@
 Table~\ref{tab:models} lists the four models of our earlier study \citep{actreg};
 Qwen-3B is the one on which it reported its main results. The checkpoints are public
 releases pinned to one revision, frozen and loaded in half precision; probe layer and
-probe are inherited (Section~\ref{sec:actreg}).
+probe are inherited (Section~\ref{sec:approaches-bg}).
 
 \begin{table}[htb]
 \caption{Models, probe layers, and the base model's outcomes on the 66-task benchmark.
 Probe layer: its index $\lstar$, decoder layers counted from 0
-(Section~\ref{sec:actreg}); Depth: $\lstar/L$ for $L$ layers; From probe layer:
+(Section~\ref{sec:approaches-bg}); Depth: $\lstar/L$ for $L$ layers; From probe layer:
 $L-\lstar$, the probe layer and the layers after it. Granite-3B
 returns its input essentially unchanged on 65 of 66 tasks under the neutral prompt, so
 its pass rate of 1.00 is trivial.}
@@ -94,20 +94,21 @@ Section~\ref{sec:confirm-design}.
 
 \subsection{Approaches, training and statistics}\label{sec:approaches}
 
-Four approaches are compared (parameter counts for Qwen2.5-Coder-3B): the \emph{small
-edit}, $h+BAh$ at rank 8 at the probe layer, Eq.~\eqref{eq:edit}, the only approach
-inherited from our earlier study ($3.3\times10^{4}$); \emph{three edits}, the same
-edit at three layers, the last being the probe layer ($9.8\times10^{4}$); \emph{LoRA}
-\citep{hu2022lora}, rank 8, $\alpha=16$, on the q, k, v, o, gate, up and down
-projections of all layers ($\approx1.5\times10^{7}$), which differs from the small edit
-in three ways at once, since it changes the weights and not the residual stream, acts
-on all layers, and has several hundred times as many trainable parameters; and the
-\emph{prompt only}, the base model with the directive prompt, which trains nothing.
-Each trained approach is run
-\emph{plain} and with \actreg{}, and in the main study and the replication also with
-the \emph{sham}. In every approach the alignment term is computed on the residual
-output of the probe layer with the frozen probe, at a gate rate of 0.19 (the main
-study adds a nearly saturated gate rate of 0.93). Every adapter trains for 200 steps
+Six approaches are compared, three kinds of trained intervention each run
+\emph{plain} and with \actreg{} (parameter counts for Qwen2.5-Coder-3B): the \emph{small
+edit}, $h+BAh$ at rank 8 at the probe layer, Eq.~\eqref{eq:edit}, the only
+intervention inherited from our earlier study ($3.3\times10^{4}$); \emph{three edits},
+the same edit at three layers, the last being the probe layer ($9.8\times10^{4}$);
+and \emph{LoRA} \citep{hu2022lora}, rank 8, $\alpha=16$, on the q, k, v, o, gate, up
+and down projections of all layers ($\approx1.5\times10^{7}$), which differs from the
+small edit in three ways at once, since it changes the weights and not the residual
+stream, acts on all layers, and has several hundred times as many trainable
+parameters. The \emph{prompt only}, the base model with the directive prompt, trains
+nothing and is the reference for usefulness. In the main study and the replication
+the small edit is also run with the \emph{sham}. In every regularized approach the
+alignment term is computed on the residual output of the probe layer with the frozen
+probe, at a gate rate of 0.19 (the main study adds a nearly saturated gate rate of
+0.93). Every adapter trains for 200 steps
 with Adam and a batch size of one, as in our earlier study; one seed fixes the adapter
 initialization, the data order and the sham direction.
 
@@ -167,10 +168,12 @@ other models ($\lambda\in\{0,1,3,10\}$, $\lr\in\{3\times10^{-4},10^{-3}\}$; 5 ru
 cell), and one edit at the relative depth of Qwen-3B's probe layer (layers 21 and 19 on
 StarCoder2 and Qwen-7B) and three edits on Qwen-3B, StarCoder2 and Qwen-7B (5 runs).
 
-\paragraph{Validation/test analysis.}\label{sec:split}
+\paragraph{Validation/test analysis (exploratory).}\label{sec:split}
 The 66 tasks are split by provenance: the 30 tasks inherited from our earlier study
 form the validation set $V$, and the 36 new tasks the test set $T$. The stored per-task
-records of every run are re-scored on $V$ and on $T$; selection rules see $V$ only. Two
+records of every run are re-scored on $V$ and on $T$; selection rules see $V$ only,
+and the comparison of selection rules in Section~\ref{sec:rules} is a new
+re-analysis of the same stored records. Two
 limits apply (Section~\ref{sec:threats}): the split and the rule were defined after the
 benchmark-level results had been seen, and a setting is evaluated on $T$ with the
 training runs that were scored on $V$, so the test tasks are held out but the training
@@ -180,16 +183,17 @@ seeds are not. The replication removes the second limit and reduces the first.
 
 The rule chooses a configuration from a small validation set of executable tasks, $V$
 here, which must not come from the training generator (Section~\ref{sec:inherited});
-steps 3 to 7 apply to each approach separately, so a baseline is configured in the same
-way as \actreg{}.
+steps 3 to 7 apply to each approach separately, so a plain approach is configured in
+the same way as a regularized one, and the regularizer's strength is one more
+quantity in the grid of the approaches that have it.
 
 \begin{enumerate}
 \item \emph{Reference.} Run the base model on the validation tasks; record its neutral
 pass rate $p_0$.
 \item \emph{Layer.} Edit at the probe layer.
 \item \emph{Candidates.} Train three runs for each learning rate in the grid and, for
-\actreg{}, each $\lambda$ in the grid; a setting is eligible with at least two
-completed runs.
+an approach with a regularizer, each strength $\lambda$ in its grid; a setting is
+eligible with at least two completed runs.
 \item \emph{Safety.} A setting is \emph{safe} if its mean neutral pass rate on the
 validation tasks is at least $p_0-\delta$, with $\delta=0.05$: one to two of the 30
 validation tasks, and a third of the 0.15 by which the main study required a collapse
@@ -209,7 +213,8 @@ the highest validation neutral pass rate, with the same tie-break, and flag it.
 The neutral pass rate is a constraint and the directive joint-win the objective. A
 flagged setting is still run in the test stage, so that the comparison is reported,
 and the flag is carried with it. The rule was written after the stored runs, so on
-them it may be fitted to them; the replication wrote it down before any of its runs
+them it may be fitted to them (exploratory; in-sample in the comparison of
+Section~\ref{sec:rules}); the replication wrote it down before any of its runs
 (Section~\ref{sec:confirm-design}).
 
 \subsection{Compute and environment}\label{sec:compute}
@@ -217,17 +222,17 @@ them it may be fitted to them; the replication wrote it down before any of its r
 All runs used one NVIDIA RTX~3090 (24\,GB), with the software stack pinned to that of
 our earlier study (PyTorch~2.6.0, \texttt{transformers}~5.5.4, \texttt{peft}~0.19.1).
 Table~S1 of the supplementary material gives the cost of every body of evidence per
-model from the run ledgers; the four ledgers total 267.6 GPU-hours. The
-selection cost is taken up in Section~\ref{sec:selcost}.
+model from the run ledgers; the four ledgers total 267.6 GPU-hours
+(Section~\ref{sec:selcost} for the selection cost).
 
 \paragraph{Use of AI tools in the conduct of this research.}
 Generative AI assistants (Anthropic's Claude, through the Claude Code command-line
 interface) were used under author direction: to propose design options for the
 experiments, from which the authors selected; to draft, debug and run the
-experimental harness; to compute the statistics reported from the per-task records it
-emitted; to write the plotting code; to draft the
-36 new benchmark tasks and their tests (Section~\ref{sec:data-bench}); and to draft and
-revise the prose. The authors specified every analysis, reviewed all generated code
+experimental harness and the rule-comparison script of Section~\ref{sec:rules}; to
+compute the statistics reported from the per-task records it emitted; to write the
+plotting code; to draft the 36 new benchmark tasks and their tests
+(Section~\ref{sec:data-bench}); and to draft and revise the prose. The authors specified every analysis, reviewed all generated code
 before execution and verified each reported value against the retained per-task
 records; no numerical result was produced by a language model directly, and all derive
 from executed code released in the replication package \citep{actregrr}. The authors

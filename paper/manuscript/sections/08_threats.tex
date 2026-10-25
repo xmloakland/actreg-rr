@@ -3,43 +3,49 @@
 \subsection{What this paper does and does not claim}\label{sec:threats-scope}
 
 \paragraph{Scope.}
-This paper asks one question, how the fine-tuning is configured per model and what the
-configured model is worth, and uses the main study and the follow-up experiments only
-as the source of the stored runs on which the rule is developed. It does not ask what
-causes the collapse: why a lower learning rate helps the plain edit on Qwen-3B and not
-on StarCoder2 and Granite, which model characteristics go with the differences, and
-whether the failure sits in particular layers or activations are outside its scope;
-where it touches them (Section~\ref{sec:repl-changes}), it reports associations over
-four models and labels them as such.
+This paper asks how the fine-tuning is configured per model and what the configured
+model is worth, and uses the main study and the follow-up experiments only as the
+source of the stored runs on which the rule is developed. It does not ask what causes
+the collapse: why a lower learning rate helps the plain edit on Qwen-3B and not on
+StarCoder2 and Granite, and whether the failure sits in particular layers or
+activations, are outside its scope; where it touches them
+(Section~\ref{sec:repl-changes}), it reports associations over four models and
+labels them as such. The rule is empirical and its settings differ by model; an
+account that would predict the setting from the model before any run is not claimed.
 
-\paragraph{Explanation of the selected settings.}
-The rule is empirical and its settings differ by model. An account of why they differ
-by model, one that would predict the setting from the model before any run, is outside
-this paper's scope and is not claimed.
-
-\paragraph{Isolation of \actreg{}'s contribution.}
-The term is isolated where the design allows it: against the same edit without the
-term at the setting the rule chose for each, against a sham direction at the same
-setting on every model, and against LoRA with and without the term. Two limits remain:
-the number of edited layers differed between the two edits in the first round on
-StarCoder2, Granite and Qwen-7B, where the plain edit entered the test stage with
-three edits, and only on Qwen-7B did this reverse the sign of the test; and a random
-direction is as safe as the probe direction on StarCoder2 and Granite, so there the
-safety margin over the baselines is not attributed to the learned direction. The
-replication did not vary the size of the penalty independently of its direction.
+\paragraph{Isolation of the regularizer's contribution.}
+The term is isolated where the design allows it: against the same edit without it at
+the setting the rule chose for each, against a sham direction at the same setting on
+every model, and against LoRA with and without it. Two limits remain: the number of
+edited layers differed between the two edits in the first round on StarCoder2,
+Granite and Qwen-7B, where the plain edit entered the test stage with three edits,
+and only on Qwen-7B did this reverse the sign of the test; and a random direction is
+as safe as the probe direction on StarCoder2 and Granite, so there the safety margin
+over the baselines is not attributed to the learned direction.
 
 \paragraph{Effectiveness.}
 Preserving the pass rate shows that a setting does no harm, not that the model
 refactors better; RQ3 separates the two, and the claim is that the selected edit is
 safe on every model and useful on some, and never on the hard tasks.
 
+\paragraph{The rule comparison.}
+Section~\ref{sec:rules} is a re-analysis of stored runs: the proposed rule was written
+after those runs had been seen, so it is in-sample, and every alternative rule was
+defined afterwards; the candidate sets are what happened to be stored, 2 to 7
+settings per group with 5 runs behind most of them, and the aggregates run over 10
+groups. No test is run between rules and no rule is claimed to beat another; the
+numbers describe the picks on one grid. The proposed rule's only out-of-sample
+evidence is its prospective application in the replication, for the approaches it
+configured there; an out-of-sample comparison of the rules on the replication's own
+candidates, and a validation-loss baseline, are planned and not done.
+
 \subsection{Construct validity}\label{sec:threats-construct}
 
 The study measures one quality facet, LCOM4 class cohesion, on one kind of refactoring,
 Extract Class. A refactoring that passes the test of a task can still change behavior
 that the test does not exercise, so the pass rate is an upper bound on behavior
-preservation. A model that returns its input unchanged passes every test; the neutral
-pass rate is therefore read only as safety, with the directive joint-win and, in RQ3,
+preservation; a model that returns its input unchanged passes every test, so the
+neutral pass rate is read only as safety, with the directive joint-win and, in RQ3,
 the share of unchanged outputs. Empty, unparseable or classless outputs count as failures, and decoding
 stops after 448 new tokens, so the pass rate does not separate a rewrite that changes
 behavior from one that is cut off. The collapse threshold of 0.30 is absolute, so on
@@ -47,24 +53,23 @@ Qwen-7B, whose base model passes 0.20, a run can count as collapsed without
 fine-tuning having made it worse. Decoding uses the repetition penalty shipped with
 each checkpoint, 1.10 on Qwen-7B and 1.05 on Qwen-3B (Section~\ref{sec:data-bench}),
 whereas our earlier study pinned it at 1.0; its harness audit records that the shipped
-penalty lowers Qwen-7B's base neutral pass rate substantially, so the weak base model
-of Qwen-7B, and every result on that model here, is in part a property of this
-decoding setting, and the level difference between the two studies on the shared
-tasks (0.57 against 0.77 on Qwen-3B) is due to the prompt wording and the decoding
-together. The difficulty label is structural, not measured,
-and the 6 easy test tasks are few.
+penalty lowers Qwen-7B's base neutral pass rate substantially, so every result on
+that model here is in part a property of this decoding setting, and the level
+difference between the two studies on the shared tasks (0.57 against 0.77 on Qwen-3B)
+is due to the prompt wording and the decoding together. The difficulty label is
+structural, not measured, and the 6 easy test tasks are few.
 
 \subsection{Internal validity}\label{sec:threats-internal}
 
 The stored runs use two learning rates and, for the small edit, three values of
-$\lambda$ (four for LoRA on Qwen-3B), the replication
-three and three; a best learning rate has not been located for any approach, and the
-claim is only that the selected settings are safe among those tried. The validation
-set $V$ is the benchmark of our earlier study, all of it labeled easy, and $T$ contains
-the 36 new tasks, of which 30 are labeled medium or hard; plain LoRA passed the safety
-check on $V$ and fell below the base model on $T$, and the trained models fail the
-hard tasks that $V$ does not contain, so a validation set of the same composition as
-the test set would be a better instrument. The 36 tasks of $T$ were drafted with an AI
+$\lambda$ (four for LoRA on Qwen-3B), the replication three and three; a best learning
+rate has not been located for any approach, and the claim is only that the selected
+settings are safe among those tried. The validation set $V$ is the benchmark of our
+earlier study, all of it labeled easy, and $T$ contains the 36 new tasks, of which 30
+are labeled medium or hard; plain LoRA passed the safety check on $V$ and fell below
+the base model on $T$, and the trained models fail the hard tasks that $V$ does not
+contain, so a validation set with the composition of the test set would be a better
+instrument. The 36 tasks of $T$ were drafted with an AI
 coding assistant and may carry the regularities of model-written code. On the stored
 runs the rule, its margin and the split were defined after the benchmark-level
 results had been seen, and the training seeds are shared between selection and
@@ -73,40 +78,41 @@ but its rule, margin and grid were written after the outcomes on $T$ had been se
 so it tests whether the result repeats over training runs, not whether it generalizes
 to new tasks. The rule's relative safety threshold accepted, on Qwen-7B, a setting
 whose validation pass rate only equals the base model's, so that the two primary
-tests there compare approaches with different numbers of edits; the second round's
-revision was made after the first round's results, and it also dropped the learning
-rate $10^{-3}$ and did not re-run LoRA with \actreg{} or the transferred setting. The
+tests there compare approaches with different numbers of edits; the post hoc second
+round's revision was made after the first round's results, dropped the learning rate
+$10^{-3}$ and did not re-run LoRA with \actreg{} or the transferred setting. The
 replication's design is dated by the run ledger, not by a code hash: the module
 entered version control after the runs, so ``written before any run'' rests on the
 ledger's order of selection and test lines.
 
 \subsection{External validity}\label{sec:threats-external}
 
-The study covers four open code models of 3 to 7 billion parameters; three have about
-3 billion, and the larger one is also the one with a weak base model, so no statement
-about model size is supported, and the associations of Section~\ref{sec:repl-changes}
-are over four models. All
+Generalization is not established: the study covers four open code models of 3 to 7
+billion parameters; three have about 3 billion, and the larger one is also the one
+with a weak base model, so no statement about model size is supported, and the
+associations of Section~\ref{sec:repl-changes} are over four models. The replication
+reused the exploratory tasks, so its results repeat over training runs, not over
+tasks; the validation tasks are all easy, and the rule did not detect the loss on the
+hard tasks (Section~\ref{sec:rq3}). All
 adapters train on one corpus of 90 synthetic refactorings, and the benchmark consists
 of 66 self-contained Python classes without dependencies across files or a project
 history; whether the findings hold for data mined from real projects, or for
 refactoring inside a repository, is open. One LoRA configuration (rank 8, all layers)
-was run; full fine-tuning and other parameter-efficient methods were not. The collapse
-is defined under one neutral wording and greedy decoding; other wordings or sampling
-may change its size.
+was run; full fine-tuning and other parameter-efficient methods were not.
 
 \subsection{Conclusion validity}\label{sec:threats-conclusion}
 
 The follow-up cells have 5 to 12 runs, their intervals are not corrected for
-multiplicity, and several are wide; with two to seven settings per model and five runs
-behind most of them, the choice between neighboring settings is not reliable. On
-Granite the base model passes every validation and test task, and on Qwen-7B it
-passes 0.20 of the validation tasks, so a paired comparison with the base model sits
-at a ceiling on one model and near a floor on the other, and the relative safety
-threshold accepts almost any setting on Qwen-7B. Intervals describe variation
+multiplicity, and several are wide, so the choice between neighboring settings is
+not reliable (Section~\ref{sec:selected}). On
+Granite the base model passes every task, and on Qwen-7B it passes 0.20 of the
+validation tasks, so a paired comparison with the base model sits at a ceiling on one
+model and near a floor on the other, and the relative safety threshold accepts almost
+any setting on Qwen-7B. Intervals describe variation
 over training seeds for a fixed set of tasks, not over a new sample of tasks; RQ3
 gives the over-task intervals for the contrast with the prompt alone, and three of the
 four (Granite, StarCoder2 at the transferred setting, Qwen-7B) include zero. The
-secondary contrasts, the layer check, the
-comparisons added after the first results, the sensitivity analysis and the whole of
-RQ3 are descriptive and not corrected for multiplicity, and the added comparisons and
-the rule of the second round were chosen with the first results in view.
+secondary contrasts, the layer check, the added comparisons, the sensitivity
+analysis, the rule comparison and the whole of RQ3 are descriptive and not corrected
+for multiplicity, and the added comparisons and the rule of the post hoc second
+round were chosen with the first results in view.

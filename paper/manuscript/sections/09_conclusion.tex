@@ -1,37 +1,43 @@
 \section{Conclusion}\label{sec:conclusion}
 
-Fine-tuning a code model to refactor can break the code, and whether the
-activation-alignment term of our earlier study \citep{actreg} prevents this depends on
-the learning rate, the alignment strength and the edited layers, chosen once in that
-study. The inherited rule gives $+0.02$ to $+0.09$ of protection
-on the three other models, because the collapse is not visible on data from the
-training generator and because neutral-prompt joint-win rewards the setting that
-rewrites most. A rule that constrains the neutral pass rate on 30 executable
-validation tasks and chooses by directive joint-win costs 5.8 to 10.7 GPU-hours per
-model. In a replication whose rule, seeds and tests were written before its runs, the
-small edit with \actreg{} passes more test tasks than the plain edit and than LoRA on
-the three 3B models and is non-inferior to the base model on all four, whereas both
-baselines break the code on StarCoder2-3B and Granite-3B, where they had no safe
-setting and the selected edit is nearly inert, so the margin there is one of doing no
-harm. On Qwen2.5-Coder-7B the two pre-specified tests went against \actreg{} ($-0.38$,
-$-0.21$), because the rule gave it one edit against three; a post hoc second round
-that gave both edits the same options selected \actreg{} with three edits, ahead of
-the plain edit ($+0.29$) and of LoRA ($+0.16$), and at an equal number of edits the
-term adds nothing. Adding the term to LoRA helps on no model.
+Fine-tuning a code model to refactor can break the code, and whether a method breaks
+it depends on the learning rate, the edited layers and any method-specific
+regularization strength, which differ by model. A rule that constrains the neutral
+pass rate on 30 executable validation tasks and chooses by directive joint-win
+configures six approaches on four code models without the test tasks, at 5.8 to 10.7
+GPU-hours per model. Compared with six alternative selection procedures on the same stored candidates,
+validation data and 36 held-out tasks (a re-analysis; the rule is in-sample), the
+proposed rule, a safety-only rule and a lowest-learning-rate rule
+leave the same 4 of 10 candidate groups unsafe on the test tasks, the four in which no
+candidate is safe, against 8 to 9 for the usefulness-only rule, the development-split
+criterion of our earlier study and no selection; the proposed rule's mean regret is
+0.04 in pass rate and 0.01 in joint-win, and the lowest-learning-rate rule's pass
+regret is lower (0.02). The constraint, not the objective, does the work; no rule is
+shown to beat another.
 
-Safety and usefulness come apart by model. On Qwen2.5-Coder-3B the selected edit
-rewrites every input and gains $+0.21$ in joint-win over the prompt alone, over runs
-and over tasks ($[+0.01, +0.41]$). On StarCoder2-3B and Granite-3B it leaves 89\% and
-97\% of the neutral
-outputs unchanged and is safe because it is nearly inert; it gains $+0.08$ over the
-prompt on Granite-3B over runs, with an interval over tasks that includes zero, and
-nothing on StarCoder2-3B. Every condition that rewrites fails almost all of the hard
-test tasks (directive joint-win 0.00 to 0.09).
-The results repeat over training runs, not over new tasks, and the rule, whose
-validation tasks are all easy, cannot see the loss on hard tasks.
+In a pre-specified replication whose rule, seeds and tests were written before its
+runs, the small edit with the activation-alignment regularizer of our earlier study
+\citep{actreg} passes more test tasks than the plain edit and than LoRA on the three
+3B models and is non-inferior to the base model on all four, whereas both plain
+baselines break the code on StarCoder2-3B and Granite-3B. On Qwen2.5-Coder-7B the two
+pre-specified tests went against it ($-0.38$, $-0.21$), because the rule gave it one
+edit against three; a post hoc second round with the same options for both edits
+selected it with three edits, ahead of the plain edit ($+0.29$) and of LoRA
+($+0.16$), and at an equal number of edits the regularizer adds nothing; adding it to
+LoRA helps on no model. Safety and usefulness come apart by model: on
+Qwen2.5-Coder-3B the selected edit rewrites every input and gains $+0.21$ in
+joint-win over the prompt alone, over runs and over tasks ($[+0.01, +0.41]$); on
+StarCoder2-3B and Granite-3B it leaves 89\% and 97\% of the neutral outputs unchanged
+and is safe because it is nearly inert, and a rewrite constraint changes no pick
+there, because no stored candidate that rewrites passes the safety check on the
+validation tasks. Every condition that
+rewrites fails almost all of the hard test tasks (directive joint-win 0.00 to 0.09).
+The results repeat over training runs, not over new tasks, four models were studied,
+and the rule, whose validation tasks are all easy, cannot see the loss on hard tasks.
 
 \paragraph{Future work.}
-Repair the rule: an absolute pass rate beside the relative threshold, the same layer
-options for every approach, and a validation set with the composition of the tasks the
-model will meet, including hard ones; training data of the hard tasks' size and data
-mined from real projects; and more models.
+An out-of-sample comparison of the rules on the replication's own candidates and a
+validation-loss baseline are planned; then a repaired rule (an absolute pass rate
+beside the relative threshold, the same layer options for every approach, a rewrite
+constraint with candidates that can satisfy it, a validation set with hard tasks),
+more models and methods, and data mined from real projects.

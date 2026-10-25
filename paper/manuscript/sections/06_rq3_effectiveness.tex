@@ -1,19 +1,21 @@
-\section{RQ3: Does the Selected Model Refactor Better, Not Only Safely?}\label{sec:rq3}
+\section{RQ3: Safety and Usefulness: Which Selected Configurations Refactor?}\label{sec:rq3}
 
 %% Table bodies: harness/analysis/effectiveness.py, from the per-task records of
 %% runs_confirm and runs_confirm2 (effectiveness.md lists the source cell of every number).
 
 A neutral pass rate at the base model's level shows that a selected setting does no
-harm, not that the model refactors (Section~\ref{sec:outcomes}). This section asks what
-the selected models do when asked to refactor, from the stored per-task records of the
-replication (20 test seeds, 36 test tasks, both rounds); it is post hoc and
-descriptive, with no test.
+harm, not that the model refactors (Section~\ref{sec:outcomes}): a model that returns
+its input unchanged passes every test. The rule's constraint buys safety; whether its
+objective then buys usefulness is the trade-off the rule must manage, and this section
+measures it on the stored per-task records of the replication (20 test seeds, 36 test
+tasks, both rounds); it is post hoc and descriptive, with no test.
 Table~\ref{tab:eff} gives the measures per condition at its selected setting and
 Table~S6 of the supplementary material the directive joint-win by task difficulty.
 
 \begin{table}[htb]
 \caption{Effectiveness on the test tasks $T$ at the selected settings (replication, 20
-runs per condition; mean (SD) over runs). Joint-win: directive joint-win. $\Delta$ prompt:
+runs per condition; mean (SD) over runs; post hoc). Joint-win: directive joint-win.
+$\Delta$ prompt:
 minus the directive prompt alone, a one-sample 95\% $t$ interval of the 20 run means
 around the prompt's deterministic value (``over runs''); the text also gives
 intervals ``over tasks'', each of the 36 tasks averaged over the 20 runs and a 95\%
@@ -22,7 +24,7 @@ the \lcomm{} reduction over passing directive outputs, pooled over runs and task
 the share of them above zero. Same: share of neutral outputs identical to the base
 model's. Similarity: mean similarity of output to input under the neutral / directive
 prompt (1 for an unchanged input). The plain edit has three edits on StarCoder2,
-Granite and Qwen-7B in round 1.}
+Granite and Qwen-7B in round 1; round 2 (Qwen-7B@2) is post hoc.}
 \label{tab:eff}
 \centering\footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -37,29 +39,54 @@ Model & Condition & Joint-win & $\Delta$ prompt & median [IQR] & $>0$ & Same &
 \end{tabular}}
 \end{table}
 
-\paragraph{Cohesion gain against the prompt alone.}
+\paragraph{Unchanged outputs: two kinds of safety (post hoc).}
+The share of neutral outputs identical to the base model's separates two kinds of
+safety, and it is the headline of this section. On Qwen-3B the selected edit returns
+the base model's output in 0\% of the cases and rewrites the input to a similarity of
+0.62 under the neutral prompt (base model 0.76), and it is still safe (neutral pass
+0.91): it rewrites and preserves behavior. On StarCoder2 and Granite the selected
+edit returns the base model's output in 89\% and 97\% of the cases (the same
+settings' picks on the stored runs: 91\% and 93\%, Tables~S11 and~S12 of the
+supplementary material), and its similarity to the input (0.74 and 0.99) is the base
+model's (0.73 and 1.00): it is safe because it is nearly inert under the neutral
+prompt; the sham at the same
+settings is inert to a similar degree (79\% and 93\%). On Qwen-7B the single edit
+with \actreg{} is inert in 29\% of the cases and the sham in 61\%; the three-edit
+conditions of both rounds (the second post hoc), plain or with the term, are inert in
+0\% of the cases and are safe (0.70 and 0.71). Under the directive prompt every condition rewrites
+(similarity 0.29 to 0.68 for the selected edits); on Granite the selected edit
+rewrites as much as the base model does (0.65 against 0.66) and passes the test more
+often (directive pass 0.80 against 0.72), which is where its gain comes from. The
+rule's objective, directive joint-win on $V$, does not see the neutral inertness,
+because an inert model under the neutral prompt can still rewrite under the directive
+one; the rewrite-constrained rule of Section~\ref{sec:rules-rewrite} is the rule's
+answer, and on the stored candidates it changes no pick, because on StarCoder2 and
+Granite no candidate that rewrites under the neutral prompt passes the safety check
+on $V$ (Section~\ref{sec:rules-rewrite}).
+
+\paragraph{Cohesion gain against the prompt alone (post hoc).}
 Over runs, the small edit with \actreg{} raises the directive joint-win over the prompt
 alone on Qwen-3B ($+0.21$, $[+0.19, +0.23]$) and on Granite ($+0.08$,
 $[+0.07, +0.09]$); on StarCoder2 it is at the prompt's level ($-0.01$,
 $[-0.03, +0.01]$) at the selected setting and above it at the transferred setting
 ($+0.08$, $[+0.07, +0.08]$); on Qwen-7B it is at the prompt's level with one edit
 ($+0.00$, $[-0.01, +0.02]$) and below it with three edits in both rounds ($-0.04$,
-$[-0.05, -0.03]$ in round 1; $-0.05$, $[-0.05, -0.04]$ in round 2). Over tasks (each
-of the 36 tasks averaged over the 20 runs, 95\% $t$ interval over tasks) the
-intervals are much wider: the gain
-on Qwen-3B is $+0.21$, $[+0.01, +0.41]$, and excludes zero; the gain on Granite
-($+0.08$, $[-0.04, +0.20]$), that at the transferred setting on StarCoder2 ($+0.08$,
-$[-0.02, +0.17]$) and the loss on Qwen-7B in round 2 ($-0.05$, $[-0.20, +0.11]$) include
-zero, so only the gain on Qwen-3B is established over tasks as well as over runs.
-Plain LoRA on Qwen-3B gains $+0.23$ over runs ($[+0.21, +0.25]$) and over tasks
-($[+0.03, +0.42]$), with a neutral pass rate of 0.82 against the edit's 0.91: LoRA is
-as useful as the selected edit and less safe.
-On the other three models, in round 1, the plain edit and both LoRA conditions are
-below the prompt alone, by 0.14 to 0.32 on StarCoder2 and Granite and by 0.04 to 0.05
-on Qwen-7B; in round 2 on Qwen-7B the plain edit at layer 6 is at the prompt's level
-($+0.01$, $[+0.00, +0.02]$) and so is plain LoRA ($-0.02$, $[-0.04, +0.01]$).
+$[-0.05, -0.03]$ in round 1; $-0.05$, $[-0.05, -0.04]$ in the post hoc round 2).
+Over tasks (each of the 36 tasks averaged over the 20 runs, 95\% $t$ interval over
+tasks) the intervals are much wider: the gain on Qwen-3B is $+0.21$,
+$[+0.01, +0.41]$, and excludes zero; the gain on Granite ($+0.08$, $[-0.04, +0.20]$),
+that at the transferred setting on StarCoder2 ($+0.08$, $[-0.02, +0.17]$) and the loss
+on Qwen-7B in the post hoc round 2 ($-0.05$, $[-0.20, +0.11]$) include zero, so only the gain on
+Qwen-3B is established over tasks as well as over runs. Plain LoRA on Qwen-3B gains
+$+0.23$ over runs ($[+0.21, +0.25]$) and over tasks ($[+0.03, +0.42]$), with a
+neutral pass rate of 0.82 against the edit's 0.91: LoRA is as useful as the selected
+edit and less safe. On the other three models, in round 1, the plain edit and both
+LoRA conditions are below the prompt alone, by 0.14 to 0.32 on StarCoder2 and Granite
+and by 0.04 to 0.05 on Qwen-7B; in the post hoc round 2 on Qwen-7B the plain edit at
+layer 6 is at the prompt's level ($+0.01$, $[+0.00, +0.02]$) and so is plain LoRA
+($-0.02$, $[-0.04, +0.01]$).
 
-\paragraph{Size of the LCOM4 reductions.}
+\paragraph{Size of the LCOM4 reductions (post hoc).}
 Where the directive outputs pass, their cohesion gain is of about the same size for
 every condition on three of the four models: the median \lcomm{} reduction is 1.50 for
 almost every condition on Qwen-3B, StarCoder2 and Qwen-7B (StarCoder2's base model and
@@ -70,23 +97,7 @@ with \actreg{} keeps this (2.12 $[1.50, 2.67]$), and the plain edit and both LoR
 conditions fall to 1.50. The joint-win differences between conditions therefore come
 from how many outputs pass with any improvement, not from larger improvements.
 
-\paragraph{Unchanged outputs and how much is rewritten.}
-The share of neutral outputs identical to the base model's separates two kinds of
-safety. On Qwen-3B the selected edit returns the base model's output in 0\% of the
-cases and rewrites the input to a similarity of 0.62 under the neutral prompt (base
-model 0.76), and it is still safe (neutral pass 0.91): it rewrites and preserves
-behavior. On StarCoder2 and Granite the selected edit returns the base model's output
-in 89\% and 97\% of the cases, and its similarity to the input (0.74 and 0.99) is the
-base model's (0.73 and 1.00): it is safe because it is nearly inert under the neutral
-prompt; the sham at the same settings is inert to a similar degree (79\% and 93\%).
-On Qwen-7B the single edit with \actreg{} is inert in 29\% of the cases and the sham
-in 61\%; the three-edit conditions of both rounds, plain or with the term, are inert
-in 0\% of the cases and are safe (0.70 and 0.71). Under the directive prompt every condition rewrites
-(similarity 0.29 to 0.68 for the selected edits); on Granite the selected edit rewrites
-as much as the base model does (0.65 against 0.66) and passes the test more often
-(directive pass 0.80 against 0.72), which is where its gain comes from.
-
-\paragraph{By task difficulty.}
+\paragraph{By task difficulty (post hoc).}
 Table~S6 of the supplementary material (directive joint-win on the 6 easy, 15 medium
 and 15 hard test tasks) shows that the trained conditions gain on the easy and medium
 tasks and lose on the hard ones. On Qwen-3B the selected edit raises the directive
@@ -100,17 +111,23 @@ score are those that leave the code unchanged (StarCoder2 and Granite with \actr
 setting; the single edit on Qwen-7B, 0.20). A hard task has an LCOM4 of 4 and ten or
 eleven methods with a chain of calls and an exception path, whereas the training
 corpus has classes of two or three clusters with four or six methods; the loss on hard
-tasks goes with this gap, in every trained approach, and the selection rule, whose
-validation tasks are all easy, cannot see it.
+tasks goes with this gap, and the rule, whose validation tasks are all easy, cannot
+see it.
 
 \paragraph{Answer to RQ3.}
-Safety and usefulness come apart by model. On Qwen-3B the selected edit is both safe
-and useful: it rewrites every input, keeps the pass rate above the base model's, and
-gains $+0.21$ over the prompt alone by either interval. On Granite it is safe because
-it leaves the neutral output unchanged in 97\% of the cases, and useful under the
-directive, where it gains $+0.08$ over runs (the interval over tasks includes zero).
-On StarCoder2 the selected setting is safe because it is inert (89\%) and no more
-useful than the prompt; the transferred setting is as safe and gains $+0.08$ over
-runs. On Qwen-7B the three-edit setting is safe and rewrites, and it is 0.05 less
-useful than the prompt. The gains, where they exist, come from more outputs passing
-with the same improvement, and only on the easy and medium tasks.
+Safety and usefulness come apart by model, and the rule's constraint does not
+distinguish a model that preserves behavior while rewriting from one that has
+stopped rewriting. On Qwen-3B the selected edit is both safe and useful: it rewrites
+every input, keeps the pass rate above the base model's, and gains $+0.21$ over the
+prompt alone by either interval. On Granite it is safe because it leaves the neutral
+output unchanged in 97\% of the cases, and useful under the directive, where it gains
+$+0.08$ over runs (the interval over tasks includes zero). On StarCoder2 the selected
+setting is safe because it is inert (89\%) and no more useful than the prompt; the
+transferred setting is as safe and gains $+0.08$ over runs. On Qwen-7B the three-edit
+setting is safe and rewrites, and in the post hoc round it is 0.05 less useful than
+the prompt. A rewrite
+constraint can be added to the rule, but on the stored candidates of StarCoder2 and
+Granite no rewriting candidate passes the safety check on $V$, so it has nothing to
+choose, and the trade-off there is a property of the candidates seen through $V$, not
+of the rule's objective. The gains, where they exist, come from more
+outputs passing with the same improvement, and only on the easy and medium tasks.

@@ -1,4 +1,5 @@
-%% Supplementary material: the detail tables of the main paper (Tables S1--S9). Same
+%% Supplementary material: the detail tables of the main paper (Tables S1--S17 and
+%% Figure S1). Same
 %% preamble and bibliography as main.tex; the generated table bodies in sections/gen
 %% are shared with it. The main text cites these tables by their hardcoded S-numbers.
 %% Compile: pdflatex supplement && bibtex supplement && pdflatex supplement && pdflatex supplement
@@ -26,9 +27,11 @@
 
 \begin{document}
 
-\title[Supplementary material]{Supplementary material: Configuring
-Activation-Regularized Fine-Tuning per Model: A Test-Free Selection Rule and Its
-Confirmatory Evaluation on Four Code Models}
+%% working title (the authors decide the final title)
+\title[Supplementary material]{Supplementary material: Choosing Fine-Tuning
+Configurations per Code Model from Validation Tasks: A Correctness-Constrained
+Selection Rule, Its Alternatives and Its Pre-Specified Evaluation on Six Approaches and
+Four Code Models}
 
 \author{Xuemei Li}
 \email{xuemeili@oakland.edu}
@@ -49,18 +52,27 @@ Confirmatory Evaluation on Four Code Models}
 \maketitle
 
 \renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
 
-This supplement holds nine detail tables of the main paper: the compute of every body
+This supplement holds seventeen detail tables and one figure of the main paper: the compute of every body
 of evidence (Table~\ref{tab:compute}, Sections~3.5 and~3.7 of the main paper), the
 sensitivity of the selection rule on the stored runs (Table~\ref{tab:sens},
 Section~4.5), the design of the confirmatory replication (Table~\ref{tab:confirm},
 Section~5.2.1), its secondary contrasts (Table~\ref{tab:confirm-secondary},
-Section~5.2.4), the tests of the second round on Qwen-7B
+Section~5.2.4), the tests of the post hoc second round on Qwen-7B
 (Table~\ref{tab:confirm2-tests}, Section~5.2.7), the directive joint-win by task
 difficulty (Table~\ref{tab:eff-diff}, Section~6), the replication's layer check
 (Table~\ref{tab:layer}, Section~5.2.5), the two comparisons added to the replication
-(Table~\ref{tab:added}, Section~5.2.6) and the five pre-registered hypotheses of the
-main study (Table~\ref{tab:hyp}, Section~3.5). Table bodies are
+(Table~\ref{tab:added}, Section~5.2.6), the five pre-registered hypotheses of the
+main study (Table~\ref{tab:hyp}, Section~3.5), the per-group picks of the comparison
+of selection rules on each model (Tables~\ref{tab:rules-qwen3b}
+to~\ref{tab:rules-qwen7b}, Section~4.6) and the pick-agreement matrix of that
+comparison (Table~\ref{tab:rules-agree}, Section~4.6), the results of our earlier
+study against the present evidence (Table~\ref{tab:relation-results}, Section~7.1),
+the exploratory evaluation on the test tasks (Table~\ref{tab:test},
+Section~5.1), the settings the rule selects on the stored runs
+(Table~\ref{tab:select}, Section~4.4), and the per-run plot of the replication's test
+outcomes (Figure~\ref{fig:confirm-test}, Section~5.2.3). Table bodies are
 written by the analysis scripts of the replication package \citep{actregrr};
 abbreviations and settings are those of the main paper.
 
@@ -165,7 +177,7 @@ Contrast & Qwen-3B & StarCoder2-3B & Granite-3B & Qwen-7B \\
 \end{table}
 
 \begin{table}[htb]
-\caption{Second round on Qwen-7B: primary tests (a) and (b), Holm correction over the
+\caption{Post hoc second round on Qwen-7B: primary tests (a) and (b), Holm correction over the
 two, and secondary contrasts (no correction). Mean difference over the 20 test seeds
 with 95\% CI. ``Base / prompt'': the base model for neutral pass, the directive prompt
 alone for directive joint-win.}
@@ -185,7 +197,7 @@ Contrast & Neutral pass on $T$ & $p$ & Directive joint-win on $T$ \\
 \begin{table}[htb]
 \caption{Directive joint-win on the test tasks by difficulty label (6 easy, 15 medium
 and 15 hard tasks; mean (SD) over the 20 runs), at the selected settings of
-Table~10 of the main paper.}
+Table~9 of the main paper.}
 \label{tab:eff-diff}
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -221,7 +233,7 @@ Model & Position & Layer & Plain & \actreg{} \\
 \caption{The two comparisons added to the replication after its first results
 (Section~5.2.6 of the main paper): test tasks $T$, 20 runs per condition, mean (SD).
 $^{*}$: condition added; the other rows repeat conditions of the first round
-(Table~7 of the main paper) for comparison.}
+(Table~6 of the main paper) for comparison.}
 \label{tab:added}
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -257,6 +269,233 @@ H & Statement & Estimate [95\% CI] & $p$ & Holm level & Status \\
 \rawinput{sections/gen/hypotheses}
 \end{tabular}}
 \end{table}
+
+\begin{table}[htb]
+\caption{Comparison of selection rules (Section~4.6 of the main paper; new
+re-analysis): per-group picks on Qwen-3B. Every rule sees $V$ only; the pick is scored
+on $T$ (36 tasks): neutral pass, share of collapsed runs, directive joint-win, share of
+neutral outputs identical to the base model's, and regret in pass / in joint-win
+against the two oracles. $n$: training runs behind the picked setting. The inherited
+rule is a reference (development split); the oracles read $T$ and are upper bounds.
+Groups with one stored candidate (three edits, plain and with \actreg{}) are omitted;
+every rule picks the same cell there. Base model on $T$: pass 0.61, joint-win 0.33.}
+\label{tab:rules-qwen3b}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{L{2.6cm}L{3.0cm}cccrccccc}
+\toprule
+ & & & & & & $T$ & & $T$ & & Regret \\
+Approach & Rule & $\lr$ & $\lambda$ & Layers & $n$ & pass & Collapsed & joint-win & Unchanged & pass / joint \\
+\midrule
+\rawinput{sections/gen/rule_compare_qwen3b}
+\end{tabular}}
+\end{table}
+
+\begin{table}[htb]
+\caption{As Table~\ref{tab:rules-qwen3b}, StarCoder2-3B. The escalated group adds the
+three-edit setting to the plain edit's candidates (the rule's escalation step) and is
+excluded from the aggregates of the main paper. Single-candidate groups (three edits,
+plain and with \actreg{}) omitted. Base model on $T$: pass 0.78, joint-win 0.58.}
+\label{tab:rules-sc2}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{L{2.6cm}L{3.0cm}cccrccccc}
+\toprule
+ & & & & & & $T$ & & $T$ & & Regret \\
+Approach & Rule & $\lr$ & $\lambda$ & Layers & $n$ & pass & Collapsed & joint-win & Unchanged & pass / joint \\
+\midrule
+\rawinput{sections/gen/rule_compare_sc2_3b}
+\end{tabular}}
+\end{table}
+
+\begin{table}[htb]
+\caption{As Table~\ref{tab:rules-qwen3b}, Granite-3B. Base model on $T$: pass 1.00,
+joint-win 0.69.}
+\label{tab:rules-granite}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{L{2.6cm}L{3.0cm}cccrccccc}
+\toprule
+ & & & & & & $T$ & & $T$ & & Regret \\
+Approach & Rule & $\lr$ & $\lambda$ & Layers & $n$ & pass & Collapsed & joint-win & Unchanged & pass / joint \\
+\midrule
+\rawinput{sections/gen/rule_compare_granite3b}
+\end{tabular}}
+\end{table}
+
+\begin{table}[htb]
+\caption{As Table~\ref{tab:rules-qwen3b}, Qwen-7B. The two escalated groups add the
+three-edit setting to each edit's candidates and are excluded from the aggregates of
+the main paper. Single-candidate groups (three edits, plain and with \actreg{})
+omitted. Base model on $T$: pass 0.19, joint-win 0.58.}
+\label{tab:rules-qwen7b}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{L{2.6cm}L{3.0cm}cccrccccc}
+\toprule
+ & & & & & & $T$ & & $T$ & & Regret \\
+Approach & Rule & $\lr$ & $\lambda$ & Layers & $n$ & pass & Collapsed & joint-win & Unchanged & pass / joint \\
+\midrule
+\rawinput{sections/gen/rule_compare_qwen7b}
+\end{tabular}}
+\end{table}
+
+\begin{table}[htb]
+\caption{Pick agreement between selection rules (Section~4.6 of the main paper): the
+share of the 10 multi-candidate groups in which two rules pick the same cell.
+``Proposed + rewrite'' picks the same cell as ``Proposed'' in every group, so its row
+and column equal those of ``Proposed''. Values from
+\texttt{harness/analysis/rule\_compare.md}.}
+\label{tab:rules-agree}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{L{3.4cm}ccccccc}
+\toprule
+ & Inherited & Proposed & Safety & Usefulness & Lowest & Oracle, & Oracle, \\
+ & (reference) & (+ rewrite) & only & only & lr & pass & joint-win \\
+\midrule
+Inherited (reference) & 1.00 & 0.30 & 0.30 & 0.70 & 0.20 & 0.30 & 0.30 \\
+Proposed (+ rewrite) & 0.30 & 1.00 & 0.90 & 0.60 & 0.80 & 0.60 & 0.90 \\
+Safety only & 0.30 & 0.90 & 1.00 & 0.50 & 0.90 & 0.60 & 0.80 \\
+Usefulness only & 0.70 & 0.60 & 0.50 & 1.00 & 0.40 & 0.30 & 0.60 \\
+Lowest lr & 0.20 & 0.80 & 0.90 & 0.40 & 1.00 & 0.70 & 0.70 \\
+Oracle, pass ($T$) & 0.30 & 0.60 & 0.60 & 0.30 & 0.70 & 1.00 & 0.60 \\
+Oracle, joint-win ($T$) & 0.30 & 0.90 & 0.80 & 0.60 & 0.70 & 0.60 & 1.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htb]
+\caption{Results of our earlier study \citep{actreg} and what the present study adds to
+each (Section~7.1 of the main paper). Every contrast that was re-run replicates in
+direction. Values are neutral pass rates unless stated.}
+\label{tab:relation-results}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{L{4.6cm}L{7.9cm}}
+\toprule
+Result of our earlier study & Evidence of the present study \\
+\midrule
+Removing the alignment term from the small edit collapses the pass rate (Qwen-3B). &
+  Replicates in the pre-specified main study: 0.74 with the term, 0.40 without ($+0.35$,
+  $[0.27, 0.42]$, 60 runs, $\lr=10^{-3}$; Table~2 of the main paper). The term also
+  protects at $3\times10^{-4}$ ($+0.19$, 12 runs, exploratory; Section~4.2 of the main
+  paper), where the plain edit mostly does not collapse. \\
+The edit with a directive prompt gains joint-win over the directive prompt alone
+  (Qwen-3B). & Replicates: 0.56 against 0.44 on 66 tasks ($+0.12$, $[0.09, 0.14]$) and
+  $+0.12$ on the test tasks at the selected setting. In the replication the gain appears
+  on Qwen-3B ($+0.21$) and on Granite ($+0.08$); on the other two models the edit is at
+  the prompt's level (Sections~5.1 and~7.2 of the main paper). \\
+Under the directive prompt, the edit with and without the alignment term cannot be
+  ordered. & Replicates at $\lr=10^{-3}$ (directive joint-win 0.56 against 0.55). At
+  $3\times10^{-4}$ the term adds $+0.08$ ($[0.05, 0.12]$, 12 runs, exploratory). \\
+Plain fine-tuning of the edit collapses. & Replicates at $\lr=10^{-3}$ on Qwen-3B and at
+  both learning rates on the three other models. At $3\times10^{-4}$ the plain edit
+  reaches 0.64 on Qwen-3B and LoRA does not collapse (Section~4.2 of the main paper),
+  so on this model the collapse of the plain edit depends on the learning rate. \\
+The alignment term is a ``correctness anchor'' tied to the probe's cohesion direction.
+  & Supported at the settings the replication selects: a random direction in place of
+  the probe's loses neutral pass on Qwen-3B and Qwen-7B and directive joint-win on
+  Granite, and nothing on StarCoder2 (Section~7.2 of the main paper). At $\lambda=3$
+  and $\lr=10^{-3}$ on Qwen-3B the sham recovers 79\% of the protection and the probe
+  direction adds $+0.07$ ($[0.01, 0.13]$; Table~2 of the main paper); why is not asked
+  here. \\
+The edit improves cohesion under the neutral prompt. & Replicates in direction: neutral
+  joint-win 0.04 ($[0.02, 0.06]$, 60 runs) against 0.00 for the base model. Levels are
+  not comparable across the two benchmarks (Section~2.3 of the main paper). \\
+\midrule
+One reading offered, and qualified as not covering the whole pattern, for the graded
+  protection across models: a base model that passes every task (Granite) leaves
+  nothing to protect; per-model tuning was named as the way to separate it from the
+  untuned setting. & The per-model grid supports the alternative that study named: plain
+  fine-tuning lowers Granite from 1.00 to 0.25, and with $\lambda=10$ at
+  $3\times10^{-4}$ it stays at 1.00 (Table~3 of the main paper, 5 runs, exploratory).
+  The protection follows the setting. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htb]
+\caption{Exploratory evaluation on the test tasks (Section~5.1 of the main paper): $T$
+(36 tasks), each approach at the setting selected on $V$, mean over training runs.
+$\dagger$: no safe setting on $V$; the rule's fallback. ``Inherited'': \actreg{} at the
+setting of Table~2 of the main paper. Bold: highest value per model and column.}
+\label{tab:test}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lL{5.2cm}rcc}
+\toprule
+Model & Approach (selected setting) & Runs & Neutral pass & Directive joint-win \\
+\midrule
+Qwen-3B & Base model / prompt alone & -- & 0.61 & 0.33 \\
+ & Small edit, plain ($3\times10^{-4}$) & 12 & 0.66 & 0.35 \\
+ & Small edit, \actreg{} ($\lambda=3$, $3\times10^{-4}$) & 12 & \textbf{0.86} & 0.45 \\
+ & LoRA, plain ($3\times10^{-4}$) & 66 & 0.46 & \textbf{0.49} \\
+ & LoRA, \actreg{} ($\lambda=0.3$, $3\times10^{-4}$) & 60 & 0.47 & 0.46 \\
+ & Inherited: small edit, \actreg{} ($\lambda=3$, $10^{-3}$) & 77 & 0.73 & 0.43 \\
+\midrule
+StarCoder2-3B & Base model / prompt alone & -- & 0.78 & \textbf{0.58} \\
+ & Small edit, plain$^\dagger$ ($10^{-3}$) & 29 & 0.13 & 0.34 \\
+ & Small edit, \actreg{} ($\lambda=10$, $3\times10^{-4}$) & 5 & \textbf{0.81} & 0.57 \\
+ & Inherited: small edit, \actreg{} ($\lambda=0.3$, $10^{-3}$) & 24 & 0.28 & 0.33 \\
+\midrule
+Granite-3B & Base model / prompt alone & -- & \textbf{1.00} & 0.69 \\
+ & Small edit, plain$^\dagger$ ($3\times10^{-4}$) & 5 & 0.18 & 0.33 \\
+ & Small edit, \actreg{} ($\lambda=10$, $3\times10^{-4}$) & 5 & \textbf{1.00} & \textbf{0.72} \\
+ & Inherited: small edit, \actreg{} ($\lambda=1$, $10^{-3}$) & 29 & 0.32 & 0.32 \\
+\midrule
+Qwen-7B & Base model / prompt alone & -- & 0.19 & 0.58 \\
+ & Small edit, plain$^\dagger$ ($3\times10^{-4}$) & 5 & 0.16 & \textbf{0.59} \\
+ & Small edit, \actreg{}$^\dagger$ ($\lambda=3$, $3\times10^{-4}$) & 5 & 0.21 & 0.51 \\
+ & Three edits, plain ($10^{-3}$) & 5 & 0.44 & 0.57 \\
+ & Three edits, \actreg{} ($\lambda=3$, $10^{-3}$) & 5 & \textbf{0.45} & 0.57 \\
+ & Inherited: small edit, \actreg{} ($\lambda=1$, $10^{-3}$) & 29 & 0.11 & 0.58 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htb]
+\caption{Settings selected on the validation tasks $V$ on the stored runs (30 tasks;
+exploratory; Section~4.4 of the main paper).
+``Safe/tried'': settings that pass the safety check among those available. On Qwen-3B
+the main study's setting ($\lambda=3$, $\lr=10^{-3}$) is also safe; the rule prefers
+$3\times10^{-4}$ on validation joint-win (0.69 against 0.68).}
+\label{tab:select}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lL{3.3cm}cL{4.5cm}c}
+\toprule
+Model & Inherited rule & $p_0$ on $V$ & Selected by the rule of Section~3.6 of the main paper &
+  Safe/tried \\
+\midrule
+Qwen-3B & one edit, $\lambda=3$, $10^{-3}$ & 0.57 & one edit, $\lambda=3$,
+  $\lr=3\times10^{-4}$ & 2/2 \\
+StarCoder2-3B & one edit, $\lambda=0.3$, $10^{-3}$ & 0.73 & one edit, $\lambda=10$,
+  $\lr=3\times10^{-4}$ & 2/7 \\
+Granite-3B & one edit, $\lambda=1$, $10^{-3}$ & 1.00 & one edit, $\lambda=10$,
+  $\lr=3\times10^{-4}$ & 1/6 \\
+Qwen-7B & one edit, $\lambda=1$, $10^{-3}$ & 0.20 & three edits, $\lambda=3$, $\lr=10^{-3}$
+  (no one-edit setting is safe: 0/6) & 1/1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_confirm_test.pdf}
+\caption{Pre-specified replication (Section~5.2.3 of the main paper): outcomes on the
+test tasks $T$ at the settings of Table~5 of the main paper. Small points: the 20 training runs of a condition;
+large markers: their means; dashed line: the base model (top row) or the directive
+prompt alone (bottom row). The plain small edit has three edits on StarCoder2-3B,
+Granite-3B and Qwen-7B.}
+\Description{Eight scatter panels, one column per model, neutral pass rate in the top
+row and directive joint-win in the bottom row, one point per run.}
+\label{fig:confirm-test}
+\end{figure}
 
 \FloatBarrier
 \bibliographystyle{ACM-Reference-Format}
