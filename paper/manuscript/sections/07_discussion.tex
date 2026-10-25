@@ -21,12 +21,11 @@ test with more than seven times the runs ($+0.35$, $[0.27, 0.42]$;
 Table~\ref{tab:transfer}); at that setting a random direction recovers most of the
 protection (79\%; the probe direction adds $+0.07$, $[0.01, 0.13]$), whereas at the
 selected settings the direction loses neutral pass on Qwen-3B and Qwen-7B, joint-win
-on Granite and nothing on StarCoder2 (Section~\ref{sec:confirm-res-primary}). \emph{Qwen-7B (post hoc):} in
-the post hoc second round, under a rule that gives both edits the same options, the
-regularized edit passes more test tasks than both baselines ($+0.29$ and $+0.16$); the
-margin over the plain edit reflects the settings the rule chose, since at three edits
-each the plain edit is as safe (0.70 against 0.71), and the regularized edit is 0.05
-less useful than the prompt alone; the first round's two tests stand as reported.
+on Granite and nothing on StarCoder2 (Section~\ref{sec:confirm-res-primary}). \emph{Qwen-7B:} three edits are the safe configuration for either edit, and at
+three edits each the plain edit is as safe as the regularized one (0.70 against 0.71)
+and as useful; the pre-registered and post hoc tests on this model
+(Section~\ref{sec:confirm-res-primary}) reflect the number of edits the rule gave
+each, not the regularizer.
 \emph{LoRA:} adding the regularizer to LoRA helps on no model, so the term is useful
 on a small edit at the probe layer, not as a general regularizer; before the probe
 layer the result depends on the model (Sections~\ref{sec:layer}
@@ -74,10 +73,9 @@ safe, the lowest rate also beats the highest validation pass rate (0.13 where 0.
 existed on StarCoder2). A neutral-prompt score rewards unrequested rewriting, and the
 training loss is no substitute for the constraint (the lowest-loss rule picked the
 highest rate in 9 of 13 groups and was unsafe in 8 of 10).
-\item \emph{Give every approach the same choice of how many layers to edit:} in the
-post hoc second round on Qwen-7B, which did, the sign of the test against the plain
-edit was the opposite of the first round's ($+0.29$ against $-0.38$); the first
-round's result stands as reported.
+\item \emph{Give every approach the same choice of how many layers to edit:} on
+Qwen-7B the two edits differ in safety only when their numbers of edits differ
+(Section~\ref{sec:confirm-res-primary}).
 \item \emph{Before deploying, measure the gain over the prompt alone and the share of
 unchanged outputs on held-out tasks.} In the replication the gains were $+0.21$
 (Qwen-3B), $+0.08$ (Granite), $-0.01$ (StarCoder2) and $-0.05$ (Qwen-7B, three edits,

@@ -457,3 +457,24 @@ outside the writer's files); numbers untouched.
 | 7.2 step 4: lowest-loss rule unsafe in 8 of 10, picks the highest rate in 9 of 13 | as above |
 | refs: Rofin, Varre and Flammarion 2026, "(How) Learning Rates Regulate Catastrophic Overtraining", arXiv 2604.13627, comments "COLM 2026" | arxiv.org/abs/2604.13627, checked 2026-10-25 |
 | 02 related work: the clause "benchmarks and agents score whether an issue is resolved, not the design" and its four citations (swebench2023, yang2024sweagent, chatdev2023, metagpt2023) dropped, and the Cordeiro et al. bib note shortened, to keep the main text at 30 pages (no number involved; the Crossref check of 2026-10-24 stands in the review-fixes row 71 above) | this pass |
+
+## Advisor round 2, third pass (2026-10-26): the pre-registered contrasts in the supplement; attribution collapsed
+
+No number is new. Moved, with captions, labels and numbers unchanged: tab:confirm-primary (the eight
+pre-registered tests; byte-identical to c32ac56) -> Table S17; tab:confirm2 (the post hoc second round
+on Qwen-7B) -> Table S18, with the round's design, selection and results text moved verbatim into the
+supplement before it; the "two comparisons added" paragraph moved verbatim before Table S8. The main text
+keeps one paragraph, 5.2.4 "The pre-registered contrasts" (sec:confirm-res-primary), with the outcomes
+and labels: eight tests (+0.22, +0.53, +0.56; +0.09, +0.39, +0.51; -0.38, -0.21), the sham contrasts
+(+0.31, +0.13; +0.22, +0.15; +0.01, +0.01; S4), the added comparison (0.71 vs 0.70; S8), the second round
+(+0.29, +0.16; S18, S5) and H1-H5 (S9). Section numbers after the move: 5.2.1 design, 5.2.2 safe
+settings, 5.2.3 outcomes by approach, 5.2.4 the pre-registered contrasts, 5.2.5 layer check, 5.2.6
+deviations and cost (the added comparisons' 3.8 GPU-hours and the second round's 15.6 now stated there);
+supplement captions and list updated (S4 -> 5.2.3; S5, S8, S17, S18 -> 5.2.4; S7 5.2.5; Figure S1 5.2.3).
+Page 1: the abstract and contribution (1) state the contribution as the correctness constraint, the
+lowest-learning-rate rule its simplest instance. Attribution: \citep{actreg} in 01 (once), 2.2 (the
+inherited block, with "its findings hold at its setting"), 10 (the archive); Section 3 and 4 say
+"inherited"; 08 "the inherited harness pinned it at 1.0" (the audit value is still not printed, as in
+row 98). "Went against it ... until a post hoc round" removed from the abstract, 01 and 09; the finding
+is stated once, in 5.2.4 (iii).
+Main-text table numbers after the third pass: tab:models 1, tab:transfer 2, tab:grid 3, tab:rules 4, tab:confirm-select 5, tab:confirm-test 6, tab:eff 7 (the S6 caption now says Table 7; S8 Table 6, S15 Table 2 and Figure S1 Table 5 unchanged). Main 29 pages, supplement 15.

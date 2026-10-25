@@ -55,7 +55,7 @@ behavior from one that is cut off. The collapse threshold of 0.30 is absolute, s
 Qwen-7B, whose base model passes 0.20, a run can count as collapsed without
 fine-tuning having made it worse. Decoding uses the repetition penalty shipped with
 each checkpoint, 1.10 on Qwen-7B and 1.05 on Qwen-3B (Section~\ref{sec:data-bench}),
-whereas our earlier study pinned it at 1.0; its harness audit records that the shipped
+whereas the inherited harness pinned it at 1.0; its audit records that the shipped
 penalty lowers Qwen-7B's base neutral pass rate substantially, so every result on
 that model here is in part a property of this decoding setting, and the level
 difference between the two studies on the shared tasks (0.57 against 0.77 on Qwen-3B)

@@ -19,9 +19,10 @@ projection weights of every layer (Section~\ref{sec:approaches}). Each of the th
 trained \emph{plain}, with the task loss alone, or with the regularizer below.
 
 \paragraph{The regularizer (\actreg{}).}
-\citet{actreg} trained the small edit with a task loss plus an activation-alignment
-term that keeps the cohesion direction of a frozen linear probe readable on the edited
-activations; we call this \actreg{} and treat it as one of the six approaches. The
+The small edit was introduced together with an activation-alignment term that keeps
+the cohesion direction of a frozen linear probe readable on the edited activations
+(Section~\ref{sec:reuse}); we call this \actreg{} and treat it as one of the six
+approaches. The
 probe and the alignment term act at one layer $\lstar$, the \emph{probe layer}, where
 a linear cohesion probe is most accurate. Let $z(x)$ be the standardized last-token
 activation of code text $x$ at $\lstar$; a logistic probe gives
@@ -32,7 +33,7 @@ activation of code text $x$ at $\lstar$; a logistic probe gives
 The probes were fit in that study, one per model, on the training part of a 120-pair
 subsample of a 170-pair corpus of real Python classes (96 training pairs, 80/20 split
 by pair; cross-validated AUCs 0.976 on Qwen-3B, 0.997 on StarCoder2, 1.000 on Granite
-and 0.996 on Qwen-7B)~\citep{actreg}, then frozen with their scaler; they are never
+and 0.996 on Qwen-7B), then frozen with their scaler; they are never
 re-fit here. Unless a layer is named, the small edit is at the probe layer. Each
 training pair has a low-cohesion class $x$ and a behavior-preserving refactored
 target $y$. With $\mathcal{T}$ the target positions and $z'_t$ the standardized

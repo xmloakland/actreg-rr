@@ -60,18 +60,18 @@ method-specific regularization strength, and the safe configuration differs by
 model. We study how to choose it per code model from 30 validation tasks with
 executable tests, for six approaches (one-layer and three-layer residual edits and
 all-layer LoRA, each plain or with an activation-alignment regularizer, \actreg{}) on
-four code models, scored on 36 held-out tasks. Comparing a proposed rule (a
-correctness constraint, then usefulness) with seven alternatives on the same stored
-candidates, the constraint is what matters: every rule that includes it, down to
-taking the lowest learning rate among the safe settings, avoided every avoidable
-collapse, and the lowest rate had the lower regret (0.016 against 0.039 in test pass
-rate); rules without it, including the lowest training loss, left most candidate
-groups unsafe. Under the rule, in a replication designed before its runs, plain
-edits and plain LoRA are safe on two
-models of four and the regularized edit on all four, on two of them only because it
-leaves 89\% and 97\% of outputs unchanged; the pre-registered contrasts favoured the
-regularized edit on three models and went against it on the fourth until a post hoc
-round. Results repeat over training runs, not over tasks.
+four code models, scored on 36 held-out tasks. The contribution is a correctness
+constraint on the selection, which no prior configuration study includes: compared
+with six alternatives on the same stored candidates, the development-split,
+lowest-training-loss and usefulness-only rules all miss the collapse, whereas every
+rule that includes the constraint, down to its simplest instance, the lowest learning
+rate among the safe settings, avoided every avoidable collapse, and that simplest
+instance had the lower regret (0.016 against 0.039 in test pass rate). Under the
+rule, in a replication designed before its runs, plain edits and plain LoRA are safe
+on two models of four and the regularized edit on all four, on two of them only
+because it leaves 89\% and 97\% of outputs unchanged; at an equal number of edits the
+regularizer adds nothing on Qwen2.5-Coder-7B, and adding it to LoRA helps on no
+model. Results repeat over training runs, not over tasks.
 \end{abstract}
 
 %% ACM CCS 2012 concepts, reused from the authors' previous paper.

@@ -8,7 +8,7 @@ outcome is the neutral pass rate unless stated.
 
 \subsection{The development-split criterion on the other models}\label{sec:inherited}
 
-The main study applied the criterion of our earlier study, the highest joint-win on
+The main study applied the inherited criterion, the highest joint-win on
 the development split under the neutral prompt (the \emph{inherited rule}), to each
 of the three other models, with $\lambda$ chosen per model. Table~\ref{tab:transfer}
 gives the result (main study, secondary block, descriptive): the protection is $+0.02$
@@ -17,7 +17,7 @@ their runs.
 
 \begin{table}[htb]
 \caption{The small edit on four models under the inherited rule ($\lr=10^{-3}$; $\lambda$
-chosen by development joint-win, for Qwen-3B in our earlier study). 66 tasks; 60 runs
+chosen by development joint-win, for Qwen-3B as inherited). 66 tasks; 60 runs
 for Qwen-3B, 24 for the others (main study, secondary block). Protection: \actreg{}
 minus plain, neutral pass, paired, with 95\% CI.}
 \label{tab:transfer}
@@ -39,8 +39,8 @@ Qwen-7B & 0.20 & 1 & 0.04 & 24/24 & 0.06 & $+0.02$ $[0.00, 0.04]$ &
 \end{table}
 
 Two properties of the criterion go with the small protection; in short, the
-development-split criterion does not see the collapse on the other models, as that
-study anticipated. The split is drawn from the same generator as the training data,
+development-split criterion does not see the collapse on the other models, as the
+study that proposed it anticipated. The split is drawn from the same generator as the training data,
 and the collapse is not reliably visible on it: on StarCoder2 the setting with
 the highest development joint-win (0.88, $\lambda=0.3$) has a benchmark neutral pass
 rate of 0.23, and on Qwen-7B the development joint-win is zero at every $\lambda$.
@@ -357,8 +357,8 @@ changed one pick and a few hundredths; and the rule's own objective selected ine
 settings on two models, which the rewrite constraint cannot change within the stored
 candidates. A configuration can thus be chosen per model with a small validation set
 of executable tasks and any rule that puts the neutral pass rate first; the
-development-split criterion does not see the collapse on the other models, as that
-study anticipated, and neutral-prompt joint-win rewards the setting that rewrites
+development-split criterion does not see the collapse on the other models, as the
+study that proposed it anticipated, and neutral-prompt joint-win rewards the setting that rewrites
 most. The proposed rule selects the lower learning rate on three of four models, on
 StarCoder2 and Granite a stronger term than the inherited rule did, and on Qwen-7B
 three edits; its choice is insensitive to the margin and the objective, sensitive to

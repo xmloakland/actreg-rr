@@ -18,9 +18,10 @@ at $3\times10^{-4}$ the same edit passes 0.64, with 1 of 12 runs collapsed
 (Section~\ref{sec:grid}). On StarCoder2-3B and Granite-3B the lower rate alone does not
 make the edit safe (0.26 and 0.25), whereas an activation-alignment regularizer at
 the lower rate does (0.82 and 1.00). And the regularizer's own strength, a
-method-specific parameter, was chosen once in our earlier study, on one model, by the
-highest joint-win on a development split drawn from the training generator
-\citep{actreg}; applied per model to three other models, that criterion chose
+method-specific parameter, was chosen once, on one model, by the highest joint-win
+on a development split drawn from the training generator, in the study that
+introduced the regularizer \citep{actreg}; applied per model to three other models,
+that criterion chose
 settings with $+0.02$ to $+0.09$ of protection against the collapse, because the
 development split does not show the collapse on those models, as that study
 anticipated when it named per-model calibration as work for a confirmatory study.
@@ -34,7 +35,7 @@ under review that asks a different question, what the collapse is.
 We study the choice of a fine-tuning configuration per code model from a small
 validation set, for six approaches on four code models: a one-layer residual edit, a
 three-layer residual edit and all-layer LoRA \citep{hu2022lora}, each trained plain
-or with an activation-alignment regularizer \citep{actreg}, \actreg{}, which keeps the
+or with an activation-alignment regularizer, \actreg{} (Section~\ref{sec:reuse}), which keeps the
 cohesion direction of a frozen linear probe readable on the edited activations
 (Section~\ref{sec:approaches-bg}); the regularizer is one of the six approaches, and
 its strength $\lambda$ is the method-specific parameter the rule treats explicitly.
@@ -71,9 +72,10 @@ plain LoRA have a safe setting on Qwen-3B and Qwen-7B and none on StarCoder2 and
 Granite; LoRA with the regularizer is safe on Qwen-7B only; the one-layer edit with
 the regularizer is safe on all four models and more useful than the prompt alone on
 Qwen-3B and Granite, and on StarCoder2 and Granite it is safe because it is nearly
-inert. The pre-registered contrasts favoured the regularized edit on the three 3B
-models and went against it on Qwen-7B until a post hoc second round gave both edits
-the same layer options.
+inert; three edits are the safe configuration on Qwen-7B, plain or regularized, and
+at an equal number of edits the regularizer adds nothing there. The pre-registered
+contrasts of the regularized edit against the plain edit and LoRA are reported in
+Section~\ref{sec:confirm-res-primary} and in the supplementary material.
 \emph{RQ3 (post hoc).} Safety and usefulness come apart by model: on Qwen-3B the
 selected edit rewrites every input and gains over the prompt alone, on StarCoder2 and
 Granite it leaves 89\% and 97\% of the neutral outputs unchanged, and every condition
@@ -81,14 +83,17 @@ that rewrites fails the hard tasks almost entirely; a rewrite constraint changes
 pick, because where it would bind no candidate passes the safety check on $V$.
 
 \paragraph{Contributions.}
-(1)~A selection rule for the learning rate, the edited layers and a method-specific
-regularization strength that needs only a small validation set with executable tests
-and never the held-out test tasks, with its sensitivity and its cost (RQ1).
-(2)~A head-to-head comparison of that rule with seven alternative selection
-procedures, including a loss-based one, on the same candidates, validation data and
-held-out tasks, with regret on both axes, hit rates against two oracles, a
-pick-agreement matrix, a budget curve and an out-of-sample check on the replication's
-candidates (RQ1). (3)~A pre-specified evaluation of six approaches under the rule on
+(1)~A correctness constraint on the selection of a fine-tuning configuration, which
+no prior configuration study includes, embodied in a rule for the learning rate, the
+edited layers and a method-specific regularization strength that needs only a small
+validation set with executable tests and never the held-out test tasks, with its
+sensitivity and its cost; the lowest learning rate among the safe settings is the
+constraint's simplest instance (RQ1). (2)~A head-to-head comparison of that rule with
+seven alternative selection procedures on the same candidates, validation data and
+held-out tasks, in which every rule without the constraint (development split,
+lowest training loss, usefulness only) misses the collapse, with regret on both axes,
+hit rates against two oracles, a pick-agreement matrix, a budget curve and an
+out-of-sample check on the replication's candidates (RQ1). (3)~A pre-specified evaluation of six approaches under the rule on
 four models, including the pre-registered hypotheses of the main study and a
 replication written before its runs, with one post hoc round reported as such (RQ2).
 (4)~An analysis that separates a model that refactors safely from one that has

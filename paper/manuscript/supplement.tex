@@ -54,16 +54,16 @@ Four Code Models}
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\thefigure}{S\arabic{figure}}
 
-This supplement holds sixteen detail tables and one figure of the main paper: the compute of every body
+This supplement holds eighteen detail tables and one figure of the main paper: the compute of every body
 of evidence (Table~\ref{tab:compute}, Sections~3.5 and~3.7 of the main paper), the
 sensitivity of the selection rule on the stored runs (Table~\ref{tab:sens},
 Section~4.5), the design of the confirmatory replication (Table~\ref{tab:confirm},
 Section~5.2.1), its secondary contrasts (Table~\ref{tab:confirm-secondary},
-Section~5.2.4), the tests of the post hoc second round on Qwen-7B
-(Table~\ref{tab:confirm2-tests}, Section~5.2.7), the directive joint-win by task
+Section~5.2.3), the tests of the post hoc second round on Qwen-7B
+(Table~\ref{tab:confirm2-tests}, Section~5.2.4), the directive joint-win by task
 difficulty (Table~\ref{tab:eff-diff}, Section~6), the replication's layer check
 (Table~\ref{tab:layer}, Section~5.2.5), the two comparisons added to the replication
-(Table~\ref{tab:added}, Section~5.2.6), the five pre-registered hypotheses of the
+(Table~\ref{tab:added}, Section~5.2.4), the five pre-registered hypotheses of the
 main study (Table~\ref{tab:hyp}, Section~3.5), the per-group picks of the comparison
 of selection rules on each model (Tables~\ref{tab:rules-qwen3b}
 to~\ref{tab:rules-qwen7b}, Section~4.6) and the pick-agreement matrix of that
@@ -71,7 +71,10 @@ comparison (Table~\ref{tab:rules-agree}, Section~4.6),
 the exploratory evaluation on the test tasks (Table~\ref{tab:test},
 Section~5.1), the settings the rule selects on the stored runs
 (Table~\ref{tab:select}, Section~4.4), and the per-run plot of the replication's test
-outcomes (Figure~\ref{fig:confirm-test}, Section~5.2.3). Table bodies are
+outcomes (Figure~\ref{fig:confirm-test}, Section~5.2.3), the replication's eight
+pre-registered tests (Table~\ref{tab:confirm-primary}, Section~5.2.4) and the post hoc
+second round on Qwen-7B, its design, selection and outcomes
+(Table~\ref{tab:confirm2}, Section~5.2.4). Table bodies are
 written by the analysis scripts of the replication package \citep{actregrr};
 abbreviations and settings are those of the main paper.
 
@@ -196,7 +199,7 @@ Contrast & Neutral pass on $T$ & $p$ & Directive joint-win on $T$ \\
 \begin{table}[htb]
 \caption{Directive joint-win on the test tasks by difficulty label (6 easy, 15 medium
 and 15 hard tasks; mean (SD) over the 20 runs), at the selected settings of
-Table~9 of the main paper.}
+Table~7 of the main paper.}
 \label{tab:eff-diff}
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -228,9 +231,28 @@ Model & Position & Layer & Plain & \actreg{} \\
 \end{tabular}
 \end{table}
 
+\paragraph{The two comparisons added to the replication (post hoc).}
+Two comparisons were added after the first results had been seen (Table~\ref{tab:added});
+they are not among the eight primary tests and took 60 training runs and 120
+evaluations in 3.8 GPU-hours. \emph{StarCoder2: the sham at the transferred setting}
+($\lambda=10$, $\lr=10^{-4}$) is as safe as the regularized edit at that setting
+(neutral pass 0.78 for both; $+0.00$, $[-0.01, +0.01]$), and its directive joint-win
+is lower, 0.61 against 0.66 ($+0.05$, $[+0.04, +0.07]$); against the prompt alone the
+sham gains $+0.03$, $[+0.01, +0.04]$, and the regularized edit $+0.08$.
+\emph{Qwen-7B: three regularized edits}, at the setting the rule selects among the
+three-edit regularized settings on $V$ ($\lambda=1$, $\lr=10^{-4}$), with a sham at
+the same setting: as safe as the plain edit with three edits (0.71 against 0.70;
+$+0.01$, $[-0.01, +0.02]$) and above plain LoRA by $+0.18$, $[+0.15, +0.21]$; the
+directive joint-win is the same with and without the term (0.54; $+0.00$,
+$[-0.01, +0.02]$), 0.04 below the prompt alone; the sham has a lower neutral pass
+rate (0.66; $+0.05$, $[+0.01, +0.08]$) and a higher directive joint-win (0.58, the
+prompt's level; $-0.04$, $[-0.05, -0.03]$). At an equal number of edits, then, the
+term adds nothing measurable to three plain edits, and the two primary tests on this
+model (Table~\ref{tab:confirm-primary}) reflect the number of edits.
+
 \begin{table}[htb]
 \caption{The two comparisons added to the replication after its first results
-(Section~5.2.6 of the main paper): test tasks $T$, 20 runs per condition, mean (SD).
+(Section~5.2.4 of the main paper): test tasks $T$, 20 runs per condition, mean (SD).
 $^{*}$: condition added; the other rows repeat conditions of the first round
 (Table~6 of the main paper) for comparison.}
 \label{tab:added}
@@ -447,6 +469,89 @@ Granite-3B and Qwen-7B.}
 row and directive joint-win in the bottom row, one point per run.}
 \label{fig:confirm-test}
 \end{figure}
+
+\begin{table}[htb]
+\caption{Confirmatory replication: the eight primary tests, on neutral pass on $T$,
+paired over the 20 test seeds, two-sided $t$-test, Holm correction over the eight.
+(a)~Small edit with \actreg{} minus plain small edit. (b)~Small edit with \actreg{}
+minus plain LoRA. On StarCoder2-3B, Granite-3B and Qwen-7B the plain small edit has
+three edits and the edit with \actreg{} one.}
+\label{tab:confirm-primary}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{L{2.8cm}cccccc}
+\toprule
+Model & Test & Pairs & Difference & 95\% CI & $p$ & Holm-adjusted $p$ \\
+\midrule
+\rawinput{sections/gen/confirm_primary}
+\end{tabular}
+\end{table}
+
+\paragraph{The post hoc second round on Qwen-7B (Section~5.2.4 of the main paper).}
+A post hoc second round on this model only, with a rule revised after the first
+round's results, asks which configuration is safe for each edit when the rule gives
+both the same choice of where to edit; the first round's tests stand as reported, and
+nothing in this round is pre-specified. Its design file
+(\path{runs_confirm2/DESIGN2.json}) was written on 13 October 2026, before its first
+training run. Three design changes: both edits are given the same four options, one
+edit at the probe layer (layer 25), at half of the depth (layer 13), at a quarter of
+the depth (layer 6), and three edits at layers 13, 19 and 25, each at
+$\lr\in\{10^{-4},3\times10^{-4}\}$ and, for the regularized edit,
+$\lambda\in\{1,3,10\}$ (8 plain and 24 regularized settings); the learning rate
+$10^{-3}$ is dropped from the grid; and regularized LoRA and the transferred setting
+are not re-run, so plain LoRA is the third approach, at the same two learning rates.
+The rule is otherwise that of the first round, applied to each approach over all of
+its options at once. Selection uses three new seeds (410--412) on $V$; the test stage
+runs the three selected settings and a sham at the setting of the regularized edit
+with 20 new seeds (600--619) on $T$, with the first round's two primary tests, paired
+over seeds and Holm-corrected over the two. The round took 182 training runs and 366
+evaluations, in 15.6 GPU-hours (a power failure on 14 October 2026 interrupted its
+selection stage; completed runs were kept).
+
+Table~\ref{tab:confirm2} gives the selection. One edit at the probe layer is again
+unsafe almost everywhere: at seven of its eight settings the neutral pass rate on $V$
+is 0.00 to 0.08, and the eighth, regularized at $\lambda=10$, $\lr=10^{-4}$, reaches
+0.26 and counts as safe, but other options had a higher directive joint-win. Every
+other option is safe at every setting (6 of 8 plain and 19 of 24 regularized
+settings). The rule selected the regularized edit with three edits at $\lr=10^{-4}$
+($\lambda=1$ and $\lambda=3$ had the same means on $V$, and the tie-break chose the
+smaller), and for the plain edit one edit at a quarter of the depth (layer 6,
+$\lr=3\times10^{-4}$) by a small margin over three plain edits at $\lr=10^{-4}$
+(neutral pass on $V$ 0.53 against 0.89, directive joint-win 0.99 against 0.98, over
+three runs). Both primary tests of this post hoc round favor the regularized edit
+(Table~\ref{tab:confirm2-tests}). On the test tasks it has a neutral pass rate of
+0.71, against 0.42 for the plain small edit and 0.54 for plain LoRA; the differences
+are $+0.29$, $[+0.24, +0.34]$, positive in all 20 runs, and $+0.16$, $[+0.09, +0.23]$,
+positive in 18 of 20, both significant after the Holm correction. Part of the margin
+over the plain edit comes from the setting the rule chose for it (0.53 on $V$, 0.42
+on $T$); at an equal number of edits, in the comparison added to the first round,
+three plain edits were as safe as three regularized edits (0.70 and 0.71), and the
+test against LoRA repeats that comparison ($+0.16$ here, $+0.18$ there). Under the
+directive prompt the regularized edit is below the prompt alone: 0.54 against 0.58
+(paired difference $-0.05$, $[-0.05, -0.04]$; the rounded means differ by 0.04), and
+0.06 below the plain edit, whereas the plain edit, LoRA and the sham are at the
+prompt's level; the probe direction adds $+0.06$, $[+0.01, +0.10]$, to the neutral
+pass rate over the sham and costs $-0.04$, $[-0.06, -0.03]$, in directive joint-win.
+
+\begin{table}[htb]
+\caption{Post hoc second round on Qwen-7B: settings selected on $V$ (seeds 410--412)
+and outcomes on $T$ (seeds 600--619). $V$: mean neutral pass / directive joint-win over the three
+selection runs. Collapsed: runs with neutral pass on $T$ below 0.30; the base model
+itself is below this line. The sham uses the setting of \actreg{}.}
+\label{tab:confirm2}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{L{3.6cm}L{2.4cm}cccccc}
+\toprule
+ & & & & $V$ & \multicolumn{2}{c}{$T$, neutral} & $T$, directive \\
+Condition & Edit at & $\lambda$ & $\lr$ & pass / joint-win & pass (SD) & Collapsed &
+  joint-win (SD) \\
+\midrule
+\rawinput{sections/gen/confirm2_test}
+\bottomrule
+\end{tabular}}
+\end{table}
 
 \FloatBarrier
 \bibliographystyle{ACM-Reference-Format}
