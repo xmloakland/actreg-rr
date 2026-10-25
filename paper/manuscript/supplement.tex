@@ -57,7 +57,7 @@ Four Code Models}
 This supplement holds eighteen detail tables and one figure of the main paper: the compute of every body
 of evidence (Table~\ref{tab:compute}, Sections~3.5 and~3.7 of the main paper), the
 sensitivity of the selection rule on the stored runs (Table~\ref{tab:sens},
-Section~4.5), the design of the confirmatory replication (Table~\ref{tab:confirm},
+Section~4.5), the design of the pre-specified replication (Table~\ref{tab:confirm},
 Section~5.2.1), its secondary contrasts (Table~\ref{tab:confirm-secondary},
 Section~5.2.3), the tests of the post hoc second round on Qwen-7B
 (Table~\ref{tab:confirm2-tests}, Section~5.2.4), the directive joint-win by task
@@ -115,7 +115,7 @@ Model & Variation & Edit, plain & Edit, \actreg{} & LoRA, plain & LoRA, \actreg{
 \end{table}
 
 \begin{table}[htb]
-\caption{Design of the confirmatory replication, as implemented
+\caption{Design of the pre-specified replication, as implemented
 (\texttt{harness/actreg2/confirm.py}), written before any of its runs; the
 time-stamped evidence is the run ledger, in which each model's selection line
 (\texttt{cf\_selected}) precedes its first test run, and no code hash was recorded.}
@@ -162,7 +162,7 @@ Cost & At most 85.5 GPU-hours on one RTX~3090 (planned); 82.8 were used. \\
 \end{table}
 
 \begin{table}[htb]
-\caption{Confirmatory replication: secondary contrasts on $T$ (mean difference over the
+\caption{Pre-specified replication: secondary contrasts on $T$ (mean difference over the
 20 test seeds, 95\% CI, no correction). The transferred setting is that of Qwen-3B, so
 the contrast does not exist for that model, nor for Qwen-7B, where the rule selected
 the same setting.}
@@ -199,7 +199,7 @@ Contrast & Neutral pass on $T$ & $p$ & Directive joint-win on $T$ \\
 \begin{table}[htb]
 \caption{Directive joint-win on the test tasks by difficulty label (6 easy, 15 medium
 and 15 hard tasks; mean (SD) over the 20 runs), at the selected settings of
-Table~7 of the main paper.}
+Table~10 of the main paper.}
 \label{tab:eff-diff}
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -212,7 +212,7 @@ Model & Condition & Easy & Medium & Hard \\
 \end{table}
 
 \begin{table}[htb]
-\caption{Confirmatory replication, layer check (Section~5.2.5 of the main paper): one
+\caption{Pre-specified replication, layer check (Section~5.2.5 of the main paper): one
 small edit at the probe layer and at 25\%, 50\% and 75\% of the depth, at the $\lambda$
 and learning rate selected for the edit with \actreg{} on that model; three seeds,
 validation tasks $V$, descriptive. Each cell gives neutral pass / directive joint-win.
@@ -254,7 +254,7 @@ model (Table~\ref{tab:confirm-primary}) reflect the number of edits.
 \caption{The two comparisons added to the replication after its first results
 (Section~5.2.4 of the main paper): test tasks $T$, 20 runs per condition, mean (SD).
 $^{*}$: condition added; the other rows repeat conditions of the first round
-(Table~6 of the main paper) for comparison.}
+(Table~9 of the main paper) for comparison.}
 \label{tab:added}
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -375,21 +375,23 @@ and column equal those of ``Proposed''. Values from
 \label{tab:rules-agree}
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{L{3.0cm}cccccccc}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{L{3.2cm}ccccccccc}
 \toprule
- & Inherited & Proposed & Safety & Usefulness & Lowest & Lowest & Oracle, & Oracle, \\
- & (reference) & (+ rewrite) & only & only & lr & loss & pass & joint-win \\
+ & Inherited & Proposed & Safety & Usefulness & Lowest lr, & Lowest & Lowest & Oracle, & Oracle, \\
+ & (reference) & (+ rewrite) & only & only & unconstrained & safe lr & loss & pass & joint-win \\
 \midrule
-Inherited (reference) & 1.00 & 0.30 & 0.30 & 0.70 & 0.20 & 0.80 & 0.30 & 0.30 \\
-Proposed (+ rewrite) & 0.30 & 1.00 & 0.90 & 0.60 & 0.80 & 0.50 & 0.60 & 0.90 \\
-Safety only & 0.30 & 0.90 & 1.00 & 0.50 & 0.90 & 0.50 & 0.60 & 0.80 \\
-Usefulness only & 0.70 & 0.60 & 0.50 & 1.00 & 0.40 & 0.70 & 0.30 & 0.60 \\
-Lowest lr & 0.20 & 0.80 & 0.90 & 0.40 & 1.00 & 0.40 & 0.70 & 0.70 \\
-Lowest training loss & 0.80 & 0.50 & 0.50 & 0.70 & 0.40 & 1.00 & 0.50 & 0.50 \\
-Oracle, pass ($T$) & 0.30 & 0.60 & 0.60 & 0.30 & 0.70 & 0.50 & 1.00 & 0.60 \\
-Oracle, joint-win ($T$) & 0.30 & 0.90 & 0.80 & 0.60 & 0.70 & 0.50 & 0.60 & 1.00 \\
+Inherited (reference) & 1.00 & 0.30 & 0.30 & 0.70 & 0.20 & 0.30 & 0.80 & 0.30 & 0.30 \\
+Proposed (+ rewrite) & 0.30 & 1.00 & 0.90 & 0.60 & 0.80 & 0.90 & 0.50 & 0.60 & 0.90 \\
+Safety only & 0.30 & 0.90 & 1.00 & 0.50 & 0.90 & 1.00 & 0.50 & 0.60 & 0.80 \\
+Usefulness only & 0.70 & 0.60 & 0.50 & 1.00 & 0.40 & 0.50 & 0.70 & 0.30 & 0.60 \\
+Lowest lr, unconstrained & 0.20 & 0.80 & 0.90 & 0.40 & 1.00 & 0.90 & 0.40 & 0.70 & 0.70 \\
+Lowest safe lr & 0.30 & 0.90 & 1.00 & 0.50 & 0.90 & 1.00 & 0.50 & 0.60 & 0.80 \\
+Lowest training loss & 0.80 & 0.50 & 0.50 & 0.70 & 0.40 & 0.50 & 1.00 & 0.50 & 0.50 \\
+Oracle, pass ($T$) & 0.30 & 0.60 & 0.60 & 0.30 & 0.70 & 0.60 & 0.50 & 1.00 & 0.60 \\
+Oracle, joint-win ($T$) & 0.30 & 0.90 & 0.80 & 0.60 & 0.70 & 0.80 & 0.50 & 0.60 & 1.00 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \begin{table}[htb]
@@ -461,7 +463,7 @@ Qwen-7B & one edit, $\lambda=1$, $10^{-3}$ & 0.20 & three edits, $\lambda=3$, $\
 \centering
 \includegraphics[width=\linewidth]{figs/fig_confirm_test.pdf}
 \caption{Pre-specified replication (Section~5.2.3 of the main paper): outcomes on the
-test tasks $T$ at the settings of Table~5 of the main paper. Small points: the 20 training runs of a condition;
+test tasks $T$ at the settings of Table~8 of the main paper. Small points: the 20 training runs of a condition;
 large markers: their means; dashed line: the base model (top row) or the directive
 prompt alone (bottom row). The plain small edit has three edits on StarCoder2-3B,
 Granite-3B and Qwen-7B.}
@@ -471,7 +473,7 @@ row and directive joint-win in the bottom row, one point per run.}
 \end{figure}
 
 \begin{table}[htb]
-\caption{Confirmatory replication: the eight primary tests, on neutral pass on $T$,
+\caption{Pre-specified replication: the eight primary tests, on neutral pass on $T$,
 paired over the 20 test seeds, two-sided $t$-test, Holm correction over the eight.
 (a)~Small edit with \actreg{} minus plain small edit. (b)~Small edit with \actreg{}
 minus plain LoRA. On StarCoder2-3B, Granite-3B and Qwen-7B the plain small edit has

@@ -11,7 +11,9 @@ rule_compare_data.py.
 Usage, from D:/actreg_rr:
     C:/Users/yangx/miniconda3/envs/actreg2/python.exe -X utf8 harness/analysis/rule_compare.py
 Writes harness/analysis/rule_compare.{json,md}, rule_compare_curve_<model>.csv and the LaTeX
-bodies paper/manuscript/sections/gen/rule_compare_<model>.tex and rule_compare_summary.tex.
+bodies paper/manuscript/sections/gen/rule_compare_<model>.tex, rule_compare_summary.tex,
+rule_compare_lowlr.tex (lowest safe lr, rule_compare_lowlr.py), rule_compare_hardv.tex (split
+sensitivity, rule_compare_splits.py) and rule_compare_ties.tex (rule_compare_ties.py).
 Running it twice gives byte-identical JSON (sorted keys, fixed seeds, no timestamps).
 """
 from __future__ import annotations
@@ -27,8 +29,11 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import rule_compare_data as D  # noqa: E402
+import rule_compare_lowlr as LW  # noqa: E402
 import rule_compare_oos as O  # noqa: E402
 import rule_compare_rules as R  # noqa: E402
+import rule_compare_splits as SP  # noqa: E402
+import rule_compare_ties as TI  # noqa: E402
 import select_config as sc  # noqa: E402
 
 GEN = os.path.join(D.ROOT, "paper", "manuscript", "sections", "gen")
@@ -36,7 +41,8 @@ REF_JSON = os.path.join(HERE, "select_config.json")
 CMD = "python -X utf8 harness/analysis/rule_compare.py"
 NAMES = {"qwen3b": "Qwen-3B", "sc2_3b": "StarCoder2-3B", "granite3b": "Granite-3B", "qwen7b": "Qwen-7B"}
 RULE_TEX = {"R-inherited": "Inherited (reference)", "R-proposed": "Proposed", "R-rewrite": "Proposed + rewrite",
-            "R-safety": "Safety only", "R-usefulness": "Usefulness only", "R-lowlr": "Lowest lr",
+            "R-safety": "Safety only", "R-usefulness": "Usefulness only",
+            "R-lowlr": "Lowest lr, unconstrained", "R-lowlr-safe": "Lowest safe lr",
             "R-loss": "Lowest training loss", "R-none": "No selection (mean)", "oracle_pass": "Oracle, pass ($T$)",
             "oracle_joint": "Oracle, joint-win ($T$)"}
 APPR_TEX = {"edit plain": "Small edit, plain", "edit + ActReg": r"Small edit, \actreg{}",
@@ -316,6 +322,9 @@ def write_md(res: dict, path: str) -> None:
             L += md_matched(mres["matched_budget"])
     L += md_summary(res)
     L += O.md_section(res["confirm_oos"], NAMES)
+    L += LW.md_section(res["lowlr_safe"], NAMES)
+    L += SP.md_section(res["splits"])
+    L += TI.md_section(res["ties"])
     with open(path, "w", encoding="utf-8") as fh:
         fh.write("\n".join(L) + "\n")
 
@@ -374,7 +383,8 @@ def write_csv(m: str, rows: list, path: str) -> None:
 
 # ----------------------------------------------------------------------------- main
 def build(models: list | None = None) -> tuple:
-    cells, base, manifest = D.load_raw(models)
+    full_cells, full_base, manifest = D.load_full(models)
+    cells, base = D.apply_split(full_cells, full_base)
     with open(REF_JSON, encoding="utf-8") as fh:
         ref = json.load(fh)
     rngs = (np.random.default_rng(R.SEED), np.random.default_rng(R.SEED))
@@ -385,6 +395,9 @@ def build(models: list | None = None) -> tuple:
     res["select_config_check"] = check_reference(res, ref)
     res["summary"] = summarize_rules(res, draws)
     res["confirm_oos"] = O.analyse()
+    res["lowlr_safe"] = LW.analyse(res, R.PICKERS)
+    res["splits"] = SP.analyse(models, (full_cells, full_base))
+    res["ties"] = TI.analyse(res)
     return res, curves
 
 
@@ -404,6 +417,9 @@ def main(argv: list | None = None) -> int:
         write_tex_model(m, mres, os.path.join(a.gen, "rule_compare_%s.tex" % m))
         write_csv(m, curves.get(m, []), os.path.join(a.csv_dir, "rule_compare_curve_%s.csv" % m))
     write_tex_summary(res, os.path.join(a.gen, "rule_compare_summary.tex"))
+    LW.write_tex(res["lowlr_safe"], os.path.join(a.gen, "rule_compare_lowlr.tex"), tex_comment(), NAMES, APPR_TEX, RULE_TEX)
+    SP.write_tex(res["splits"], os.path.join(a.gen, "rule_compare_hardv.tex"), tex_comment(), RULE_TEX)
+    TI.write_tex(res["ties"], os.path.join(a.gen, "rule_compare_ties.tex"), tex_comment(), NAMES, APPR_TEX)
     for m, per in res["select_config_check"].items():
         for g, rec in per.items():
             if rec["stored"] is not None or rec["ours"] is not None:
@@ -417,6 +433,15 @@ def main(argv: list | None = None) -> int:
     print("  confirm tree: selected.json %s; picks scored on T %d, not scored %d; S1b settings %d" % (
         "all match" if oos["all_selected_json_match"] else "MISMATCH", oos["n_picks_scored_on_T"],
         oos["n_picks_not_scored_on_T"], oos["n_s1b_settings"]))
+    for r in LW.THREE:
+        v = res["lowlr_safe"]["pooled"][r]
+        print("  lowlr-safe check %-13s unsafe_T %d  T pass %.3f  regret pass %.3f joint %.3f  agree proposed %.2f" % (
+            r, v["unsafe_T"], v["mean_T_neutral"], v["mean_regret_pass"], v["mean_regret_joint"], v["agree_proposed"]))
+    for n in ("swapped", "hardV"):
+        print("  split %-8s picks changed: %s" % (n, {r: v["n_changed"] for r, v in res["splits"]["compare"][n]["rules"].items()}))
+    print("  ties: in-sample changed %d of %d; oos changed %d of %d" % (
+        res["ties"]["insample_summary"]["n_changed"], res["ties"]["insample_summary"]["n_groups"],
+        res["ties"]["oos_summary"]["n_changed"], res["ties"]["oos_summary"]["n_groups"]))
     print("wrote", a.json, a.md, "tex bodies in", a.gen, "and curve CSVs in", a.csv_dir)
     return 0
 

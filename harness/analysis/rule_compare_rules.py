@@ -14,10 +14,12 @@ import numpy as np
 import rule_compare_data as D
 
 RULES = ["R-inherited", "R-proposed", "R-rewrite", "R-safety", "R-usefulness", "R-lowlr",
-         "R-loss", "R-none", "oracle_pass", "oracle_joint"]
+         "R-lowlr-safe", "R-loss", "R-none", "oracle_pass", "oracle_joint"]
 PICKERS = [r for r in RULES if r != "R-none"]            # rules that name one cell
-SELECTORS = ["R-proposed", "R-rewrite", "R-safety", "R-usefulness", "R-lowlr", "R-loss"]  # data-driven, no T
-OOS_RULES = ["R-proposed", "R-rewrite", "R-safety", "R-usefulness", "R-lowlr", "R-loss", "R-none"]
+SELECTORS = ["R-proposed", "R-rewrite", "R-safety", "R-usefulness", "R-lowlr", "R-lowlr-safe",
+             "R-loss"]                                   # data-driven, no T
+OOS_RULES = ["R-proposed", "R-rewrite", "R-safety", "R-usefulness", "R-lowlr", "R-lowlr-safe",
+             "R-loss", "R-none"]
 REWRITE_MAX = 0.5          # R-rewrite: V share of neutral outputs identical to the base's <= 0.5
 K_BUDGET = 5               # runs per candidate in each bootstrap draw
 B_BOOT = 1000
@@ -44,7 +46,13 @@ DEFINITIONS = {
                  "pick; no safe setting -> max V neutral pass" % REWRITE_MAX,
     "R-safety": "max V neutral pass, no constraint",
     "R-usefulness": "max V directive joint-win, no constraint",
-    "R-lowlr": "the lowest learning rate in the candidate set; among its settings max V neutral pass",
+    "R-lowlr": "lowest lr, unconstrained: the lowest learning rate in the whole candidate set (no "
+               "correctness filter); among its settings max V neutral pass",
+    "R-lowlr-safe": "lowest safe lr: R-proposed's safe set (V neutral pass >= base V pass - 0.05); "
+                    "among it the lowest learning rate, ties by the highest V neutral pass; no safe "
+                    "setting -> R-proposed's fallback, max V neutral pass (flagged). This is the rule "
+                    "the manuscript text describes as 'the lowest learning rate among the safe "
+                    "settings'",
     "R-loss": "lowest final training loss (no executable tests; the training loss on the generator "
               "corpus, since the benchmark tasks carry no target to score a validation loss against): "
               "mean over the candidate's runs of diag.loss_final from the adapter sidecars, the last "
@@ -89,6 +97,14 @@ def r_lowlr(S: list, ctx: dict) -> dict:
     return pick_max([s for s in S if s["lr"] == lo], "V_neutral")
 
 
+def r_lowlr_safe(S: list, ctx: dict) -> dict:
+    safe = safe_set(S, ctx)
+    if not safe:
+        return pick_max(S, "V_neutral")
+    lo = min(s["lr"] for s in safe)
+    return pick_max([s for s in safe if s["lr"] == lo], "V_neutral")
+
+
 def r_loss(S: list, ctx: dict) -> dict | None:
     ok = [s for s in S if s["loss"] == s["loss"]]          # NaN-free
     if not ok:
@@ -124,8 +140,8 @@ def r_none(S: list) -> dict:
 FUNCS = {"R-inherited": r_inherited, "R-proposed": r_proposed, "R-rewrite": r_rewrite,
          "R-safety": lambda S, c: pick_max(S, "V_neutral"),
          "R-usefulness": lambda S, c: pick_max(S, "V_directive"), "R-lowlr": r_lowlr,
-         "R-loss": r_loss, "oracle_pass": lambda S, c: pick_max(S, "T_neutral"),
-         "oracle_joint": oracle_joint}
+         "R-lowlr-safe": r_lowlr_safe, "R-loss": r_loss,
+         "oracle_pass": lambda S, c: pick_max(S, "T_neutral"), "oracle_joint": oracle_joint}
 
 
 def apply_rules(S: list, ctx: dict, rules: list | None = None) -> dict:

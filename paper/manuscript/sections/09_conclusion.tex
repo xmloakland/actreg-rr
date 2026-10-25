@@ -2,22 +2,32 @@
 
 The correctness constraint does the work. On the stored candidates of six approaches
 on four code models, every selection rule that includes a constraint on the neutral
-pass rate of 30 validation tasks, down to simply taking the lowest learning rate
-among the safe settings, avoided every avoidable collapse on the 36 held-out test
-tasks, and the lowest safe rate had the lower regret (0.016 against 0.039 for the
-proposed rule in test pass rate), whereas the rules without it, the usefulness-only
-rule, the lowest training loss and the inherited development-split criterion,
-left 8 or 9 of the 10 candidate groups unsafe. The comparison is a re-analysis in
-which the proposed rule is in-sample; on the replication's own candidates, where it
-was prospective, the alternatives' picks coincide with its own in 44 of 80 cases and
-have a test outcome only there, so no rule is shown to beat another, and the one
-remaining step is to score the stored selection-stage adapters of the 24 non-selected
-settings on the test tasks.
+pass rate of 30 validation tasks avoided every avoidable collapse on the 36 held-out
+test tasks, and the simplest of them, the lowest learning rate among the safe
+settings, did as well as the proposed objective (regret 0.042 against 0.039 in test
+pass rate; the same pick in 9 of 10 groups), whereas the rules without it, the
+usefulness-only rule, the lowest training loss and the inherited development-split
+criterion, left 8 or 9 of the 10 candidate groups unsafe; among the rules that
+include the constraint, no rule beats another where a safe candidate exists, and
+the unconstrained lowest rate wins only where
+nothing is safe, where the remedy is to escalate the number of edits. Three limits
+of selection from validation tasks follow: a validation set of easy tasks does not
+see the loss on hard tasks (LoRA on Qwen2.5-Coder-3B passes the check and collapses
+on the hard tasks, and no validation-only rule catches it); 4 of 13 picks rest on a
+margin of 0.03 or less, and a tie rule to the lower rate changes no pick on the
+stored grid and 4 of 16 on the replication's candidates; and the edited layer,
+fixed per model in advance, was not selected, although the layer check indicates it
+should be. The comparison is a re-analysis in which the proposed rule is in-sample;
+on the replication's own candidates, where it was prospective, the alternatives'
+picks have a test outcome only where they coincide with a scored setting (54 of 96;
+the lowest safe rate differs in 6 of 16 groups, none scored), so no rule is shown to
+beat another there, and the one remaining step, about 7 GPU-hours of evaluation on
+the stored selection-stage adapters of the 24 unselected settings, is pending.
 
 Under the rule, in a replication whose rule, seeds and tests were written before its
-runs, by approach: the plain one-layer edit is safe on Qwen2.5-Coder-3B and breaks
-the code on StarCoder2-3B and Granite-3B, where it had no safe setting, and is useful
-nowhere; the regularized one-layer edit is non-inferior to the base model on all four
+runs, by approach: the plain edit is safe with one layer on Qwen2.5-Coder-3B and
+breaks the code on StarCoder2-3B and Granite-3B, where it had no safe setting with
+one edit or three and was tested with three, and is useful nowhere; the regularized one-layer edit is non-inferior to the base model on all four
 models, more useful than the prompt alone on Qwen2.5-Coder-3B ($+0.21$) and
 Granite-3B ($+0.08$), and on StarCoder2-3B and Granite-3B safe because it leaves 89\%
 and 97\% of the neutral outputs unchanged; three edits, plain or regularized, are
@@ -36,6 +46,7 @@ validation tasks are all easy, cannot see the loss on hard tasks.
 \paragraph{Future work.}
 Score the non-selected candidates' stored selection-stage adapters on the test tasks,
 so that every rule's pick has an out-of-sample outcome; then a repaired rule (an
-absolute pass rate, the same layer options for every approach, a rewrite constraint
-with candidates that can satisfy it, a validation set with hard tasks), more models
-and methods, and data mined from real projects.
+absolute pass rate, the layer as a selected quantity with the same layer options for
+every approach, the tie rule, a rewrite constraint with candidates that can satisfy
+it, a validation set with tasks of the deployment's difficulty), more models and
+methods, and data mined from real projects.

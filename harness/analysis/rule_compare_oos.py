@@ -158,9 +158,9 @@ def analyse_model(model: str) -> dict:
         prop = picks["R-proposed"]
         out["groups"][a] = {
             "escalated": esc, "n_candidates": len(S), "n_safe_V": len(R.safe_set(S, ctx)),
-            "candidates": [{**{k: c[k] for k in ("stem", "lam", "lr", "layers", "three", "n", "V_neutral",
+            "candidates": [{**{k: c[k] for k in ("key", "stem", "lam", "lr", "layers", "three", "n", "V_neutral",
                                                  "V_directive", "V_unchanged", "loss", "n_loss_missing")},
-                            "scored_on_T": c["T"] is not None} for c in S],
+                            "scored_on_T": c["T"] is not None, "T": c["T"]} for c in S],
             "rules": {r: pick_record(picks[r], prop) for r in R.OOS_RULES}}
     out["selected_json_check"] = check_selected(model, out["groups"])
     return out
@@ -250,7 +250,7 @@ def md_section(oos: dict, names: dict) -> list:
                     ("not scored on T (mean over candidates)" if p["key"] is None else "not scored on T")))
         L.append("")
     L += ["Picks scored on T: %d; not scored on T: %d (over %d models x approaches x %d rules, R-none excluded, "
-          "whose mean would need every candidate on T). Settings to score for S1b (20 test seeds each): %d." % (
+          "whose mean would need every candidate on T). Settings to score for S1b (the 3 stored selection-stage adapters each, on T): %d." % (
               oos["n_picks_scored_on_T"], oos["n_picks_not_scored_on_T"], sum(len(x["groups"]) for x in oos["models"].values()),
               len(R.OOS_RULES) - 1, oos["n_s1b_settings"]), "",
           "| model | setting | picked by | selection-stage adapters |", "|---|---|---|---|"]

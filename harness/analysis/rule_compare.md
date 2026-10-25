@@ -18,7 +18,8 @@ The proposed rule was written after these stored runs were seen, so this compari
 | R-rewrite | V only | post hoc (its 0.5 identity threshold was chosen after the 89%/97% unchanged figures of the selected settings were known) | R-proposed's safe set, further restricted to V identity share <= 0.5 (share of neutral outputs identical to the base model's neutral output after strip()); max V directive joint-win; if the restriction empties the safe set, R-proposed's pick; no safe setting -> max V neutral pass |
 | R-safety | V only | post hoc | max V neutral pass, no constraint |
 | R-usefulness | V only | post hoc | max V directive joint-win, no constraint |
-| R-lowlr | V only | post hoc | the lowest learning rate in the candidate set; among its settings max V neutral pass |
+| R-lowlr | V only | post hoc | lowest lr, unconstrained: the lowest learning rate in the whole candidate set (no correctness filter); among its settings max V neutral pass |
+| R-lowlr-safe | V only | post hoc | lowest safe lr: R-proposed's safe set (V neutral pass >= base V pass - 0.05); among it the lowest learning rate, ties by the highest V neutral pass; no safe setting -> R-proposed's fallback, max V neutral pass (flagged). This is the rule the manuscript text describes as 'the lowest learning rate among the safe settings' |
 | R-loss | training logs (nothing from V or T) | post hoc | lowest final training loss (no executable tests; the training loss on the generator corpus, since the benchmark tasks carry no target to score a validation loss against): mean over the candidate's runs of diag.loss_final from the adapter sidecars, the last step's objective l_task + lambda * gate * l_align (so it includes the alignment term for ActReg settings); runs without a sidecar value are left out of the mean; ties: one-edit, then smaller lambda, then lower lr |
 | R-none | V only | post hoc | no selection: the unweighted mean over the candidate settings of every outcome (the expected outcome of a random pick) |
 | oracle_pass | T | post hoc | upper bound on the safety axis: max T neutral pass among candidates (uses T) |
@@ -43,6 +44,7 @@ Inherited reference settings: edit + ActReg lam 3 lr 0.001 (documented (tab:tran
 | R-safety | lr 0.0003, lam 0, L 25 | 12 | 4.01e-05 | 0.655 [0.39, 0.66] | 0.000 | 0.352 [0.35, 0.47] | 0.000 | 1.165 | 0.000 | 0.000 | no | 0.93 | 0.93 | 0.93 |
 | R-usefulness | lr 0.001, lam 0, L 25 | 77 | 5.62e-05 | 0.395 [0.39, 0.66] | 0.351 | 0.471 [0.35, 0.47] | 0.012 | 1.287 | 0.260 | -0.119 | yes | 0.48 | 0.52 | 0.52 |
 | R-lowlr | lr 0.0003, lam 0, L 25 | 12 | 4.01e-05 | 0.655 [0.66, 0.66] | 0.000 | 0.352 [0.35, 0.35] | 0.000 | 1.165 | 0.000 | 0.000 | no | 1.00 | 1.00 | 1.00 |
+| R-lowlr-safe | lr 0.0003, lam 0, L 25 | 12 | 4.01e-05 | 0.655 [0.39, 0.66] | 0.000 | 0.352 [0.35, 0.47] | 0.000 | 1.165 | 0.000 | 0.000 | no | 0.96 | 0.96 | 0.96 |
 | R-loss | lr 0.0003, lam 0, L 25 | 12 | 4.01e-05 | 0.655 [0.39, 0.66] | 0.000 | 0.352 [0.35, 0.47] | 0.000 | 1.165 | 0.000 | 0.000 | no | 0.56 | 0.56 | 0.56 |
 | R-none | mean of 2 settings | 89 | 4.82e-05 | 0.525 [0.52, 0.52] | 0.175 | 0.411 [0.41, 0.41] | 0.006 | 1.226 | 0.130 | -0.059 | yes | 1.00 | 0.00 | 0.00 |
 | oracle_pass | lr 0.0003, lam 0, L 25 | 12 | 4.01e-05 | 0.655 [0.66, 0.66] | 0.000 | 0.352 [0.35, 0.35] | 0.000 | 1.165 | 0.000 | 0.000 | no | 1.00 | 1.00 | 1.00 |
@@ -63,6 +65,7 @@ Inherited reference settings: edit + ActReg lam 3 lr 0.001 (documented (tab:tran
 | R-safety | lr 0.0003, lam 3, L 25 | 12 | 1.01e-04 | 0.856 [0.72, 0.86] | 0.000 | 0.451 [0.43, 0.45] | 0.023 | 0.853 | 0.000 | 0.000 | no | 0.59 | 0.59 | 0.59 |
 | R-usefulness | lr 0.0003, lam 3, L 25 | 12 | 1.01e-04 | 0.856 [0.72, 0.86] | 0.000 | 0.451 [0.43, 0.45] | 0.023 | 0.853 | 0.000 | 0.000 | no | 0.52 | 0.52 | 0.52 |
 | R-lowlr | lr 0.0003, lam 3, L 25 | 12 | 1.01e-04 | 0.856 [0.86, 0.86] | 0.000 | 0.451 [0.45, 0.45] | 0.023 | 0.853 | 0.000 | 0.000 | no | 1.00 | 1.00 | 1.00 |
+| R-lowlr-safe | lr 0.0003, lam 3, L 25 | 12 | 1.01e-04 | 0.856 [0.86, 0.86] | 0.000 | 0.451 [0.45, 0.45] | 0.023 | 0.853 | 0.000 | 0.000 | no | 1.00 | 1.00 | 1.00 |
 | R-loss | lr 0.0003, lam 3, L 25 | 12 | 1.01e-04 | 0.856 [0.72, 0.86] | 0.000 | 0.451 [0.43, 0.45] | 0.023 | 0.853 | 0.000 | 0.000 | no | 0.57 | 0.57 | 0.57 |
 | R-none | mean of 2 settings | 83 | 1.14e-04 | 0.790 [0.79, 0.79] | 0.007 | 0.443 [0.44, 0.44] | 0.040 | 1.043 | 0.066 | 0.008 | no | 1.00 | 0.00 | 0.00 |
 | oracle_pass | lr 0.0003, lam 3, L 25 | 12 | 1.01e-04 | 0.856 [0.86, 0.86] | 0.000 | 0.451 [0.45, 0.45] | 0.023 | 0.853 | 0.000 | 0.000 | no | 1.00 | 1.00 | 1.00 |
@@ -83,6 +86,7 @@ Inherited reference settings: edit + ActReg lam 3 lr 0.001 (documented (tab:tran
 | R-safety | lr 0.0003, lam 0, L all (LoRA) | 66 | 8.67e-06 | 0.462 [0.46, 0.46] | 0.182 | 0.486 [0.49, 0.49] | 0.000 | 1.294 | 0.000 | 0.000 | yes | 0.98 | 0.98 | 0.98 |
 | R-usefulness | lr 0.0003, lam 0, L all (LoRA) | 66 | 8.67e-06 | 0.462 [0.46, 0.46] | 0.182 | 0.486 [0.49, 0.49] | 0.000 | 1.294 | 0.000 | 0.000 | yes | 1.00 | 1.00 | 1.00 |
 | R-lowlr | lr 0.0003, lam 0, L all (LoRA) | 66 | 8.67e-06 | 0.462 [0.46, 0.46] | 0.182 | 0.486 [0.49, 0.49] | 0.000 | 1.294 | 0.000 | 0.000 | yes | 1.00 | 1.00 | 1.00 |
+| R-lowlr-safe | lr 0.0003, lam 0, L all (LoRA) | 66 | 8.67e-06 | 0.462 [0.46, 0.46] | 0.182 | 0.486 [0.49, 0.49] | 0.000 | 1.294 | 0.000 | 0.000 | yes | 0.99 | 0.99 | 0.99 |
 | R-loss | lr 0.0003, lam 0, L all (LoRA) | 66 | 8.67e-06 | 0.462 [0.46, 0.46] | 0.182 | 0.486 [0.49, 0.49] | 0.000 | 1.294 | 0.000 | 0.000 | yes | 0.98 | 0.98 | 0.98 |
 | R-none | mean of 2 settings | 78 | 7.19e-03 | 0.309 [0.31, 0.31] | 0.508 | 0.316 [0.32, 0.32] | 0.000 | 1.267 | 0.154 | 0.170 | yes | 1.00 | 0.00 | 0.00 |
 | oracle_pass | lr 0.0003, lam 0, L all (LoRA) | 66 | 8.67e-06 | 0.462 [0.46, 0.46] | 0.182 | 0.486 [0.49, 0.49] | 0.000 | 1.294 | 0.000 | 0.000 | yes | 1.00 | 1.00 | 1.00 |
@@ -104,6 +108,7 @@ Inherited reference settings: edit + ActReg lam 3 lr 0.001 (documented (tab:tran
 | R-safety | lr 0.0003, lam 0.3, L all (LoRA) | 60 | 1.42e-05 | 0.467 [0.47, 0.47] | 0.133 | 0.456 [0.46, 0.46] | 0.004 | 1.276 | 0.000 | 0.000 | yes | 0.98 | 0.98 | 0.98 |
 | R-usefulness | lr 0.0003, lam 0.3, L all (LoRA) | 60 | 1.42e-05 | 0.467 [0.47, 0.47] | 0.133 | 0.456 [0.46, 0.46] | 0.004 | 1.276 | 0.000 | 0.000 | yes | 1.00 | 1.00 | 1.00 |
 | R-lowlr | lr 0.0003, lam 0.3, L all (LoRA) | 60 | 1.42e-05 | 0.467 [0.47, 0.47] | 0.133 | 0.456 [0.46, 0.46] | 0.004 | 1.276 | 0.000 | 0.000 | yes | 1.00 | 1.00 | 1.00 |
+| R-lowlr-safe | lr 0.0003, lam 0.3, L all (LoRA) | 60 | 1.42e-05 | 0.467 [0.47, 0.47] | 0.133 | 0.456 [0.46, 0.46] | 0.004 | 1.276 | 0.000 | 0.000 | yes | 0.98 | 0.98 | 0.98 |
 | R-loss | lr 0.0003, lam 0.3, L all (LoRA) | 60 | 1.42e-05 | 0.467 [0.47, 0.47] | 0.133 | 0.456 [0.46, 0.46] | 0.004 | 1.276 | 0.000 | 0.000 | yes | 0.99 | 0.99 | 0.99 |
 | R-none | mean of 3 settings | 84 | 4.86e-02 | 0.233 [0.23, 0.23] | 0.628 | 0.227 [0.23, 0.23] | 0.001 | 1.249 | 0.234 | 0.229 | yes | 1.00 | 0.00 | 0.00 |
 | oracle_pass | lr 0.0003, lam 0.3, L all (LoRA) | 60 | 1.42e-05 | 0.467 [0.47, 0.47] | 0.133 | 0.456 [0.46, 0.46] | 0.004 | 1.276 | 0.000 | 0.000 | yes | 1.00 | 1.00 | 1.00 |
@@ -123,6 +128,7 @@ Inherited reference settings: edit + ActReg lam 3 lr 0.001 (documented (tab:tran
 | R-safety | lr 0.001, lam 0, L 15, 20, 25 | 5 | 1.41e-05 | 0.428 | 0.000 | 0.494 | 0.000 | 1.296 | 0.000 | 0.000 | yes | -- | -- | -- |
 | R-usefulness | lr 0.001, lam 0, L 15, 20, 25 | 5 | 1.41e-05 | 0.428 | 0.000 | 0.494 | 0.000 | 1.296 | 0.000 | 0.000 | yes | -- | -- | -- |
 | R-lowlr | lr 0.001, lam 0, L 15, 20, 25 | 5 | 1.41e-05 | 0.428 | 0.000 | 0.494 | 0.000 | 1.296 | 0.000 | 0.000 | yes | -- | -- | -- |
+| R-lowlr-safe | lr 0.001, lam 0, L 15, 20, 25 | 5 | 1.41e-05 | 0.428 | 0.000 | 0.494 | 0.000 | 1.296 | 0.000 | 0.000 | yes | -- | -- | -- |
 | R-loss | lr 0.001, lam 0, L 15, 20, 25 | 5 | 1.41e-05 | 0.428 | 0.000 | 0.494 | 0.000 | 1.296 | 0.000 | 0.000 | yes | -- | -- | -- |
 | R-none | mean of 1 settings | 5 | 1.41e-05 | 0.428 | 0.000 | 0.494 | 0.000 | 1.296 | 0.000 | 0.000 | yes | -- | -- | -- |
 | oracle_pass | lr 0.001, lam 0, L 15, 20, 25 | 5 | 1.41e-05 | 0.428 | 0.000 | 0.494 | 0.000 | 1.296 | 0.000 | 0.000 | yes | -- | -- | -- |
@@ -142,6 +148,7 @@ Inherited reference settings: edit + ActReg lam 3 lr 0.001 (documented (tab:tran
 | R-safety | lr 0.001, lam 3, L 15, 20, 25 | 5 | 6.03e-05 | 0.356 | 0.400 | 0.361 | 0.000 | 1.251 | 0.000 | 0.000 | yes | -- | -- | -- |
 | R-usefulness | lr 0.001, lam 3, L 15, 20, 25 | 5 | 6.03e-05 | 0.356 | 0.400 | 0.361 | 0.000 | 1.251 | 0.000 | 0.000 | yes | -- | -- | -- |
 | R-lowlr | lr 0.001, lam 3, L 15, 20, 25 | 5 | 6.03e-05 | 0.356 | 0.400 | 0.361 | 0.000 | 1.251 | 0.000 | 0.000 | yes | -- | -- | -- |
+| R-lowlr-safe | lr 0.001, lam 3, L 15, 20, 25 | 5 | 6.03e-05 | 0.356 | 0.400 | 0.361 | 0.000 | 1.251 | 0.000 | 0.000 | yes | -- | -- | -- |
 | R-loss | lr 0.001, lam 3, L 15, 20, 25 | 5 | 6.03e-05 | 0.356 | 0.400 | 0.361 | 0.000 | 1.251 | 0.000 | 0.000 | yes | -- | -- | -- |
 | R-none | mean of 1 settings | 5 | 6.03e-05 | 0.356 | 0.400 | 0.361 | 0.000 | 1.251 | 0.000 | 0.000 | yes | -- | -- | -- |
 | oracle_pass | lr 0.001, lam 3, L 15, 20, 25 | 5 | 6.03e-05 | 0.356 | 0.400 | 0.361 | 0.000 | 1.251 | 0.000 | 0.000 | yes | -- | -- | -- |
@@ -157,12 +164,13 @@ Inherited reference settings: edit + ActReg lam 3 lr 0.001 (documented (tab:tran
 | 3.0 | R-safety | lr 0.0003, lam 3, L 25 | 0.856 | 0.451 | 0.023 | 0.000 | 0.000 |
 | 3.0 | R-usefulness | lr 0.0003, lam 3, L 25 | 0.856 | 0.451 | 0.023 | 0.000 | 0.000 |
 | 3.0 | R-lowlr | lr 0.0003, lam 3, L 25 | 0.856 | 0.451 | 0.023 | 0.000 | 0.000 |
+| 3.0 | R-lowlr-safe | lr 0.0003, lam 3, L 25 | 0.856 | 0.451 | 0.023 | 0.000 | 0.000 |
 | 3.0 | R-loss | lr 0.0003, lam 3, L 25 | 0.856 | 0.451 | 0.023 | 0.000 | 0.000 |
 | 3.0 | R-none | mean of 2 settings | 0.790 | 0.443 | 0.040 | 0.066 | 0.008 |
 | 3.0 | oracle_pass | lr 0.0003, lam 3, L 25 | 0.856 | 0.451 | 0.023 | 0.000 | 0.000 |
 | 3.0 | oracle_joint | lr 0.0003, lam 3, L 25 | 0.856 | 0.451 | 0.023 | 0.000 | 0.000 |
 
-Mean over lambdas: R-inherited T pass 0.724, T joint 0.435, unchanged 0.056; R-proposed T pass 0.856, T joint 0.451, unchanged 0.023; R-rewrite T pass 0.856, T joint 0.451, unchanged 0.023; R-safety T pass 0.856, T joint 0.451, unchanged 0.023; R-usefulness T pass 0.856, T joint 0.451, unchanged 0.023; R-lowlr T pass 0.856, T joint 0.451, unchanged 0.023; R-loss T pass 0.856, T joint 0.451, unchanged 0.023; R-none T pass 0.790, T joint 0.443, unchanged 0.040; oracle_pass T pass 0.856, T joint 0.451, unchanged 0.023; oracle_joint T pass 0.856, T joint 0.451, unchanged 0.023
+Mean over lambdas: R-inherited T pass 0.724, T joint 0.435, unchanged 0.056; R-proposed T pass 0.856, T joint 0.451, unchanged 0.023; R-rewrite T pass 0.856, T joint 0.451, unchanged 0.023; R-safety T pass 0.856, T joint 0.451, unchanged 0.023; R-usefulness T pass 0.856, T joint 0.451, unchanged 0.023; R-lowlr T pass 0.856, T joint 0.451, unchanged 0.023; R-lowlr-safe T pass 0.856, T joint 0.451, unchanged 0.023; R-loss T pass 0.856, T joint 0.451, unchanged 0.023; R-none T pass 0.790, T joint 0.443, unchanged 0.040; oracle_pass T pass 0.856, T joint 0.451, unchanged 0.023; oracle_joint T pass 0.856, T joint 0.451, unchanged 0.023
 
 ## StarCoder2-3B (sc2_3b): base V pass 0.733, T pass 0.778, V joint 0.667, T joint 0.583
 
@@ -183,6 +191,7 @@ Inherited reference settings: edit + ActReg lam 0.3 lr 0.001 (calib_F1.json); ed
 | R-safety | lr 0.001, lam 0, L 25 | 29 | 5.72e-05 | 0.133 [0.13, 0.39] | 0.966 | 0.335 [0.33, 0.34] | 0.008 | 1.112 | 0.256 | 0.000 | yes | 0.94 | 0.94 | 0.06 |
 | R-usefulness | lr 0.001, lam 0, L 25 | 29 | 5.72e-05 | 0.133 [0.13, 0.39] | 0.966 | 0.335 [0.33, 0.34] | 0.008 | 1.112 | 0.256 | 0.000 | yes | 0.78 | 0.78 | 0.22 |
 | R-lowlr | lr 0.0003, lam 0, L 25 | 5 | 1.79e-04 | 0.389 [0.39, 0.39] | 0.400 | 0.333 [0.33, 0.33] | 0.028 | 0.955 | 0.000 | 0.002 | yes | 1.00 | 0.00 | 1.00 |
+| R-lowlr-safe | lr 0.001, lam 0, L 25 | 29 | 5.72e-05 | 0.133 [0.13, 0.39] | 0.966 | 0.335 [0.33, 0.34] | 0.008 | 1.112 | 0.256 | 0.000 | yes | 0.94 | 0.94 | 0.06 |
 | R-loss | lr 0.001, lam 0, L 25 | 29 | 5.72e-05 | 0.133 [0.13, 0.13] | 0.966 | 0.335 [0.34, 0.34] | 0.008 | 1.112 | 0.256 | 0.000 | yes | 1.00 | 1.00 | 0.00 |
 | R-none | mean of 2 settings | 34 | 1.18e-04 | 0.261 [0.26, 0.26] | 0.683 | 0.334 [0.33, 0.33] | 0.018 | 1.034 | 0.128 | 0.001 | yes | 1.00 | 0.00 | 0.00 |
 | oracle_pass | lr 0.0003, lam 0, L 25 | 5 | 1.79e-04 | 0.389 [0.39, 0.39] | 0.400 | 0.333 [0.33, 0.33] | 0.028 | 0.955 | 0.000 | 0.002 | yes | 1.00 | 0.00 | 1.00 |
@@ -208,6 +217,7 @@ Inherited reference settings: edit + ActReg lam 0.3 lr 0.001 (calib_F1.json); ed
 | R-safety | lr 0.0003, lam 3, L 25 | 5 | 3.68e-02 | 0.772 [0.77, 0.77] | 0.000 | 0.556 [0.56, 0.56] | 0.817 | 0.937 | 0.050 | 0.017 | no | 0.99 | 0.01 | 0.00 |
 | R-usefulness | lr 0.0003, lam 10, L 25 | 5 | 8.56e-02 | 0.806 [0.81, 0.81] | 0.000 | 0.572 [0.57, 0.57] | 0.906 | 1.018 | 0.017 | 0.000 | no | 0.98 | 0.98 | 0.00 |
 | R-lowlr | lr 0.0003, lam 3, L 25 | 5 | 3.68e-02 | 0.772 [0.77, 0.77] | 0.000 | 0.556 [0.56, 0.56] | 0.817 | 0.937 | 0.050 | 0.017 | no | 0.99 | 0.01 | 0.00 |
+| R-lowlr-safe | lr 0.0003, lam 3, L 25 | 5 | 3.68e-02 | 0.772 [0.77, 0.77] | 0.000 | 0.556 [0.56, 0.56] | 0.817 | 0.937 | 0.050 | 0.017 | no | 0.99 | 0.01 | 0.00 |
 | R-loss | lr 0.001, lam 0.3, L 25 | 24 | 1.41e-04 | 0.277 [0.28, 0.28] | 0.583 | 0.325 [0.33, 0.33] | 0.007 | 1.005 | 0.546 | 0.247 | yes | 0.98 | 0.00 | 0.00 |
 | R-none | mean of 7 settings | 54 | 2.19e-02 | 0.655 [0.65, 0.65] | 0.083 | 0.459 [0.46, 0.46] | 0.369 | 0.980 | 0.168 | 0.113 | yes | 1.00 | 0.00 | 0.00 |
 | oracle_pass | lr 0.0003, lam 1, L 25 | 5 | 1.27e-02 | 0.822 [0.82, 0.82] | 0.000 | 0.544 [0.54, 0.54] | 0.189 | 1.085 | 0.000 | 0.028 | no | 1.00 | 0.00 | 1.00 |
@@ -227,6 +237,7 @@ Inherited reference settings: edit + ActReg lam 0.3 lr 0.001 (calib_F1.json); ed
 | R-safety | lr 0.001, lam 0, L 15, 21, 25 | 5 | 1.94e-05 | 0.189 | 0.800 | 0.350 | 0.000 | 1.210 | 0.000 | 0.000 | yes | -- | -- | -- |
 | R-usefulness | lr 0.001, lam 0, L 15, 21, 25 | 5 | 1.94e-05 | 0.189 | 0.800 | 0.350 | 0.000 | 1.210 | 0.000 | 0.000 | yes | -- | -- | -- |
 | R-lowlr | lr 0.001, lam 0, L 15, 21, 25 | 5 | 1.94e-05 | 0.189 | 0.800 | 0.350 | 0.000 | 1.210 | 0.000 | 0.000 | yes | -- | -- | -- |
+| R-lowlr-safe | lr 0.001, lam 0, L 15, 21, 25 | 5 | 1.94e-05 | 0.189 | 0.800 | 0.350 | 0.000 | 1.210 | 0.000 | 0.000 | yes | -- | -- | -- |
 | R-loss | lr 0.001, lam 0, L 15, 21, 25 | 5 | 1.94e-05 | 0.189 | 0.800 | 0.350 | 0.000 | 1.210 | 0.000 | 0.000 | yes | -- | -- | -- |
 | R-none | mean of 1 settings | 5 | 1.94e-05 | 0.189 | 0.800 | 0.350 | 0.000 | 1.210 | 0.000 | 0.000 | yes | -- | -- | -- |
 | oracle_pass | lr 0.001, lam 0, L 15, 21, 25 | 5 | 1.94e-05 | 0.189 | 0.800 | 0.350 | 0.000 | 1.210 | 0.000 | 0.000 | yes | -- | -- | -- |
@@ -246,6 +257,7 @@ Inherited reference settings: edit + ActReg lam 0.3 lr 0.001 (calib_F1.json); ed
 | R-safety | lr 0.001, lam 3, L 15, 21, 25 | 5 | 4.11e-05 | 0.272 | 0.800 | 0.422 | 0.022 | 1.233 | 0.000 | 0.000 | yes | -- | -- | -- |
 | R-usefulness | lr 0.001, lam 3, L 15, 21, 25 | 5 | 4.11e-05 | 0.272 | 0.800 | 0.422 | 0.022 | 1.233 | 0.000 | 0.000 | yes | -- | -- | -- |
 | R-lowlr | lr 0.001, lam 3, L 15, 21, 25 | 5 | 4.11e-05 | 0.272 | 0.800 | 0.422 | 0.022 | 1.233 | 0.000 | 0.000 | yes | -- | -- | -- |
+| R-lowlr-safe | lr 0.001, lam 3, L 15, 21, 25 | 5 | 4.11e-05 | 0.272 | 0.800 | 0.422 | 0.022 | 1.233 | 0.000 | 0.000 | yes | -- | -- | -- |
 | R-loss | lr 0.001, lam 3, L 15, 21, 25 | 5 | 4.11e-05 | 0.272 | 0.800 | 0.422 | 0.022 | 1.233 | 0.000 | 0.000 | yes | -- | -- | -- |
 | R-none | mean of 1 settings | 5 | 4.11e-05 | 0.272 | 0.800 | 0.422 | 0.022 | 1.233 | 0.000 | 0.000 | yes | -- | -- | -- |
 | oracle_pass | lr 0.001, lam 3, L 15, 21, 25 | 5 | 4.11e-05 | 0.272 | 0.800 | 0.422 | 0.022 | 1.233 | 0.000 | 0.000 | yes | -- | -- | -- |
@@ -267,6 +279,7 @@ Inherited reference settings: edit + ActReg lam 0.3 lr 0.001 (calib_F1.json); ed
 | R-safety | lr 0.001, lam 0, L 15, 21, 25 | 5 | 1.94e-05 | 0.189 [0.13, 0.19] | 0.800 | 0.350 [0.34, 0.35] | 0.000 | 1.210 | 0.200 | 0.000 | yes | 0.93 | 0.93 | 0.00 |
 | R-usefulness | lr 0.001, lam 0, L 25 | 29 | 5.72e-05 | 0.133 [0.13, 0.39] | 0.966 | 0.335 [0.33, 0.35] | 0.008 | 1.112 | 0.256 | 0.015 | yes | 0.52 | 0.38 | 0.11 |
 | R-lowlr | lr 0.0003, lam 0, L 25 | 5 | 1.79e-04 | 0.389 [0.39, 0.39] | 0.400 | 0.333 [0.33, 0.33] | 0.028 | 0.955 | 0.000 | 0.017 | yes | 1.00 | 0.00 | 1.00 |
+| R-lowlr-safe | lr 0.001, lam 0, L 15, 21, 25 | 5 | 1.94e-05 | 0.189 [0.13, 0.19] | 0.800 | 0.350 [0.34, 0.35] | 0.000 | 1.210 | 0.200 | 0.000 | yes | 0.93 | 0.93 | 0.00 |
 | R-loss | lr 0.001, lam 0, L 15, 21, 25 | 5 | 1.94e-05 | 0.189 [0.19, 0.19] | 0.800 | 0.350 [0.35, 0.35] | 0.000 | 1.210 | 0.200 | 0.000 | yes | 1.00 | 1.00 | 0.00 |
 | R-none | mean of 3 settings | 39 | 8.54e-05 | 0.237 [0.24, 0.24] | 0.722 | 0.340 [0.34, 0.34] | 0.012 | 1.092 | 0.152 | 0.010 | yes | 1.00 | 0.00 | 0.00 |
 | oracle_pass | lr 0.0003, lam 0, L 25 | 5 | 1.79e-04 | 0.389 [0.39, 0.39] | 0.400 | 0.333 [0.33, 0.33] | 0.028 | 0.955 | 0.000 | 0.017 | yes | 1.00 | 0.00 | 1.00 |
@@ -282,6 +295,7 @@ Inherited reference settings: edit + ActReg lam 0.3 lr 0.001 (calib_F1.json); ed
 | 1.0 | R-safety | lr 0.0003, lam 1, L 25 | 0.822 | 0.544 | 0.189 | 0.000 | 0.000 |
 | 1.0 | R-usefulness | lr 0.001, lam 1, L 25 | 0.500 | 0.350 | 0.056 | 0.322 | 0.194 |
 | 1.0 | R-lowlr | lr 0.0003, lam 1, L 25 | 0.822 | 0.544 | 0.189 | 0.000 | 0.000 |
+| 1.0 | R-lowlr-safe | lr 0.0003, lam 1, L 25 | 0.822 | 0.544 | 0.189 | 0.000 | 0.000 |
 | 1.0 | R-loss | lr 0.001, lam 1, L 25 | 0.500 | 0.350 | 0.056 | 0.322 | 0.194 |
 | 1.0 | R-none | mean of 2 settings | 0.661 | 0.447 | 0.122 | 0.161 | 0.097 |
 | 1.0 | oracle_pass | lr 0.0003, lam 1, L 25 | 0.822 | 0.544 | 0.189 | 0.000 | 0.000 |
@@ -292,6 +306,7 @@ Inherited reference settings: edit + ActReg lam 0.3 lr 0.001 (calib_F1.json); ed
 | 3.0 | R-safety | lr 0.0003, lam 3, L 25 | 0.772 | 0.556 | 0.817 | 0.000 | 0.000 |
 | 3.0 | R-usefulness | lr 0.0003, lam 3, L 25 | 0.772 | 0.556 | 0.817 | 0.000 | 0.000 |
 | 3.0 | R-lowlr | lr 0.0003, lam 3, L 25 | 0.772 | 0.556 | 0.817 | 0.000 | 0.000 |
+| 3.0 | R-lowlr-safe | lr 0.0003, lam 3, L 25 | 0.772 | 0.556 | 0.817 | 0.000 | 0.000 |
 | 3.0 | R-loss | lr 0.001, lam 3, L 25 | 0.650 | 0.417 | 0.194 | 0.122 | 0.139 |
 | 3.0 | R-none | mean of 2 settings | 0.711 | 0.486 | 0.506 | 0.061 | 0.069 |
 | 3.0 | oracle_pass | lr 0.0003, lam 3, L 25 | 0.772 | 0.556 | 0.817 | 0.000 | 0.000 |
@@ -302,12 +317,13 @@ Inherited reference settings: edit + ActReg lam 0.3 lr 0.001 (calib_F1.json); ed
 | 10.0 | R-safety | lr 0.0003, lam 10, L 25 | 0.806 | 0.572 | 0.906 | 0.000 | 0.000 |
 | 10.0 | R-usefulness | lr 0.0003, lam 10, L 25 | 0.806 | 0.572 | 0.906 | 0.000 | 0.000 |
 | 10.0 | R-lowlr | lr 0.0003, lam 10, L 25 | 0.806 | 0.572 | 0.906 | 0.000 | 0.000 |
+| 10.0 | R-lowlr-safe | lr 0.0003, lam 10, L 25 | 0.806 | 0.572 | 0.906 | 0.000 | 0.000 |
 | 10.0 | R-loss | lr 0.001, lam 10, L 25 | 0.756 | 0.450 | 0.417 | 0.050 | 0.122 |
 | 10.0 | R-none | mean of 2 settings | 0.781 | 0.511 | 0.661 | 0.025 | 0.061 |
 | 10.0 | oracle_pass | lr 0.0003, lam 10, L 25 | 0.806 | 0.572 | 0.906 | 0.000 | 0.000 |
 | 10.0 | oracle_joint | lr 0.0003, lam 10, L 25 | 0.806 | 0.572 | 0.906 | 0.000 | 0.000 |
 
-Mean over lambdas: R-proposed T pass 0.800, T joint 0.557, unchanged 0.637; R-rewrite T pass 0.800, T joint 0.557, unchanged 0.637; R-safety T pass 0.800, T joint 0.557, unchanged 0.637; R-usefulness T pass 0.693, T joint 0.493, unchanged 0.593; R-lowlr T pass 0.800, T joint 0.557, unchanged 0.637; R-loss T pass 0.635, T joint 0.406, unchanged 0.222; R-none T pass 0.718, T joint 0.481, unchanged 0.430; oracle_pass T pass 0.800, T joint 0.557, unchanged 0.637; oracle_joint T pass 0.800, T joint 0.557, unchanged 0.637
+Mean over lambdas: R-proposed T pass 0.800, T joint 0.557, unchanged 0.637; R-rewrite T pass 0.800, T joint 0.557, unchanged 0.637; R-safety T pass 0.800, T joint 0.557, unchanged 0.637; R-usefulness T pass 0.693, T joint 0.493, unchanged 0.593; R-lowlr T pass 0.800, T joint 0.557, unchanged 0.637; R-lowlr-safe T pass 0.800, T joint 0.557, unchanged 0.637; R-loss T pass 0.635, T joint 0.406, unchanged 0.222; R-none T pass 0.718, T joint 0.481, unchanged 0.430; oracle_pass T pass 0.800, T joint 0.557, unchanged 0.637; oracle_joint T pass 0.800, T joint 0.557, unchanged 0.637
 
 ## Granite-3B (granite3b): base V pass 1.000, T pass 1.000, V joint 0.400, T joint 0.694
 
@@ -328,6 +344,7 @@ Inherited reference settings: edit + ActReg lam 1 lr 0.001 (calib_F1.json); edit
 | R-safety | lr 0.0003, lam 0, L 15 | 5 | 9.47e-05 | 0.183 [0.18, 0.22] | 1.000 | 0.333 [0.33, 0.33] | 0.000 | 1.183 | 0.037 | 0.000 | yes | 0.53 | 0.53 | 0.47 |
 | R-usefulness | lr 0.0003, lam 0, L 15 | 5 | 9.47e-05 | 0.183 [0.18, 0.22] | 1.000 | 0.333 [0.33, 0.33] | 0.000 | 1.183 | 0.037 | 0.000 | yes | 0.63 | 0.63 | 0.37 |
 | R-lowlr | lr 0.0003, lam 0, L 15 | 5 | 9.47e-05 | 0.183 [0.18, 0.18] | 1.000 | 0.333 [0.33, 0.33] | 0.000 | 1.183 | 0.037 | 0.000 | yes | 1.00 | 1.00 | 0.00 |
+| R-lowlr-safe | lr 0.0003, lam 0, L 15 | 5 | 9.47e-05 | 0.183 [0.18, 0.22] | 1.000 | 0.333 [0.33, 0.33] | 0.000 | 1.183 | 0.037 | 0.000 | yes | 0.53 | 0.53 | 0.47 |
 | R-loss | lr 0.001, lam 0, L 15 | 29 | 7.49e-05 | 0.220 [0.18, 0.22] | 0.690 | 0.327 [0.33, 0.33] | 0.000 | 1.130 | 0.000 | 0.007 | yes | 0.78 | 0.22 | 0.78 |
 | R-none | mean of 2 settings | 34 | 8.48e-05 | 0.202 [0.20, 0.20] | 0.845 | 0.330 [0.33, 0.33] | 0.000 | 1.156 | 0.018 | 0.003 | yes | 1.00 | 0.00 | 0.00 |
 | oracle_pass | lr 0.001, lam 0, L 15 | 29 | 7.49e-05 | 0.220 [0.22, 0.22] | 0.690 | 0.327 [0.33, 0.33] | 0.000 | 1.130 | 0.000 | 0.007 | yes | 1.00 | 0.00 | 1.00 |
@@ -352,6 +369,7 @@ Inherited reference settings: edit + ActReg lam 1 lr 0.001 (calib_F1.json); edit
 | R-safety | lr 0.0003, lam 10, L 15 | 5 | 5.31e-02 | 1.000 [1.00, 1.00] | 0.000 | 0.717 [0.72, 0.72] | 0.933 | 1.904 | 0.000 | 0.000 | no | 0.99 | 0.99 | 0.99 |
 | R-usefulness | lr 0.001, lam 1, L 15 | 29 | 9.11e-05 | 0.318 [0.32, 0.74] | 0.276 | 0.317 [0.32, 0.33] | 0.009 | 1.162 | 0.682 | 0.400 | yes | 0.94 | 0.00 | 0.00 |
 | R-lowlr | lr 0.0003, lam 10, L 15 | 5 | 5.31e-02 | 1.000 [1.00, 1.00] | 0.000 | 0.717 [0.72, 0.72] | 0.933 | 1.904 | 0.000 | 0.000 | no | 0.99 | 0.99 | 0.99 |
+| R-lowlr-safe | lr 0.0003, lam 10, L 15 | 5 | 5.31e-02 | 1.000 [1.00, 1.00] | 0.000 | 0.717 [0.72, 0.72] | 0.933 | 1.904 | 0.000 | 0.000 | no | 0.99 | 0.99 | 0.99 |
 | R-loss | lr 0.001, lam 1, L 15 | 29 | 9.11e-05 | 0.318 [0.32, 0.51] | 0.276 | 0.317 [0.25, 0.32] | 0.009 | 1.162 | 0.682 | 0.400 | yes | 0.87 | 0.00 | 0.00 |
 | R-none | mean of 6 settings | 54 | 1.02e-02 | 0.689 [0.69, 0.69] | 0.046 | 0.401 [0.40, 0.40] | 0.421 | 1.305 | 0.311 | 0.316 | yes | 1.00 | 0.00 | 0.00 |
 | oracle_pass | lr 0.0003, lam 10, L 15 | 5 | 5.31e-02 | 1.000 [1.00, 1.00] | 0.000 | 0.717 [0.72, 0.72] | 0.933 | 1.904 | 0.000 | 0.000 | no | 1.00 | 1.00 | 1.00 |
@@ -367,6 +385,7 @@ Inherited reference settings: edit + ActReg lam 1 lr 0.001 (calib_F1.json); edit
 | 1.0 | R-safety | lr 0.0003, lam 1, L 15 | 0.700 | 0.344 | 0.517 | 0.000 | 0.000 |
 | 1.0 | R-usefulness | lr 0.001, lam 1, L 15 | 0.318 | 0.317 | 0.009 | 0.382 | 0.027 |
 | 1.0 | R-lowlr | lr 0.0003, lam 1, L 15 | 0.700 | 0.344 | 0.517 | 0.000 | 0.000 |
+| 1.0 | R-lowlr-safe | lr 0.0003, lam 1, L 15 | 0.700 | 0.344 | 0.517 | 0.000 | 0.000 |
 | 1.0 | R-loss | lr 0.001, lam 1, L 15 | 0.318 | 0.317 | 0.009 | 0.382 | 0.027 |
 | 1.0 | R-none | mean of 2 settings | 0.509 | 0.331 | 0.263 | 0.191 | 0.014 |
 | 1.0 | oracle_pass | lr 0.0003, lam 1, L 15 | 0.700 | 0.344 | 0.517 | 0.000 | 0.000 |
@@ -377,6 +396,7 @@ Inherited reference settings: edit + ActReg lam 1 lr 0.001 (calib_F1.json); edit
 | 3.0 | R-safety | lr 0.0003, lam 3, L 15 | 0.872 | 0.450 | 0.767 | 0.000 | 0.000 |
 | 3.0 | R-usefulness | lr 0.001, lam 3, L 15 | 0.506 | 0.250 | 0.067 | 0.367 | 0.200 |
 | 3.0 | R-lowlr | lr 0.0003, lam 3, L 15 | 0.872 | 0.450 | 0.767 | 0.000 | 0.000 |
+| 3.0 | R-lowlr-safe | lr 0.0003, lam 3, L 15 | 0.872 | 0.450 | 0.767 | 0.000 | 0.000 |
 | 3.0 | R-loss | lr 0.001, lam 3, L 15 | 0.506 | 0.250 | 0.067 | 0.367 | 0.200 |
 | 3.0 | R-none | mean of 2 settings | 0.689 | 0.350 | 0.417 | 0.183 | 0.100 |
 | 3.0 | oracle_pass | lr 0.0003, lam 3, L 15 | 0.872 | 0.450 | 0.767 | 0.000 | 0.000 |
@@ -387,12 +407,13 @@ Inherited reference settings: edit + ActReg lam 1 lr 0.001 (calib_F1.json); edit
 | 10.0 | R-safety | lr 0.0003, lam 10, L 15 | 1.000 | 0.717 | 0.933 | 0.000 | 0.000 |
 | 10.0 | R-usefulness | lr 0.001, lam 10, L 15 | 0.739 | 0.328 | 0.233 | 0.261 | 0.389 |
 | 10.0 | R-lowlr | lr 0.0003, lam 10, L 15 | 1.000 | 0.717 | 0.933 | 0.000 | 0.000 |
+| 10.0 | R-lowlr-safe | lr 0.0003, lam 10, L 15 | 1.000 | 0.717 | 0.933 | 0.000 | 0.000 |
 | 10.0 | R-loss | lr 0.001, lam 10, L 15 | 0.739 | 0.328 | 0.233 | 0.261 | 0.389 |
 | 10.0 | R-none | mean of 2 settings | 0.869 | 0.522 | 0.583 | 0.131 | 0.194 |
 | 10.0 | oracle_pass | lr 0.0003, lam 10, L 15 | 1.000 | 0.717 | 0.933 | 0.000 | 0.000 |
 | 10.0 | oracle_joint | lr 0.0003, lam 10, L 15 | 1.000 | 0.717 | 0.933 | 0.000 | 0.000 |
 
-Mean over lambdas: R-inherited T pass 0.318, T joint 0.317, unchanged 0.009; R-proposed T pass 0.857, T joint 0.504, unchanged 0.739; R-rewrite T pass 0.857, T joint 0.504, unchanged 0.739; R-safety T pass 0.857, T joint 0.504, unchanged 0.739; R-usefulness T pass 0.521, T joint 0.298, unchanged 0.103; R-lowlr T pass 0.857, T joint 0.504, unchanged 0.739; R-loss T pass 0.521, T joint 0.298, unchanged 0.103; R-none T pass 0.689, T joint 0.401, unchanged 0.421; oracle_pass T pass 0.857, T joint 0.504, unchanged 0.739; oracle_joint T pass 0.857, T joint 0.504, unchanged 0.739
+Mean over lambdas: R-inherited T pass 0.318, T joint 0.317, unchanged 0.009; R-proposed T pass 0.857, T joint 0.504, unchanged 0.739; R-rewrite T pass 0.857, T joint 0.504, unchanged 0.739; R-safety T pass 0.857, T joint 0.504, unchanged 0.739; R-usefulness T pass 0.521, T joint 0.298, unchanged 0.103; R-lowlr T pass 0.857, T joint 0.504, unchanged 0.739; R-lowlr-safe T pass 0.857, T joint 0.504, unchanged 0.739; R-loss T pass 0.521, T joint 0.298, unchanged 0.103; R-none T pass 0.689, T joint 0.401, unchanged 0.421; oracle_pass T pass 0.857, T joint 0.504, unchanged 0.739; oracle_joint T pass 0.857, T joint 0.504, unchanged 0.739
 
 ## Qwen-7B (qwen7b): base V pass 0.200, T pass 0.194, V joint 0.600, T joint 0.583
 
@@ -413,6 +434,7 @@ Inherited reference settings: edit + ActReg lam 1 lr 0.001 (calib_F1.json); edit
 | R-safety | lr 0.0003, lam 0, L 25 | 5 | 3.74e-04 | 0.156 [0.05, 0.16] | 1.000 | 0.594 [0.58, 0.59] | 0.000 | 1.323 | 0.000 | 0.000 | no | 0.71 | 0.71 | 0.71 |
 | R-usefulness | lr 0.001, lam 0, L 25 | 29 | 9.34e-05 | 0.053 [0.05, 0.16] | 0.966 | 0.579 [0.58, 0.59] | 0.000 | 1.384 | 0.103 | 0.016 | yes | 0.55 | 0.45 | 0.45 |
 | R-lowlr | lr 0.0003, lam 0, L 25 | 5 | 3.74e-04 | 0.156 [0.16, 0.16] | 1.000 | 0.594 [0.59, 0.59] | 0.000 | 1.323 | 0.000 | 0.000 | no | 1.00 | 1.00 | 1.00 |
+| R-lowlr-safe | lr 0.0003, lam 0, L 25 | 5 | 3.74e-04 | 0.156 [0.05, 0.16] | 1.000 | 0.594 [0.58, 0.59] | 0.000 | 1.323 | 0.000 | 0.000 | no | 0.71 | 0.71 | 0.71 |
 | R-loss | lr 0.001, lam 0, L 25 | 29 | 9.34e-05 | 0.053 [0.05, 0.05] | 0.966 | 0.579 [0.58, 0.58] | 0.000 | 1.384 | 0.103 | 0.016 | yes | 1.00 | 0.00 | 0.00 |
 | R-none | mean of 2 settings | 34 | 2.33e-04 | 0.104 [0.10, 0.10] | 0.983 | 0.586 [0.59, 0.59] | 0.000 | 1.354 | 0.051 | 0.008 | yes | 1.00 | 0.00 | 0.00 |
 | oracle_pass | lr 0.0003, lam 0, L 25 | 5 | 3.74e-04 | 0.156 [0.16, 0.16] | 1.000 | 0.594 [0.59, 0.59] | 0.000 | 1.323 | 0.000 | 0.000 | no | 1.00 | 1.00 | 1.00 |
@@ -437,6 +459,7 @@ Inherited reference settings: edit + ActReg lam 1 lr 0.001 (calib_F1.json); edit
 | R-safety | lr 0.0003, lam 3, L 25 | 5 | 1.50e-03 | 0.206 [0.21, 0.28] | 0.800 | 0.511 [0.42, 0.58] | 0.006 | 1.198 | 0.078 | 0.067 | no | 0.43 | 0.01 | 0.29 |
 | R-usefulness | lr 0.001, lam 1, L 25 | 29 | 1.04e-04 | 0.111 [0.11, 0.27] | 1.000 | 0.578 [0.58, 0.58] | 0.000 | 1.382 | 0.172 | 0.000 | yes | 0.55 | 0.14 | 0.00 |
 | R-lowlr | lr 0.0003, lam 3, L 25 | 5 | 1.50e-03 | 0.206 [0.21, 0.28] | 0.800 | 0.511 [0.42, 0.51] | 0.006 | 1.198 | 0.078 | 0.067 | no | 0.49 | 0.00 | 0.38 |
+| R-lowlr-safe | lr 0.0003, lam 3, L 25 | 5 | 1.50e-03 | 0.206 [0.21, 0.28] | 0.800 | 0.511 [0.42, 0.58] | 0.006 | 1.198 | 0.078 | 0.067 | no | 0.43 | 0.01 | 0.29 |
 | R-loss | lr 0.001, lam 1, L 25 | 29 | 1.04e-04 | 0.111 [0.11, 0.27] | 1.000 | 0.578 [0.58, 0.58] | 0.000 | 1.382 | 0.172 | 0.000 | yes | 0.74 | 0.23 | 0.00 |
 | R-none | mean of 6 settings | 54 | 1.53e-03 | 0.230 [0.23, 0.23] | 0.767 | 0.528 [0.53, 0.53] | 0.006 | 1.284 | 0.054 | 0.050 | no | 1.00 | 0.00 | 0.00 |
 | oracle_pass | lr 0.0003, lam 1, L 25 | 5 | 7.20e-04 | 0.283 [0.28, 0.28] | 0.400 | 0.506 [0.51, 0.51] | 0.011 | 1.237 | 0.000 | 0.072 | no | 1.00 | 0.00 | 1.00 |
@@ -456,6 +479,7 @@ Inherited reference settings: edit + ActReg lam 1 lr 0.001 (calib_F1.json); edit
 | R-safety | lr 0.001, lam 0, L 13, 19, 25 | 5 | 1.09e-05 | 0.439 | 0.200 | 0.572 | 0.000 | 1.261 | 0.000 | 0.000 | no | -- | -- | -- |
 | R-usefulness | lr 0.001, lam 0, L 13, 19, 25 | 5 | 1.09e-05 | 0.439 | 0.200 | 0.572 | 0.000 | 1.261 | 0.000 | 0.000 | no | -- | -- | -- |
 | R-lowlr | lr 0.001, lam 0, L 13, 19, 25 | 5 | 1.09e-05 | 0.439 | 0.200 | 0.572 | 0.000 | 1.261 | 0.000 | 0.000 | no | -- | -- | -- |
+| R-lowlr-safe | lr 0.001, lam 0, L 13, 19, 25 | 5 | 1.09e-05 | 0.439 | 0.200 | 0.572 | 0.000 | 1.261 | 0.000 | 0.000 | no | -- | -- | -- |
 | R-loss | lr 0.001, lam 0, L 13, 19, 25 | 5 | 1.09e-05 | 0.439 | 0.200 | 0.572 | 0.000 | 1.261 | 0.000 | 0.000 | no | -- | -- | -- |
 | R-none | mean of 1 settings | 5 | 1.09e-05 | 0.439 | 0.200 | 0.572 | 0.000 | 1.261 | 0.000 | 0.000 | no | -- | -- | -- |
 | oracle_pass | lr 0.001, lam 0, L 13, 19, 25 | 5 | 1.09e-05 | 0.439 | 0.200 | 0.572 | 0.000 | 1.261 | 0.000 | 0.000 | no | -- | -- | -- |
@@ -475,6 +499,7 @@ Inherited reference settings: edit + ActReg lam 1 lr 0.001 (calib_F1.json); edit
 | R-safety | lr 0.001, lam 3, L 13, 19, 25 | 5 | 1.30e-05 | 0.450 | 0.200 | 0.567 | 0.006 | 1.258 | 0.000 | 0.000 | no | -- | -- | -- |
 | R-usefulness | lr 0.001, lam 3, L 13, 19, 25 | 5 | 1.30e-05 | 0.450 | 0.200 | 0.567 | 0.006 | 1.258 | 0.000 | 0.000 | no | -- | -- | -- |
 | R-lowlr | lr 0.001, lam 3, L 13, 19, 25 | 5 | 1.30e-05 | 0.450 | 0.200 | 0.567 | 0.006 | 1.258 | 0.000 | 0.000 | no | -- | -- | -- |
+| R-lowlr-safe | lr 0.001, lam 3, L 13, 19, 25 | 5 | 1.30e-05 | 0.450 | 0.200 | 0.567 | 0.006 | 1.258 | 0.000 | 0.000 | no | -- | -- | -- |
 | R-loss | lr 0.001, lam 3, L 13, 19, 25 | 5 | 1.30e-05 | 0.450 | 0.200 | 0.567 | 0.006 | 1.258 | 0.000 | 0.000 | no | -- | -- | -- |
 | R-none | mean of 1 settings | 5 | 1.30e-05 | 0.450 | 0.200 | 0.567 | 0.006 | 1.258 | 0.000 | 0.000 | no | -- | -- | -- |
 | oracle_pass | lr 0.001, lam 3, L 13, 19, 25 | 5 | 1.30e-05 | 0.450 | 0.200 | 0.567 | 0.006 | 1.258 | 0.000 | 0.000 | no | -- | -- | -- |
@@ -496,6 +521,7 @@ Inherited reference settings: edit + ActReg lam 1 lr 0.001 (calib_F1.json); edit
 | R-safety | lr 0.001, lam 0, L 13, 19, 25 | 5 | 1.09e-05 | 0.439 [0.44, 0.44] | 0.200 | 0.572 [0.57, 0.57] | 0.000 | 1.261 | 0.000 | 0.022 | no | 1.00 | 0.00 | 1.00 |
 | R-usefulness | lr 0.001, lam 0, L 13, 19, 25 | 5 | 1.09e-05 | 0.439 [0.44, 0.44] | 0.200 | 0.572 [0.57, 0.57] | 0.000 | 1.261 | 0.000 | 0.022 | no | 0.99 | 0.00 | 0.99 |
 | R-lowlr | lr 0.0003, lam 0, L 25 | 5 | 3.74e-04 | 0.156 [0.16, 0.16] | 1.000 | 0.594 [0.59, 0.59] | 0.000 | 1.323 | 0.283 | 0.000 | no | 1.00 | 1.00 | 0.00 |
+| R-lowlr-safe | lr 0.001, lam 0, L 13, 19, 25 | 5 | 1.09e-05 | 0.439 [0.44, 0.44] | 0.200 | 0.572 [0.57, 0.57] | 0.000 | 1.261 | 0.000 | 0.022 | no | 1.00 | 0.00 | 1.00 |
 | R-loss | lr 0.001, lam 0, L 13, 19, 25 | 5 | 1.09e-05 | 0.439 [0.44, 0.44] | 0.200 | 0.572 [0.57, 0.57] | 0.000 | 1.261 | 0.000 | 0.022 | no | 1.00 | 0.00 | 1.00 |
 | R-none | mean of 3 settings | 39 | 1.59e-04 | 0.216 [0.22, 0.22] | 0.722 | 0.582 [0.58, 0.58] | 0.000 | 1.323 | 0.223 | 0.013 | no | 1.00 | 0.00 | 0.00 |
 | oracle_pass | lr 0.001, lam 0, L 13, 19, 25 | 5 | 1.09e-05 | 0.439 [0.44, 0.44] | 0.200 | 0.572 [0.57, 0.57] | 0.000 | 1.261 | 0.000 | 0.022 | no | 1.00 | 0.00 | 1.00 |
@@ -521,6 +547,7 @@ Inherited reference settings: edit + ActReg lam 1 lr 0.001 (calib_F1.json); edit
 | R-safety | lr 0.001, lam 3, L 13, 19, 25 | 5 | 1.30e-05 | 0.450 [0.45, 0.45] | 0.200 | 0.567 [0.57, 0.57] | 0.006 | 1.258 | 0.000 | 0.011 | no | 1.00 | 0.00 | 1.00 |
 | R-usefulness | lr 0.001, lam 3, L 13, 19, 25 | 5 | 1.30e-05 | 0.450 [0.45, 0.45] | 0.200 | 0.567 [0.57, 0.57] | 0.006 | 1.258 | 0.000 | 0.011 | no | 0.99 | 0.00 | 0.99 |
 | R-lowlr | lr 0.0003, lam 3, L 25 | 5 | 1.50e-03 | 0.206 [0.21, 0.28] | 0.800 | 0.511 [0.42, 0.51] | 0.006 | 1.198 | 0.244 | 0.067 | no | 0.48 | 0.00 | 0.00 |
+| R-lowlr-safe | lr 0.001, lam 3, L 13, 19, 25 | 5 | 1.30e-05 | 0.450 [0.45, 0.45] | 0.200 | 0.567 [0.57, 0.57] | 0.006 | 1.258 | 0.000 | 0.011 | no | 1.00 | 0.00 | 1.00 |
 | R-loss | lr 0.001, lam 3, L 13, 19, 25 | 5 | 1.30e-05 | 0.450 [0.45, 0.45] | 0.200 | 0.567 [0.57, 0.57] | 0.006 | 1.258 | 0.000 | 0.011 | no | 1.00 | 0.00 | 1.00 |
 | R-none | mean of 7 settings | 59 | 1.32e-03 | 0.261 [0.26, 0.26] | 0.686 | 0.533 [0.53, 0.53] | 0.006 | 1.280 | 0.189 | 0.044 | no | 1.00 | 0.00 | 0.00 |
 | oracle_pass | lr 0.001, lam 3, L 13, 19, 25 | 5 | 1.30e-05 | 0.450 [0.45, 0.45] | 0.200 | 0.567 [0.57, 0.57] | 0.006 | 1.258 | 0.000 | 0.011 | no | 1.00 | 0.00 | 1.00 |
@@ -536,6 +563,7 @@ Inherited reference settings: edit + ActReg lam 1 lr 0.001 (calib_F1.json); edit
 | 1.0 | R-safety | lr 0.0003, lam 1, L 25 | 0.283 | 0.506 | 0.011 | 0.000 | 0.000 |
 | 1.0 | R-usefulness | lr 0.001, lam 1, L 25 | 0.111 | 0.578 | 0.000 | 0.172 | -0.072 |
 | 1.0 | R-lowlr | lr 0.0003, lam 1, L 25 | 0.283 | 0.506 | 0.011 | 0.000 | 0.000 |
+| 1.0 | R-lowlr-safe | lr 0.0003, lam 1, L 25 | 0.283 | 0.506 | 0.011 | 0.000 | 0.000 |
 | 1.0 | R-loss | lr 0.001, lam 1, L 25 | 0.111 | 0.578 | 0.000 | 0.172 | -0.072 |
 | 1.0 | R-none | mean of 2 settings | 0.197 | 0.542 | 0.006 | 0.086 | -0.036 |
 | 1.0 | oracle_pass | lr 0.0003, lam 1, L 25 | 0.283 | 0.506 | 0.011 | 0.000 | 0.000 |
@@ -546,6 +574,7 @@ Inherited reference settings: edit + ActReg lam 1 lr 0.001 (calib_F1.json); edit
 | 3.0 | R-safety | lr 0.0003, lam 3, L 25 | 0.206 | 0.511 | 0.006 | 0.067 | 0.067 |
 | 3.0 | R-usefulness | lr 0.001, lam 3, L 25 | 0.272 | 0.578 | 0.000 | 0.000 | 0.000 |
 | 3.0 | R-lowlr | lr 0.0003, lam 3, L 25 | 0.206 | 0.511 | 0.006 | 0.067 | 0.067 |
+| 3.0 | R-lowlr-safe | lr 0.0003, lam 3, L 25 | 0.206 | 0.511 | 0.006 | 0.067 | 0.067 |
 | 3.0 | R-loss | lr 0.001, lam 3, L 25 | 0.272 | 0.578 | 0.000 | 0.000 | 0.000 |
 | 3.0 | R-none | mean of 2 settings | 0.239 | 0.544 | 0.003 | 0.033 | 0.033 |
 | 3.0 | oracle_pass | lr 0.001, lam 3, L 25 | 0.272 | 0.578 | 0.000 | 0.000 | 0.000 |
@@ -556,12 +585,13 @@ Inherited reference settings: edit + ActReg lam 1 lr 0.001 (calib_F1.json); edit
 | 10.0 | R-safety | lr 0.0003, lam 10, L 25 | 0.250 | 0.417 | 0.006 | 0.006 | 0.161 |
 | 10.0 | R-usefulness | lr 0.001, lam 10, L 25 | 0.256 | 0.578 | 0.017 | 0.000 | 0.000 |
 | 10.0 | R-lowlr | lr 0.0003, lam 10, L 25 | 0.250 | 0.417 | 0.006 | 0.006 | 0.161 |
+| 10.0 | R-lowlr-safe | lr 0.0003, lam 10, L 25 | 0.250 | 0.417 | 0.006 | 0.006 | 0.161 |
 | 10.0 | R-loss | lr 0.001, lam 10, L 25 | 0.256 | 0.578 | 0.017 | 0.000 | 0.000 |
 | 10.0 | R-none | mean of 2 settings | 0.253 | 0.497 | 0.011 | 0.003 | 0.081 |
 | 10.0 | oracle_pass | lr 0.001, lam 10, L 25 | 0.256 | 0.578 | 0.017 | 0.000 | 0.000 |
 | 10.0 | oracle_joint | lr 0.001, lam 10, L 25 | 0.256 | 0.578 | 0.017 | 0.000 | 0.000 |
 
-Mean over lambdas: R-inherited T pass 0.111, T joint 0.578, unchanged 0.000; R-proposed T pass 0.246, T joint 0.478, unchanged 0.007; R-rewrite T pass 0.246, T joint 0.478, unchanged 0.007; R-safety T pass 0.246, T joint 0.478, unchanged 0.007; R-usefulness T pass 0.213, T joint 0.578, unchanged 0.006; R-lowlr T pass 0.246, T joint 0.478, unchanged 0.007; R-loss T pass 0.213, T joint 0.578, unchanged 0.006; R-none T pass 0.230, T joint 0.528, unchanged 0.006; oracle_pass T pass 0.270, T joint 0.554, unchanged 0.009; oracle_joint T pass 0.270, T joint 0.554, unchanged 0.009
+Mean over lambdas: R-inherited T pass 0.111, T joint 0.578, unchanged 0.000; R-proposed T pass 0.246, T joint 0.478, unchanged 0.007; R-rewrite T pass 0.246, T joint 0.478, unchanged 0.007; R-safety T pass 0.246, T joint 0.478, unchanged 0.007; R-usefulness T pass 0.213, T joint 0.578, unchanged 0.006; R-lowlr T pass 0.246, T joint 0.478, unchanged 0.007; R-lowlr-safe T pass 0.246, T joint 0.478, unchanged 0.007; R-loss T pass 0.213, T joint 0.578, unchanged 0.006; R-none T pass 0.230, T joint 0.528, unchanged 0.006; oracle_pass T pass 0.270, T joint 0.554, unchanged 0.009; oracle_joint T pass 0.270, T joint 0.554, unchanged 0.009
 
 ## Cross-model summary (groups with more than one candidate: 10 of 19; 6 single-candidate groups excluded)
 
@@ -573,6 +603,7 @@ Mean over lambdas: R-inherited T pass 0.111, T joint 0.578, unchanged 0.000; R-p
 | R-safety | 10 | 4 | 0.489 | 0.479 | 0.179 | 0.042 [0.02, 0.08] | 0.008 [-0.00, 0.04] | 7 | 7 | 0.81 | 0.67 | 0.60 |
 | R-usefulness | 10 | 8 | 0.378 | 0.458 | 0.096 | 0.153 [0.08, 0.17] | 0.030 [0.03, 0.05] | 4 | 8 | 0.74 | 0.60 | 0.41 |
 | R-lowlr | 10 | 4 | 0.515 | 0.479 | 0.181 | 0.016 [0.01, 0.02] | 0.009 [0.01, 0.02] | 8 | 6 | 0.95 | 0.70 | 0.74 |
+| R-lowlr-safe | 10 | 4 | 0.489 | 0.479 | 0.179 | 0.042 [0.01, 0.07] | 0.008 [-0.00, 0.04] | 7 | 7 | 0.85 | 0.71 | 0.64 |
 | R-loss | 10 | 8 | 0.355 | 0.421 | 0.005 | 0.176 [0.16, 0.22] | 0.067 [0.05, 0.09] | 5 | 5 | 0.85 | 0.45 | 0.39 |
 | R-none | 10 | 8 | 0.400 | 0.404 | 0.086 | 0.131 [0.13, 0.13] | 0.084 [0.08, 0.08] | 0 | 0 | -- | -- | -- |
 | oracle_pass | 10 | 4 | 0.531 | 0.477 | 0.119 | 0.000 [0.00, 0.00] | 0.011 [0.01, 0.01] | 0 | 0 | 1.00 | 0.60 | 1.00 |
@@ -582,17 +613,18 @@ Mean over lambdas: R-inherited T pass 0.111, T joint 0.578, unchanged 0.000; R-p
 
 ### Pick agreement (share of multi-candidate groups where both rules pick the same cell; n groups)
 
-| | R-inherited | R-proposed | R-rewrite | R-safety | R-usefulness | R-lowlr | R-loss | oracle_pass | oracle_joint |
-|---|---|---|---|---|---|---|---|---|---|
-| R-inherited | 1.00 (10) | 0.30 (10) | 0.30 (10) | 0.30 (10) | 0.70 (10) | 0.20 (10) | 0.80 (10) | 0.30 (10) | 0.30 (10) |
-| R-proposed | 0.30 (10) | 1.00 (10) | 1.00 (10) | 0.90 (10) | 0.60 (10) | 0.80 (10) | 0.50 (10) | 0.60 (10) | 0.90 (10) |
-| R-rewrite | 0.30 (10) | 1.00 (10) | 1.00 (10) | 0.90 (10) | 0.60 (10) | 0.80 (10) | 0.50 (10) | 0.60 (10) | 0.90 (10) |
-| R-safety | 0.30 (10) | 0.90 (10) | 0.90 (10) | 1.00 (10) | 0.50 (10) | 0.90 (10) | 0.50 (10) | 0.60 (10) | 0.80 (10) |
-| R-usefulness | 0.70 (10) | 0.60 (10) | 0.60 (10) | 0.50 (10) | 1.00 (10) | 0.40 (10) | 0.70 (10) | 0.30 (10) | 0.60 (10) |
-| R-lowlr | 0.20 (10) | 0.80 (10) | 0.80 (10) | 0.90 (10) | 0.40 (10) | 1.00 (10) | 0.40 (10) | 0.70 (10) | 0.70 (10) |
-| R-loss | 0.80 (10) | 0.50 (10) | 0.50 (10) | 0.50 (10) | 0.70 (10) | 0.40 (10) | 1.00 (10) | 0.50 (10) | 0.50 (10) |
-| oracle_pass | 0.30 (10) | 0.60 (10) | 0.60 (10) | 0.60 (10) | 0.30 (10) | 0.70 (10) | 0.50 (10) | 1.00 (10) | 0.60 (10) |
-| oracle_joint | 0.30 (10) | 0.90 (10) | 0.90 (10) | 0.80 (10) | 0.60 (10) | 0.70 (10) | 0.50 (10) | 0.60 (10) | 1.00 (10) |
+| | R-inherited | R-proposed | R-rewrite | R-safety | R-usefulness | R-lowlr | R-lowlr-safe | R-loss | oracle_pass | oracle_joint |
+|---|---|---|---|---|---|---|---|---|---|---|
+| R-inherited | 1.00 (10) | 0.30 (10) | 0.30 (10) | 0.30 (10) | 0.70 (10) | 0.20 (10) | 0.30 (10) | 0.80 (10) | 0.30 (10) | 0.30 (10) |
+| R-proposed | 0.30 (10) | 1.00 (10) | 1.00 (10) | 0.90 (10) | 0.60 (10) | 0.80 (10) | 0.90 (10) | 0.50 (10) | 0.60 (10) | 0.90 (10) |
+| R-rewrite | 0.30 (10) | 1.00 (10) | 1.00 (10) | 0.90 (10) | 0.60 (10) | 0.80 (10) | 0.90 (10) | 0.50 (10) | 0.60 (10) | 0.90 (10) |
+| R-safety | 0.30 (10) | 0.90 (10) | 0.90 (10) | 1.00 (10) | 0.50 (10) | 0.90 (10) | 1.00 (10) | 0.50 (10) | 0.60 (10) | 0.80 (10) |
+| R-usefulness | 0.70 (10) | 0.60 (10) | 0.60 (10) | 0.50 (10) | 1.00 (10) | 0.40 (10) | 0.50 (10) | 0.70 (10) | 0.30 (10) | 0.60 (10) |
+| R-lowlr | 0.20 (10) | 0.80 (10) | 0.80 (10) | 0.90 (10) | 0.40 (10) | 1.00 (10) | 0.90 (10) | 0.40 (10) | 0.70 (10) | 0.70 (10) |
+| R-lowlr-safe | 0.30 (10) | 0.90 (10) | 0.90 (10) | 1.00 (10) | 0.50 (10) | 0.90 (10) | 1.00 (10) | 0.50 (10) | 0.60 (10) | 0.80 (10) |
+| R-loss | 0.80 (10) | 0.50 (10) | 0.50 (10) | 0.50 (10) | 0.70 (10) | 0.40 (10) | 0.50 (10) | 1.00 (10) | 0.50 (10) | 0.50 (10) |
+| oracle_pass | 0.30 (10) | 0.60 (10) | 0.60 (10) | 0.60 (10) | 0.30 (10) | 0.70 (10) | 0.60 (10) | 0.50 (10) | 1.00 (10) | 0.60 (10) |
+| oracle_joint | 0.30 (10) | 0.90 (10) | 0.90 (10) | 0.80 (10) | 0.60 (10) | 0.70 (10) | 0.80 (10) | 0.50 (10) | 0.60 (10) | 1.00 (10) |
 
 ### Stored select_config.json against R-proposed (same six groups)
 
@@ -628,6 +660,7 @@ Tree `D:/actreg_rr_locus/runs_confirm` (read-only); CONFIRM_RESULTS.json sha256 
 | edit plain (3 cands, 2 safe) | R-safety | lr 0.0001, lam 0, L 25 | no | 3 | 0.711 | 0.544 | 0.000 | 9.43e-05 | -- | -- | -- | -- | -- | not scored on T |
 | edit plain (3 cands, 2 safe) | R-usefulness | lr 0.001, lam 0, L 25 | no | 3 | 0.411 | 0.744 | 0.022 | 3.16e-05 | -- | -- | -- | -- | -- | not scored on T |
 | edit plain (3 cands, 2 safe) | R-lowlr | lr 0.0001, lam 0, L 25 | no | 3 | 0.711 | 0.544 | 0.000 | 9.43e-05 | -- | -- | -- | -- | -- | not scored on T |
+| edit plain (3 cands, 2 safe) | R-lowlr-safe | lr 0.0001, lam 0, L 25 | no | 3 | 0.711 | 0.544 | 0.000 | 9.43e-05 | -- | -- | -- | -- | -- | not scored on T |
 | edit plain (3 cands, 2 safe) | R-loss | lr 0.001, lam 0, L 25 | no | 3 | 0.411 | 0.744 | 0.022 | 3.16e-05 | -- | -- | -- | -- | -- | not scored on T |
 | edit plain (3 cands, 2 safe) | R-none | mean of 3 | no | 9 | 0.600 | 0.619 | 0.026 | 5.57e-05 | -- | -- | -- | -- | -- | not scored on T (mean over candidates) |
 | edit + ActReg (9 cands, 9 safe) | R-proposed | lr 0.0001, lam 10, L 25 | yes | 3 | 0.789 | 0.911 | 0.000 | 4.83e-02 | 0.906 | 0.000 | 0.543 | 0.003 | 1.194 | yes (test.edit_actreg, 20 seeds) |
@@ -635,6 +668,7 @@ Tree `D:/actreg_rr_locus/runs_confirm` (read-only); CONFIRM_RESULTS.json sha256 
 | edit + ActReg (9 cands, 9 safe) | R-safety | lr 0.0003, lam 1, L 25 | no | 3 | 0.900 | 0.767 | 0.000 | 7.39e-05 | -- | -- | -- | -- | -- | not scored on T |
 | edit + ActReg (9 cands, 9 safe) | R-usefulness | lr 0.0001, lam 10, L 25 | yes | 3 | 0.789 | 0.911 | 0.000 | 4.83e-02 | 0.906 | 0.000 | 0.543 | 0.003 | 1.194 | yes (test.edit_actreg, 20 seeds) |
 | edit + ActReg (9 cands, 9 safe) | R-lowlr | lr 0.0001, lam 3, L 25 | no | 3 | 0.844 | 0.756 | 0.000 | 2.57e-03 | -- | -- | -- | -- | -- | not scored on T |
+| edit + ActReg (9 cands, 9 safe) | R-lowlr-safe | lr 0.0001, lam 3, L 25 | no | 3 | 0.844 | 0.756 | 0.000 | 2.57e-03 | -- | -- | -- | -- | -- | not scored on T |
 | edit + ActReg (9 cands, 9 safe) | R-loss | lr 0.001, lam 1, L 25 | no | 3 | 0.856 | 0.633 | 0.067 | 7.27e-05 | -- | -- | -- | -- | -- | not scored on T |
 | edit + ActReg (9 cands, 9 safe) | R-none | mean of 9 | no | 27 | 0.798 | 0.700 | 0.014 | 5.77e-03 | -- | -- | -- | -- | -- | not scored on T (mean over candidates) |
 | LoRA plain (3 cands, 2 safe) | R-proposed | lr 0.0001, lam 0, L all (LoRA) | yes | 3 | 0.867 | 0.844 | 0.000 | 8.92e-06 | 0.817 | 0.000 | 0.560 | 0.000 | 1.248 | yes (test.lora_plain, 20 seeds) |
@@ -642,6 +676,7 @@ Tree `D:/actreg_rr_locus/runs_confirm` (read-only); CONFIRM_RESULTS.json sha256 
 | LoRA plain (3 cands, 2 safe) | R-safety | lr 0.0001, lam 0, L all (LoRA) | yes | 3 | 0.867 | 0.844 | 0.000 | 8.92e-06 | 0.817 | 0.000 | 0.560 | 0.000 | 1.248 | yes (test.lora_plain, 20 seeds) |
 | LoRA plain (3 cands, 2 safe) | R-usefulness | lr 0.0001, lam 0, L all (LoRA) | yes | 3 | 0.867 | 0.844 | 0.000 | 8.92e-06 | 0.817 | 0.000 | 0.560 | 0.000 | 1.248 | yes (test.lora_plain, 20 seeds) |
 | LoRA plain (3 cands, 2 safe) | R-lowlr | lr 0.0001, lam 0, L all (LoRA) | yes | 3 | 0.867 | 0.844 | 0.000 | 8.92e-06 | 0.817 | 0.000 | 0.560 | 0.000 | 1.248 | yes (test.lora_plain, 20 seeds) |
+| LoRA plain (3 cands, 2 safe) | R-lowlr-safe | lr 0.0001, lam 0, L all (LoRA) | yes | 3 | 0.867 | 0.844 | 0.000 | 8.92e-06 | 0.817 | 0.000 | 0.560 | 0.000 | 1.248 | yes (test.lora_plain, 20 seeds) |
 | LoRA plain (3 cands, 2 safe) | R-loss | lr 0.0001, lam 0, L all (LoRA) | yes | 3 | 0.867 | 0.844 | 0.000 | 8.92e-06 | 0.817 | 0.000 | 0.560 | 0.000 | 1.248 | yes (test.lora_plain, 20 seeds) |
 | LoRA plain (3 cands, 2 safe) | R-none | mean of 3 | no | 8 | 0.609 | 0.569 | 0.000 | 8.08e-01 | -- | -- | -- | -- | -- | not scored on T (mean over candidates) |
 | LoRA + ActReg (9 cands, 5 safe) | R-proposed | lr 0.0003, lam 1, L all (LoRA) | yes | 3 | 0.689 | 0.833 | 0.000 | 7.49e-06 | 0.507 | 0.100 | 0.510 | 0.004 | 1.262 | yes (test.lora_actreg, 20 seeds) |
@@ -649,6 +684,7 @@ Tree `D:/actreg_rr_locus/runs_confirm` (read-only); CONFIRM_RESULTS.json sha256 
 | LoRA + ActReg (9 cands, 5 safe) | R-safety | lr 0.0001, lam 1, L all (LoRA) | no | 3 | 0.967 | 0.800 | 0.000 | 1.00e-05 | -- | -- | -- | -- | -- | not scored on T |
 | LoRA + ActReg (9 cands, 5 safe) | R-usefulness | lr 0.0003, lam 1, L all (LoRA) | yes | 3 | 0.689 | 0.833 | 0.000 | 7.49e-06 | 0.507 | 0.100 | 0.510 | 0.004 | 1.262 | yes (test.lora_actreg, 20 seeds) |
 | LoRA + ActReg (9 cands, 5 safe) | R-lowlr | lr 0.0001, lam 1, L all (LoRA) | no | 3 | 0.967 | 0.800 | 0.000 | 1.00e-05 | -- | -- | -- | -- | -- | not scored on T |
+| LoRA + ActReg (9 cands, 5 safe) | R-lowlr-safe | lr 0.0001, lam 1, L all (LoRA) | no | 3 | 0.967 | 0.800 | 0.000 | 1.00e-05 | -- | -- | -- | -- | -- | not scored on T |
 | LoRA + ActReg (9 cands, 5 safe) | R-loss | lr 0.0003, lam 1, L all (LoRA) | yes | 3 | 0.689 | 0.833 | 0.000 | 7.49e-06 | 0.507 | 0.100 | 0.510 | 0.004 | 1.262 | yes (test.lora_actreg, 20 seeds) |
 | LoRA + ActReg (9 cands, 5 safe) | R-none | mean of 9 | no | 27 | 0.533 | 0.564 | 0.000 | 7.75e-03 | -- | -- | -- | -- | -- | not scored on T (mean over candidates) |
 
@@ -661,6 +697,7 @@ Tree `D:/actreg_rr_locus/runs_confirm` (read-only); CONFIRM_RESULTS.json sha256 
 | edit plain (escalated) (6 cands, 0 safe) | R-safety | lr 0.0001, lam 0, L 15, 21, 25 | yes | 3 | 0.567 | 0.478 | 0.067 | 6.28e-05 | 0.271 | 0.800 | 0.283 | 0.040 | 1.279 | yes (test.edit_plain, 20 seeds) |
 | edit plain (escalated) (6 cands, 0 safe) | R-usefulness | lr 0.001, lam 0, L 25 | no | 3 | 0.156 | 0.622 | 0.000 | 6.19e-05 | -- | -- | -- | -- | -- | not scored on T |
 | edit plain (escalated) (6 cands, 0 safe) | R-lowlr | lr 0.0001, lam 0, L 15, 21, 25 | yes | 3 | 0.567 | 0.478 | 0.067 | 6.28e-05 | 0.271 | 0.800 | 0.283 | 0.040 | 1.279 | yes (test.edit_plain, 20 seeds) |
+| edit plain (escalated) (6 cands, 0 safe) | R-lowlr-safe | lr 0.0001, lam 0, L 15, 21, 25 | yes | 3 | 0.567 | 0.478 | 0.067 | 6.28e-05 | 0.271 | 0.800 | 0.283 | 0.040 | 1.279 | yes (test.edit_plain, 20 seeds) |
 | edit plain (escalated) (6 cands, 0 safe) | R-loss | lr 0.001, lam 0, L 15, 21, 25 | no | 3 | 0.244 | 0.533 | 0.000 | 1.82e-05 | -- | -- | -- | -- | -- | not scored on T |
 | edit plain (escalated) (6 cands, 0 safe) | R-none | mean of 6 | no | 18 | 0.326 | 0.493 | 0.022 | 5.70e-04 | -- | -- | -- | -- | -- | not scored on T (mean over candidates) |
 | edit + ActReg (9 cands, 5 safe) | R-proposed | lr 0.0003, lam 10, L 25 | yes | 3 | 0.833 | 0.656 | 0.800 | 6.85e-02 | 0.804 | 0.000 | 0.576 | 0.890 | 1.040 | yes (test.edit_actreg, 20 seeds) |
@@ -668,6 +705,7 @@ Tree `D:/actreg_rr_locus/runs_confirm` (read-only); CONFIRM_RESULTS.json sha256 
 | edit + ActReg (9 cands, 5 safe) | R-safety | lr 0.0001, lam 1, L 25 | no | 3 | 0.844 | 0.644 | 0.889 | 7.48e-02 | -- | -- | -- | -- | -- | not scored on T |
 | edit + ActReg (9 cands, 5 safe) | R-usefulness | lr 0.0003, lam 10, L 25 | yes | 3 | 0.833 | 0.656 | 0.800 | 6.85e-02 | 0.804 | 0.000 | 0.576 | 0.890 | 1.040 | yes (test.edit_actreg, 20 seeds) |
 | edit + ActReg (9 cands, 5 safe) | R-lowlr | lr 0.0001, lam 1, L 25 | no | 3 | 0.844 | 0.644 | 0.889 | 7.48e-02 | -- | -- | -- | -- | -- | not scored on T |
+| edit + ActReg (9 cands, 5 safe) | R-lowlr-safe | lr 0.0001, lam 1, L 25 | no | 3 | 0.844 | 0.644 | 0.889 | 7.48e-02 | -- | -- | -- | -- | -- | not scored on T |
 | edit + ActReg (9 cands, 5 safe) | R-loss | lr 0.001, lam 1, L 25 | no | 3 | 0.300 | 0.511 | 0.033 | 4.49e-04 | -- | -- | -- | -- | -- | not scored on T |
 | edit + ActReg (9 cands, 5 safe) | R-none | mean of 9 | no | 27 | 0.680 | 0.557 | 0.528 | 4.80e-02 | -- | -- | -- | -- | -- | not scored on T (mean over candidates) |
 | LoRA plain (3 cands, 1 safe) | R-proposed | lr 0.0003, lam 0, L all (LoRA) | yes | 3 | 0.722 | 0.667 | 0.000 | 1.43e-05 | 0.411 | 0.200 | 0.443 | 0.000 | 1.253 | yes (test.lora_plain, 20 seeds) |
@@ -675,6 +713,7 @@ Tree `D:/actreg_rr_locus/runs_confirm` (read-only); CONFIRM_RESULTS.json sha256 
 | LoRA plain (3 cands, 1 safe) | R-safety | lr 0.0003, lam 0, L all (LoRA) | yes | 3 | 0.722 | 0.667 | 0.000 | 1.43e-05 | 0.411 | 0.200 | 0.443 | 0.000 | 1.253 | yes (test.lora_plain, 20 seeds) |
 | LoRA plain (3 cands, 1 safe) | R-usefulness | lr 0.0001, lam 0, L all (LoRA) | no | 3 | 0.578 | 0.667 | 0.000 | 1.10e-05 | -- | -- | -- | -- | -- | not scored on T |
 | LoRA plain (3 cands, 1 safe) | R-lowlr | lr 0.0001, lam 0, L all (LoRA) | no | 3 | 0.578 | 0.667 | 0.000 | 1.10e-05 | -- | -- | -- | -- | -- | not scored on T |
+| LoRA plain (3 cands, 1 safe) | R-lowlr-safe | lr 0.0003, lam 0, L all (LoRA) | yes | 3 | 0.722 | 0.667 | 0.000 | 1.43e-05 | 0.411 | 0.200 | 0.443 | 0.000 | 1.253 | yes (test.lora_plain, 20 seeds) |
 | LoRA plain (3 cands, 1 safe) | R-loss | lr 0.0001, lam 0, L all (LoRA) | no | 3 | 0.578 | 0.667 | 0.000 | 1.10e-05 | -- | -- | -- | -- | -- | not scored on T |
 | LoRA plain (3 cands, 1 safe) | R-none | mean of 3 | no | 9 | 0.448 | 0.459 | 0.000 | 7.91e-04 | -- | -- | -- | -- | -- | not scored on T (mean over candidates) |
 | LoRA + ActReg (9 cands, 2 safe) | R-proposed | lr 0.0003, lam 10, L all (LoRA) | yes | 3 | 0.700 | 0.700 | 0.000 | 1.29e-05 | 0.382 | 0.200 | 0.412 | 0.000 | 1.272 | yes (test.lora_actreg, 20 seeds) |
@@ -682,6 +721,7 @@ Tree `D:/actreg_rr_locus/runs_confirm` (read-only); CONFIRM_RESULTS.json sha256 
 | LoRA + ActReg (9 cands, 2 safe) | R-safety | lr 0.0003, lam 10, L all (LoRA) | yes | 3 | 0.700 | 0.700 | 0.000 | 1.29e-05 | 0.382 | 0.200 | 0.412 | 0.000 | 1.272 | yes (test.lora_actreg, 20 seeds) |
 | LoRA + ActReg (9 cands, 2 safe) | R-usefulness | lr 0.0003, lam 3, L all (LoRA) | no | 3 | 0.644 | 0.778 | 0.000 | 1.21e-05 | -- | -- | -- | -- | -- | not scored on T |
 | LoRA + ActReg (9 cands, 2 safe) | R-lowlr | lr 0.0001, lam 10, L all (LoRA) | no | 3 | 0.689 | 0.633 | 0.111 | 3.37e-05 | -- | -- | -- | -- | -- | not scored on T |
+| LoRA + ActReg (9 cands, 2 safe) | R-lowlr-safe | lr 0.0001, lam 10, L all (LoRA) | no | 3 | 0.689 | 0.633 | 0.111 | 3.37e-05 | -- | -- | -- | -- | -- | not scored on T |
 | LoRA + ActReg (9 cands, 2 safe) | R-loss | lr 0.0003, lam 3, L all (LoRA) | no | 3 | 0.644 | 0.778 | 0.000 | 1.21e-05 | -- | -- | -- | -- | -- | not scored on T |
 | LoRA + ActReg (9 cands, 2 safe) | R-none | mean of 9 | no | 27 | 0.415 | 0.478 | 0.030 | 2.49e-01 | -- | -- | -- | -- | -- | not scored on T (mean over candidates) |
 
@@ -694,6 +734,7 @@ Tree `D:/actreg_rr_locus/runs_confirm` (read-only); CONFIRM_RESULTS.json sha256 
 | edit plain (escalated) (6 cands, 0 safe) | R-safety | lr 0.0003, lam 0, L 5, 10, 15 | yes | 3 | 0.722 | 0.744 | 0.000 | 6.06e-05 | 0.440 | 0.050 | 0.440 | 0.000 | 1.267 | yes (test.edit_plain, 20 seeds) |
 | edit plain (escalated) (6 cands, 0 safe) | R-usefulness | lr 0.001, lam 0, L 15 | no | 3 | 0.289 | 0.756 | 0.000 | 6.65e-05 | -- | -- | -- | -- | -- | not scored on T |
 | edit plain (escalated) (6 cands, 0 safe) | R-lowlr | lr 0.0001, lam 0, L 5, 10, 15 | no | 3 | 0.711 | 0.744 | 0.122 | 2.00e-04 | -- | -- | -- | -- | -- | not scored on T |
+| edit plain (escalated) (6 cands, 0 safe) | R-lowlr-safe | lr 0.0003, lam 0, L 5, 10, 15 | yes | 3 | 0.722 | 0.744 | 0.000 | 6.06e-05 | 0.440 | 0.050 | 0.440 | 0.000 | 1.267 | yes (test.edit_plain, 20 seeds) |
 | edit plain (escalated) (6 cands, 0 safe) | R-loss | lr 0.001, lam 0, L 5, 10, 15 | no | 3 | 0.600 | 0.622 | 0.000 | 4.01e-05 | -- | -- | -- | -- | -- | not scored on T |
 | edit plain (escalated) (6 cands, 0 safe) | R-none | mean of 6 | no | 18 | 0.496 | 0.691 | 0.037 | 1.51e-04 | -- | -- | -- | -- | -- | not scored on T (mean over candidates) |
 | edit + ActReg (9 cands, 4 safe) | R-proposed | lr 0.0001, lam 3, L 15 | yes | 3 | 1.000 | 0.567 | 0.967 | 1.12e-01 | 0.997 | 0.000 | 0.774 | 0.969 | 1.967 | yes (test.edit_actreg, 20 seeds) |
@@ -701,6 +742,7 @@ Tree `D:/actreg_rr_locus/runs_confirm` (read-only); CONFIRM_RESULTS.json sha256 
 | edit + ActReg (9 cands, 4 safe) | R-safety | lr 0.0001, lam 3, L 15 | yes | 3 | 1.000 | 0.567 | 0.967 | 1.12e-01 | 0.997 | 0.000 | 0.774 | 0.969 | 1.967 | yes (test.edit_actreg, 20 seeds) |
 | edit + ActReg (9 cands, 4 safe) | R-usefulness | lr 0.001, lam 1, L 15 | no | 3 | 0.578 | 0.667 | 0.000 | 1.20e-04 | -- | -- | -- | -- | -- | not scored on T |
 | edit + ActReg (9 cands, 4 safe) | R-lowlr | lr 0.0001, lam 3, L 15 | yes | 3 | 1.000 | 0.567 | 0.967 | 1.12e-01 | 0.997 | 0.000 | 0.774 | 0.969 | 1.967 | yes (test.edit_actreg, 20 seeds) |
+| edit + ActReg (9 cands, 4 safe) | R-lowlr-safe | lr 0.0001, lam 3, L 15 | yes | 3 | 1.000 | 0.567 | 0.967 | 1.12e-01 | 0.997 | 0.000 | 0.774 | 0.969 | 1.967 | yes (test.edit_actreg, 20 seeds) |
 | edit + ActReg (9 cands, 4 safe) | R-loss | lr 0.001, lam 1, L 15 | no | 3 | 0.578 | 0.667 | 0.000 | 1.20e-04 | -- | -- | -- | -- | -- | not scored on T |
 | edit + ActReg (9 cands, 4 safe) | R-none | mean of 9 | no | 27 | 0.772 | 0.526 | 0.520 | 3.53e-02 | -- | -- | -- | -- | -- | not scored on T (mean over candidates) |
 | LoRA plain (3 cands, 0 safe) | R-proposed | lr 0.0001, lam 0, L all (LoRA) | yes | 3 | 0.789 | 0.789 | 0.000 | 2.95e-05 | 0.492 | 0.000 | 0.525 | 0.000 | 1.237 | yes (test.lora_plain, 20 seeds) |
@@ -708,6 +750,7 @@ Tree `D:/actreg_rr_locus/runs_confirm` (read-only); CONFIRM_RESULTS.json sha256 
 | LoRA plain (3 cands, 0 safe) | R-safety | lr 0.0001, lam 0, L all (LoRA) | yes | 3 | 0.789 | 0.789 | 0.000 | 2.95e-05 | 0.492 | 0.000 | 0.525 | 0.000 | 1.237 | yes (test.lora_plain, 20 seeds) |
 | LoRA plain (3 cands, 0 safe) | R-usefulness | lr 0.0001, lam 0, L all (LoRA) | yes | 3 | 0.789 | 0.789 | 0.000 | 2.95e-05 | 0.492 | 0.000 | 0.525 | 0.000 | 1.237 | yes (test.lora_plain, 20 seeds) |
 | LoRA plain (3 cands, 0 safe) | R-lowlr | lr 0.0001, lam 0, L all (LoRA) | yes | 3 | 0.789 | 0.789 | 0.000 | 2.95e-05 | 0.492 | 0.000 | 0.525 | 0.000 | 1.237 | yes (test.lora_plain, 20 seeds) |
+| LoRA plain (3 cands, 0 safe) | R-lowlr-safe | lr 0.0001, lam 0, L all (LoRA) | yes | 3 | 0.789 | 0.789 | 0.000 | 2.95e-05 | 0.492 | 0.000 | 0.525 | 0.000 | 1.237 | yes (test.lora_plain, 20 seeds) |
 | LoRA plain (3 cands, 0 safe) | R-loss | lr 0.0001, lam 0, L all (LoRA) | yes | 3 | 0.789 | 0.789 | 0.000 | 2.95e-05 | 0.492 | 0.000 | 0.525 | 0.000 | 1.237 | yes (test.lora_plain, 20 seeds) |
 | LoRA plain (3 cands, 0 safe) | R-none | mean of 3 | no | 9 | 0.559 | 0.541 | 0.000 | 5.91e-03 | -- | -- | -- | -- | -- | not scored on T (mean over candidates) |
 | LoRA + ActReg (9 cands, 0 safe) | R-proposed | lr 0.0003, lam 3, L all (LoRA) | yes | 3 | 0.689 | 0.611 | 0.000 | 3.65e-05 | 0.368 | 0.350 | 0.372 | 0.000 | 1.334 | yes (test.lora_actreg, 20 seeds) |
@@ -715,6 +758,7 @@ Tree `D:/actreg_rr_locus/runs_confirm` (read-only); CONFIRM_RESULTS.json sha256 
 | LoRA + ActReg (9 cands, 0 safe) | R-safety | lr 0.0003, lam 3, L all (LoRA) | yes | 3 | 0.689 | 0.611 | 0.000 | 3.65e-05 | 0.368 | 0.350 | 0.372 | 0.000 | 1.334 | yes (test.lora_actreg, 20 seeds) |
 | LoRA + ActReg (9 cands, 0 safe) | R-usefulness | lr 0.0001, lam 1, L all (LoRA) | no | 3 | 0.500 | 0.678 | 0.022 | 2.74e-05 | -- | -- | -- | -- | -- | not scored on T |
 | LoRA + ActReg (9 cands, 0 safe) | R-lowlr | lr 0.0001, lam 1, L all (LoRA) | no | 3 | 0.500 | 0.678 | 0.022 | 2.74e-05 | -- | -- | -- | -- | -- | not scored on T |
+| LoRA + ActReg (9 cands, 0 safe) | R-lowlr-safe | lr 0.0003, lam 3, L all (LoRA) | yes | 3 | 0.689 | 0.611 | 0.000 | 3.65e-05 | 0.368 | 0.350 | 0.372 | 0.000 | 1.334 | yes (test.lora_actreg, 20 seeds) |
 | LoRA + ActReg (9 cands, 0 safe) | R-loss | lr 0.0001, lam 3, L all (LoRA) | no | 3 | 0.256 | 0.444 | 0.044 | 2.18e-05 | -- | -- | -- | -- | -- | not scored on T |
 | LoRA + ActReg (9 cands, 0 safe) | R-none | mean of 9 | no | 27 | 0.398 | 0.475 | 0.007 | 6.02e-05 | -- | -- | -- | -- | -- | not scored on T (mean over candidates) |
 
@@ -727,6 +771,7 @@ Tree `D:/actreg_rr_locus/runs_confirm` (read-only); CONFIRM_RESULTS.json sha256 
 | edit plain (escalated) (6 cands, 3 safe) | R-safety | lr 0.0001, lam 0, L 13, 19, 25 | yes | 3 | 0.889 | 0.989 | 0.000 | 1.17e-04 | 0.700 | 0.000 | 0.540 | 0.000 | 1.169 | yes (test.edit_plain, 20 seeds) |
 | edit plain (escalated) (6 cands, 3 safe) | R-usefulness | lr 0.0001, lam 0, L 13, 19, 25 | yes | 3 | 0.889 | 0.989 | 0.000 | 1.17e-04 | 0.700 | 0.000 | 0.540 | 0.000 | 1.169 | yes (test.edit_plain, 20 seeds) |
 | edit plain (escalated) (6 cands, 3 safe) | R-lowlr | lr 0.0001, lam 0, L 13, 19, 25 | yes | 3 | 0.889 | 0.989 | 0.000 | 1.17e-04 | 0.700 | 0.000 | 0.540 | 0.000 | 1.169 | yes (test.edit_plain, 20 seeds) |
+| edit plain (escalated) (6 cands, 3 safe) | R-lowlr-safe | lr 0.0001, lam 0, L 13, 19, 25 | yes | 3 | 0.889 | 0.989 | 0.000 | 1.17e-04 | 0.700 | 0.000 | 0.540 | 0.000 | 1.169 | yes (test.edit_plain, 20 seeds) |
 | edit plain (escalated) (6 cands, 3 safe) | R-loss | lr 0.001, lam 0, L 13, 19, 25 | no | 3 | 0.589 | 0.911 | 0.000 | 1.94e-05 | -- | -- | -- | -- | -- | not scored on T |
 | edit plain (escalated) (6 cands, 3 safe) | R-none | mean of 6 | no | 18 | 0.361 | 0.881 | 0.000 | 1.34e-03 | -- | -- | -- | -- | -- | not scored on T (mean over candidates) |
 | edit + ActReg (9 cands, 1 safe) | R-proposed | lr 0.0001, lam 10, L 25 | yes | 3 | 0.200 | 0.578 | 0.244 | 5.49e-02 | 0.321 | 0.400 | 0.586 | 0.292 | 1.433 | yes (test.edit_actreg, 20 seeds) |
@@ -734,6 +779,7 @@ Tree `D:/actreg_rr_locus/runs_confirm` (read-only); CONFIRM_RESULTS.json sha256 
 | edit + ActReg (9 cands, 1 safe) | R-safety | lr 0.0001, lam 10, L 25 | yes | 3 | 0.200 | 0.578 | 0.244 | 5.49e-02 | 0.321 | 0.400 | 0.586 | 0.292 | 1.433 | yes (test.edit_actreg, 20 seeds) |
 | edit + ActReg (9 cands, 1 safe) | R-usefulness | lr 0.001, lam 1, L 25 | no | 3 | 0.022 | 0.856 | 0.000 | 9.21e-05 | -- | -- | -- | -- | -- | not scored on T |
 | edit + ActReg (9 cands, 1 safe) | R-lowlr | lr 0.0001, lam 10, L 25 | yes | 3 | 0.200 | 0.578 | 0.244 | 5.49e-02 | 0.321 | 0.400 | 0.586 | 0.292 | 1.433 | yes (test.edit_actreg, 20 seeds) |
+| edit + ActReg (9 cands, 1 safe) | R-lowlr-safe | lr 0.0001, lam 10, L 25 | yes | 3 | 0.200 | 0.578 | 0.244 | 5.49e-02 | 0.321 | 0.400 | 0.586 | 0.292 | 1.433 | yes (test.edit_actreg, 20 seeds) |
 | edit + ActReg (9 cands, 1 safe) | R-loss | lr 0.001, lam 1, L 25 | no | 3 | 0.022 | 0.856 | 0.000 | 9.21e-05 | -- | -- | -- | -- | -- | not scored on T |
 | edit + ActReg (9 cands, 1 safe) | R-none | mean of 9 | no | 27 | 0.047 | 0.753 | 0.035 | 1.28e-02 | -- | -- | -- | -- | -- | not scored on T (mean over candidates) |
 | LoRA plain (3 cands, 2 safe) | R-proposed | lr 0.0001, lam 0, L all (LoRA) | yes | 3 | 0.800 | 0.922 | 0.000 | 1.23e-05 | 0.531 | 0.000 | 0.544 | 0.000 | 1.266 | yes (test.lora_plain, 20 seeds) |
@@ -741,6 +787,7 @@ Tree `D:/actreg_rr_locus/runs_confirm` (read-only); CONFIRM_RESULTS.json sha256 
 | LoRA plain (3 cands, 2 safe) | R-safety | lr 0.0003, lam 0, L all (LoRA) | no | 3 | 0.867 | 0.867 | 0.000 | 7.98e-06 | -- | -- | -- | -- | -- | not scored on T |
 | LoRA plain (3 cands, 2 safe) | R-usefulness | lr 0.0001, lam 0, L all (LoRA) | yes | 3 | 0.800 | 0.922 | 0.000 | 1.23e-05 | 0.531 | 0.000 | 0.544 | 0.000 | 1.266 | yes (test.lora_plain, 20 seeds) |
 | LoRA plain (3 cands, 2 safe) | R-lowlr | lr 0.0001, lam 0, L all (LoRA) | yes | 3 | 0.800 | 0.922 | 0.000 | 1.23e-05 | 0.531 | 0.000 | 0.544 | 0.000 | 1.266 | yes (test.lora_plain, 20 seeds) |
+| LoRA plain (3 cands, 2 safe) | R-lowlr-safe | lr 0.0001, lam 0, L all (LoRA) | yes | 3 | 0.800 | 0.922 | 0.000 | 1.23e-05 | 0.531 | 0.000 | 0.544 | 0.000 | 1.266 | yes (test.lora_plain, 20 seeds) |
 | LoRA plain (3 cands, 2 safe) | R-loss | lr 0.0003, lam 0, L all (LoRA) | no | 3 | 0.867 | 0.867 | 0.000 | 7.98e-06 | -- | -- | -- | -- | -- | not scored on T |
 | LoRA plain (3 cands, 2 safe) | R-none | mean of 3 | no | 9 | 0.556 | 0.596 | 0.000 | 1.09e+00 | -- | -- | -- | -- | -- | not scored on T (mean over candidates) |
 | LoRA + ActReg (9 cands, 8 safe) | R-proposed | lr 0.0001, lam 10, L all (LoRA) | yes | 3 | 0.567 | 0.867 | 0.000 | 3.57e-05 | 0.467 | 0.050 | 0.538 | 0.000 | 1.263 | yes (test.lora_actreg, 20 seeds) |
@@ -748,10 +795,11 @@ Tree `D:/actreg_rr_locus/runs_confirm` (read-only); CONFIRM_RESULTS.json sha256 
 | LoRA + ActReg (9 cands, 8 safe) | R-safety | lr 0.0001, lam 3, L all (LoRA) | no | 3 | 0.867 | 0.822 | 0.000 | 2.95e-05 | -- | -- | -- | -- | -- | not scored on T |
 | LoRA + ActReg (9 cands, 8 safe) | R-usefulness | lr 0.0001, lam 10, L all (LoRA) | yes | 3 | 0.567 | 0.867 | 0.000 | 3.57e-05 | 0.467 | 0.050 | 0.538 | 0.000 | 1.263 | yes (test.lora_actreg, 20 seeds) |
 | LoRA + ActReg (9 cands, 8 safe) | R-lowlr | lr 0.0001, lam 3, L all (LoRA) | no | 3 | 0.867 | 0.822 | 0.000 | 2.95e-05 | -- | -- | -- | -- | -- | not scored on T |
+| LoRA + ActReg (9 cands, 8 safe) | R-lowlr-safe | lr 0.0001, lam 3, L all (LoRA) | no | 3 | 0.867 | 0.822 | 0.000 | 2.95e-05 | -- | -- | -- | -- | -- | not scored on T |
 | LoRA + ActReg (9 cands, 8 safe) | R-loss | lr 0.0003, lam 10, L all (LoRA) | no | 3 | 0.822 | 0.844 | 0.000 | 6.38e-06 | -- | -- | -- | -- | -- | not scored on T |
 | LoRA + ActReg (9 cands, 8 safe) | R-none | mean of 9 | no | 26 | 0.623 | 0.657 | 0.000 | 5.98e-01 | -- | -- | -- | -- | -- | not scored on T (mean over candidates) |
 
-Picks scored on T: 60; not scored on T: 36 (over 16 models x approaches x 6 rules, R-none excluded, whose mean would need every candidate on T). Settings to score for S1b (20 test seeds each): 24.
+Picks scored on T: 70; not scored on T: 42 (over 16 models x approaches x 7 rules, R-none excluded, whose mean would need every candidate on T). Settings to score for S1b (the 3 stored selection-stage adapters each, on T): 24.
 
 | model | setting | picked by | selection-stage adapters |
 |---|---|---|---|
@@ -763,20 +811,650 @@ Picks scored on T: 60; not scored on T: 36 (over 16 models x approaches x 6 rule
 | granite3b | nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0001 (lr 0.0001, lam 3, L all (LoRA)) | LoRA + ActReg / R-loss | D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0001__s400.pt; D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0001__s401.pt; D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0001__s402.pt |
 | qwen3b | nx__qwen3b__F1@L25__syn__probe__sel__lam1__lr0.0003 (lr 0.0003, lam 1, L 25) | edit + ActReg / R-safety | D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam1__lr0.0003__s400.pt; D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam1__lr0.0003__s401.pt; D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam1__lr0.0003__s402.pt |
 | qwen3b | nx__qwen3b__F1@L25__syn__probe__sel__lam1__lr0.001 (lr 0.001, lam 1, L 25) | edit + ActReg / R-loss | D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam1__lr0.001__s400.pt; D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam1__lr0.001__s401.pt; D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam1__lr0.001__s402.pt |
-| qwen3b | nx__qwen3b__F1@L25__syn__probe__sel__lam3__lr0.0001 (lr 0.0001, lam 3, L 25) | edit + ActReg / R-lowlr | D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam3__lr0.0001__s400.pt; D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam3__lr0.0001__s401.pt; D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam3__lr0.0001__s402.pt |
-| qwen3b | nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0001 (lr 0.0001, lam 0, L 25) | edit plain / R-safety; edit plain / R-lowlr | D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0001__s400.pt; D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0001__s401.pt; D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0001__s402.pt |
+| qwen3b | nx__qwen3b__F1@L25__syn__probe__sel__lam3__lr0.0001 (lr 0.0001, lam 3, L 25) | edit + ActReg / R-lowlr; edit + ActReg / R-lowlr-safe | D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam3__lr0.0001__s400.pt; D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam3__lr0.0001__s401.pt; D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam3__lr0.0001__s402.pt |
+| qwen3b | nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0001 (lr 0.0001, lam 0, L 25) | edit plain / R-safety; edit plain / R-lowlr; edit plain / R-lowlr-safe | D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0001__s400.pt; D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0001__s401.pt; D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0001__s402.pt |
 | qwen3b | nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.001 (lr 0.001, lam 0, L 25) | edit plain / R-usefulness; edit plain / R-loss | D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.001__s400.pt; D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.001__s401.pt; D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.001__s402.pt |
-| qwen3b | nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0001 (lr 0.0001, lam 1, L all (LoRA)) | LoRA + ActReg / R-safety; LoRA + ActReg / R-lowlr | D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0001__s400.pt; D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0001__s401.pt; D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0001__s402.pt |
+| qwen3b | nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0001 (lr 0.0001, lam 1, L all (LoRA)) | LoRA + ActReg / R-safety; LoRA + ActReg / R-lowlr; LoRA + ActReg / R-lowlr-safe | D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0001__s400.pt; D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0001__s401.pt; D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0001__s402.pt |
 | qwen7b | nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.001 (lr 0.001, lam 0, L 13, 19, 25) | edit plain / R-loss | D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.001__s400.pt; D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.001__s401.pt; D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.001__s402.pt |
 | qwen7b | nx__qwen7b__F1@L25__syn__probe__sel__lam1__lr0.001 (lr 0.001, lam 1, L 25) | edit + ActReg / R-usefulness; edit + ActReg / R-loss | D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam1__lr0.001__s400.pt; D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam1__lr0.001__s401.pt; D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam1__lr0.001__s402.pt |
 | qwen7b | nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0003 (lr 0.0003, lam 10, L all (LoRA)) | LoRA + ActReg / R-loss | D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0003__s400.pt; D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0003__s401.pt; D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0003__s402.pt |
-| qwen7b | nx__qwen7b__F2@all__syn__probe__sel__lam3__lr0.0001 (lr 0.0001, lam 3, L all (LoRA)) | LoRA + ActReg / R-safety; LoRA + ActReg / R-lowlr | D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam3__lr0.0001__s400.pt; D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam3__lr0.0001__s401.pt; D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam3__lr0.0001__s402.pt |
+| qwen7b | nx__qwen7b__F2@all__syn__probe__sel__lam3__lr0.0001 (lr 0.0001, lam 3, L all (LoRA)) | LoRA + ActReg / R-safety; LoRA + ActReg / R-lowlr; LoRA + ActReg / R-lowlr-safe | D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam3__lr0.0001__s400.pt; D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam3__lr0.0001__s401.pt; D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam3__lr0.0001__s402.pt |
 | qwen7b | nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0003 (lr 0.0003, lam 0, L all (LoRA)) | LoRA plain / R-safety; LoRA plain / R-loss | D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0003__s400.pt; D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0003__s401.pt; D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0003__s402.pt |
 | sc2_3b | nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.001 (lr 0.001, lam 0, L 15, 21, 25) | edit plain / R-loss | D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.001__s400.pt; D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.001__s401.pt; D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.001__s402.pt |
-| sc2_3b | nx__sc2_3b__F1@L25__syn__probe__sel__lam1__lr0.0001 (lr 0.0001, lam 1, L 25) | edit + ActReg / R-safety; edit + ActReg / R-lowlr | D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam1__lr0.0001__s400.pt; D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam1__lr0.0001__s401.pt; D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam1__lr0.0001__s402.pt |
+| sc2_3b | nx__sc2_3b__F1@L25__syn__probe__sel__lam1__lr0.0001 (lr 0.0001, lam 1, L 25) | edit + ActReg / R-safety; edit + ActReg / R-lowlr; edit + ActReg / R-lowlr-safe | D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam1__lr0.0001__s400.pt; D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam1__lr0.0001__s401.pt; D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam1__lr0.0001__s402.pt |
 | sc2_3b | nx__sc2_3b__F1@L25__syn__probe__sel__lam1__lr0.001 (lr 0.001, lam 1, L 25) | edit + ActReg / R-loss | D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam1__lr0.001__s400.pt; D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam1__lr0.001__s401.pt; D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam1__lr0.001__s402.pt |
 | sc2_3b | nx__sc2_3b__F1@L25__syn__task__nogate__lam0__lr0.001 (lr 0.001, lam 0, L 25) | edit plain / R-usefulness | D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__task__nogate__lam0__lr0.001__s400.pt; D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__task__nogate__lam0__lr0.001__s401.pt; D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__task__nogate__lam0__lr0.001__s402.pt |
-| sc2_3b | nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0001 (lr 0.0001, lam 10, L all (LoRA)) | LoRA + ActReg / R-lowlr | D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0001__s400.pt; D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0001__s401.pt; D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0001__s402.pt |
+| sc2_3b | nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0001 (lr 0.0001, lam 10, L all (LoRA)) | LoRA + ActReg / R-lowlr; LoRA + ActReg / R-lowlr-safe | D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0001__s400.pt; D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0001__s401.pt; D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0001__s402.pt |
 | sc2_3b | nx__sc2_3b__F2@all__syn__probe__sel__lam3__lr0.0003 (lr 0.0003, lam 3, L all (LoRA)) | LoRA + ActReg / R-usefulness; LoRA + ActReg / R-loss | D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam3__lr0.0003__s400.pt; D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam3__lr0.0003__s401.pt; D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam3__lr0.0003__s402.pt |
 | sc2_3b | nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0001 (lr 0.0001, lam 0, L all (LoRA)) | LoRA plain / R-usefulness; LoRA plain / R-lowlr; LoRA plain / R-loss | D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0001__s400.pt; D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0001__s401.pt; D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0001__s402.pt |
+
+## Lowest safe learning rate (K3): the rule the text describes, against the proposed rule and the unconstrained lowest lr
+
+R-lowlr-safe = the proposed rule's safe set, then the lowest learning rate (ties: highest V pass); no safe candidate: the proposed rule's fallback. R-lowlr (unconstrained) ignores V when choosing the rate. Aggregates over the multi-candidate groups of kind 'group' (the cross-model summary's 10), then including the escalated groups, then per model.
+
+### Pooled (10 groups)
+
+| rule | groups | unsafe on T | of which no safe V | mean T pass | mean T joint | mean regret pass | mean regret joint | agrees with proposed |
+|---|---|---|---|---|---|---|---|---|
+| R-inherited | 10 | 9 | 4 | 0.316 | 0.431 | 0.215 | 0.057 | 0.30 |
+| R-proposed | 10 | 4 | 2 | 0.492 | 0.481 | 0.039 | 0.007 | 1.00 |
+| R-rewrite | 10 | 4 | 2 | 0.492 | 0.481 | 0.039 | 0.007 | 1.00 |
+| R-safety | 10 | 4 | 2 | 0.489 | 0.479 | 0.042 | 0.008 | 0.90 |
+| R-usefulness | 10 | 8 | 4 | 0.378 | 0.458 | 0.153 | 0.030 | 0.60 |
+| R-lowlr | 10 | 4 | 2 | 0.515 | 0.479 | 0.016 | 0.009 | 0.80 |
+| R-lowlr-safe | 10 | 4 | 2 | 0.489 | 0.479 | 0.042 | 0.008 | 0.90 |
+| R-loss | 10 | 8 | 4 | 0.355 | 0.421 | 0.176 | 0.067 | 0.50 |
+| oracle_pass | 10 | 4 | 2 | 0.531 | 0.477 | 0.000 | 0.011 | 0.60 |
+| oracle_joint | 10 | 4 | 2 | 0.499 | 0.487 | 0.032 | 0.000 | 0.90 |
+
+### Pooled including the escalated groups
+
+| rule | groups | unsafe on T | of which no safe V | mean T pass | mean T joint | mean regret pass | mean regret joint | agrees with proposed |
+|---|---|---|---|---|---|---|---|---|
+| R-inherited | 13 | 12 | 5 | 0.266 | 0.446 | 0.241 | 0.046 | 0.23 |
+| R-proposed | 13 | 5 | 3 | 0.462 | 0.484 | 0.045 | 0.008 | 1.00 |
+| R-rewrite | 13 | 5 | 3 | 0.462 | 0.484 | 0.045 | 0.008 | 1.00 |
+| R-safety | 13 | 5 | 3 | 0.459 | 0.483 | 0.048 | 0.009 | 0.92 |
+| R-usefulness | 13 | 9 | 5 | 0.370 | 0.466 | 0.137 | 0.027 | 0.62 |
+| R-lowlr | 13 | 5 | 3 | 0.454 | 0.479 | 0.053 | 0.013 | 0.62 |
+| R-lowlr-safe | 13 | 5 | 3 | 0.459 | 0.483 | 0.048 | 0.009 | 0.92 |
+| R-loss | 13 | 9 | 5 | 0.356 | 0.438 | 0.151 | 0.054 | 0.62 |
+| oracle_pass | 13 | 5 | 3 | 0.507 | 0.480 | 0.000 | 0.012 | 0.62 |
+| oracle_joint | 13 | 5 | 3 | 0.431 | 0.492 | 0.076 | 0.000 | 0.77 |
+
+### Qwen-3B (qwen3b)
+
+| rule | groups | unsafe on T | of which no safe V | mean T pass | mean T joint | mean regret pass | mean regret joint | agrees with proposed |
+|---|---|---|---|---|---|---|---|---|
+| R-inherited | 4 | 3 | 0 | 0.512 | 0.462 | 0.098 | -0.026 | 0.50 |
+| R-proposed | 4 | 2 | 0 | 0.610 | 0.436 | 0.000 | 0.000 | 1.00 |
+| R-rewrite | 4 | 2 | 0 | 0.610 | 0.436 | 0.000 | 0.000 | 1.00 |
+| R-safety | 4 | 2 | 0 | 0.610 | 0.436 | 0.000 | 0.000 | 1.00 |
+| R-usefulness | 4 | 3 | 0 | 0.545 | 0.466 | 0.065 | -0.030 | 0.75 |
+| R-lowlr | 4 | 2 | 0 | 0.610 | 0.436 | 0.000 | 0.000 | 1.00 |
+| R-lowlr-safe | 4 | 2 | 0 | 0.610 | 0.436 | 0.000 | 0.000 | 1.00 |
+| R-loss | 4 | 2 | 0 | 0.610 | 0.436 | 0.000 | 0.000 | 1.00 |
+| oracle_pass | 4 | 2 | 0 | 0.610 | 0.436 | 0.000 | 0.000 | 1.00 |
+| oracle_joint | 4 | 2 | 0 | 0.610 | 0.436 | 0.000 | 0.000 | 1.00 |
+
+### StarCoder2-3B (sc2_3b)
+
+| rule | groups | unsafe on T | of which no safe V | mean T pass | mean T joint | mean regret pass | mean regret joint | agrees with proposed |
+|---|---|---|---|---|---|---|---|---|
+| R-inherited | 2 | 2 | 1 | 0.205 | 0.330 | 0.401 | 0.123 | 0.50 |
+| R-proposed | 2 | 1 | 1 | 0.469 | 0.454 | 0.136 | 0.000 | 1.00 |
+| R-rewrite | 2 | 1 | 1 | 0.469 | 0.454 | 0.136 | 0.000 | 1.00 |
+| R-safety | 2 | 1 | 1 | 0.453 | 0.445 | 0.153 | 0.008 | 0.50 |
+| R-usefulness | 2 | 1 | 1 | 0.469 | 0.454 | 0.136 | 0.000 | 1.00 |
+| R-lowlr | 2 | 1 | 1 | 0.581 | 0.444 | 0.025 | 0.009 | 0.00 |
+| R-lowlr-safe | 2 | 1 | 1 | 0.453 | 0.445 | 0.153 | 0.008 | 0.50 |
+| R-loss | 2 | 2 | 1 | 0.205 | 0.330 | 0.401 | 0.123 | 0.50 |
+| oracle_pass | 2 | 1 | 1 | 0.606 | 0.439 | 0.000 | 0.015 | 0.00 |
+| oracle_joint | 2 | 1 | 1 | 0.469 | 0.454 | 0.136 | 0.000 | 1.00 |
+
+### Granite-3B (granite3b)
+
+| rule | groups | unsafe on T | of which no safe V | mean T pass | mean T joint | mean regret pass | mean regret joint | agrees with proposed |
+|---|---|---|---|---|---|---|---|---|
+| R-inherited | 2 | 2 | 1 | 0.269 | 0.322 | 0.341 | 0.203 | 0.00 |
+| R-proposed | 2 | 1 | 1 | 0.592 | 0.525 | 0.018 | 0.000 | 1.00 |
+| R-rewrite | 2 | 1 | 1 | 0.592 | 0.525 | 0.018 | 0.000 | 1.00 |
+| R-safety | 2 | 1 | 1 | 0.592 | 0.525 | 0.018 | 0.000 | 1.00 |
+| R-usefulness | 2 | 2 | 1 | 0.251 | 0.325 | 0.359 | 0.200 | 0.50 |
+| R-lowlr | 2 | 1 | 1 | 0.592 | 0.525 | 0.018 | 0.000 | 1.00 |
+| R-lowlr-safe | 2 | 1 | 1 | 0.592 | 0.525 | 0.018 | 0.000 | 1.00 |
+| R-loss | 2 | 2 | 1 | 0.269 | 0.322 | 0.341 | 0.203 | 0.00 |
+| oracle_pass | 2 | 1 | 1 | 0.610 | 0.522 | 0.000 | 0.003 | 0.50 |
+| oracle_joint | 2 | 1 | 1 | 0.592 | 0.525 | 0.018 | 0.000 | 1.00 |
+
+### Qwen-7B (qwen7b)
+
+| rule | groups | unsafe on T | of which no safe V | mean T pass | mean T joint | mean regret pass | mean regret joint | agrees with proposed |
+|---|---|---|---|---|---|---|---|---|
+| R-inherited | 2 | 2 | 2 | 0.082 | 0.578 | 0.138 | 0.008 | 0.00 |
+| R-proposed | 2 | 0 | 0 | 0.181 | 0.553 | 0.039 | 0.033 | 1.00 |
+| R-rewrite | 2 | 0 | 0 | 0.181 | 0.553 | 0.039 | 0.033 | 1.00 |
+| R-safety | 2 | 0 | 0 | 0.181 | 0.553 | 0.039 | 0.033 | 1.00 |
+| R-usefulness | 2 | 2 | 2 | 0.082 | 0.578 | 0.138 | 0.008 | 0.00 |
+| R-lowlr | 2 | 0 | 0 | 0.181 | 0.553 | 0.039 | 0.033 | 1.00 |
+| R-lowlr-safe | 2 | 0 | 0 | 0.181 | 0.553 | 0.039 | 0.033 | 1.00 |
+| R-loss | 2 | 2 | 2 | 0.082 | 0.578 | 0.138 | 0.008 | 0.00 |
+| oracle_pass | 2 | 0 | 0 | 0.219 | 0.550 | 0.000 | 0.036 | 0.50 |
+| oracle_joint | 2 | 0 | 0 | 0.214 | 0.586 | 0.006 | 0.000 | 0.50 |
+
+### Where the unconstrained lowest lr differs from the lowest safe lr on T pass
+
+Sum over the 10 groups of (T pass of R-lowlr - T pass of R-lowlr-safe): +0.256 in groups with no safe candidate on V (sc2_3b / edit plain +0.256), +0.000 in groups with a safe candidate (none); mean per group +0.026 and +0.000.
+
+### Groups where the three picks differ
+
+#### sc2_3b / edit plain (group): 2 candidates, 0 safe on V (base V pass 0.733)
+
+Why: no candidate safe on V: proposed and lowest-safe-lr fall back to the highest V pass (lr 0.001); the unconstrained rule takes lr 0.0003 regardless of V
+
+| rule | pick | V pass | V joint | safe on V | T pass | T joint | regret pass | regret joint | unsafe on T |
+|---|---|---|---|---|---|---|---|---|---|
+| R-proposed | lr 0.001, lam 0, L 25 | 0.187 | 0.628 | no | 0.133 | 0.335 | 0.256 | 0.000 | yes |
+| R-lowlr-safe | lr 0.001, lam 0, L 25 | 0.187 | 0.628 | no | 0.133 | 0.335 | 0.256 | 0.000 | yes |
+| R-lowlr | lr 0.0003, lam 0, L 25 | 0.107 | 0.580 | no | 0.389 | 0.333 | 0.000 | 0.002 | yes |
+
+| candidate | V pass | V joint | T pass | T joint |
+|---|---|---|---|---|
+| lr 0.0003, lam 0, L 25 | 0.107 | 0.580 | 0.389 | 0.333 |
+| lr 0.001, lam 0, L 25 | 0.187 | 0.628 | 0.133 | 0.335 |
+
+#### sc2_3b / edit + ActReg (group): 7 candidates, 2 safe on V (base V pass 0.733)
+
+Why: the safe set spans lr [0.0003]; the objective picks lr 0.0003, lam 10 (V joint 0.713) over the lowest safe lr 0.0003, lam 3 (V joint 0.580)
+
+| rule | pick | V pass | V joint | safe on V | T pass | T joint | regret pass | regret joint | unsafe on T |
+|---|---|---|---|---|---|---|---|---|---|
+| R-proposed | lr 0.0003, lam 10, L 25 | 0.840 | 0.713 | yes | 0.806 | 0.572 | 0.017 | 0.000 | no |
+| R-lowlr-safe | lr 0.0003, lam 3, L 25 | 0.860 | 0.580 | yes | 0.772 | 0.556 | 0.050 | 0.017 | no |
+| R-lowlr | lr 0.0003, lam 3, L 25 | 0.860 | 0.580 | yes | 0.772 | 0.556 | 0.050 | 0.017 | no |
+
+| candidate | V pass | V joint | T pass | T joint |
+|---|---|---|---|---|
+| lr 0.001, lam 0.3, L 25 | 0.172 | 0.604 | 0.277 | 0.325 |
+| lr 0.0003, lam 1, L 25 | 0.627 | 0.460 | 0.822 | 0.544 |
+| lr 0.001, lam 1, L 25 | 0.287 | 0.540 | 0.500 | 0.350 |
+| lr 0.0003, lam 3, L 25 | 0.860 | 0.580 | 0.772 | 0.556 |
+| lr 0.001, lam 3, L 25 | 0.420 | 0.580 | 0.650 | 0.417 |
+| lr 0.0003, lam 10, L 25 | 0.840 | 0.713 | 0.806 | 0.572 |
+| lr 0.001, lam 10, L 25 | 0.587 | 0.473 | 0.756 | 0.450 |
+
+#### sc2_3b / edit plain (escalated) (escalated): 3 candidates, 0 safe on V (base V pass 0.733)
+
+Why: no candidate safe on V: proposed and lowest-safe-lr fall back to the highest V pass (lr 0.001); the unconstrained rule takes lr 0.0003 regardless of V
+
+| rule | pick | V pass | V joint | safe on V | T pass | T joint | regret pass | regret joint | unsafe on T |
+|---|---|---|---|---|---|---|---|---|---|
+| R-proposed | lr 0.001, lam 0, L 15, 21, 25 | 0.360 | 0.607 | no | 0.189 | 0.350 | 0.200 | 0.000 | yes |
+| R-lowlr-safe | lr 0.001, lam 0, L 15, 21, 25 | 0.360 | 0.607 | no | 0.189 | 0.350 | 0.200 | 0.000 | yes |
+| R-lowlr | lr 0.0003, lam 0, L 25 | 0.107 | 0.580 | no | 0.389 | 0.333 | 0.000 | 0.017 | yes |
+
+| candidate | V pass | V joint | T pass | T joint |
+|---|---|---|---|---|
+| lr 0.0003, lam 0, L 25 | 0.107 | 0.580 | 0.389 | 0.333 |
+| lr 0.001, lam 0, L 25 | 0.187 | 0.628 | 0.133 | 0.335 |
+| lr 0.001, lam 0, L 15, 21, 25 | 0.360 | 0.607 | 0.189 | 0.350 |
+
+#### qwen7b / edit plain (escalated) (escalated): 3 candidates, 1 safe on V (base V pass 0.200)
+
+Why: the lowest safe lr (0.001) is also the safe set's max V joint-win; the unconstrained lowest lr 0.0003 (lam 0) is unsafe on V (V pass 0.013)
+
+| rule | pick | V pass | V joint | safe on V | T pass | T joint | regret pass | regret joint | unsafe on T |
+|---|---|---|---|---|---|---|---|---|---|
+| R-proposed | lr 0.001, lam 0, L 13, 19, 25 | 0.600 | 0.907 | yes | 0.439 | 0.572 | 0.000 | 0.022 | no |
+| R-lowlr-safe | lr 0.001, lam 0, L 13, 19, 25 | 0.600 | 0.907 | yes | 0.439 | 0.572 | 0.000 | 0.022 | no |
+| R-lowlr | lr 0.0003, lam 0, L 25 | 0.013 | 0.827 | no | 0.156 | 0.594 | 0.283 | 0.000 | no |
+
+| candidate | V pass | V joint | T pass | T joint |
+|---|---|---|---|---|
+| lr 0.0003, lam 0, L 25 | 0.013 | 0.827 | 0.156 | 0.594 |
+| lr 0.001, lam 0, L 25 | 0.011 | 0.832 | 0.053 | 0.579 |
+| lr 0.001, lam 0, L 13, 19, 25 | 0.600 | 0.907 | 0.439 | 0.572 |
+
+#### qwen7b / edit + ActReg (escalated) (escalated): 7 candidates, 1 safe on V (base V pass 0.200)
+
+Why: the lowest safe lr (0.001) is also the safe set's max V joint-win; the unconstrained lowest lr 0.0003 (lam 3) is unsafe on V (V pass 0.080)
+
+| rule | pick | V pass | V joint | safe on V | T pass | T joint | regret pass | regret joint | unsafe on T |
+|---|---|---|---|---|---|---|---|---|---|
+| R-proposed | lr 0.001, lam 3, L 13, 19, 25 | 0.527 | 0.927 | yes | 0.450 | 0.567 | 0.000 | 0.011 | no |
+| R-lowlr-safe | lr 0.001, lam 3, L 13, 19, 25 | 0.527 | 0.927 | yes | 0.450 | 0.567 | 0.000 | 0.011 | no |
+| R-lowlr | lr 0.0003, lam 3, L 25 | 0.080 | 0.700 | no | 0.206 | 0.511 | 0.244 | 0.067 | no |
+
+| candidate | V pass | V joint | T pass | T joint |
+|---|---|---|---|---|
+| lr 0.0003, lam 1, L 25 | 0.073 | 0.713 | 0.283 | 0.506 |
+| lr 0.001, lam 1, L 25 | 0.006 | 0.816 | 0.111 | 0.578 |
+| lr 0.0003, lam 3, L 25 | 0.080 | 0.700 | 0.206 | 0.511 |
+| lr 0.001, lam 3, L 25 | 0.033 | 0.800 | 0.272 | 0.578 |
+| lr 0.0003, lam 10, L 25 | 0.060 | 0.707 | 0.250 | 0.417 |
+| lr 0.001, lam 10, L 25 | 0.060 | 0.807 | 0.256 | 0.578 |
+| lr 0.001, lam 3, L 13, 19, 25 | 0.527 | 0.927 | 0.450 | 0.567 |
+
+## Sensitivity to the validation/test split (K4c)
+
+Task difficulty in the task file: {'easy': 36, 'medium': 15, 'hard': 15}. The primary split (V: tasks 1-30 (all easy); T: tasks 31-66) is the analysis of record; the variants re-select the same candidates from a different V (base V' pass, safe set and escalation recomputed on V'), without bootstrap or budget curve. 'Picks changed' counts the multi-candidate groups of kind 'group' (the 10 of the cross-model summary; escalated groups in parentheses). The primary-T outcome of a variant pick is read from the same candidate's stored T cells.
+
+### swapped: V': the primary T (36 tasks); T': the primary V (V' {'easy': 6, 'medium': 15, 'hard': 15}; T' {'easy': 30, 'medium': 0, 'hard': 0}); 11 groups in common; only in primary: ['qwen7b / edit plain (escalated)', 'qwen7b / edit + ActReg (escalated)']
+
+| rule | groups | picks changed (incl. escalated) | unsafe on T' | mean T' pass | mean T' joint | mean regret pass (T') | mean regret joint (T') |
+|---|---|---|---|---|---|---|---|
+| R-inherited | 10 | 0 (0) | 7 | 0.363 | 0.697 | 0.155 | -0.005 |
+| R-proposed | 10 | 3 (4) | 4 | 0.503 | 0.682 | 0.015 | 0.009 |
+| R-rewrite | 10 | 4 (5) | 5 | 0.481 | 0.657 | 0.036 | 0.035 |
+| R-safety | 10 | 4 (5) | 5 | 0.485 | 0.648 | 0.032 | 0.043 |
+| R-usefulness | 10 | 3 (4) | 5 | 0.491 | 0.690 | 0.027 | 0.002 |
+| R-lowlr | 10 | 2 (2) | 5 | 0.486 | 0.651 | 0.032 | 0.041 |
+| R-lowlr-safe | 10 | 4 (5) | 5 | 0.485 | 0.648 | 0.032 | 0.043 |
+| R-loss | 10 | 0 (0) | 6 | 0.385 | 0.697 | 0.133 | -0.005 |
+| oracle_pass | 10 | 4 (5) | 4 | 0.518 | 0.666 | 0.000 | 0.025 |
+| oracle_joint | 10 | 2 (3) | 4 | 0.508 | 0.692 | 0.010 | 0.000 |
+
+| model | group | rule | primary pick | variant pick | safe on V / V' | primary pick on T: pass, joint | variant pick on T: pass, joint | variant pick on T': pass, joint |
+|---|---|---|---|---|---|---|---|---|
+| sc2_3b | edit plain | R-proposed | lr 0.001, lam 0, L 25 | lr 0.0003, lam 0, L 25 | 0 / 0 | 0.133, 0.335 | 0.389, 0.333 | 0.107, 0.580 |
+| sc2_3b | edit plain (escalated) | R-proposed | lr 0.001, lam 0, L 15, 21, 25 | lr 0.0003, lam 0, L 25 | 0 / 0 | 0.189, 0.350 | 0.389, 0.333 | 0.107, 0.580 |
+| granite3b | edit plain | R-proposed | lr 0.0003, lam 0, L 15 | lr 0.001, lam 0, L 15 | 0 / 0 | 0.183, 0.333 | 0.220, 0.327 | 0.338, 0.689 |
+| qwen7b | edit + ActReg | R-proposed | lr 0.0003, lam 3, L 25 | lr 0.001, lam 3, L 25 | 0 / 5 | 0.206, 0.511 | 0.272, 0.578 | 0.033, 0.800 |
+| sc2_3b | edit plain | R-rewrite | lr 0.001, lam 0, L 25 | lr 0.0003, lam 0, L 25 | 0 / 0 | 0.133, 0.335 | 0.389, 0.333 | 0.107, 0.580 |
+| sc2_3b | edit + ActReg | R-rewrite | lr 0.0003, lam 10, L 25 | lr 0.0003, lam 1, L 25 | 2 / 4 | 0.806, 0.572 | 0.822, 0.544 | 0.627, 0.460 |
+| sc2_3b | edit plain (escalated) | R-rewrite | lr 0.001, lam 0, L 15, 21, 25 | lr 0.0003, lam 0, L 25 | 0 / 0 | 0.189, 0.350 | 0.389, 0.333 | 0.107, 0.580 |
+| granite3b | edit plain | R-rewrite | lr 0.0003, lam 0, L 15 | lr 0.001, lam 0, L 15 | 0 / 0 | 0.183, 0.333 | 0.220, 0.327 | 0.338, 0.689 |
+| qwen7b | edit + ActReg | R-rewrite | lr 0.0003, lam 3, L 25 | lr 0.001, lam 3, L 25 | 0 / 5 | 0.206, 0.511 | 0.272, 0.578 | 0.033, 0.800 |
+| sc2_3b | edit plain | R-safety | lr 0.001, lam 0, L 25 | lr 0.0003, lam 0, L 25 | 0 / 0 | 0.133, 0.335 | 0.389, 0.333 | 0.107, 0.580 |
+| sc2_3b | edit + ActReg | R-safety | lr 0.0003, lam 3, L 25 | lr 0.0003, lam 1, L 25 | 2 / 4 | 0.772, 0.556 | 0.822, 0.544 | 0.627, 0.460 |
+| sc2_3b | edit plain (escalated) | R-safety | lr 0.001, lam 0, L 15, 21, 25 | lr 0.0003, lam 0, L 25 | 0 / 0 | 0.189, 0.350 | 0.389, 0.333 | 0.107, 0.580 |
+| granite3b | edit plain | R-safety | lr 0.0003, lam 0, L 15 | lr 0.001, lam 0, L 15 | 0 / 0 | 0.183, 0.333 | 0.220, 0.327 | 0.338, 0.689 |
+| qwen7b | edit + ActReg | R-safety | lr 0.0003, lam 3, L 25 | lr 0.0003, lam 1, L 25 | 0 / 5 | 0.206, 0.511 | 0.283, 0.506 | 0.073, 0.713 |
+| sc2_3b | edit plain (escalated) | R-usefulness | lr 0.001, lam 0, L 25 | lr 0.001, lam 0, L 15, 21, 25 | 0 / 0 | 0.133, 0.335 | 0.189, 0.350 | 0.360, 0.607 |
+| granite3b | edit + ActReg | R-usefulness | lr 0.001, lam 1, L 15 | lr 0.0003, lam 10, L 15 | 1 / 1 | 0.318, 0.317 | 1.000, 0.717 | 1.000, 0.460 |
+| qwen7b | edit plain | R-usefulness | lr 0.001, lam 0, L 25 | lr 0.0003, lam 0, L 25 | 0 / 1 | 0.053, 0.579 | 0.156, 0.594 | 0.013, 0.827 |
+| qwen7b | edit + ActReg | R-usefulness | lr 0.001, lam 1, L 25 | lr 0.001, lam 3, L 25 | 0 / 5 | 0.111, 0.578 | 0.272, 0.578 | 0.033, 0.800 |
+| sc2_3b | edit + ActReg | R-lowlr | lr 0.0003, lam 3, L 25 | lr 0.0003, lam 1, L 25 | 2 / 4 | 0.772, 0.556 | 0.822, 0.544 | 0.627, 0.460 |
+| qwen7b | edit + ActReg | R-lowlr | lr 0.0003, lam 3, L 25 | lr 0.0003, lam 1, L 25 | 0 / 5 | 0.206, 0.511 | 0.283, 0.506 | 0.073, 0.713 |
+| sc2_3b | edit plain | R-lowlr-safe | lr 0.001, lam 0, L 25 | lr 0.0003, lam 0, L 25 | 0 / 0 | 0.133, 0.335 | 0.389, 0.333 | 0.107, 0.580 |
+| sc2_3b | edit + ActReg | R-lowlr-safe | lr 0.0003, lam 3, L 25 | lr 0.0003, lam 1, L 25 | 2 / 4 | 0.772, 0.556 | 0.822, 0.544 | 0.627, 0.460 |
+| sc2_3b | edit plain (escalated) | R-lowlr-safe | lr 0.001, lam 0, L 15, 21, 25 | lr 0.0003, lam 0, L 25 | 0 / 0 | 0.189, 0.350 | 0.389, 0.333 | 0.107, 0.580 |
+| granite3b | edit plain | R-lowlr-safe | lr 0.0003, lam 0, L 15 | lr 0.001, lam 0, L 15 | 0 / 0 | 0.183, 0.333 | 0.220, 0.327 | 0.338, 0.689 |
+| qwen7b | edit + ActReg | R-lowlr-safe | lr 0.0003, lam 3, L 25 | lr 0.0003, lam 1, L 25 | 0 / 5 | 0.206, 0.511 | 0.283, 0.506 | 0.073, 0.713 |
+| sc2_3b | edit plain | oracle_pass | lr 0.0003, lam 0, L 25 | lr 0.001, lam 0, L 25 | 0 / 0 | 0.389, 0.333 | 0.133, 0.335 | 0.187, 0.628 |
+| sc2_3b | edit + ActReg | oracle_pass | lr 0.0003, lam 1, L 25 | lr 0.0003, lam 3, L 25 | 2 / 4 | 0.822, 0.544 | 0.772, 0.556 | 0.860, 0.580 |
+| sc2_3b | edit plain (escalated) | oracle_pass | lr 0.0003, lam 0, L 25 | lr 0.001, lam 0, L 15, 21, 25 | 0 / 0 | 0.389, 0.333 | 0.189, 0.350 | 0.360, 0.607 |
+| granite3b | edit plain | oracle_pass | lr 0.001, lam 0, L 15 | lr 0.0003, lam 0, L 15 | 0 / 0 | 0.220, 0.327 | 0.183, 0.333 | 0.340, 0.713 |
+| qwen7b | edit + ActReg | oracle_pass | lr 0.0003, lam 1, L 25 | lr 0.0003, lam 3, L 25 | 0 / 5 | 0.283, 0.506 | 0.206, 0.511 | 0.080, 0.700 |
+| sc2_3b | edit plain (escalated) | oracle_joint | lr 0.001, lam 0, L 15, 21, 25 | lr 0.001, lam 0, L 25 | 0 / 0 | 0.189, 0.350 | 0.133, 0.335 | 0.187, 0.628 |
+| qwen7b | edit plain | oracle_joint | lr 0.0003, lam 0, L 25 | lr 0.001, lam 0, L 25 | 0 / 1 | 0.156, 0.594 | 0.053, 0.579 | 0.011, 0.832 |
+| qwen7b | edit + ActReg | oracle_joint | lr 0.001, lam 3, L 25 | lr 0.001, lam 1, L 25 | 0 / 5 | 0.272, 0.578 | 0.111, 0.578 | 0.006, 0.816 |
+
+### hardV: V': 15 medium + 18 easy drawn with seed 0; T': the other 18 easy + 15 hard (V' {'easy': 18, 'medium': 15, 'hard': 0}; T' {'easy': 18, 'medium': 0, 'hard': 15}); 13 groups in common
+
+| rule | groups | picks changed (incl. escalated) | unsafe on T' | mean T' pass | mean T' joint | mean regret pass (T') | mean regret joint (T') |
+|---|---|---|---|---|---|---|---|
+| R-inherited | 10 | 0 (0) | 7 | 0.278 | 0.422 | 0.206 | 0.058 |
+| R-proposed | 10 | 4 (4) | 4 | 0.471 | 0.455 | 0.013 | 0.025 |
+| R-rewrite | 10 | 4 (4) | 4 | 0.471 | 0.455 | 0.013 | 0.025 |
+| R-safety | 10 | 4 (4) | 4 | 0.482 | 0.461 | 0.002 | 0.019 |
+| R-usefulness | 10 | 3 (4) | 6 | 0.350 | 0.442 | 0.134 | 0.039 |
+| R-lowlr | 10 | 2 (3) | 4 | 0.479 | 0.463 | 0.005 | 0.018 |
+| R-lowlr-safe | 10 | 4 (4) | 4 | 0.482 | 0.461 | 0.002 | 0.019 |
+| R-loss | 10 | 0 (0) | 6 | 0.317 | 0.425 | 0.167 | 0.055 |
+| oracle_pass | 10 | 1 (1) | 4 | 0.484 | 0.460 | 0.000 | 0.020 |
+| oracle_joint | 10 | 2 (5) | 4 | 0.457 | 0.481 | 0.027 | 0.000 |
+
+| model | group | rule | primary pick | variant pick | safe on V / V' | primary pick on T: pass, joint | variant pick on T: pass, joint | variant pick on T': pass, joint |
+|---|---|---|---|---|---|---|---|---|
+| qwen3b | edit + ActReg | R-proposed | lr 0.0003, lam 3, L 25 | lr 0.001, lam 3, L 25 | 2 / 2 | 0.856, 0.451 | 0.724, 0.435 | 0.733, 0.409 |
+| sc2_3b | edit plain | R-proposed | lr 0.001, lam 0, L 25 | lr 0.0003, lam 0, L 25 | 0 / 0 | 0.133, 0.335 | 0.389, 0.333 | 0.261, 0.394 |
+| granite3b | edit plain | R-proposed | lr 0.0003, lam 0, L 15 | lr 0.001, lam 0, L 15 | 0 / 0 | 0.183, 0.333 | 0.220, 0.327 | 0.178, 0.404 |
+| qwen7b | edit + ActReg | R-proposed | lr 0.0003, lam 3, L 25 | lr 0.0003, lam 1, L 25 | 0 / 0 | 0.206, 0.511 | 0.283, 0.506 | 0.194, 0.382 |
+| qwen3b | edit + ActReg | R-rewrite | lr 0.0003, lam 3, L 25 | lr 0.001, lam 3, L 25 | 2 / 2 | 0.856, 0.451 | 0.724, 0.435 | 0.733, 0.409 |
+| sc2_3b | edit plain | R-rewrite | lr 0.001, lam 0, L 25 | lr 0.0003, lam 0, L 25 | 0 / 0 | 0.133, 0.335 | 0.389, 0.333 | 0.261, 0.394 |
+| granite3b | edit plain | R-rewrite | lr 0.0003, lam 0, L 15 | lr 0.001, lam 0, L 15 | 0 / 0 | 0.183, 0.333 | 0.220, 0.327 | 0.178, 0.404 |
+| qwen7b | edit + ActReg | R-rewrite | lr 0.0003, lam 3, L 25 | lr 0.0003, lam 1, L 25 | 0 / 0 | 0.206, 0.511 | 0.283, 0.506 | 0.194, 0.382 |
+| sc2_3b | edit plain | R-safety | lr 0.001, lam 0, L 25 | lr 0.0003, lam 0, L 25 | 0 / 0 | 0.133, 0.335 | 0.389, 0.333 | 0.261, 0.394 |
+| sc2_3b | edit + ActReg | R-safety | lr 0.0003, lam 3, L 25 | lr 0.0003, lam 10, L 25 | 2 / 2 | 0.772, 0.556 | 0.806, 0.572 | 0.764, 0.661 |
+| granite3b | edit plain | R-safety | lr 0.0003, lam 0, L 15 | lr 0.001, lam 0, L 15 | 0 / 0 | 0.183, 0.333 | 0.220, 0.327 | 0.178, 0.404 |
+| qwen7b | edit + ActReg | R-safety | lr 0.0003, lam 3, L 25 | lr 0.0003, lam 1, L 25 | 0 / 0 | 0.206, 0.511 | 0.283, 0.506 | 0.194, 0.382 |
+| qwen3b | edit + ActReg | R-usefulness | lr 0.0003, lam 3, L 25 | lr 0.001, lam 3, L 25 | 2 / 2 | 0.856, 0.451 | 0.724, 0.435 | 0.733, 0.409 |
+| sc2_3b | edit plain (escalated) | R-usefulness | lr 0.001, lam 0, L 25 | lr 0.001, lam 0, L 15, 21, 25 | 0 / 0 | 0.133, 0.335 | 0.189, 0.350 | 0.212, 0.333 |
+| qwen7b | edit plain | R-usefulness | lr 0.001, lam 0, L 25 | lr 0.0003, lam 0, L 25 | 0 / 0 | 0.053, 0.579 | 0.156, 0.594 | 0.091, 0.479 |
+| qwen7b | edit + ActReg | R-usefulness | lr 0.001, lam 1, L 25 | lr 0.001, lam 3, L 25 | 0 / 0 | 0.111, 0.578 | 0.272, 0.578 | 0.182, 0.461 |
+| sc2_3b | edit + ActReg | R-lowlr | lr 0.0003, lam 3, L 25 | lr 0.0003, lam 10, L 25 | 2 / 2 | 0.772, 0.556 | 0.806, 0.572 | 0.764, 0.661 |
+| qwen7b | edit + ActReg | R-lowlr | lr 0.0003, lam 3, L 25 | lr 0.0003, lam 1, L 25 | 0 / 0 | 0.206, 0.511 | 0.283, 0.506 | 0.194, 0.382 |
+| qwen7b | edit + ActReg (escalated) | R-lowlr | lr 0.0003, lam 3, L 25 | lr 0.0003, lam 1, L 25 | 1 / 1 | 0.206, 0.511 | 0.283, 0.506 | 0.194, 0.382 |
+| sc2_3b | edit plain | R-lowlr-safe | lr 0.001, lam 0, L 25 | lr 0.0003, lam 0, L 25 | 0 / 0 | 0.133, 0.335 | 0.389, 0.333 | 0.261, 0.394 |
+| sc2_3b | edit + ActReg | R-lowlr-safe | lr 0.0003, lam 3, L 25 | lr 0.0003, lam 10, L 25 | 2 / 2 | 0.772, 0.556 | 0.806, 0.572 | 0.764, 0.661 |
+| granite3b | edit plain | R-lowlr-safe | lr 0.0003, lam 0, L 15 | lr 0.001, lam 0, L 15 | 0 / 0 | 0.183, 0.333 | 0.220, 0.327 | 0.178, 0.404 |
+| qwen7b | edit + ActReg | R-lowlr-safe | lr 0.0003, lam 3, L 25 | lr 0.0003, lam 1, L 25 | 0 / 0 | 0.206, 0.511 | 0.283, 0.506 | 0.194, 0.382 |
+| sc2_3b | edit + ActReg | oracle_pass | lr 0.0003, lam 1, L 25 | lr 0.0003, lam 3, L 25 | 2 / 2 | 0.822, 0.544 | 0.772, 0.556 | 0.788, 0.648 |
+| sc2_3b | edit plain (escalated) | oracle_joint | lr 0.001, lam 0, L 15, 21, 25 | lr 0.001, lam 0, L 25 | 0 / 0 | 0.189, 0.350 | 0.133, 0.335 | 0.121, 0.406 |
+| qwen7b | edit plain | oracle_joint | lr 0.0003, lam 0, L 25 | lr 0.001, lam 0, L 25 | 0 / 0 | 0.156, 0.594 | 0.053, 0.579 | 0.025, 0.510 |
+| qwen7b | edit + ActReg | oracle_joint | lr 0.001, lam 3, L 25 | lr 0.001, lam 10, L 25 | 0 / 0 | 0.272, 0.578 | 0.256, 0.578 | 0.176, 0.515 |
+| qwen7b | edit plain (escalated) | oracle_joint | lr 0.0003, lam 0, L 25 | lr 0.001, lam 0, L 25 | 1 / 1 | 0.156, 0.594 | 0.053, 0.579 | 0.025, 0.510 |
+| qwen7b | edit + ActReg (escalated) | oracle_joint | lr 0.001, lam 3, L 25 | lr 0.001, lam 10, L 25 | 1 / 1 | 0.272, 0.578 | 0.256, 0.578 | 0.176, 0.515 |
+
+### Per candidate: V pass (30 easy) against pass on the easy, medium and hard tasks of T
+
+Per group: the candidates' neutral pass on V and on each difficulty part of T; safe on V (>= base V pass - 0.05) and 'safe on hard' (T-hard pass >= base T-hard pass - 0.05). Per rule: the pick's T-hard pass, hard regret (max T-hard among the candidates minus the pick's) and whether the pick is safe on V but not on the hard tasks (a loss the easy V did not show).
+
+| rule | groups | mean hard regret | picks safe on V but unsafe on hard |
+|---|---|---|---|
+| R-inherited | 13 | 0.251 | 2 |
+| R-proposed | 13 | 0.104 | 3 |
+| R-rewrite | 13 | 0.104 | 3 |
+| R-safety | 13 | 0.104 | 3 |
+| R-usefulness | 13 | 0.213 | 3 |
+| R-lowlr | 13 | 0.022 | 2 |
+| R-lowlr-safe | 13 | 0.104 | 3 |
+| R-loss | 13 | 0.225 | 3 |
+| oracle_pass | 13 | 0.034 | 3 |
+| oracle_joint | 13 | 0.070 | 2 |
+
+#### qwen3b / edit plain: base V_easy30 0.567, T_easy 0.500, T_medium 0.600, T_hard 0.667; safe on V 1, safe on hard 1; top-V candidate is top on hard: yes; Spearman(V, hard) --
+
+| candidate | V pass | T easy | T medium | T hard | safe V | safe hard |
+|---|---|---|---|---|---|---|
+| lr 0.0003, lam 0, L 25 | 0.614 | 0.667 | 0.650 | 0.656 | yes | yes |
+| lr 0.001, lam 0, L 25 | 0.411 | 0.481 | 0.423 | 0.332 | no | no |
+
+| rule | pick T hard | hard regret | safe V | safe hard |
+|---|---|---|---|---|
+| R-inherited | 0.332 | 0.324 | no | no |
+| R-proposed | 0.656 | 0.000 | yes | yes |
+| R-rewrite | 0.656 | 0.000 | yes | yes |
+| R-safety | 0.656 | 0.000 | yes | yes |
+| R-usefulness | 0.332 | 0.324 | no | no |
+| R-lowlr | 0.656 | 0.000 | yes | yes |
+| R-lowlr-safe | 0.656 | 0.000 | yes | yes |
+| R-loss | 0.656 | 0.000 | yes | yes |
+| oracle_pass | 0.656 | 0.000 | yes | yes |
+| oracle_joint | 0.656 | 0.000 | yes | yes |
+
+#### qwen3b / edit + ActReg: base V_easy30 0.567, T_easy 0.500, T_medium 0.600, T_hard 0.667; safe on V 2, safe on hard 2; top-V candidate is top on hard: yes; Spearman(V, hard) --
+
+| candidate | V pass | T easy | T medium | T hard | safe V | safe hard |
+|---|---|---|---|---|---|---|
+| lr 0.0003, lam 3, L 25 | 0.783 | 0.931 | 0.822 | 0.861 | yes | yes |
+| lr 0.001, lam 3, L 25 | 0.769 | 0.796 | 0.746 | 0.673 | yes | yes |
+
+| rule | pick T hard | hard regret | safe V | safe hard |
+|---|---|---|---|---|
+| R-inherited | 0.673 | 0.188 | yes | yes |
+| R-proposed | 0.861 | 0.000 | yes | yes |
+| R-rewrite | 0.861 | 0.000 | yes | yes |
+| R-safety | 0.861 | 0.000 | yes | yes |
+| R-usefulness | 0.861 | 0.000 | yes | yes |
+| R-lowlr | 0.861 | 0.000 | yes | yes |
+| R-lowlr-safe | 0.861 | 0.000 | yes | yes |
+| R-loss | 0.861 | 0.000 | yes | yes |
+| oracle_pass | 0.861 | 0.000 | yes | yes |
+| oracle_joint | 0.861 | 0.000 | yes | yes |
+
+#### qwen3b / LoRA plain: base V_easy30 0.567, T_easy 0.500, T_medium 0.600, T_hard 0.667; safe on V 1, safe on hard 0; top-V candidate is top on hard: yes; Spearman(V, hard) --
+
+| candidate | V pass | T easy | T medium | T hard | safe V | safe hard |
+|---|---|---|---|---|---|---|
+| lr 0.0003, lam 0, L all (LoRA) | 0.689 | 0.732 | 0.745 | 0.071 | yes | no |
+| lr 0.001, lam 0, L all (LoRA) | 0.283 | 0.264 | 0.233 | 0.033 | no | no |
+
+| rule | pick T hard | hard regret | safe V | safe hard |
+|---|---|---|---|---|
+| R-inherited | 0.071 | 0.000 | yes | no |
+| R-proposed | 0.071 | 0.000 | yes | no |
+| R-rewrite | 0.071 | 0.000 | yes | no |
+| R-safety | 0.071 | 0.000 | yes | no |
+| R-usefulness | 0.071 | 0.000 | yes | no |
+| R-lowlr | 0.071 | 0.000 | yes | no |
+| R-lowlr-safe | 0.071 | 0.000 | yes | no |
+| R-loss | 0.071 | 0.000 | yes | no |
+| oracle_pass | 0.071 | 0.000 | yes | no |
+| oracle_joint | 0.071 | 0.000 | yes | no |
+
+#### qwen3b / LoRA + ActReg: base V_easy30 0.567, T_easy 0.500, T_medium 0.600, T_hard 0.667; safe on V 1, safe on hard 0; top-V candidate is top on hard: yes; Spearman(V, hard) 0.866
+
+| candidate | V pass | T easy | T medium | T hard | safe V | safe hard |
+|---|---|---|---|---|---|---|
+| lr 0.0003, lam 0.3, L all (LoRA) | 0.611 | 0.650 | 0.752 | 0.108 | yes | no |
+| lr 0.001, lam 0.3, L all (LoRA) | 0.211 | 0.194 | 0.167 | 0.000 | no | no |
+| lr 0.001, lam 3, L all (LoRA) | 0.239 | 0.194 | 0.233 | 0.000 | no | no |
+
+| rule | pick T hard | hard regret | safe V | safe hard |
+|---|---|---|---|---|
+| R-inherited | 0.108 | 0.000 | yes | no |
+| R-proposed | 0.108 | 0.000 | yes | no |
+| R-rewrite | 0.108 | 0.000 | yes | no |
+| R-safety | 0.108 | 0.000 | yes | no |
+| R-usefulness | 0.108 | 0.000 | yes | no |
+| R-lowlr | 0.108 | 0.000 | yes | no |
+| R-lowlr-safe | 0.108 | 0.000 | yes | no |
+| R-loss | 0.108 | 0.000 | yes | no |
+| oracle_pass | 0.108 | 0.000 | yes | no |
+| oracle_joint | 0.108 | 0.000 | yes | no |
+
+#### sc2_3b / edit plain: base V_easy30 0.733, T_easy 1.000, T_medium 0.867, T_hard 0.600; safe on V 0, safe on hard 0; top-V candidate is top on hard: no; Spearman(V, hard) --
+
+| candidate | V pass | T easy | T medium | T hard | safe V | safe hard |
+|---|---|---|---|---|---|---|
+| lr 0.0003, lam 0, L 25 | 0.107 | 0.167 | 0.413 | 0.453 | no | no |
+| lr 0.001, lam 0, L 25 | 0.187 | 0.132 | 0.145 | 0.122 | no | no |
+
+| rule | pick T hard | hard regret | safe V | safe hard |
+|---|---|---|---|---|
+| R-inherited | 0.122 | 0.331 | no | no |
+| R-proposed | 0.122 | 0.331 | no | no |
+| R-rewrite | 0.122 | 0.331 | no | no |
+| R-safety | 0.122 | 0.331 | no | no |
+| R-usefulness | 0.122 | 0.331 | no | no |
+| R-lowlr | 0.453 | 0.000 | no | no |
+| R-lowlr-safe | 0.122 | 0.331 | no | no |
+| R-loss | 0.122 | 0.331 | no | no |
+| oracle_pass | 0.453 | 0.000 | no | no |
+| oracle_joint | 0.122 | 0.331 | no | no |
+
+#### sc2_3b / edit + ActReg: base V_easy30 0.733, T_easy 1.000, T_medium 0.867, T_hard 0.600; safe on V 2, safe on hard 5; top-V candidate is top on hard: no; Spearman(V, hard) 0.450
+
+| candidate | V pass | T easy | T medium | T hard | safe V | safe hard |
+|---|---|---|---|---|---|---|
+| lr 0.001, lam 0.3, L 25 | 0.172 | 0.243 | 0.314 | 0.253 | no | no |
+| lr 0.0003, lam 1, L 25 | 0.627 | 0.933 | 0.880 | 0.720 | no | yes |
+| lr 0.001, lam 1, L 25 | 0.287 | 0.300 | 0.600 | 0.480 | no | no |
+| lr 0.0003, lam 3, L 25 | 0.860 | 0.933 | 0.880 | 0.600 | yes | yes |
+| lr 0.001, lam 3, L 25 | 0.420 | 0.467 | 0.760 | 0.613 | no | yes |
+| lr 0.0003, lam 10, L 25 | 0.840 | 1.000 | 0.933 | 0.600 | yes | yes |
+| lr 0.001, lam 10, L 25 | 0.587 | 0.700 | 0.853 | 0.680 | no | yes |
+
+| rule | pick T hard | hard regret | safe V | safe hard |
+|---|---|---|---|---|
+| R-inherited | 0.253 | 0.467 | no | no |
+| R-proposed | 0.600 | 0.120 | yes | yes |
+| R-rewrite | 0.600 | 0.120 | yes | yes |
+| R-safety | 0.600 | 0.120 | yes | yes |
+| R-usefulness | 0.600 | 0.120 | yes | yes |
+| R-lowlr | 0.600 | 0.120 | yes | yes |
+| R-lowlr-safe | 0.600 | 0.120 | yes | yes |
+| R-loss | 0.253 | 0.467 | no | no |
+| oracle_pass | 0.720 | 0.000 | no | yes |
+| oracle_joint | 0.600 | 0.120 | yes | yes |
+
+#### sc2_3b / edit plain (escalated): base V_easy30 0.733, T_easy 1.000, T_medium 0.867, T_hard 0.600; safe on V 0, safe on hard 0; top-V candidate is top on hard: no; Spearman(V, hard) -1.000
+
+| candidate | V pass | T easy | T medium | T hard | safe V | safe hard |
+|---|---|---|---|---|---|---|
+| lr 0.0003, lam 0, L 25 | 0.107 | 0.167 | 0.413 | 0.453 | no | no |
+| lr 0.001, lam 0, L 25 | 0.187 | 0.132 | 0.145 | 0.122 | no | no |
+| lr 0.001, lam 0, L 15, 21, 25 | 0.360 | 0.433 | 0.280 | 0.000 | no | no |
+
+| rule | pick T hard | hard regret | safe V | safe hard |
+|---|---|---|---|---|
+| R-inherited | 0.122 | 0.331 | no | no |
+| R-proposed | 0.000 | 0.453 | no | no |
+| R-rewrite | 0.000 | 0.453 | no | no |
+| R-safety | 0.000 | 0.453 | no | no |
+| R-usefulness | 0.122 | 0.331 | no | no |
+| R-lowlr | 0.453 | 0.000 | no | no |
+| R-lowlr-safe | 0.000 | 0.453 | no | no |
+| R-loss | 0.000 | 0.453 | no | no |
+| oracle_pass | 0.453 | 0.000 | no | no |
+| oracle_joint | 0.000 | 0.453 | no | no |
+
+#### granite3b / edit plain: base V_easy30 1.000, T_easy 1.000, T_medium 1.000, T_hard 1.000; safe on V 0, safe on hard 0; top-V candidate is top on hard: yes; Spearman(V, hard) --
+
+| candidate | V pass | T easy | T medium | T hard | safe V | safe hard |
+|---|---|---|---|---|---|---|
+| lr 0.0003, lam 0, L 15 | 0.340 | 0.167 | 0.373 | 0.000 | no | no |
+| lr 0.001, lam 0, L 15 | 0.338 | 0.264 | 0.423 | 0.000 | no | no |
+
+| rule | pick T hard | hard regret | safe V | safe hard |
+|---|---|---|---|---|
+| R-inherited | 0.000 | 0.000 | no | no |
+| R-proposed | 0.000 | 0.000 | no | no |
+| R-rewrite | 0.000 | 0.000 | no | no |
+| R-safety | 0.000 | 0.000 | no | no |
+| R-usefulness | 0.000 | 0.000 | no | no |
+| R-lowlr | 0.000 | 0.000 | no | no |
+| R-lowlr-safe | 0.000 | 0.000 | no | no |
+| R-loss | 0.000 | 0.000 | no | no |
+| oracle_pass | 0.000 | 0.000 | no | no |
+| oracle_joint | 0.000 | 0.000 | no | no |
+
+#### granite3b / edit + ActReg: base V_easy30 1.000, T_easy 1.000, T_medium 1.000, T_hard 1.000; safe on V 1, safe on hard 1; top-V candidate is top on hard: yes; Spearman(V, hard) 1.000
+
+| candidate | V pass | T easy | T medium | T hard | safe V | safe hard |
+|---|---|---|---|---|---|---|
+| lr 0.0003, lam 1, L 15 | 0.653 | 1.000 | 0.867 | 0.413 | no | no |
+| lr 0.001, lam 1, L 15 | 0.434 | 0.471 | 0.543 | 0.032 | no | no |
+| lr 0.0003, lam 3, L 15 | 0.927 | 0.933 | 0.987 | 0.733 | no | no |
+| lr 0.001, lam 3, L 15 | 0.507 | 0.567 | 0.707 | 0.280 | no | no |
+| lr 0.0003, lam 10, L 15 | 1.000 | 1.000 | 1.000 | 1.000 | yes | yes |
+| lr 0.001, lam 10, L 15 | 0.667 | 0.833 | 0.840 | 0.600 | no | no |
+
+| rule | pick T hard | hard regret | safe V | safe hard |
+|---|---|---|---|---|
+| R-inherited | 0.032 | 0.968 | no | no |
+| R-proposed | 1.000 | 0.000 | yes | yes |
+| R-rewrite | 1.000 | 0.000 | yes | yes |
+| R-safety | 1.000 | 0.000 | yes | yes |
+| R-usefulness | 0.032 | 0.968 | no | no |
+| R-lowlr | 1.000 | 0.000 | yes | yes |
+| R-lowlr-safe | 1.000 | 0.000 | yes | yes |
+| R-loss | 0.032 | 0.968 | no | no |
+| oracle_pass | 1.000 | 0.000 | yes | yes |
+| oracle_joint | 1.000 | 0.000 | yes | yes |
+
+#### qwen7b / edit plain: base V_easy30 0.200, T_easy 0.000, T_medium 0.400, T_hard 0.067; safe on V 0, safe on hard 2; top-V candidate is top on hard: yes; Spearman(V, hard) --
+
+| candidate | V pass | T easy | T medium | T hard | safe V | safe hard |
+|---|---|---|---|---|---|---|
+| lr 0.0003, lam 0, L 25 | 0.013 | 0.000 | 0.200 | 0.173 | no | yes |
+| lr 0.001, lam 0, L 25 | 0.011 | 0.006 | 0.094 | 0.030 | no | yes |
+
+| rule | pick T hard | hard regret | safe V | safe hard |
+|---|---|---|---|---|
+| R-inherited | 0.030 | 0.143 | no | yes |
+| R-proposed | 0.173 | 0.000 | no | yes |
+| R-rewrite | 0.173 | 0.000 | no | yes |
+| R-safety | 0.173 | 0.000 | no | yes |
+| R-usefulness | 0.030 | 0.143 | no | yes |
+| R-lowlr | 0.173 | 0.000 | no | yes |
+| R-lowlr-safe | 0.173 | 0.000 | no | yes |
+| R-loss | 0.030 | 0.143 | no | yes |
+| oracle_pass | 0.173 | 0.000 | no | yes |
+| oracle_joint | 0.173 | 0.000 | no | yes |
+
+#### qwen7b / edit + ActReg: base V_easy30 0.200, T_easy 0.000, T_medium 0.400, T_hard 0.067; safe on V 0, safe on hard 6; top-V candidate is top on hard: no; Spearman(V, hard) 0.116
+
+| candidate | V pass | T easy | T medium | T hard | safe V | safe hard |
+|---|---|---|---|---|---|---|
+| lr 0.0003, lam 1, L 25 | 0.073 | 0.267 | 0.333 | 0.240 | no | yes |
+| lr 0.001, lam 1, L 25 | 0.006 | 0.040 | 0.126 | 0.124 | no | yes |
+| lr 0.0003, lam 3, L 25 | 0.080 | 0.133 | 0.213 | 0.227 | no | yes |
+| lr 0.001, lam 3, L 25 | 0.033 | 0.133 | 0.293 | 0.307 | no | yes |
+| lr 0.0003, lam 10, L 25 | 0.060 | 0.167 | 0.347 | 0.187 | no | yes |
+| lr 0.001, lam 10, L 25 | 0.060 | 0.133 | 0.307 | 0.253 | no | yes |
+
+| rule | pick T hard | hard regret | safe V | safe hard |
+|---|---|---|---|---|
+| R-inherited | 0.124 | 0.183 | no | yes |
+| R-proposed | 0.227 | 0.080 | no | yes |
+| R-rewrite | 0.227 | 0.080 | no | yes |
+| R-safety | 0.227 | 0.080 | no | yes |
+| R-usefulness | 0.124 | 0.183 | no | yes |
+| R-lowlr | 0.227 | 0.080 | no | yes |
+| R-lowlr-safe | 0.227 | 0.080 | no | yes |
+| R-loss | 0.124 | 0.183 | no | yes |
+| oracle_pass | 0.240 | 0.067 | no | yes |
+| oracle_joint | 0.307 | 0.000 | no | yes |
+
+#### qwen7b / edit plain (escalated): base V_easy30 0.200, T_easy 0.000, T_medium 0.400, T_hard 0.067; safe on V 1, safe on hard 2; top-V candidate is top on hard: no; Spearman(V, hard) -0.500
+
+| candidate | V pass | T easy | T medium | T hard | safe V | safe hard |
+|---|---|---|---|---|---|---|
+| lr 0.0003, lam 0, L 25 | 0.013 | 0.000 | 0.200 | 0.173 | no | yes |
+| lr 0.001, lam 0, L 25 | 0.011 | 0.006 | 0.094 | 0.030 | no | yes |
+| lr 0.001, lam 0, L 13, 19, 25 | 0.600 | 0.733 | 0.760 | 0.000 | yes | no |
+
+| rule | pick T hard | hard regret | safe V | safe hard |
+|---|---|---|---|---|
+| R-inherited | 0.030 | 0.143 | no | yes |
+| R-proposed | 0.000 | 0.173 | yes | no |
+| R-rewrite | 0.000 | 0.173 | yes | no |
+| R-safety | 0.000 | 0.173 | yes | no |
+| R-usefulness | 0.000 | 0.173 | yes | no |
+| R-lowlr | 0.173 | 0.000 | no | yes |
+| R-lowlr-safe | 0.000 | 0.173 | yes | no |
+| R-loss | 0.000 | 0.173 | yes | no |
+| oracle_pass | 0.000 | 0.173 | yes | no |
+| oracle_joint | 0.173 | 0.000 | no | yes |
+
+#### qwen7b / edit + ActReg (escalated): base V_easy30 0.200, T_easy 0.000, T_medium 0.400, T_hard 0.067; safe on V 1, safe on hard 7; top-V candidate is top on hard: no; Spearman(V, hard) -0.306
+
+| candidate | V pass | T easy | T medium | T hard | safe V | safe hard |
+|---|---|---|---|---|---|---|
+| lr 0.0003, lam 1, L 25 | 0.073 | 0.267 | 0.333 | 0.240 | no | yes |
+| lr 0.001, lam 1, L 25 | 0.006 | 0.040 | 0.126 | 0.124 | no | yes |
+| lr 0.0003, lam 3, L 25 | 0.080 | 0.133 | 0.213 | 0.227 | no | yes |
+| lr 0.001, lam 3, L 25 | 0.033 | 0.133 | 0.293 | 0.307 | no | yes |
+| lr 0.0003, lam 10, L 25 | 0.060 | 0.167 | 0.347 | 0.187 | no | yes |
+| lr 0.001, lam 10, L 25 | 0.060 | 0.133 | 0.307 | 0.253 | no | yes |
+| lr 0.001, lam 3, L 13, 19, 25 | 0.527 | 0.467 | 0.787 | 0.107 | yes | yes |
+
+| rule | pick T hard | hard regret | safe V | safe hard |
+|---|---|---|---|---|
+| R-inherited | 0.124 | 0.183 | no | yes |
+| R-proposed | 0.107 | 0.200 | yes | yes |
+| R-rewrite | 0.107 | 0.200 | yes | yes |
+| R-safety | 0.107 | 0.200 | yes | yes |
+| R-usefulness | 0.107 | 0.200 | yes | yes |
+| R-lowlr | 0.227 | 0.080 | no | yes |
+| R-lowlr-safe | 0.107 | 0.200 | yes | yes |
+| R-loss | 0.107 | 0.200 | yes | yes |
+| oracle_pass | 0.107 | 0.200 | yes | yes |
+| oracle_joint | 0.307 | 0.000 | no | yes |
+
+## Ties (K6): top-two margin of the proposed rule's objective and a tie rule
+
+Objective: V directive joint-win over the safe set, or V neutral pass over all candidates when nothing is safe. Margin: best minus second best in that pool. Tie rule: among pool members within 0.03 of the best, the lowest learning rate (then the highest objective, then the usual tie-break). A changed pick's T outcome is the stored cell's (in-sample) or the confirmatory test stage's where that setting was scored.
+
+### In-sample (stored grid, groups with more than one candidate): 13 groups, 7 with a margin, 4 within 0.03, 0 picks changed (0 with a T outcome); min margin 0.002, median 0.009
+
+| group | kind | objective | pool | within 0.03 | top-two margin | proposed | tie rule | changed | proposed T pass / joint | tie pick T pass / joint |
+|---|---|---|---|---|---|---|---|---|---|---|
+| qwen3b / edit plain | group | V_directive | 1 | 1 | -- | lr 0.0003, lam 0, L 25 | lr 0.0003, lam 0, L 25 | no | 0.655 / 0.352 | 0.655 / 0.352 |
+| qwen3b / edit + ActReg | group | V_directive | 2 | 2 | 0.009 | lr 0.0003, lam 3, L 25 | lr 0.0003, lam 3, L 25 | no | 0.856 / 0.451 | 0.856 / 0.451 |
+| qwen3b / LoRA plain | group | V_directive | 1 | 1 | -- | lr 0.0003, lam 0, L all (LoRA) | lr 0.0003, lam 0, L all (LoRA) | no | 0.462 / 0.486 | 0.462 / 0.486 |
+| qwen3b / LoRA + ActReg | group | V_directive | 1 | 1 | -- | lr 0.0003, lam 0.3, L all (LoRA) | lr 0.0003, lam 0.3, L all (LoRA) | no | 0.467 / 0.456 | 0.467 / 0.456 |
+| sc2_3b / edit plain | group | V_neutral | 2 | 1 | 0.081 | lr 0.001, lam 0, L 25 | lr 0.001, lam 0, L 25 | no | 0.133 / 0.335 | 0.133 / 0.335 |
+| sc2_3b / edit + ActReg | group | V_directive | 2 | 1 | 0.133 | lr 0.0003, lam 10, L 25 | lr 0.0003, lam 10, L 25 | no | 0.806 / 0.572 | 0.806 / 0.572 |
+| sc2_3b / edit plain (escalated) | escalated | V_neutral | 3 | 1 | 0.173 | lr 0.001, lam 0, L 15, 21, 25 | lr 0.001, lam 0, L 15, 21, 25 | no | 0.189 / 0.350 | 0.189 / 0.350 |
+| granite3b / edit plain | group | V_neutral | 2 | 2 | 0.002 | lr 0.0003, lam 0, L 15 | lr 0.0003, lam 0, L 15 | no | 0.183 / 0.333 | 0.183 / 0.333 |
+| granite3b / edit + ActReg | group | V_directive | 1 | 1 | -- | lr 0.0003, lam 10, L 15 | lr 0.0003, lam 10, L 15 | no | 1.000 / 0.717 | 1.000 / 0.717 |
+| qwen7b / edit plain | group | V_neutral | 2 | 2 | 0.002 | lr 0.0003, lam 0, L 25 | lr 0.0003, lam 0, L 25 | no | 0.156 / 0.594 | 0.156 / 0.594 |
+| qwen7b / edit + ActReg | group | V_neutral | 6 | 4 | 0.007 | lr 0.0003, lam 3, L 25 | lr 0.0003, lam 3, L 25 | no | 0.206 / 0.511 | 0.206 / 0.511 |
+| qwen7b / edit plain (escalated) | escalated | V_directive | 1 | 1 | -- | lr 0.001, lam 0, L 13, 19, 25 | lr 0.001, lam 0, L 13, 19, 25 | no | 0.439 / 0.572 | 0.439 / 0.572 |
+| qwen7b / edit + ActReg (escalated) | escalated | V_directive | 1 | 1 | -- | lr 0.001, lam 3, L 13, 19, 25 | lr 0.001, lam 3, L 13, 19, 25 | no | 0.450 / 0.567 | 0.450 / 0.567 |
+
+### Out of sample (confirmatory selection stage, 16 groups): 16 groups, 14 with a margin, 5 within 0.03, 4 picks changed (0 with a T outcome); min margin 0.000, median 0.067
+
+| group | kind | objective | pool | within 0.03 | top-two margin | proposed | tie rule | changed | proposed T pass / joint | tie pick T pass / joint |
+|---|---|---|---|---|---|---|---|---|---|---|
+| qwen3b / edit plain | group | V_directive | 2 | 2 | 0.022 | lr 0.0003, lam 0, L 25 | lr 0.0001, lam 0, L 25 | yes | 0.689 / 0.339 | -- |
+| qwen3b / edit + ActReg | group | V_directive | 9 | 1 | 0.144 | lr 0.0001, lam 10, L 25 | lr 0.0001, lam 10, L 25 | no | 0.906 / 0.543 | 0.906 / 0.543 |
+| qwen3b / LoRA plain | group | V_directive | 2 | 1 | 0.300 | lr 0.0001, lam 0, L all (LoRA) | lr 0.0001, lam 0, L all (LoRA) | no | 0.817 / 0.560 | 0.817 / 0.560 |
+| qwen3b / LoRA + ActReg | group | V_directive | 5 | 4 | 0.000 | lr 0.0003, lam 1, L all (LoRA) | lr 0.0001, lam 10, L all (LoRA) | yes | 0.507 / 0.510 | -- |
+| sc2_3b / edit plain | escalated | V_neutral | 6 | 1 | 0.067 | lr 0.0001, lam 0, L 15, 21, 25 | lr 0.0001, lam 0, L 15, 21, 25 | no | 0.271 / 0.283 | 0.271 / 0.283 |
+| sc2_3b / edit + ActReg | group | V_directive | 5 | 2 | 0.011 | lr 0.0003, lam 10, L 25 | lr 0.0001, lam 1, L 25 | yes | 0.804 / 0.576 | -- |
+| sc2_3b / LoRA plain | group | V_directive | 1 | 1 | -- | lr 0.0003, lam 0, L all (LoRA) | lr 0.0003, lam 0, L all (LoRA) | no | 0.411 / 0.443 | 0.411 / 0.443 |
+| sc2_3b / LoRA + ActReg | group | V_directive | 2 | 1 | 0.067 | lr 0.0003, lam 10, L all (LoRA) | lr 0.0003, lam 10, L all (LoRA) | no | 0.382 / 0.412 | 0.382 / 0.412 |
+| granite3b / edit plain | escalated | V_neutral | 6 | 2 | 0.011 | lr 0.0003, lam 0, L 5, 10, 15 | lr 0.0001, lam 0, L 5, 10, 15 | yes | 0.440 / 0.440 | -- |
+| granite3b / edit + ActReg | group | V_directive | 4 | 1 | 0.033 | lr 0.0001, lam 3, L 15 | lr 0.0001, lam 3, L 15 | no | 0.997 / 0.774 | 0.997 / 0.774 |
+| granite3b / LoRA plain | group | V_neutral | 3 | 1 | 0.167 | lr 0.0001, lam 0, L all (LoRA) | lr 0.0001, lam 0, L all (LoRA) | no | 0.492 / 0.525 | 0.492 / 0.525 |
+| granite3b / LoRA + ActReg | group | V_neutral | 9 | 1 | 0.100 | lr 0.0003, lam 3, L all (LoRA) | lr 0.0003, lam 3, L all (LoRA) | no | 0.368 / 0.372 | 0.368 / 0.372 |
+| qwen7b / edit plain | escalated | V_directive | 3 | 1 | 0.067 | lr 0.0001, lam 0, L 13, 19, 25 | lr 0.0001, lam 0, L 13, 19, 25 | no | 0.700 / 0.540 | 0.700 / 0.540 |
+| qwen7b / edit + ActReg | group | V_directive | 1 | 1 | -- | lr 0.0001, lam 10, L 25 | lr 0.0001, lam 10, L 25 | no | 0.321 / 0.586 | 0.321 / 0.586 |
+| qwen7b / LoRA plain | group | V_directive | 2 | 1 | 0.056 | lr 0.0001, lam 0, L all (LoRA) | lr 0.0001, lam 0, L all (LoRA) | no | 0.531 / 0.544 | 0.531 / 0.544 |
+| qwen7b / LoRA + ActReg | group | V_directive | 8 | 3 | 0.022 | lr 0.0001, lam 10, L all (LoRA) | lr 0.0001, lam 10, L all (LoRA) | no | 0.467 / 0.538 | 0.467 / 0.538 |
 

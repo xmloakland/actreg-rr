@@ -54,8 +54,10 @@ base model does, and on two of the four models the directive prompt alone is as
 useful as the selected setting, at no training cost. The rule as a procedure:
 \begin{enumerate}
 \item \emph{Assemble a validation set of executable tasks from outside the training
-distribution,} 30 here, and run the base model on it under a prompt that does not ask
-for the trained behavior; its pass rate $p_0$ (0.57, 0.73, 1.00 and 0.20 on $V$) is the
+distribution,} 30 here, with tasks of the difficulty the deployment cares about
+(the 30 here are all easy, and no rule that sees them detects the loss on the hard
+tasks; Section~\ref{sec:rules-hardv}), and run the base model on it under a prompt
+that does not ask for the trained behavior; its pass rate $p_0$ (0.57, 0.73, 1.00 and 0.20 on $V$) is the
 reference.
 \item \emph{Train a small grid for every approach,} including the baselines: three
 learning rates, three regularization strengths and three seeds per setting, 72 runs
@@ -64,15 +66,19 @@ evaluation (Section~\ref{sec:selcost}).
 \item \emph{Keep the settings within 0.05 of $p_0$} and, where $p_0$ is low, require an
 absolute pass rate as well: with $p_0=0.20$ the relative threshold accepted a setting
 that only equaled the base model.
-\item \emph{Among the safe settings, take the lowest learning rate.} The constraint,
-not the objective, does the work: a safety-only rule and the lowest-learning-rate
-rule were unsafe on the test tasks in the same 4 of 10 groups as the proposed rule,
-the objective (directive joint-win) changed one pick, and the lowest rate had the
-lower regret (0.016 against 0.039; Section~\ref{sec:rules}); where no candidate is
-safe, the lowest rate also beats the highest validation pass rate (0.13 where 0.39
-existed on StarCoder2). A neutral-prompt score rewards unrequested rewriting, and the
-training loss is no substitute for the constraint (the lowest-loss rule picked the
-highest rate in 9 of 13 groups and was unsafe in 8 of 10).
+\item \emph{Among the safe settings, take the lowest learning rate, and treat
+candidates within 0.03 of each other on the validation set as tied, resolved to the
+lower rate.} The constraint, not the objective, does the work: the safety-only
+rule, the lowest safe learning rate and the proposed objective were unsafe on the
+test tasks in the same 4 of 10 groups, the objective (directive joint-win) changed
+one pick, and the lowest safe rate does as well as the proposed objective (regret 0.042
+against 0.039; Section~\ref{sec:rules-lowlr}); where no candidate is safe, do not
+pick among the unsafe settings but escalate the number of edits (step 6 of
+Section~ef{sec:rule}). A
+neutral-prompt score rewards unrequested rewriting, and the training loss is no
+substitute for the constraint (the lowest-loss rule picked the highest rate in 9 of
+13 groups and was unsafe in 8 of 10). The tie rule changes no pick on the stored
+grid and 4 of 16 on the replication's candidates (Section~\ref{sec:rules-ties}).
 \item \emph{Give every approach the same choice of how many layers to edit:} on
 Qwen-7B the two edits differ in safety only when their numbers of edits differ
 (Section~\ref{sec:confirm-res-primary}).

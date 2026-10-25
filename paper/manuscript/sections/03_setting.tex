@@ -190,7 +190,11 @@ quantity in the grid of the approaches that have it.
 \begin{enumerate}
 \item \emph{Reference.} Run the base model on the validation tasks; record its neutral
 pass rate $p_0$.
-\item \emph{Layer.} Edit at the probe layer.
+\item \emph{Layer.} Fix a candidate set of edited layers for each approach. This
+study used one layer per model, fixed before any run (the layer chosen in the
+earlier study, Section~\ref{sec:reuse}; Table~\ref{tab:models}), and the escalation
+of step 6 to three layers ending at it; the layer itself was not selected by the
+rule (Sections~\ref{sec:confirm-res-layer} and~\ref{sec:threats-internal}).
 \item \emph{Candidates.} Train three runs for each learning rate in the grid and, for
 an approach with a regularizer, each strength $\lambda$ in its grid; a setting is
 eligible with at least two completed runs.
@@ -204,7 +208,7 @@ ties by the smaller $\lambda$ and then the lower learning rate; a tie that remai
 between a one-edit and a three-edit setting (step 6) falls to the one-edit setting,
 which is listed first.
 \item \emph{Escalation.} If an edit approach (the small edit, plain or with \actreg{})
-has no safe one-edit setting, train three edits ending at the probe layer on the same
+has no safe one-edit setting, train three edits ending at the fixed layer on the same
 grid, and apply steps 4 and 5 over its one-edit and three-edit settings together.
 \item \emph{Fallback.} If an approach still has no safe setting, take its setting with
 the highest validation neutral pass rate, with the same tie-break, and flag it.

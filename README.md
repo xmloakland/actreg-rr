@@ -14,13 +14,20 @@ validation tasks with executable tests, when fine-tuning a model to refactor can
 code. Six approaches (one-layer and three-layer residual edits and all-layer LoRA, each plain
 or with the activation-alignment regularizer of our earlier paper, submitted to ACM TOSEM),
 four code models (Qwen2.5-Coder-3B, StarCoder2-3B, Granite-3B-Code, Qwen2.5-Coder-7B) and 66
-executable refactoring tasks. It compares the proposed rule with alternative selection rules
-on the same stored candidates, reports the pre-specified comparison of the approaches under
-the rule in a replication written before its runs, and separates the configurations that
-refactor from those that are safe because they leave the code unchanged.
+executable refactoring tasks. It compares the proposed rule with eight alternative selection
+rules on the same stored candidates, reports the pre-specified comparison of the approaches
+under the rule in a replication written before its runs, and separates the configurations that
+refactor from those that are safe because they leave the code unchanged. The headline: the
+correctness constraint does the work. Every rule that includes it avoided every avoidable
+collapse on the test tasks, and its simplest instance, the lowest learning rate among the safe
+settings, does as well as the proposed objective (regret 0.042 against 0.039 in test pass rate;
+the same pick in 9 of 10 groups); no rule beats another where a safe candidate exists, and the
+unconstrained lowest rate wins only where nothing is safe. A validation set of easy tasks does
+not see the loss on hard tasks, 4 of 13 picks rest on a validation margin of 0.03 or less, and
+the alternatives are scored out of sample only where they coincide with the proposed rule.
 
-**Current paper:** [`paper/manuscript/main.pdf`](paper/manuscript/main.pdf) (30 pages) and
-[`paper/manuscript/supplement.pdf`](paper/manuscript/supplement.pdf) (14 pages); build of
+**Current paper:** [`paper/manuscript/main.pdf`](paper/manuscript/main.pdf) (33 pages) and
+[`paper/manuscript/supplement.pdf`](paper/manuscript/supplement.pdf) (15 pages); build of
 25 October 2026, venue not yet chosen (ACM template without a journal name). Every number in
 the manuscript is traced to a result file in
 [`paper/manuscript/NUMBERS_K.md`](paper/manuscript/NUMBERS_K.md).
@@ -29,7 +36,7 @@ the manuscript is traced to a result file in
 
 | RQ | Question | Analysis |
 |---|---|---|
-| RQ1 | How can the configuration be chosen per model from validation tasks alone, and how does the proposed rule compare with alternative selection rules on the same candidates? | `harness/analysis/select_config.py`, `rule_sensitivity.py`, `cost.py`, `rule_compare.py` (+ `rule_compare_data.py`, `rule_compare_rules.py`) |
+| RQ1 | How can the configuration be chosen per model from validation tasks alone, and how does the proposed rule compare with alternative selection rules (eight, including the lowest safe learning rate) on the same candidates, under other validation/test splits and under near-ties? | `harness/analysis/select_config.py`, `rule_sensitivity.py`, `cost.py`, `rule_compare.py` (+ `rule_compare_data.py`, `rule_compare_rules.py`, `rule_compare_oos.py`) |
 | RQ2 | Under the rule, how do the six approaches compare on held-out test tasks, in a replication whose rule, seeds and tests were written before its runs? | `harness/actreg2/confirm.py`, `confirm2.py`; tables by `fill_confirm.py`, `fill_confirm2.py`, `fill_hypotheses.py` |
 | RQ3 | Which selected configurations refactor, and which are safe because they leave the code unchanged? | `harness/analysis/effectiveness.py` |
 
@@ -43,7 +50,7 @@ The pre-registered design of the replication is frozen at the tag `design-freeze
 | `paper/manuscript/` | The manuscript: `main.tex`, `sections/`, `supplement.tex`, `refs.bib`, `figs/`, the number ledger `NUMBERS_K.md`, and the built PDFs. |
 | `harness/` | The experimental harness, Python package `actreg2`: training of the activation edits and LoRA, the alignment term and its gate, scoring on the benchmark, and the pre-specified analysis of the main study (`actreg2/analysis.py`). See `harness/README.md` for the runbook. |
 | `harness/analysis/` | CPU-only analysis scripts that read the stored per-task records: the selection rule, its sensitivity and cost, and its comparison with alternative rules (RQ1), the tables and hypothesis table of the replication (RQ2), the effectiveness analysis (RQ3); each writes a `.md` and a `.json` next to itself. |
-| `harness/actreg2/confirm.py`, `confirm2.py` | The confirmatory replication and its second round on Qwen2.5-Coder-7B; `nextexp.py` is the exploratory follow-up queue, whose output is not part of the paper. |
+| `harness/actreg2/confirm.py`, `confirm2.py` | The pre-specified replication and its second round on Qwen2.5-Coder-7B; `nextexp.py` is the exploratory follow-up queue, whose output is not part of the paper. |
 | `runs_confirm/`, `runs_confirm2/` | Every run record of the replication and of its second round: per-cell JSON with the generation, the test outcome and the scores of each task, and the aggregated `CONFIRM_RESULTS.json`. |
 | `harness/frozen/design.json` | The frozen design of the main study (hypotheses, sample size, seeds, resolved decoding parameters). |
 | `harness/assets/` | The inherited materials, each with the commit and SHA-256 of its source recorded in `PROVENANCE.json`: the 66-task benchmark and its validity self-check, the 90-pair training corpus, the 24-pair development split, the frozen probe and scaler of each model (`probes/`), and the LCOM4 implementation. |
@@ -62,7 +69,7 @@ cd harness && python -m actreg2.analysis     # main study: writes runs/RESULTS.m
 python harness/analysis/select_config.py      # RQ1: the rule on the stored runs
 python harness/analysis/rule_sensitivity.py   # RQ1: sensitivity to the margin and the validation set
 python harness/analysis/cost.py               # RQ1: GPU-hours per model
-python -X utf8 harness/analysis/rule_compare.py  # RQ1: the proposed rule against alternative rules on the stored candidates
+python -X utf8 harness/analysis/rule_compare.py  # RQ1: the proposed rule against alternative rules on the stored candidates, the split sensitivity and the tie analysis
 python harness/analysis/fill_confirm.py       # RQ2: tables of the replication
 python harness/analysis/fill_confirm2.py      # RQ2: tables of its second round
 python harness/analysis/fill_hypotheses.py    # RQ2: the pre-registered hypothesis table

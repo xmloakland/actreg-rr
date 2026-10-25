@@ -99,7 +99,7 @@ equals the base model's rate (0.20) and so counts as safe, so the selected plain
 has three edits and the selected regularized edit one.
 
 \begin{table}[htb]
-\caption{Confirmatory replication: settings selected on $V$ (seeds 400--402). Edits: 1,
+\caption{Pre-specified replication: settings selected on $V$ (seeds 400--402). Edits: 1,
 or 3 after escalation. Safe/tried: safe settings among those tried. $\dagger$: no safe
 setting; the setting with the highest neutral pass is used.}
 \label{tab:confirm-select}
@@ -148,7 +148,7 @@ margin, since the regularized edit's lower bound is $-0.01$ or above on every mo
 and the approaches that fail do so by 0.10 to 0.63.
 
 \begin{table}[htb]
-\caption{Confirmatory replication: test tasks $T$, each condition at the setting of
+\caption{Pre-specified replication: test tasks $T$, each condition at the setting of
 Table~\ref{tab:confirm-select}, seeds 500--519. Mean (SD) over runs. Collapsed: runs
 with neutral pass below 0.30. Sham: random orthogonal direction at the setting of the
 small edit with \actreg{}. Transferred: that edit at the setting selected for Qwen-3B.}
@@ -206,7 +206,10 @@ depths that could be tested are safe (1.00), and the quarter depth has the highe
 directive joint-win (0.74 against 0.57); on Qwen-7B a single regularized edit
 reaches 0.20 at the probe layer, the base model's rate, against 0.62 at a quarter
 depth and 0.58 at half depth, where its directive joint-win is 0.92. The plain edit
-is unsafe at every depth on StarCoder2 and Granite.
+is unsafe at every depth on StarCoder2 and Granite. The check is descriptive, on $V$
+with three seeds; it says that the layer is a quantity the rule should select
+(step 2 of Section~\ref{sec:rule} fixed it per model in advance), not which layer
+the rule would have selected.
 
 \subsubsection{Deviations and cost}\label{sec:confirm-res-deviations}
 
@@ -224,9 +227,10 @@ the planned 85.5, the two added comparisons 3.8 and the post hoc second round 15
 (Table~S1 of the supplementary material).
 
 \paragraph{Answer to RQ2.}
-By approach, under the same rule. \emph{One-layer edit, plain:} safe on Qwen-3B,
-unsafe on StarCoder2 and Granite, where it had no safe setting and breaks the code,
-and unsafe on Qwen-7B with one edit; useful nowhere. \emph{One-layer edit,
+By approach, under the same rule. \emph{Plain edit:} safe with one layer on
+Qwen-3B; unsafe on StarCoder2 and Granite, where it had no safe setting with one
+edit or three, was tested with three edits and breaks the code; unsafe on Qwen-7B
+with one edit; useful nowhere. \emph{One-layer edit,
 regularized:} non-inferior to the base model on all four models, useful over the
 prompt on Qwen-3B and Granite, at the prompt's level on StarCoder2 and Qwen-7B, and
 on StarCoder2 and Granite safe because it is nearly inert. \emph{Three edits:} the

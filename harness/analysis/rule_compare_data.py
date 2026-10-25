@@ -106,8 +106,10 @@ def parse_name(model: str, name: str) -> tuple | None:
     return (model, fam, obj, gate, float(lam), float(lr)), int(seed), pr
 
 
-def load_raw(models: list | None = None) -> tuple:
-    """cells[key][seed][prompt] = (V recs, T recs); base[model][prompt] = (V, T); manifest."""
+def load_full(models: list | None = None) -> tuple:
+    """All 66 tasks of every usable cell: cells[key][seed][prompt] = recs (66 compact
+    records, benchmark order); base[model][prompt] = recs; manifest. The split into V and T
+    is applied afterwards by apply_split(), so alternative splits re-use one load."""
     cells: dict = collections.defaultdict(lambda: collections.defaultdict(dict))
     base: dict = collections.defaultdict(dict)
     manifest: dict = {"trees": {"main": MAIN_TREE, "next": NEXT_TREE}, "models": {},
@@ -128,17 +130,49 @@ def load_raw(models: list | None = None) -> tuple:
                     continue
                 order = order or ids
                 assert ids == order, name
-                vt = (compact(d["recs"][:sc.N_VAL]), compact(d["recs"][sc.N_VAL:]))
+                recs = compact(d["recs"])
                 if parsed[0] == "base":
-                    base[m][parsed[1]] = vt
+                    base[m][parsed[1]] = recs
                 else:
-                    cells[parsed[0]][parsed[1]][parsed[2]] = vt
+                    cells[parsed[0]][parsed[1]][parsed[2]] = recs
                     cells[parsed[0]][parsed[1]]["arm"] = (os.path.join(root, m, "adapters"),
                                                          arm_of(tree, name, parsed[2]))
                 used.append(name)
             manifest["models"][m][tree] = {"root": root, "n_cells": len(used),
                                            "n_skipped": skipped, "cells": used}
+    manifest["task_order"] = order
     return cells, base, manifest
+
+
+PRIMARY_SPLIT = (list(range(sc.N_VAL)), list(range(sc.N_VAL, 66)))   # V: first 30; T: last 36
+
+
+def apply_split(cells: dict, base: dict, split: tuple = PRIMARY_SPLIT) -> tuple:
+    """(V, T) views of load_full's output for a split = (V indices, T indices)."""
+    vi, ti = split
+    cut = lambda recs: ([recs[i] for i in vi], [recs[i] for i in ti])  # noqa: E731
+    out_cells: dict = {}
+    for key, seeds in cells.items():
+        out_cells[key] = {s: {pr: (cut(v) if pr != "arm" else v) for pr, v in d.items()}
+                          for s, d in seeds.items()}
+    out_base = {m: {pr: cut(v) for pr, v in d.items()} for m, d in base.items()}
+    return out_cells, out_base
+
+
+def load_raw(models: list | None = None, split: tuple = PRIMARY_SPLIT) -> tuple:
+    """cells[key][seed][prompt] = (V recs, T recs); base[model][prompt] = (V, T); manifest."""
+    cells, base, manifest = load_full(models)
+    cells, base = apply_split(cells, base, split)
+    return cells, base, manifest
+
+
+def task_difficulty(path: str | None = None) -> list:
+    """Difficulty label per benchmark task, in benchmark order (harness/assets task file)."""
+    p = path or os.path.join(ROOT, "harness", "assets", "exec_bench_v3_tasks.json")
+    with open(p, encoding="utf-8") as fh:
+        tasks = json.load(fh)["tasks"]
+    assert len(tasks) == 66, len(tasks)
+    return [t["difficulty"] for t in tasks]
 
 
 def sha256(path: str) -> str | None:

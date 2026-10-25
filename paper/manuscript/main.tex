@@ -62,16 +62,23 @@ executable tests, for six approaches (one-layer and three-layer residual edits a
 all-layer LoRA, each plain or with an activation-alignment regularizer, \actreg{}) on
 four code models, scored on 36 held-out tasks. The contribution is a correctness
 constraint on the selection, which no prior configuration study includes: compared
-with six alternatives on the same stored candidates, the development-split,
+with eight alternatives on the same stored candidates, the development-split,
 lowest-training-loss and usefulness-only rules all miss the collapse, whereas every
-rule that includes the constraint, down to its simplest instance, the lowest learning
-rate among the safe settings, avoided every avoidable collapse, and that simplest
-instance had the lower regret (0.016 against 0.039 in test pass rate). Under the
-rule, in a replication designed before its runs, plain edits and plain LoRA are safe
-on two models of four and the regularized edit on all four, on two of them only
-because it leaves 89\% and 97\% of outputs unchanged; at an equal number of edits the
-regularizer adds nothing on Qwen2.5-Coder-7B, and adding it to LoRA helps on no
-model. Results repeat over training runs, not over tasks.
+rule that includes the constraint avoided every avoidable collapse, and its simplest
+instance, the lowest learning rate among the safe settings, did as well as the
+proposed objective (regret 0.042 against 0.039 in test pass rate; the same pick in 9
+of 10 groups); among the rules that include the constraint, no rule beats another
+where a safe candidate exists. Three limits
+follow: a validation set of easy tasks does not see a loss on hard tasks, near-ties
+on the validation set (4 of 13 picks rest on a margin of 0.03 or less) leave the
+pick to chance, and out of sample the
+alternatives are scored only where they coincide with the proposed rule. Under the
+rule, in a replication designed before its runs, the one-layer edit is safe on all
+four models with the regularizer, on two of them because it leaves 89\% and 97\% of
+outputs unchanged, and on one model without it; three edits, with or without it, are
+the safe configuration on Qwen2.5-Coder-7B; plain LoRA is safe on two models,
+and adding the regularizer to LoRA helps on none.
+Results repeat over training runs, not over tasks.
 \end{abstract}
 
 %% ACM CCS 2012 concepts, reused from the authors' previous paper.

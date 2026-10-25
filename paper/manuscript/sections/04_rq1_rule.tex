@@ -2,8 +2,8 @@
 
 Table~\ref{tab:transfer} comes from the main study, whose contrasts on the three other
 models lie outside its five hypotheses and are read descriptively; Sections~\ref{sec:inherited}
-to~\ref{sec:sensitivity} are exploratory and Section~\ref{sec:rules} is a new
-re-analysis. Values are on the 66-task benchmark unless a task set is named, and the
+to~\ref{sec:sensitivity} are exploratory and Sections~\ref{sec:rules}
+to~\ref{sec:rules-ties} are a new re-analysis. Values are on the 66-task benchmark unless a task set is named, and the
 outcome is the neutral pass rate unless stated.
 
 \subsection{The development-split criterion on the other models}\label{sec:inherited}
@@ -138,7 +138,7 @@ applies the same rule to new runs on a common grid with a third learning rate; i
 selects the same setting on StarCoder2, $\lambda=10$ at $10^{-4}$ on Qwen-3B and
 $\lambda=3$ at $10^{-4}$ on Granite, in both cases the lowest rate in place of
 $3\times10^{-4}$. The selected settings are safe on $T$ in both analyses, but the
-choice between neighboring safe settings is not stable.
+choice between neighboring safe settings is not stable (Section~\ref{sec:rules-ties}).
 
 \subsection{Sensitivity of the selection}\label{sec:sensitivity}
 
@@ -186,12 +186,17 @@ reported separately. Every rule except two sees only $V$: the neutral pass rate,
 directive joint-win and the share of neutral outputs identical to the base model's,
 averaged over the runs of a setting; its pick is scored on $T$ by neutral pass,
 collapse share, directive joint-win, unchanged share and LCOM4 reduction. The rules
-are: the
+are the
 \emph{proposed} rule of Section~\ref{sec:rule} (safe set at $\delta=0.05$, then
-maximal directive joint-win, fallback to the highest pass rate); \emph{proposed +
+maximal directive joint-win, fallback to the highest pass rate) and eight
+alternatives: \emph{proposed +
 rewrite} (Section~\ref{sec:rules-rewrite}); \emph{safety only} (highest $V$ neutral
-pass); \emph{usefulness only} (highest $V$ directive joint-win); \emph{lowest lr}
-(the lowest learning rate in the candidate set, then the highest $V$ pass);
+pass); \emph{usefulness only} (highest $V$ directive joint-win); \emph{lowest lr,
+unconstrained} (the lowest learning rate in the whole candidate set, with no
+correctness filter, then the highest $V$ pass); \emph{lowest safe lr} (the proposed
+rule's safe set, then the lowest learning rate in it, ties by the highest $V$ pass,
+and the proposed rule's fallback where nothing is safe: the simplest rule that
+includes the constraint; Section~\ref{sec:rules-lowlr});
 \emph{lowest training loss} (the lowest final training loss on the generator corpus,
 averaged over a setting's runs and including the alignment term where there is one;
 it reads the training logs and no executable test, and it is the only loss-based rule
@@ -236,13 +241,15 @@ Rule & Groups & on $T$ & $T$ pass & $T$ joint-win & unchanged & pass & joint-win
 
 \paragraph{Safety on $T$.}
 Table~\ref{tab:rules} gives the cross-model summary and Tables~S10 to~S13 of the
-supplementary material the per-group picks. The proposed rule, the safety-only rule
-and the lowest-lr rule leave the same 4 of the 10 groups unsafe on $T$, and these are
+supplementary material the per-group picks. The proposed rule, the safety-only rule,
+the lowest-safe-lr rule and the unconstrained lowest-lr rule leave the same 4 of the
+10 groups unsafe on $T$, and these are
 exactly the groups in which no candidate is safe on $T$: plain LoRA and LoRA with
 \actreg{} on Qwen-3B, and the plain edit on StarCoder2 and on Granite. The
 usefulness-only rule, the lowest-training-loss rule, no selection and the inherited
 reference leave 8, 8, 8 and 9 groups unsafe. Their mean $T$ pass is 0.49 (proposed),
-0.49 (safety only) and 0.51 (lowest lr) against 0.38, 0.36, 0.40 and 0.32, with the
+0.49 (safety only), 0.49 (lowest safe lr) and 0.51 (lowest lr, unconstrained)
+against 0.38, 0.36, 0.40 and 0.32, with the
 pass oracle at 0.53. The training loss selects for the highest rate: the lowest-loss
 rule picks $10^{-3}$ in 9 of the 13 multi-candidate and escalated groups, and its
 picks are the inherited reference's in 8 of 10.
@@ -250,33 +257,37 @@ picks are the inherited reference's in 8 of 10.
 \paragraph{Regret on both axes.}
 The proposed rule's mean regret is 0.039 $[0.02, 0.08]$ in $T$ pass and 0.007
 $[-0.00, 0.04]$ in $T$ joint-win; the safety-only rule's 0.042 and 0.008; the
+lowest-safe-lr rule's 0.042 $[0.01, 0.07]$ and 0.008 $[-0.00, 0.04]$; the
 usefulness-only rule's 0.153 $[0.08, 0.17]$ and 0.030 $[0.03, 0.05]$; the
 lowest-loss rule's 0.176 $[0.16, 0.22]$ and 0.067 $[0.05, 0.09]$; no selection's
-0.131 and 0.084; the inherited reference's 0.215 and 0.057. The lowest-lr rule has
-the lowest pass regret, 0.016 $[0.01, 0.02]$, and a joint-win regret of 0.009
-$[0.01, 0.02]$; its mean $T$ pass is 0.515 against the proposed rule's 0.492. Its
-advantage sits in the plain edit on StarCoder2, where the proposed rule's fallback
-takes the setting with the higher $V$ pass rate ($10^{-3}$, $V$ pass 0.187 against
-0.107) and that setting has a $T$ pass rate of 0.133 where the lower rate's 0.389
-existed; the same fallback on Granite picks 0.183 where 0.220 existed. In both groups
-no candidate is safe, and the fallback's $V$ information does not order the
-candidates as $T$ does. The proposed rule's pick ties or exceeds every other $V$-only
-rule's on $T$ pass in 8 groups and on $T$ joint-win in 8 (lowest lr: 8 and 6), and it
-is the joint-win oracle's cell in 76\% of the stability draws (lowest lr 70\%, safety
-only 67\%, usefulness only 60\%).
+0.131 and 0.084; the inherited reference's 0.215 and 0.057. The unconstrained
+lowest-lr rule has the lowest pass regret, 0.016 $[0.01, 0.02]$, and a joint-win
+regret of 0.009 $[0.01, 0.02]$; its mean $T$ pass is 0.515 against the proposed
+rule's 0.492. Section~\ref{sec:rules-lowlr} traces the whole of this advantage to
+the one group in which no candidate is safe on $V$, the plain edit on StarCoder2,
+where the proposed rule's fallback takes the setting with the higher $V$ pass rate
+($10^{-3}$, $V$ pass 0.187 against 0.107) and that setting has a $T$ pass rate of
+0.133 where the lower rate's 0.389 existed; the same fallback on Granite picks 0.183
+where 0.220 existed. In both groups no candidate is safe, and the fallback's $V$
+information does not order the candidates as $T$ does. The proposed rule's pick ties
+or exceeds every other $V$-only rule's on $T$ pass in 8 groups and on $T$ joint-win
+in 8 (lowest safe lr: 7 and 7; lowest lr, unconstrained: 8 and 6), and it is the
+joint-win oracle's cell in 76\% of the stability draws (lowest safe lr 71\%, lowest
+lr, unconstrained, 70\%, safety only 67\%, usefulness only 60\%).
 
 \paragraph{Pick agreement and stability.}
 Table~S14 of the supplementary material gives the agreement matrix. The proposed rule
-picks the same cell as the safety-only rule in 9 of the 10 groups, as the lowest-lr
-rule in 8, as the usefulness-only rule in 6, as the lowest-loss rule in 5 and as the
-inherited reference in 3; it agrees with the joint-win oracle in 9 and with the pass
-oracle in 6. The one group in
-which it differs from the safety-only rule is the edit with \actreg{} on StarCoder2
-($\lambda=10$ against $\lambda=3$ at $3\times10^{-4}$: $T$ pass 0.806 against 0.772,
-joint-win 0.572 against 0.556); the objective, applied among the safe settings,
-changes the pick in one group and the outcome by a few hundredths. Under the
-stability bootstrap the proposed rule reproduces its full-data pick in 80\% of the
-draws on average (safety only 81\%, usefulness only 74\%, lowest lr 95\%); the least
+picks the same cell as the safety-only rule and as the lowest-safe-lr rule in 9 of
+the 10 groups (those two agree in all 10), as the unconstrained lowest-lr rule in 8,
+as the usefulness-only rule in 6, as the lowest-loss rule in 5 and as the inherited
+reference in 3; it agrees with the joint-win oracle in 9 and with the pass oracle in
+6. The one group in which it differs from the safety-only and lowest-safe-lr rules
+is the edit with \actreg{} on StarCoder2 ($\lambda=10$ against $\lambda=3$ at
+$3\times10^{-4}$: $T$ pass 0.806 against 0.772, joint-win 0.572 against 0.556); the
+objective, applied among the safe settings, changes the pick in one group and the
+outcome by a few hundredths. Under the stability bootstrap the proposed rule
+reproduces its full-data pick in 80\% of the draws on average (safety only 81\%,
+lowest safe lr 85\%, usefulness only 74\%, lowest lr, unconstrained, 95\%); the least
 stable groups are those in which two candidates are close on $V$ (the edit with
 \actreg{} on Qwen-3B, 52\%) or no candidate is safe (the edit with \actreg{} on
 Qwen-7B, 43\%; the plain edit on Granite, 53\%).
@@ -317,19 +328,163 @@ could choose.
 
 \paragraph{Out of sample: the replication's candidates.}
 The replication's selection stage gives a second, prospective test bed: 24 candidates
-on Qwen-3B and 36 on each other model (the common grid, plus the three-edit settings of the
-escalation step and of the added comparisons), in 16 groups, on which the proposed rule was applied before any
-test run (Section~\ref{sec:confirm-design}) and the other rules after the fact. Only
-the settings the proposed rule selected were scored on $T$, so another rule's pick
-has a test outcome only where it coincides with the proposed rule's: of the 96 picks
-of the six rules, 60 coincide and carry the replication's outcome
-(Table~\ref{tab:confirm-test}), 44 of the 80 picks of the five alternatives (the
+on Qwen-3B and 36 on each other model (the common grid, plus the three-edit settings
+of the escalation step and of the added comparisons), in 16 groups, on which the
+proposed rule was applied before any test run (Section~\ref{sec:confirm-design}) and
+the other rules after the fact. Only the settings the proposed rule selected, and the
+three-edit regularized setting added on Qwen-7B, were scored on $T$, so another
+rule's pick has a test outcome only where it coincides with one of them: of the 112
+picks of the seven rules, 70 carry the replication's outcome
+(Table~\ref{tab:confirm-test}) and 42 do not. Of the 96 picks of the six
+alternatives, 54 are scored: 44 of the 80 picks of the five earlier alternatives (the
 rewrite-constrained rule in 16 of 16 groups, safety only in 10, usefulness only in 8,
-lowest lr in 7, lowest loss in 3); the other 36 are not scored. The in-sample
-advantage of the lowest-lr rule is therefore untested out of sample: in the 9 groups
-where its pick differs from the proposed rule's, that pick has no test outcome. The
-selection-stage adapters of every candidate are stored, and scoring the 24 settings
-these picks name on $T$ (20 test seeds each) is the one remaining step.
+lowest lr, unconstrained, in 7, lowest loss in 3) and 10 of the 16 of the
+lowest-safe-lr rule, which differs from the proposed pick in 6 of the 16 groups, and
+none of those 6 picks is scored. The in-sample equivalence of the lowest safe rate
+and the proposed objective, and the unconstrained rate's in-sample advantage, are
+therefore both untested out of sample. The selection-stage adapters of every
+candidate are stored, and scoring the 24 settings these picks name on $T$, an
+evaluation-only job of about 7 GPU-hours on the stored adapters (144 cells; the
+estimate is from the replication's mean seconds per test cell, Table~ef{tab:eff}),
+is pending.
+
+\subsection{The lowest safe learning rate}\label{sec:rules-lowlr}
+
+%% Table body: harness/analysis/rule_compare.py, section "Lowest safe learning rate (K3)".
+
+The constraint's simplest instance, the lowest learning rate among the safe
+settings, is a rule of its own, distinct from the unconstrained lowest-lr rule, which
+ignores $V$ when it chooses the rate. Table~\ref{tab:rules-lowlr} gives the three
+picks per group. The lowest safe rate picks the same cell as the safety-only rule in
+all 10 groups and the same cell as the proposed rule in 9; the one difference is the
+edit with \actreg{} on StarCoder2, where the safe set is at $3\times10^{-4}$ and the
+objective takes $\lambda=10$ over $\lambda=3$ ($T$ pass 0.806 against 0.772, both
+safe on $T$). Its mean regret in $T$ pass is 0.042 $[0.01, 0.07]$ against the
+proposed rule's 0.039 $[0.02, 0.08]$, with the same 4 groups unsafe on $T$: among
+the rules that include the constraint, the simplest does as well as the proposed
+objective, and no rule beats another where a safe candidate exists. The
+unconstrained lowest rate's advantage (regret 0.016) comes entirely from the one
+group in which no candidate is safe on $V$, the plain edit on StarCoder2, where it
+takes $3\times10^{-4}$ regardless of $V$ ($T$ pass 0.389 against the fallback's
+0.133; $+0.256$, the whole of its summed advantage over the lowest safe rate); in
+the other 9 groups the two rules pick the same cell. Over all 13 groups including
+the three escalated ones, where on Qwen-7B the unconstrained rate takes a one-edit
+setting that is unsafe on $V$ in place of the safe three-edit setting ($T$ pass 0.16
+against 0.44 for the plain edit, 0.21 against 0.45 with \actreg{}), it is the worst
+of the three: mean $T$ pass 0.454 against 0.462 (proposed) and 0.459 (lowest safe
+lr), regret 0.053 against 0.045 and 0.048. Where nothing is safe the remedy is
+therefore step 6 of the rule, to escalate the number of edits, not a different pick
+among unsafe settings.
+
+\begin{table}[htb]
+\caption{The proposed rule, the lowest safe learning rate and the unconstrained
+lowest learning rate on the same candidates (new re-analysis). Candidates (safe):
+stored settings in the group and how many are safe on $V$. Each rule: its pick
+($\lr$, $\lambda$), $T$ pass and regret in pass / in joint-win. Pooled row: the 10
+multi-candidate groups (escalated groups, marked esc., excluded), with the number of
+groups unsafe on $T$, the mean $T$ pass and the mean regrets.}
+\label{tab:rules-lowlr}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{L{2.2cm}L{3.0cm}cccccccccc}
+\toprule
+ & & Candidates & \multicolumn{3}{c}{Proposed} & \multicolumn{3}{c}{Lowest safe lr} & \multicolumn{3}{c}{Lowest lr, unconstrained} \\
+\cmidrule(lr){4-6}\cmidrule(lr){7-9}\cmidrule(lr){10-12}
+Model & Approach & (safe) & $\lr$, $\lambda$ & $T$ pass & Regret & $\lr$, $\lambda$ & $T$ pass & Regret & $\lr$, $\lambda$ & $T$ pass & Regret \\
+\midrule
+\rawinput{sections/gen/rule_compare_lowlr}
+\end{tabular}}
+\end{table}
+
+\subsection{Sensitivity to the difficulty of the validation tasks}\label{sec:rules-hardv}
+
+%% Table body: harness/analysis/rule_compare.py, section "Sensitivity to the validation/test split (K4c)".
+
+$V$ is the 30 easy tasks and $T$ 6 easy, 15 medium and 15 hard
+(Section~\ref{sec:data-bench}), so a rule that sees $V$ selects on easy tasks only.
+Table~\ref{tab:rules-hardv} re-selects the same candidates from two other splits,
+without bootstrap: $V$ and $T$ swapped, and a validation set of the 15 medium tasks
+and 18 of the easy ones (drawn with one stated seed), with the other 18 easy and the
+15 hard tasks as the test set. With $V$ and $T$ swapped 3 of the proposed rule's 10
+picks change, with the medium-and-easy validation set 4 (the lowest safe rate and
+the safety-only rule 4 and 4, the unconstrained lowest rate 2 and 2, the lowest-loss
+rule and the inherited reference 0 and 0, since neither reads $V$); each changed
+pick is the other learning rate at the same $\lambda$ or a neighboring $\lambda$ at
+the same rate, and the proposed rule's variant picks are unsafe on the variant's
+test set in 4 groups under both splits. What no split of easy and medium tasks shows
+is the loss on the hard tasks: on Qwen-3B both LoRA approaches pass the safety check
+on $V$ (0.689 and 0.611 against a base of 0.567) and collapse on the hard tasks of
+$T$ (pass 0.071 and 0.108 against the base model's 0.667), and every $V$-only rule
+picks them, since they are the only safe candidates; the proposed, safety-only and
+lowest-safe-lr rules each have 3 picks that are safe on $V$ and unsafe on the hard
+tasks (both LoRA approaches on Qwen-3B and the escalated plain edit on Qwen-7B), with
+a mean hard-task regret of 0.104. Selection from validation tasks is therefore a
+statement about tasks of the validation set's difficulty, and the validation set
+must contain tasks of the difficulty the deployment cares about.
+
+\begin{table}[htb]
+\caption{Sensitivity of the picks to the split (new re-analysis; the 10
+multi-candidate groups). Swapped: the primary $T$ (6 easy, 15 medium, 15 hard) as
+the validation set and the primary $V$ (30 easy) as the test set. Hard-V: 15 medium
+and 18 easy tasks as the validation set (one seed), the other 18 easy and the 15
+hard as the test set. Per split: picks changed against the primary split, groups
+unsafe on the split's test set, mean test pass and mean pass regret there. Primary
+split, hard tasks: mean regret in pass on the 15 hard tasks of $T$ and the number of
+picks safe on $V$ but not on those tasks (13 groups, escalated included).}
+\label{tab:rules-hardv}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{L{3.2cm}cccccccccc}
+\toprule
+ & \multicolumn{4}{c}{Swapped} & \multicolumn{4}{c}{Hard-V} & \multicolumn{2}{c}{Primary, hard tasks} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(lr){10-11}
+Rule & Changed & Unsafe & Pass & Regret & Changed & Unsafe & Pass & Regret & Regret & Unsafe \\
+\midrule
+\rawinput{sections/gen/rule_compare_hardv}
+\end{tabular}}
+\end{table}
+
+\subsection{Near-ties between candidates}\label{sec:rules-ties}
+
+%% Table body: harness/analysis/rule_compare.py, section "Ties (K6)".
+
+The proposed rule compares means to six decimals, so two candidates a few hundredths
+apart on $V$ are ordered by noise. Table~\ref{tab:rules-ties} gives the margin
+between the best and the second-best candidate in the rule's objective (directive
+joint-win over the safe set, or neutral pass over all candidates where nothing is
+safe) and the pick of a tie rule that takes, among the candidates within 0.03 of the
+best, the lowest learning rate. On the stored grid 4 of the 13 multi-candidate and
+escalated groups have a margin at or under 0.03 (the plain edit on Granite, 0.002;
+the plain edit on Qwen-7B, 0.002; the edit with \actreg{} on Qwen-7B, 0.007; the edit
+with \actreg{} on Qwen-3B, 0.009), and the tie rule changes no pick, because the
+proposed pick is already at the lowest rate among the near-tied candidates. On the
+replication's 16 groups 5 margins are within 0.03 and the tie rule changes 4 picks,
+all to $10^{-4}$ (the plain edit and regularized LoRA on Qwen-3B, the regularized
+edit on StarCoder2 and the plain edit on Granite), none of which was scored on $T$.
+The tie rule enters the procedure of Section~\ref{sec:practice} as the remedy for the
+instability between neighboring safe settings noted in Section~\ref{sec:selected}.
+
+\begin{table}[htb]
+\caption{Near-ties (new re-analysis). Objective: the proposed rule's objective in the
+group (directive joint-win over the safe set, or neutral pass over all candidates
+where nothing is safe). Pool: candidates the objective ranks. Margin: best minus
+second best. Tie-rule pick: the lowest learning rate among the candidates within
+0.03 of the best. $T$ outcomes of the proposed pick / the tie-rule pick; ``--'': not
+scored on $T$. Upper block: the stored grid (in-sample); lower block: the
+replication's selection stage.}
+\label{tab:rules-ties}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{L{2.2cm}L{3.2cm}lcccccc}
+\toprule
+Model & Approach & Objective & Pool & Margin & Proposed & Tie-rule pick & $T$ pass & $T$ joint-win \\
+\midrule
+\rawinput{sections/gen/rule_compare_ties}
+\end{tabular}}
+\end{table}
 
 \subsection{What the selection costs}\label{sec:selcost}
 
@@ -345,32 +500,49 @@ with 8 plain, 24 \actreg{} and 2 LoRA settings, took 6.8. The evaluation dominat
 over the replication, training took 13.0 of its 86.6 GPU-hours and evaluation 73.5.
 
 \paragraph{Answer to RQ1.}
-The correctness constraint does the work. Against seven alternatives on the same
+The correctness constraint does the work. Against eight alternatives on the same
 candidates, every rule that constrains or favors the neutral pass rate on $V$
-(proposed, safety only, lowest learning rate) is unsafe on $T$ only in the 4 groups
-where nothing safe was stored, and every rule that does not (usefulness only, lowest
-training loss, the development-split criterion, no selection) is unsafe in 8 or 9 of
-the 10; the lowest learning rate among the safe settings did as well as the proposed
-rule and had the lower pass regret (0.016 against 0.039), because the proposed rule's
-fallback is weak where no candidate is safe; the objective among the safe settings
-changed one pick and a few hundredths; and the rule's own objective selected inert
-settings on two models, which the rewrite constraint cannot change within the stored
-candidates. A configuration can thus be chosen per model with a small validation set
-of executable tasks and any rule that puts the neutral pass rate first; the
-development-split criterion does not see the collapse on the other models, as the
-study that proposed it anticipated, and neutral-prompt joint-win rewards the setting that rewrites
-most. The proposed rule selects the lower learning rate on three of four models, on
-StarCoder2 and Granite a stronger term than the inherited rule did, and on Qwen-7B
-three edits; its choice is insensitive to the margin and the objective, sensitive to
-the size of $V$ where two safe candidates are within 0.01 or no candidate is safe,
-and with a third learning rate in the replication it chose the lowest rate on
-Qwen-3B and Granite, so the selected settings were safe in both analyses but the
-choice between neighboring safe settings is not stable; it costs 5.8 to 10.7
-GPU-hours per model. The comparison is in-sample for the proposed rule; on the
-replication's candidates, where it was prospective, the alternatives have a test
-outcome only where they coincide with it (44 of 80 picks), so no rule is shown to
-beat another there. The safety check is not a guarantee on $T$: plain LoRA passed it
-on $V$ and fell below the base model on $T$ on Qwen-3B (0.46 against 0.61,
-Table~S15 of the supplementary material) and, in the replication, on StarCoder2 (0.41
-against 0.78, Table~\ref{tab:confirm-test}). This answer is exploratory, and the
-rule comparison is a re-analysis.
+(proposed, safety only, lowest safe learning rate, and the unconstrained lowest
+rate) is unsafe on $T$ only in the 4 groups where nothing safe was stored, and every
+rule that does not (usefulness only, lowest training loss, the development-split
+criterion, no selection) is unsafe in 8 or 9 of the 10; among the rules that include
+the constraint, the simplest, the lowest learning rate among the safe settings, did
+as well as the proposed objective (regret 0.042 against 0.039; the same pick in 9 of
+10 groups, and the same as the safety-only rule in all 10), so no rule beats another
+where a safe candidate exists; the unconstrained lowest rate wins only in one group,
+the plain edit on StarCoder2, where nothing is safe and the remedy is to escalate
+the number of edits, and over the escalated groups it is the worst of the three; the
+objective among the safe settings changed one pick and a few hundredths; and the
+rule's own objective selected inert settings on two models, which the rewrite
+constraint cannot change within the stored candidates. A configuration can thus be
+chosen per model with a small validation set of executable tasks and any rule that
+puts the neutral pass rate first; the development-split criterion does not see the
+collapse on the other models, as the study that proposed it anticipated, and
+neutral-prompt joint-win rewards the setting that rewrites most. The proposed rule
+selects the lower learning rate on three of four models, on StarCoder2 and Granite a
+stronger term than the inherited rule did, and on Qwen-7B three edits; its choice is
+insensitive to the margin and the objective, sensitive to the size of $V$ where two
+safe candidates are within 0.01 or no candidate is safe, and with a third learning
+rate in the replication it chose the lowest rate on Qwen-3B and Granite, so the
+selected settings were safe in both analyses but the choice between neighboring safe
+settings is not stable: 4 of 13 groups have a top-two margin at or under 0.03, and a
+tie rule that takes the lower rate within 0.03 changes no pick on the stored grid
+and 4 of 16 on the replication's candidates. The edited layer was not selected by
+the rule but fixed per model in advance, and the replication's layer check
+(Section~\ref{sec:confirm-res-layer}) indicates that it should be: on Qwen-7B a
+single regularized edit reaches 0.62 at a quarter of the depth against 0.20 at the
+fixed layer, and on Granite the quarter depth has the higher directive joint-win.
+Selection on $V$ is selection on easy tasks: with $V$ and $T$ swapped 3 of the
+proposed rule's 10 picks change, with a medium-and-easy validation set 4, and no
+$V$-only rule sees that LoRA on Qwen-3B, safe on $V$, collapses on the hard tasks
+(pass 0.071 and 0.108 against 0.667), so the validation set must contain tasks of
+the difficulty the deployment cares about. The rule costs 5.8 to 10.7 GPU-hours per
+model. The comparison is in-sample for the proposed rule; on the replication's
+candidates, where it was prospective, the alternatives have a test outcome only
+where they coincide with it (54 of 96 picks; the lowest safe rate differs from it in
+6 of 16 groups, none scored), so no rule is shown to beat another there, and scoring
+the 24 unselected settings is pending. The safety check is not a guarantee on $T$:
+plain LoRA passed it on $V$ and fell below the base model on $T$ on Qwen-3B (0.46
+against 0.61, Table~S15 of the supplementary material) and, in the replication, on
+StarCoder2 (0.41 against 0.78, Table~\ref{tab:confirm-test}). This answer is
+exploratory, and the rule comparison is a re-analysis.

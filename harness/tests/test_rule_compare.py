@@ -54,7 +54,8 @@ def test_toy_every_rule_has_the_expected_answer():
     p = R.apply_rules(full, ctx)
     want = {"R-inherited": (3.0, 1e-3), "R-proposed": (3.0, 1e-3), "R-rewrite": (1.0, 3e-4),
             "R-safety": (1.0, 3e-4), "R-usefulness": (3.0, 3e-4), "R-lowlr": (1.0, 3e-4),
-            "R-loss": (1.0, 1e-3), "oracle_pass": (1.0, 3e-4), "oracle_joint": (1.0, 3e-4)}
+            "R-lowlr-safe": (1.0, 3e-4), "R-loss": (1.0, 1e-3), "oracle_pass": (1.0, 3e-4),
+            "oracle_joint": (1.0, 3e-4)}
     for r, (lam, lr) in want.items():
         assert (p[r]["lam"], p[r]["lr"]) == (lam, lr), r
     assert p["R-none"]["loss"] == pytest.approx((.05 + .20 + .30 + .10) / 4)
@@ -84,6 +85,28 @@ def test_toy_every_rule_has_the_expected_answer():
     assert R.r_rewrite(full2, ctx)["key"] == R.r_proposed(full2, ctx)["key"]
     # inherited setting absent from the candidate set -> None
     assert R.r_inherited(full, {**ctx, "inherited": {"lam": 10.0, "lr": 1e-3}}) is None
+
+
+def test_toy_lowest_safe_lr_differs_from_the_unconstrained_lowest_lr():
+    """Base V pass 0.80. A (lr 1e-3) is safe; E (lr 1e-4) has the lowest rate but is unsafe
+    on V; F (lr 3e-4) is unsafe too. Unconstrained: E; safe: A; no safe set: max V pass."""
+    A = _setting(1.0, 1e-3, .80, .50, .9, .85, .40)
+    E = _setting(1.0, 1e-4, .50, .70, .9, .40, .60)
+    F = _setting(3.0, 3e-4, .70, .90, .9, .60, .80)
+    full = [D.summarize(c) for c in (A, E, F)]
+    ctx = {"bV": .80, "bT": .80}
+    assert (R.r_lowlr(full, ctx)["lam"], R.r_lowlr(full, ctx)["lr"]) == (1.0, 1e-4)
+    assert (R.r_lowlr_safe(full, ctx)["lam"], R.r_lowlr_safe(full, ctx)["lr"]) == (1.0, 1e-3)
+    assert R.r_lowlr_safe(full, ctx)["key"] == R.r_proposed(full, ctx)["key"]
+    # two safe settings at the lowest safe rate: the higher V pass wins
+    G = _setting(3.0, 1e-3, .78, .95, .9, .70, .90)
+    full2 = [D.summarize(c) for c in (A, E, F, G)]
+    assert (R.r_lowlr_safe(full2, ctx)["lam"], R.r_lowlr_safe(full2, ctx)["lr"]) == (1.0, 1e-3)
+    assert (R.r_proposed(full2, ctx)["lam"], R.r_proposed(full2, ctx)["lr"]) == (3.0, 1e-3)
+    # nothing safe: the proposed rule's fallback (max V pass), not the lowest rate
+    nosafe = R.r_lowlr_safe(full, {**ctx, "bV": .99})
+    assert (nosafe["lam"], nosafe["lr"]) == (1.0, 1e-3) and R.r_lowlr(full, {**ctx, "bV": .99})["lr"] == 1e-4
+    assert "R-lowlr-safe" in R.SELECTORS and "R-lowlr-safe" in R.OOS_RULES and "R-lowlr-safe" in R.PICKERS
 
 
 def test_toy_tie_break_prefers_one_edit_then_smaller_lambda_then_lower_lr():
@@ -193,6 +216,40 @@ def test_real_proposed_reproduces_select_config_on_every_model_and_group(real_gr
                 assert p["R-proposed"]["V_directive"] == pytest.approx(r["V_directive"], abs=1e-9)
             n += 1
     assert n == 16
+
+
+LOWLR_SAFE_PICKS = {("qwen3b", "edit plain"): (0.0, 3e-4), ("qwen3b", "edit + ActReg"): (3.0, 3e-4),
+                    ("qwen3b", "LoRA plain"): (0.0, 3e-4), ("qwen3b", "LoRA + ActReg"): (0.3, 3e-4),
+                    ("sc2_3b", "edit plain"): (0.0, 1e-3), ("sc2_3b", "edit + ActReg"): (3.0, 3e-4),
+                    ("granite3b", "edit plain"): (0.0, 3e-4), ("granite3b", "edit + ActReg"): (10.0, 3e-4),
+                    ("qwen7b", "edit plain"): (0.0, 3e-4), ("qwen7b", "edit + ActReg"): (3.0, 3e-4)}
+
+
+@real
+def test_real_lowest_safe_lr_picks_on_the_stored_cells(real_groups):
+    """The rule the manuscript describes: on the 10 multi-candidate groups it equals the
+    safety-only pick everywhere, differs from the proposed rule only on the StarCoder2 edit
+    with ActReg (lambda 3 against 10 at the same rate), and differs from the unconstrained
+    lowest lr exactly where no candidate is safe on V (the StarCoder2 plain edit)."""
+    out, _ = real_groups
+    seen = 0
+    for m in sc.MODELS:
+        for name, kind, full, ctx, p in out[m]["analysis"]:
+            if kind != "group" or len(full) < 2:
+                continue
+            ls = p["R-lowlr-safe"]
+            assert (ls["lam"], ls["lr"]) == LOWLR_SAFE_PICKS[(m, name)], (m, name)
+            assert ls["key"] == p["R-safety"]["key"], (m, name)
+            n_safe = R.flags(full, ctx)["n_safe_V"]
+            if n_safe:
+                assert ls["V_neutral"] >= ctx["bV"] - D.DELTA - D.TOL
+                assert ls["lr"] == min(s["lr"] for s in R.safe_set(full, ctx))
+            else:
+                assert ls["key"] == p["R-proposed"]["key"], (m, name)
+            assert (ls["key"] != p["R-proposed"]["key"]) == ((m, name) == ("sc2_3b", "edit + ActReg"))
+            assert (ls["key"] != p["R-lowlr"]["key"]) == ((m, name) == ("sc2_3b", "edit plain"))
+            seen += 1
+    assert seen == 10
 
 
 @real

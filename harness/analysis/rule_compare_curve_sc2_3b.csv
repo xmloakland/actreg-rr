@@ -6,6 +6,7 @@ edit plain,1,R-rewrite,2000,2000,0.264212,0.334267
 edit plain,1,R-safety,2000,2000,0.264212,0.334267
 edit plain,1,R-usefulness,2000,2000,0.264212,0.334267
 edit plain,1,R-lowlr,2000,2000,0.264212,0.334267
+edit plain,1,R-lowlr-safe,2000,2000,0.264212,0.334267
 edit plain,1,R-loss,2000,2000,0.264212,0.334267
 edit plain,1,R-none,2000,2000,0.264212,0.334267
 edit plain,1,oracle_pass,2000,2000,0.264212,0.334267
@@ -16,6 +17,7 @@ edit plain,2,R-rewrite,2000,2000,0.133142,0.335249
 edit plain,2,R-safety,2000,2000,0.133142,0.335249
 edit plain,2,R-usefulness,2000,2000,0.133142,0.335249
 edit plain,2,R-lowlr,2000,2000,0.388889,0.333333
+edit plain,2,R-lowlr-safe,2000,2000,0.133142,0.335249
 edit plain,2,R-loss,2000,2000,0.133142,0.335249
 edit plain,2,R-none,2000,2000,0.261015,0.334291
 edit plain,2,oracle_pass,2000,2000,0.388889,0.333333
@@ -26,6 +28,7 @@ edit + ActReg,1,R-rewrite,2000,2000,0.658825,0.460871
 edit + ActReg,1,R-safety,2000,2000,0.658825,0.460871
 edit + ActReg,1,R-usefulness,2000,2000,0.658825,0.460871
 edit + ActReg,1,R-lowlr,2000,2000,0.658825,0.460871
+edit + ActReg,1,R-lowlr-safe,2000,2000,0.658825,0.460871
 edit + ActReg,1,R-loss,2000,2000,0.658825,0.460871
 edit + ActReg,1,R-none,2000,2000,0.658825,0.460871
 edit + ActReg,1,oracle_pass,2000,2000,0.658825,0.460871
@@ -36,6 +39,7 @@ edit + ActReg,2,R-rewrite,2000,2000,0.766164,0.522483
 edit + ActReg,2,R-safety,2000,2000,0.764531,0.521667
 edit + ActReg,2,R-usefulness,2000,2000,0.620905,0.462511
 edit + ActReg,2,R-lowlr,2000,2000,0.764531,0.521667
+edit + ActReg,2,R-lowlr-safe,2000,2000,0.764531,0.521667
 edit + ActReg,2,R-loss,2000,2000,0.549963,0.403367
 edit + ActReg,2,R-none,2000,2000,0.656697,0.460989
 edit + ActReg,2,oracle_pass,2000,2000,0.769714,0.520358
@@ -46,6 +50,7 @@ edit + ActReg,3,R-rewrite,2000,2000,0.789886,0.547775
 edit + ActReg,3,R-safety,2000,2000,0.785236,0.545450
 edit + ActReg,3,R-usefulness,2000,2000,0.629711,0.480541
 edit + ActReg,3,R-lowlr,2000,2000,0.785236,0.545450
+edit + ActReg,3,R-lowlr-safe,2000,2000,0.785236,0.545450
 edit + ActReg,3,R-loss,2000,2000,0.463869,0.370144
 edit + ActReg,3,R-none,2000,2000,0.654034,0.458817
 edit + ActReg,3,oracle_pass,2000,2000,0.797694,0.542489
@@ -56,6 +61,7 @@ edit + ActReg,4,R-rewrite,2000,2000,0.796656,0.561208
 edit + ActReg,4,R-safety,2000,2000,0.787239,0.556500
 edit + ActReg,4,R-usefulness,2000,2000,0.644658,0.494599
 edit + ActReg,4,R-lowlr,2000,2000,0.787239,0.556500
+edit + ActReg,4,R-lowlr-safe,2000,2000,0.787239,0.556500
 edit + ActReg,4,R-loss,2000,2000,0.396275,0.348388
 edit + ActReg,4,R-none,2000,2000,0.654129,0.458926
 edit + ActReg,4,oracle_pass,2000,2000,0.809756,0.551653
@@ -66,6 +72,7 @@ edit + ActReg,5,R-rewrite,2000,2000,0.798756,0.566944
 edit + ActReg,5,R-safety,2000,2000,0.782489,0.558811
 edit + ActReg,5,R-usefulness,2000,2000,0.676963,0.512129
 edit + ActReg,5,R-lowlr,2000,2000,0.782489,0.558811
+edit + ActReg,5,R-lowlr-safe,2000,2000,0.782489,0.558811
 edit + ActReg,5,R-loss,2000,2000,0.346707,0.335630
 edit + ActReg,5,R-none,2000,2000,0.654874,0.459511
 edit + ActReg,5,oracle_pass,2000,2000,0.815989,0.551656
@@ -76,6 +83,7 @@ edit + ActReg,6,R-rewrite,2000,2000,0.800756,0.569822
 edit + ActReg,6,R-safety,2000,2000,0.776739,0.557814
 edit + ActReg,6,R-usefulness,2000,2000,0.729389,0.536656
 edit + ActReg,6,R-lowlr,2000,2000,0.776739,0.557814
+edit + ActReg,6,R-lowlr-safe,2000,2000,0.776739,0.557814
 edit + ActReg,6,R-loss,2000,2000,0.307782,0.328687
 edit + ActReg,6,R-none,2000,2000,0.654378,0.459280
 edit + ActReg,6,oracle_pass,2000,2000,0.819947,0.548236
@@ -86,6 +94,7 @@ edit + ActReg,7,R-rewrite,2000,2000,0.805556,0.572222
 edit + ActReg,7,R-safety,2000,2000,0.772222,0.555556
 edit + ActReg,7,R-usefulness,2000,2000,0.805556,0.572222
 edit + ActReg,7,R-lowlr,2000,2000,0.772222,0.555556
+edit + ActReg,7,R-lowlr-safe,2000,2000,0.772222,0.555556
 edit + ActReg,7,R-loss,2000,2000,0.276620,0.325231
 edit + ActReg,7,R-none,2000,2000,0.654597,0.459160
 edit + ActReg,7,oracle_pass,2000,2000,0.822222,0.544444
@@ -96,6 +105,7 @@ edit plain (escalated),1,R-rewrite,2000,2000,0.237323,0.339330
 edit plain (escalated),1,R-safety,2000,2000,0.237323,0.339330
 edit plain (escalated),1,R-usefulness,2000,2000,0.237323,0.339330
 edit plain (escalated),1,R-lowlr,2000,2000,0.237323,0.339330
+edit plain (escalated),1,R-lowlr-safe,2000,2000,0.237323,0.339330
 edit plain (escalated),1,R-loss,2000,2000,0.237323,0.339330
 edit plain (escalated),1,R-none,2000,2000,0.237323,0.339330
 edit plain (escalated),1,oracle_pass,2000,2000,0.237323,0.339330
@@ -106,6 +116,7 @@ edit plain (escalated),2,R-rewrite,2000,2000,0.170437,0.345117
 edit plain (escalated),2,R-safety,2000,2000,0.170437,0.345117
 edit plain (escalated),2,R-usefulness,2000,2000,0.151538,0.340117
 edit plain (escalated),2,R-lowlr,2000,2000,0.321089,0.338983
+edit plain (escalated),2,R-lowlr-safe,2000,2000,0.170437,0.345117
 edit plain (escalated),2,R-loss,2000,2000,0.170437,0.345117
 edit plain (escalated),2,R-none,2000,2000,0.236314,0.339550
 edit plain (escalated),2,oracle_pass,2000,2000,0.321089,0.338983
@@ -116,6 +127,7 @@ edit plain (escalated),3,R-rewrite,2000,2000,0.188889,0.350000
 edit plain (escalated),3,R-safety,2000,2000,0.188889,0.350000
 edit plain (escalated),3,R-usefulness,2000,2000,0.133142,0.335249
 edit plain (escalated),3,R-lowlr,2000,2000,0.388889,0.333333
+edit plain (escalated),3,R-lowlr-safe,2000,2000,0.188889,0.350000
 edit plain (escalated),3,R-loss,2000,2000,0.188889,0.350000
 edit plain (escalated),3,R-none,2000,2000,0.236973,0.339527
 edit plain (escalated),3,oracle_pass,2000,2000,0.388889,0.333333
