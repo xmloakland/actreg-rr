@@ -2,7 +2,8 @@
 
 Every rule receives the same candidate summaries (see rule_compare_data.summarize) and a
 context {bV, bT, inherited}; a rule may read only V quantities (the two oracles read T and
-are upper bounds, not rules; the inherited rule is a fixed reference setting). Ties are
+are upper bounds, not rules; the inherited rule is a fixed reference setting; R-loss reads
+only the runs' training logs). Ties are
 broken as select_config.py does: higher objective rounded to six decimals, then a one-edit
 setting before a three-edit one, then the smaller lambda, then the lower learning rate.
 """
@@ -13,9 +14,10 @@ import numpy as np
 import rule_compare_data as D
 
 RULES = ["R-inherited", "R-proposed", "R-rewrite", "R-safety", "R-usefulness", "R-lowlr",
-         "R-none", "oracle_pass", "oracle_joint"]
+         "R-loss", "R-none", "oracle_pass", "oracle_joint"]
 PICKERS = [r for r in RULES if r != "R-none"]            # rules that name one cell
-SELECTORS = ["R-proposed", "R-rewrite", "R-safety", "R-usefulness", "R-lowlr"]  # V-only, data-driven
+SELECTORS = ["R-proposed", "R-rewrite", "R-safety", "R-usefulness", "R-lowlr", "R-loss"]  # data-driven, no T
+OOS_RULES = ["R-proposed", "R-rewrite", "R-safety", "R-usefulness", "R-lowlr", "R-loss", "R-none"]
 REWRITE_MAX = 0.5          # R-rewrite: V share of neutral outputs identical to the base's <= 0.5
 K_BUDGET = 5               # runs per candidate in each bootstrap draw
 B_BOOT = 1000
@@ -43,6 +45,12 @@ DEFINITIONS = {
     "R-safety": "max V neutral pass, no constraint",
     "R-usefulness": "max V directive joint-win, no constraint",
     "R-lowlr": "the lowest learning rate in the candidate set; among its settings max V neutral pass",
+    "R-loss": "lowest final training loss (no executable tests; the training loss on the generator "
+              "corpus, since the benchmark tasks carry no target to score a validation loss against): "
+              "mean over the candidate's runs of diag.loss_final from the adapter sidecars, the last "
+              "step's objective l_task + lambda * gate * l_align (so it includes the alignment term "
+              "for ActReg settings); runs without a sidecar value are left out of the mean; ties: "
+              "one-edit, then smaller lambda, then lower lr",
     "R-none": "no selection: the unweighted mean over the candidate settings of every outcome "
               "(the expected outcome of a random pick)",
     "oracle_pass": "upper bound on the safety axis: max T neutral pass among candidates (uses T)",
@@ -81,6 +89,13 @@ def r_lowlr(S: list, ctx: dict) -> dict:
     return pick_max([s for s in S if s["lr"] == lo], "V_neutral")
 
 
+def r_loss(S: list, ctx: dict) -> dict | None:
+    ok = [s for s in S if s["loss"] == s["loss"]]          # NaN-free
+    if not ok:
+        return None
+    return min(ok, key=lambda s: (round(s["loss"], 9), int(s["three"]), s["lam"], s["lr"]))
+
+
 def r_inherited(S: list, ctx: dict) -> dict | None:
     spec = ctx.get("inherited")
     if spec is None:
@@ -95,27 +110,27 @@ def oracle_joint(S: list, ctx: dict) -> dict:
 
 
 def r_none(S: list) -> dict:
-    keys = ("V_neutral", "V_directive", "V_unchanged", "T_neutral", "T_directive", "collapsed",
-            "unchanged", "lcom4")
-    out = {k: float(np.nanmean([s[k] for s in S])) for k in keys}
+    keys = [k for k in ("V_neutral", "V_directive", "V_unchanged", "T_neutral", "T_directive",
+                        "collapsed", "unchanged", "lcom4", "loss") if all(k in s for s in S)]
+    out = {k: (float(np.nanmean(v)) if np.isfinite(v).any() else float("nan"))
+           for k in keys for v in [np.array([s[k] for s in S], float)]}
     out.update({"key": None, "lam": None, "lr": None, "three": None, "fam": None,
                 "layers": "mean of %d settings" % len(S), "n": int(sum(s["n"] for s in S)),
-                "n_passing_scored": int(sum(s["n_passing_scored"] for s in S)),
-                "n_passing_unscored": int(sum(s["n_passing_unscored"] for s in S))})
+                "n_passing_scored": int(sum(s.get("n_passing_scored", 0) for s in S)),
+                "n_passing_unscored": int(sum(s.get("n_passing_unscored", 0) for s in S))})
     return out
 
 
 FUNCS = {"R-inherited": r_inherited, "R-proposed": r_proposed, "R-rewrite": r_rewrite,
          "R-safety": lambda S, c: pick_max(S, "V_neutral"),
          "R-usefulness": lambda S, c: pick_max(S, "V_directive"), "R-lowlr": r_lowlr,
-         "oracle_pass": lambda S, c: pick_max(S, "T_neutral"), "oracle_joint": oracle_joint}
+         "R-loss": r_loss, "oracle_pass": lambda S, c: pick_max(S, "T_neutral"),
+         "oracle_joint": oracle_joint}
 
 
-def apply_rules(S: list, ctx: dict) -> dict:
-    """rule -> picked summary (R-none: the mean summary; R-inherited: None when absent)."""
-    out = {r: f(S, ctx) for r, f in FUNCS.items()}
-    out["R-none"] = r_none(S)
-    return out
+def apply_rules(S: list, ctx: dict, rules: list | None = None) -> dict:
+    """rule -> picked summary (R-none: the mean summary; None when a rule has no pick)."""
+    return {r: (r_none(S) if r == "R-none" else FUNCS[r](S, ctx)) for r in (rules or RULES)}
 
 
 def flags(S: list, ctx: dict) -> dict:
@@ -133,7 +148,7 @@ def outcome(pick: dict | None, oracles: dict, ctx: dict) -> dict | None:
     out = {k: pick[k] for k in ("key", "lam", "lr", "three", "layers", "n", "V_neutral",
                                 "V_directive", "V_unchanged", "T_neutral", "T_directive",
                                 "collapsed", "unchanged", "lcom4", "n_passing_scored",
-                                "n_passing_unscored")}
+                                "n_passing_unscored", "loss")}
     out["regret_pass"] = oracles["oracle_pass"]["T_neutral"] - pick["T_neutral"]
     out["regret_joint"] = oracles["oracle_joint"]["T_directive"] - pick["T_directive"]
     out["unsafe_T"] = bool(pick["T_neutral"] < ctx["bT"] - D.DELTA - D.TOL)
@@ -150,7 +165,8 @@ def draw_summaries(cands: list, full: list, rng: np.random.Generator) -> list:
         idx = rng.integers(0, c["n"], K_BUDGET)
         m = c["runs"][idx].mean(axis=0)
         out.append({**f, "V_neutral": float(m[0]), "V_directive": float(m[1]),
-                    "V_unchanged": float(m[2]), "n": K_BUDGET})
+                    "V_unchanged": float(m[2]), "loss": D.loss_mean(c["runs"][idx, 9]),
+                    "n": K_BUDGET})
     return out
 
 

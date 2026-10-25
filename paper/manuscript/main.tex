@@ -1,6 +1,6 @@
 %% acmart (nonacm). NUMBERS_K.md lists the source of every number in the text; the
 %% generated table bodies in sections/gen are written by the analysis scripts named in
-%% their headers. Detail tables S1--S17 and Figure S1 are in supplement.tex (same
+%% their headers. Detail tables S1--S16 and Figure S1 are in supplement.tex (same
 %% preamble), built separately.
 %% Compile: pdflatex main && bibtex main && pdflatex main && pdflatex main
 %% Class: acmart, which loads natbib, hyperref, amsmath, graphicx and xcolor itself.
@@ -54,39 +54,27 @@ Four Code Models}
 
 \begin{abstract}
 Fine-tuning a code model to refactor can break the code: asked only to rewrite a
-class, the fine-tuned model returns a version that fails tests the original passed.
-Whether a fine-tuning method breaks the code depends on its configuration, the
-learning rate, the layers it edits and any method-specific regularization strength,
-and the configuration that is safe differs by model. We ask how the configuration can
-be chosen per code model from a small set of validation tasks with executable tests,
-for single-layer representation edits and LoRA, plain or with an activation-alignment
-regularizer, on four code models. A rule that treats the neutral-prompt pass rate on
-30 validation tasks as a constraint and the directive joint-win (tests pass and
-cohesion improves) as the objective is compared, in a new re-analysis of the stored
-training runs of six approaches, with alternative selection procedures given the same
-candidates and the same validation data and scored on 36 held-out test tasks. The
-proposed rule, a safety-only rule and a lowest-learning-rate rule leave the same four
-of ten candidate groups unsafe on the test tasks, the four in which no safe candidate
-exists, against eight to nine for a usefulness-only rule, the development-split
-criterion of our earlier study and no selection; the proposed rule's mean regret is
-0.04 in pass rate and 0.01 in joint-win, and the lowest-learning-rate rule's pass
-regret is lower (0.02). On this grid the correctness constraint is what matters, and
-the objective among the safe settings changes little. The rule also exposes a
-trade-off: on StarCoder2-3B and Granite-3B its selected settings are safe because they
-leave 89\% and 97\% of the neutral outputs unchanged, and no stored candidate that
-rewrites passes the safety check on the validation tasks, so a rewrite constraint
-changes no pick. In a pre-specified
-replication whose rule, seeds and tests were written before its runs (20 runs per
-condition), the one-layer edit with the regularizer of our earlier study (\actreg{})
-passes more test tasks than the plain edit ($+0.22$ to $+0.56$) and than LoRA
-($+0.09$ to $+0.51$) on the three 3B models; on Qwen2.5-Coder-7B the two
-pre-specified tests went against it ($-0.38$, $-0.21$), and a post hoc second round
-that gave both edits the same layer options reversed the sign ($+0.29$, $+0.16$). The
-results repeat over training runs, not over new tasks, and the validation tasks are
-easy, so the rule cannot see the loss on hard tasks.
+class, the fine-tuned model returns one that fails tests the original passed. Whether
+a method breaks the code depends on its learning rate, edited layers and any
+method-specific regularization strength, and the safe configuration differs by
+model. We study how to choose it per code model from 30 validation tasks with
+executable tests, for six approaches (one-layer and three-layer residual edits and
+all-layer LoRA, each plain or with an activation-alignment regularizer, \actreg{}) on
+four code models, scored on 36 held-out tasks. Comparing a proposed rule (a
+correctness constraint, then usefulness) with seven alternatives on the same stored
+candidates, the constraint is what matters: every rule that includes it, down to
+taking the lowest learning rate among the safe settings, avoided every avoidable
+collapse, and the lowest rate had the lower regret (0.016 against 0.039 in test pass
+rate); rules without it, including the lowest training loss, left most candidate
+groups unsafe. Under the rule, in a replication designed before its runs, plain
+edits and plain LoRA are safe on two
+models of four and the regularized edit on all four, on two of them only because it
+leaves 89\% and 97\% of outputs unchanged; the pre-registered contrasts favoured the
+regularized edit on three models and went against it on the fourth until a post hoc
+round. Results repeat over training runs, not over tasks.
 \end{abstract}
 
-%% ACM CCS 2012 concepts, reused from the authors' earlier study.
+%% ACM CCS 2012 concepts, reused from the authors' previous paper.
 \begin{CCSXML}
 <ccs2012>
    <concept>

@@ -422,3 +422,38 @@ text; every other number in the text keeps its row above.
 | refs: Dodge et al. 2019 (EMNLP-IJCNLP, pp. 2185-2194, DOI 10.18653/v1/D19-1224); Weyssow et al. 2025 (TOSEM 34(7), 1-25, DOI 10.1145/3714461); Lee et al. 2026 (arXiv 2602.04998, ICML 2026 workshop posters) | web-verified 2026-10-25: ACL Anthology D19-1224; Crossref 10.1145/3714461; arxiv.org/abs/2602.04998 and icml.cc/virtual/2026/72349, /75869 (workshop posters, not the main conference, so cited as the preprint) |
 | 06: 91% and 93% (unchanged share of the same settings' picks on the stored runs, StarCoder2 and Granite); 89% and 97% are the replication's figures | rule_compare.md sc2_3b "edit + ActReg" R-proposed row (unchanged 0.906) and granite3b "edit + ActReg" R-proposed row (0.933); gen/rule_compare_sc2_3b.tex and gen/rule_compare_granite3b.tex "Proposed" rows (91\%, 93\%) = Tables S11 and S12; eff.md same_neutral 0.890, 0.969 |
 | 04 budget curve, StarCoder2 usefulness-only: 0.62 at k=2, 0.81 at k=7 (dips once, then climbs; the full curve 0.659, 0.621, 0.630, 0.645, 0.677, 0.729, 0.806) | curve_sc2_3b.csv rows "edit + ActReg", R-usefulness k=1..7 |
+
+## Advisor round 2, second pass (2026-10-26): headline, RQ2 re-cut, loss rule, out of sample
+
+Builds after the pass: see the report. `rule_compare.md/.json` and the gen bodies were regenerated
+by the chair (R-loss rule and the section "Out of sample: the confirmatory tree"); the summary and
+per-model bodies now carry a "Lowest training loss" row per group. `gen/cost.tex` row label
+"Confirmatory, round 2" was changed by hand to "Post hoc round 2" (the generator `cost.py` is
+outside the writer's files); numbers untouched.
+
+### Section map (second pass)
+
+| old | new |
+|---|---|
+| 02 2.2 "What our earlier study established" + 2.3 "What is reused and what is new" | one subsection 2.2 "What is inherited and what is new" (labels sec:p1 and sec:reuse kept); the earlier study's own numbers (0.65 / 0.53 / 0.68 / 0.73 / 0.23 / 0.47 / 0.77; 0.47 vs 0.22, 0.29 vs 0.29, 0.20) left the text (retired; rows in "Background (02)" above are the audit trail) |
+| 05 5.2.3 "Test results and primary tests" + 5.2.4 "Secondary contrasts" | 5.2.3 "Outcomes on the test tasks, by approach" (sec:confirm-res-test) and 5.2.4 "The pre-registered contrasts" (sec:confirm-res-primary; tab:confirm-primary table and caption byte-identical) |
+| 07 7.1 "Relation to our earlier study" (sec:relation) + Table S15 (tab:relation-results) | removed; one sentence in 7.1 "What replicates across approaches" (sec:repl-changes) keeps "replicate in direction", "findings hold at its setting", +0.35 [0.27, 0.42], 79% and +0.07 [0.01, 0.13] (rows above); 7.2 practice, 7.3 research |
+| supplement | S15 = tab:test (was S16), S16 = tab:select (was S17); S14 gains the "Lowest training loss" row and column |
+
+### New rows
+
+| number | source |
+|---|---|
+| lowest-training-loss rule: unsafe on T 8 of 10; mean T pass 0.355 (text 0.36); T joint 0.421; unchanged 0.005; regret pass 0.176 [0.16, 0.22], regret joint 0.067 [0.05, 0.09]; hit oracle joint 0.45; share full pick 0.85 | rule_compare.md cross-model summary, row R-loss; gen/rule_compare_summary.tex row "Lowest training loss" |
+| R-loss picks lr 1e-3 in 9 of the 13 multi-candidate and escalated groups (4 at 3e-4) | rule_compare.md per-group rule tables, R-loss rows (groups with > 1 candidate: 10 group + 3 escalated) |
+| agreement: proposed vs loss 0.50 (5 of 10); loss vs inherited 0.80 (8 of 10); S14 R-loss row/column 0.80 / 0.50 / 0.50 / 0.50 / 0.70 / 0.40 / 1.00 / 0.50 / 0.50 | rule_compare.md "Pick agreement" table, row R-loss |
+| why no validation loss on V: the benchmark tasks carry no reference refactoring; R-loss = mean diag.loss_final (l_task + lambda * gate * l_align) over a setting's runs; no sidecar missing (0 of 344 / 98 / 88 / 98) | rule_compare.md DESIGN block |
+| out of sample: 24 candidates on Qwen-3B, 36 on each other model; 16 groups; 96 picks over six rules, 60 scored on T, 36 not; 44 of the 80 picks of the five alternatives; agreement with the proposed rule: rewrite 16 of 16, safety 10, usefulness 8, lowest lr 7, loss 3; 24 settings to score (20 test seeds each) | rule_compare.md "Out of sample: the confirmatory tree": per-model headers (candidates 24 / 36 / 36 / 36), the "= proposed" and "scored on T" columns counted per rule over the 16 approach x model groups (R-none excluded), closing lines "Picks scored on T: 60; not scored on T: 36" and "Settings to score for S1b (20 test seeds each): 24" |
+| 05 by-approach readout: non-inferiority to the base model, plain edit +0.08 / -0.51 / -0.56 / +0.51, regularized edit +0.29 / +0.03 / -0.00 / +0.13, plain LoRA +0.21 / -0.37 / -0.51 / +0.34, regularized LoRA -0.10 / -0.40 / -0.63 / +0.27; usefulness vs prompt, plain edit +0.01 / -0.30 / -0.25 / -0.04, plain LoRA +0.23 / -0.14 / -0.17 / -0.04, regularized LoRA +0.18 / -0.17 / -0.32 / -0.05 | gen/confirm_secondary.tex (Table S4), first two blocks, columns Qwen-3B / StarCoder2 / Granite / Qwen-7B |
+| 05: regularized LoRA T pass 0.51 (2 of 20 collapsed), 0.38, 0.37, 0.47; plain LoRA Qwen-7B 0.53; regularized edit Qwen-7B 0.32 | gen/confirm_test.tex (Table 6) |
+| 05/01/09 counts: on Qwen-3B three approaches safe (plain edit, plain LoRA, regularized edit) and two useful (plain LoRA +0.23, regularized edit +0.21); Qwen-7B four safe, none useful; StarCoder2 and Granite one safe (the regularized edit), useful only on Granite (+0.08); plain edit and plain LoRA safe on two models of four; regularized LoRA safe on Qwen-7B only | derived from the S4 rows above (safe = lower bound of the non-inferiority contrast above -0.05; useful = usefulness interval above zero) |
+| 07: exceptions to "safe on V -> safe on T": plain LoRA and regularized LoRA on StarCoder2 (safe/tried 1/3 and 2/9 on V; -0.37 and -0.40 on T), regularized LoRA on Qwen-3B (5/9; -0.10) | gen/confirm_select.tex; gen/confirm_secondary.tex |
+| 08 easy-T row in prose: conditions that rewrite score 0.35 to 1.00 on the 6 easy test tasks (min 0.35 plain edit Qwen-3B; max 1.00 three edits / plain edit Qwen-7B) and 0.00 to 0.09 on the 15 hard ones | gen/effectiveness_difficulty.tex (Table S6), Easy and Hard columns, rewriting conditions (Same <= 4%; cf. eff.md) |
+| 7.2 step 4: lowest-loss rule unsafe in 8 of 10, picks the highest rate in 9 of 13 | as above |
+| refs: Rofin, Varre and Flammarion 2026, "(How) Learning Rates Regulate Catastrophic Overtraining", arXiv 2604.13627, comments "COLM 2026" | arxiv.org/abs/2604.13627, checked 2026-10-25 |
+| 02 related work: the clause "benchmarks and agents score whether an issue is resolved, not the design" and its four citations (swebench2023, yang2024sweagent, chatdev2023, metagpt2023) dropped, and the Cordeiro et al. bib note shortened, to keep the main text at 30 pages (no number involved; the Crossref check of 2026-10-24 stands in the review-fixes row 71 above) | this pass |

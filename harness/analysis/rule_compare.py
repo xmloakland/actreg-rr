@@ -27,6 +27,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import rule_compare_data as D  # noqa: E402
+import rule_compare_oos as O  # noqa: E402
 import rule_compare_rules as R  # noqa: E402
 import select_config as sc  # noqa: E402
 
@@ -36,7 +37,7 @@ CMD = "python -X utf8 harness/analysis/rule_compare.py"
 NAMES = {"qwen3b": "Qwen-3B", "sc2_3b": "StarCoder2-3B", "granite3b": "Granite-3B", "qwen7b": "Qwen-7B"}
 RULE_TEX = {"R-inherited": "Inherited (reference)", "R-proposed": "Proposed", "R-rewrite": "Proposed + rewrite",
             "R-safety": "Safety only", "R-usefulness": "Usefulness only", "R-lowlr": "Lowest lr",
-            "R-none": "No selection (mean)", "oracle_pass": "Oracle, pass ($T$)",
+            "R-loss": "Lowest training loss", "R-none": "No selection (mean)", "oracle_pass": "Oracle, pass ($T$)",
             "oracle_joint": "Oracle, joint-win ($T$)"}
 APPR_TEX = {"edit plain": "Small edit, plain", "edit + ActReg": r"Small edit, \actreg{}",
             "LoRA plain": "LoRA, plain", "LoRA + ActReg": r"LoRA, \actreg{}",
@@ -56,9 +57,14 @@ def design() -> dict:
                           "scoring": "rules see the draw's V means; the pick is scored on the full cell's T"},
             "budget_curve": {"B": R.B_CURVE, "seed": R.SEED,
                              "draws": "k of K candidates without replacement, rules on full-data V means"},
-            "trees": {"main": D.MAIN_TREE, "next": D.NEXT_TREE},
+            "trees": {"main": D.MAIN_TREE, "next": D.NEXT_TREE, "confirm": O.CONFIRM_TREE},
+            "loss_rule_note": "R-loss is the only loss-like rule: %s. A validation loss cannot be computed "
+                              "on V because the benchmark tasks carry no reference refactoring (no target to "
+                              "score a loss against); the only other loss-like rule is the development-split "
+                              "rule, already the reference row." % R.DEFINITIONS["R-loss"],
             "rules": {r: {"definition": R.DEFINITIONS[r], "status": R.STATUS.get(r, "post hoc"),
                           "reads": "nothing (fixed)" if r == "R-inherited" else
+                                   "training logs (nothing from V or T)" if r == "R-loss" else
                                    "T" if r.startswith("oracle") else "V only"} for r in R.RULES}}
 
 
@@ -68,7 +74,7 @@ def analyse_model(m: str, cells: dict, base: dict, rngs: tuple, draws: dict, cur
     groups = D.settings_by_group(m, cells, base)
     spec = D.inherited_spec(m, groups)
     ctx_of = lambda a: {"bV": bs["V_pass"], "bT": bs["T_pass"], "inherited": spec.get(a)}  # noqa: E731
-    out = {"base": bs, "inherited": spec, "groups": {}}
+    out = {"base": bs, "inherited": spec, "loss_sidecars": D.loss_coverage(groups), "groups": {}}
     for name, approach, cands, kind in D.analysis_groups(groups, bs["V_pass"]):
         full = [D.summarize(c) for c in cands]
         ctx = ctx_of(approach)
@@ -162,6 +168,10 @@ def ci(c) -> str:
     return "" if not c else " [%s, %s]" % (f2(c[0]), f2(c[1]))
 
 
+def fe(x) -> str:
+    return "--" if x is None or (isinstance(x, float) and math.isnan(x)) else "%.2e" % x
+
+
 def lr_tex(lr) -> str:
     if lr is None:
         return "--"
@@ -181,7 +191,9 @@ def header_lines(manifest: dict) -> list:
          "Input trees (read-only): main `%s` (`<model>/cells/bench__*.json`, `calib_F1/F2.json`), "
          "next `%s` (`<model>/cells/nxbench__*.json`); reference `%s`." % (D.MAIN_TREE, D.NEXT_TREE, REF_JSON),
          "Cells used per model (main/next): " + "; ".join(
-             "%s %d/%d" % (m, v["main"]["n_cells"], v["next"]["n_cells"]) for m, v in manifest["models"].items()) + ".",
+             "%s %d/%d" % (m, v["main"]["n_cells"], v["next"]["n_cells"]) for m, v in manifest["models"].items()) + ". "
+         "Adapter sidecars (`<tree>/<model>/adapters/<run>.json`, diag.loss_final) read for R-loss; the "
+         "confirmatory tree `%s` is read by the out-of-sample section." % O.CONFIRM_TREE,
          "sha256: " + "; ".join("`%s` %s" % (p, h if h else "absent") for p, h in manifest["hashes"].items()) + "."]
     return L
 
@@ -202,9 +214,12 @@ def md_design(res: dict) -> list:
          "out-of-sample evidence. The inherited rule is a reference row, not a competitor: it used the "
          "development split (a different information set; `calib_F1.json`: \"%s\"). The two oracles use T and "
          "are upper bounds per axis, not rules; regret is reported per axis, never blended. Gen text is present "
-         "in every stored record, so the identity share needs no fallback convention." % (
+         "in every stored record, so the identity share needs no fallback convention. %s Loss sidecars missing "
+         "per model (runs without a parseable loss_final, left out of the mean): %s." % (
              next((s["calib_rule"] for mres in res["models"].values() for s in mres["inherited"].values()
-                   if "calib_rule" in s), "")), "",
+                   if "calib_rule" in s), ""), d["loss_rule_note"],
+             "; ".join("%s %d of %d" % (m, v["loss_sidecars"]["n_loss_missing"], v["loss_sidecars"]["n_runs"])
+                       for m, v in res["models"].items())), "",
          "| rule | reads | status | definition |", "|---|---|---|---|"]
     L += ["| %s | %s | %s | %s |" % (r, v["reads"], v["status"], v["definition"]) for r, v in d["rules"].items()]
     return L + [""]
@@ -215,23 +230,24 @@ def md_group(name: str, g: dict) -> list:
     L = ["### %s: %d candidate%s (%s); safe on V %d, rewrite-ok on V %d, safe on T %d; V-only selectors %s" % (
         name, g["n_candidates"], "s" if g["n_candidates"] > 1 else "", g["kind"], fl["n_safe_V"],
         fl["n_rewrite_ok_V"], fl["n_safe_T"], "disagree" if g["selectors_disagree"] else "agree"), "",
-         "| candidate | n | seeds | V pass | V joint | V unchanged | T pass | T joint | collapsed | T unchanged | LCOM4 red (passing, scored/unscored) |",
-         "|---|---|---|---|---|---|---|---|---|---|---|"]
+         "| candidate | n | seeds | V pass | V joint | V unchanged | loss_final (missing) | T pass | T joint | collapsed | T unchanged | LCOM4 red (passing, scored/unscored) |",
+         "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for c in g["candidates"]:
-        L.append("| %s | %d | %s | %s | %s | %s | %s | %s | %s | %s | %s (%d/%d) |" % (
+        L.append("| %s | %d | %s | %s | %s | %s | %s (%d) | %s | %s | %s | %s | %s (%d/%d) |" % (
             setting_txt(c), c["n"], "%d-%d" % (c["seeds"][0], c["seeds"][-1]), f3(c["V_neutral"]),
-            f3(c["V_directive"]), f3(c["V_unchanged"]), f3(c["T_neutral"]), f3(c["T_directive"]),
-            f3(c["collapsed"]), f3(c["unchanged"]), f3(c["lcom4"]), c["n_passing_scored"], c["n_passing_unscored"]))
-    L += ["", "| rule | picked setting | n | T pass [2.5, 97.5] | collapsed | T joint-win [2.5, 97.5] | unchanged | LCOM4 red | regret pass | regret joint | unsafe on T | share full pick | hit oracle joint | hit oracle pass |",
-          "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+            f3(c["V_directive"]), f3(c["V_unchanged"]), fe(c["loss"]), c["n_loss_missing"], f3(c["T_neutral"]),
+            f3(c["T_directive"]), f3(c["collapsed"]), f3(c["unchanged"]), f3(c["lcom4"]), c["n_passing_scored"],
+            c["n_passing_unscored"]))
+    L += ["", "| rule | picked setting | n | loss_final | T pass [2.5, 97.5] | collapsed | T joint-win [2.5, 97.5] | unchanged | LCOM4 red | regret pass | regret joint | unsafe on T | share full pick | hit oracle joint | hit oracle pass |",
+          "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in R.RULES:
         x = g["rules"][r]
         if x is None:
-            L.append("| %s | not in candidate set | | | | | | | | | | | | |" % r)
+            L.append("| %s | not in candidate set | | | | | | | | | | | | | |" % r)
             continue
         b = (g.get("bootstrap") or {}).get(r) or {}
-        L.append("| %s | %s | %d | %s%s | %s | %s%s | %s | %s | %s | %s | %s | %s | %s | %s |" % (
-            r, setting_txt(x), x["n"], f3(x["T_neutral"]), ci(b.get("T_neutral_ci")), f3(x["collapsed"]),
+        L.append("| %s | %s | %d | %s | %s%s | %s | %s%s | %s | %s | %s | %s | %s | %s | %s | %s |" % (
+            r, setting_txt(x), x["n"], fe(x["loss"]), f3(x["T_neutral"]), ci(b.get("T_neutral_ci")), f3(x["collapsed"]),
             f3(x["T_directive"]), ci(b.get("T_directive_ci")), f3(x["unchanged"]), f3(x["lcom4"]),
             f3(x["regret_pass"]), f3(x["regret_joint"]), "yes" if x["unsafe_T"] else "no",
             f2(b.get("share_full_pick")), f2(b.get("hit_oracle_joint")), f2(b.get("hit_oracle_pass"))))
@@ -299,6 +315,7 @@ def write_md(res: dict, path: str) -> None:
         if "matched_budget" in mres:
             L += md_matched(mres["matched_budget"])
     L += md_summary(res)
+    L += O.md_section(res["confirm_oos"], NAMES)
     with open(path, "w", encoding="utf-8") as fh:
         fh.write("\n".join(L) + "\n")
 
@@ -367,6 +384,7 @@ def build(models: list | None = None) -> tuple:
         res["models"][m] = analyse_model(m, cells, base, rngs, draws, curves)
     res["select_config_check"] = check_reference(res, ref)
     res["summary"] = summarize_rules(res, draws)
+    res["confirm_oos"] = O.analyse()
     return res, curves
 
 
@@ -395,6 +413,10 @@ def main(argv: list | None = None) -> int:
         print("  %-13s groups %2d unsafe_T %d  T pass %.3f  T joint %.3f  regret pass %.3f joint %.3f" % (
             r, v["n_groups"], v["unsafe_T"], v["mean_T_neutral"], v["mean_T_directive"],
             v["mean_regret_pass"], v["mean_regret_joint"]))
+    oos = res["confirm_oos"]
+    print("  confirm tree: selected.json %s; picks scored on T %d, not scored %d; S1b settings %d" % (
+        "all match" if oos["all_selected_json_match"] else "MISMATCH", oos["n_picks_scored_on_T"],
+        oos["n_picks_not_scored_on_T"], oos["n_s1b_settings"]))
     print("wrote", a.json, a.md, "tex bodies in", a.gen, "and curve CSVs in", a.csv_dir)
     return 0
 

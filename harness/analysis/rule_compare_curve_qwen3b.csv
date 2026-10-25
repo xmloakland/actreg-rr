@@ -6,6 +6,7 @@ edit plain,1,R-rewrite,2000,2000,0.519277,0.413872
 edit plain,1,R-safety,2000,2000,0.519277,0.413872
 edit plain,1,R-usefulness,2000,2000,0.519277,0.413872
 edit plain,1,R-lowlr,2000,2000,0.519277,0.413872
+edit plain,1,R-loss,2000,2000,0.519277,0.413872
 edit plain,1,R-none,2000,2000,0.519277,0.413872
 edit plain,1,oracle_pass,2000,2000,0.519277,0.413872
 edit plain,1,oracle_joint,2000,2000,0.519277,0.413872
@@ -15,6 +16,7 @@ edit plain,2,R-rewrite,2000,2000,0.655093,0.351852
 edit plain,2,R-safety,2000,2000,0.655093,0.351852
 edit plain,2,R-usefulness,2000,2000,0.394661,0.470779
 edit plain,2,R-lowlr,2000,2000,0.655093,0.351852
+edit plain,2,R-loss,2000,2000,0.655093,0.351852
 edit plain,2,R-none,2000,2000,0.524877,0.411316
 edit plain,2,oracle_pass,2000,2000,0.655093,0.351852
 edit plain,2,oracle_joint,2000,2000,0.655093,0.351852
@@ -24,6 +26,7 @@ edit + ActReg,1,R-rewrite,2000,2000,0.791058,0.443118
 edit + ActReg,1,R-safety,2000,2000,0.791058,0.443118
 edit + ActReg,1,R-usefulness,2000,2000,0.791058,0.443118
 edit + ActReg,1,R-lowlr,2000,2000,0.791058,0.443118
+edit + ActReg,1,R-loss,2000,2000,0.791058,0.443118
 edit + ActReg,1,R-none,2000,2000,0.791058,0.443118
 edit + ActReg,1,oracle_pass,2000,2000,0.791058,0.443118
 edit + ActReg,1,oracle_joint,2000,2000,0.791058,0.443118
@@ -33,6 +36,7 @@ edit + ActReg,2,R-rewrite,2000,2000,0.856481,0.451389
 edit + ActReg,2,R-safety,2000,2000,0.856481,0.451389
 edit + ActReg,2,R-usefulness,2000,2000,0.856481,0.451389
 edit + ActReg,2,R-lowlr,2000,2000,0.856481,0.451389
+edit + ActReg,2,R-loss,2000,2000,0.856481,0.451389
 edit + ActReg,2,R-none,2000,2000,0.790330,0.443026
 edit + ActReg,2,oracle_pass,2000,2000,0.856481,0.451389
 edit + ActReg,2,oracle_joint,2000,2000,0.856481,0.451389
@@ -42,6 +46,7 @@ LoRA plain,1,R-rewrite,2000,2000,0.310296,0.317844
 LoRA plain,1,R-safety,2000,2000,0.310296,0.317844
 LoRA plain,1,R-usefulness,2000,2000,0.310296,0.317844
 LoRA plain,1,R-lowlr,2000,2000,0.310296,0.317844
+LoRA plain,1,R-loss,2000,2000,0.310296,0.317844
 LoRA plain,1,R-none,2000,2000,0.310296,0.317844
 LoRA plain,1,oracle_pass,2000,2000,0.310296,0.317844
 LoRA plain,1,oracle_joint,2000,2000,0.310296,0.317844
@@ -51,6 +56,7 @@ LoRA plain,2,R-rewrite,2000,2000,0.462121,0.486111
 LoRA plain,2,R-safety,2000,2000,0.462121,0.486111
 LoRA plain,2,R-usefulness,2000,2000,0.462121,0.486111
 LoRA plain,2,R-lowlr,2000,2000,0.462121,0.486111
+LoRA plain,2,R-loss,2000,2000,0.462121,0.486111
 LoRA plain,2,R-none,2000,2000,0.308607,0.315972
 LoRA plain,2,oracle_pass,2000,2000,0.462121,0.486111
 LoRA plain,2,oracle_joint,2000,2000,0.462121,0.486111
@@ -60,6 +66,7 @@ LoRA + ActReg,1,R-rewrite,2000,2000,0.235660,0.229729
 LoRA + ActReg,1,R-safety,2000,2000,0.235660,0.229729
 LoRA + ActReg,1,R-usefulness,2000,2000,0.235660,0.229729
 LoRA + ActReg,1,R-lowlr,2000,2000,0.235660,0.229729
+LoRA + ActReg,1,R-loss,2000,2000,0.235660,0.229729
 LoRA + ActReg,1,R-none,2000,2000,0.235660,0.229729
 LoRA + ActReg,1,oracle_pass,2000,2000,0.235660,0.229729
 LoRA + ActReg,1,oracle_joint,2000,2000,0.235660,0.229729
@@ -69,6 +76,7 @@ LoRA + ActReg,2,R-rewrite,2000,2000,0.357298,0.341530
 LoRA + ActReg,2,R-safety,2000,2000,0.357298,0.341530
 LoRA + ActReg,2,R-usefulness,2000,2000,0.357298,0.341530
 LoRA + ActReg,2,R-lowlr,2000,2000,0.357298,0.341530
+LoRA + ActReg,2,R-loss,2000,2000,0.348284,0.346788
 LoRA + ActReg,2,R-none,2000,2000,0.234151,0.228281
 LoRA + ActReg,2,oracle_pass,2000,2000,0.357298,0.341530
 LoRA + ActReg,2,oracle_joint,2000,2000,0.348284,0.346788
@@ -78,6 +86,7 @@ LoRA + ActReg,3,R-rewrite,2000,2000,0.466667,0.455556
 LoRA + ActReg,3,R-safety,2000,2000,0.466667,0.455556
 LoRA + ActReg,3,R-usefulness,2000,2000,0.466667,0.455556
 LoRA + ActReg,3,R-lowlr,2000,2000,0.466667,0.455556
+LoRA + ActReg,3,R-loss,2000,2000,0.466667,0.455556
 LoRA + ActReg,3,R-none,2000,2000,0.232716,0.226698
 LoRA + ActReg,3,oracle_pass,2000,2000,0.466667,0.455556
 LoRA + ActReg,3,oracle_joint,2000,2000,0.466667,0.455556

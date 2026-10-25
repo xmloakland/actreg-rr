@@ -18,6 +18,7 @@ together form an 'escalated' candidate set, seen by every rule.
 """
 from __future__ import annotations
 
+import ast
 import collections
 import glob
 import hashlib
@@ -47,13 +48,40 @@ CALIB_FILE = {"edit + ActReg": "calib_F1.json", "LoRA + ActReg": "calib_F2.json"
 # tab:transfer / Section 3: Qwen-3B kept the earlier study's values; no calib_F1 is stored for it
 DOCUMENTED = {("qwen3b", "edit + ActReg"): (3.0, 1e-3)}
 COLS = ("v_pass", "v_joint", "v_unchanged", "t_pass", "t_joint", "t_unchanged",
-        "red_sum", "red_n", "red_none")
+        "red_sum", "red_n", "red_none", "loss")
+_LOSS: dict = {}
 
 
 # ----------------------------------------------------------------------------- loading
 def compact(recs: list) -> list:
     return [(float(r["test_pass"]), float(r["joint"]), r["mean_red"], r["gen"].strip())
             for r in recs]
+
+
+def loss_final(adapters_dir: str, arm: str) -> float:
+    """diag.loss_final of a run's adapter sidecar <adapters_dir>/<arm>.json (the last step's
+    training objective, l_task + lambda * gate * l_align); NaN when absent or unparseable."""
+    p = os.path.join(adapters_dir, arm + ".json")
+    if p not in _LOSS:
+        val = float("nan")
+        if os.path.exists(p):
+            with open(p, encoding="utf-8") as fh:
+                diag = json.load(fh).get("diag")
+            if isinstance(diag, str):
+                try:
+                    diag = ast.literal_eval(diag)
+                except (ValueError, SyntaxError):
+                    diag = None
+            if isinstance(diag, dict) and diag.get("loss_final") is not None:
+                val = float(diag["loss_final"])
+        _LOSS[p] = val
+    return _LOSS[p]
+
+
+def arm_of(tree: str, name: str, prompt: str) -> str:
+    """Cell file stem -> training-run key (the adapter sidecar's basename)."""
+    stem = name[: -len("__" + prompt)]
+    return stem[len("bench__"):] if tree == "main" else stem[len("nxbench__"):]
 
 
 def parse_name(model: str, name: str) -> tuple | None:
@@ -105,6 +133,8 @@ def load_raw(models: list | None = None) -> tuple:
                     base[m][parsed[1]] = vt
                 else:
                     cells[parsed[0]][parsed[1]][parsed[2]] = vt
+                    cells[parsed[0]][parsed[1]]["arm"] = (os.path.join(root, m, "adapters"),
+                                                         arm_of(tree, name, parsed[2]))
                 used.append(name)
             manifest["models"][m][tree] = {"root": root, "n_cells": len(used),
                                            "n_skipped": skipped, "cells": used}
@@ -131,7 +161,13 @@ def run_row(run: dict, base_n: tuple) -> list:
     same = lambda rs, bs: np.mean([r[3] == b[3] for r, b in zip(rs, bs)])  # noqa: E731
     return [np.mean([r[0] for r in n_v]), np.mean([r[1] for r in d_v]), same(n_v, base_n[0]),
             np.mean([r[0] for r in n_t]), np.mean([r[1] for r in d_t]), same(n_t, base_n[1]),
-            float(sum(red)), float(len(red)), float(none)]
+            float(sum(red)), float(len(red)), float(none),
+            loss_final(*run["arm"]) if "arm" in run else float("nan")]
+
+
+def loss_mean(col: np.ndarray) -> float:
+    ok = col[np.isfinite(col)]
+    return float(ok.mean()) if ok.size else float("nan")
 
 
 def layers_of(model: str, fam: str) -> str:
@@ -162,7 +198,8 @@ def summarize(setting: dict, runs: np.ndarray | None = None) -> dict:
             "V_unchanged": float(m[2]), "T_neutral": float(m[3]), "T_directive": float(m[4]),
             "collapsed": float((r[:, 3] < COLLAPSE).mean()), "unchanged": float(m[5]),
             "lcom4": float(r[:, 6].sum() / red_n) if red_n else float("nan"),
-            "n_passing_scored": int(red_n), "n_passing_unscored": int(r[:, 8].sum())}
+            "n_passing_scored": int(red_n), "n_passing_unscored": int(r[:, 8].sum()),
+            "loss": loss_mean(r[:, 9]), "n_loss_missing": int((~np.isfinite(r[:, 9])).sum())}
 
 
 def is_safe(s: dict, base_v: float) -> bool:
@@ -193,6 +230,14 @@ def settings_by_group(model: str, cells: dict, base: dict) -> dict:
             if pred(key):
                 out[g].append(s)
     return out
+
+
+def loss_coverage(groups: dict) -> dict:
+    """Runs with and without a parseable loss_final sidecar over a model's candidates."""
+    runs = [s["runs"][:, 9] for g in groups.values() for s in g]
+    n = sum(int(r.size) for r in runs)
+    missing = sum(int((~np.isfinite(r)).sum()) for r in runs)
+    return {"n_runs": n, "n_loss_missing": missing}
 
 
 def analysis_groups(groups: dict, base_v: float) -> list:

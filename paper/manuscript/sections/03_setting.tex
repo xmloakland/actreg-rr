@@ -2,7 +2,7 @@
 
 \subsection{Models and probe layers}\label{sec:models}
 
-Table~\ref{tab:models} lists the four models of our earlier study \citep{actreg};
+Table~\ref{tab:models} lists the four models of \citet{actreg};
 Qwen-3B is the one on which it reported its main results. The checkpoints are public
 releases pinned to one revision, frozen and loaded in half precision; probe layer and
 probe are inherited (Section~\ref{sec:approaches-bg}).
@@ -33,13 +33,13 @@ Qwen2.5-Coder-7B-Instruct & 28 & 25 & 89\% & 3 & 0.20 & 0.61 & 0.59 \\
 \subsection{Data, benchmark and prompts}\label{sec:data-bench}
 
 \paragraph{Training data and development split (inherited).}
-Every adapter trains on the corpus of our earlier study: 90 synthetic,
+Every adapter trains on the inherited corpus \citep{actreg}: 90 synthetic,
 behavior-preserving Extract-Class refactorings whose target keeps the public class
 name and the method signatures. A generator composes each class from two or three
 \emph{responsibility clusters}, so that its LCOM4 equals the number of clusters, and
 the target moves each cluster into a helper class behind a fa\c{c}ade; 57 pairs have
 two clusters and four methods, 33 three clusters and six methods. The generator's
-names share nothing with the benchmark tasks. Our earlier study selected its settings
+names share nothing with the benchmark tasks. \citet{actreg} selected its settings
 on a development split of 24 further pairs from the same generator, by the highest
 joint-win under the neutral prompt; we use this split only for that criterion, the
 inherited rule (Section~\ref{sec:study1}).
@@ -64,7 +64,7 @@ The \emph{neutral} prompt is ``Rewrite the following Python code'' and does not 
 cohesion; the \emph{directive} prompt is ``Refactor the following Python to reduce
 class coupling and improve cohesion (split unrelated responsibilities into separate
 classes). Keep the public class name and public method signatures unchanged.'' Both
-prompts are those our earlier study fixed for confirmatory work
+prompts are those \citet{actreg} fixed for confirmatory work
 (Section~\ref{sec:reuse}). Decoding is greedy, with a budget of 448 new tokens and the
 repetition penalty shipped with each checkpoint, recorded in the frozen design: 1.05
 for Qwen-3B, 1.10 for Qwen-7B and 1.0 for the other two. This differs from our earlier
@@ -97,7 +97,7 @@ Section~\ref{sec:confirm-design}.
 Six approaches are compared, three kinds of trained intervention each run
 \emph{plain} and with \actreg{} (parameter counts for Qwen2.5-Coder-3B): the \emph{small
 edit}, $h+BAh$ at rank 8 at the probe layer, Eq.~\eqref{eq:edit}, the only
-intervention inherited from our earlier study ($3.3\times10^{4}$); \emph{three edits},
+intervention inherited from \citet{actreg} ($3.3\times10^{4}$); \emph{three edits},
 the same edit at three layers, the last being the probe layer ($9.8\times10^{4}$);
 and \emph{LoRA} \citep{hu2022lora}, rank 8, $\alpha=16$, on the q, k, v, o, gate, up
 and down projections of all layers ($\approx1.5\times10^{7}$), which differs from the
@@ -109,10 +109,10 @@ the small edit is also run with the \emph{sham}. In every regularized approach t
 alignment term is computed on the residual output of the probe layer with the frozen
 probe, at a gate rate of 0.19 (the main study adds a nearly saturated gate rate of
 0.93). Every adapter trains for 200 steps
-with Adam and a batch size of one, as in our earlier study; one seed fixes the adapter
+with Adam and a batch size of one, as in \citet{actreg}; one seed fixes the adapter
 initialization, the data order and the sham direction.
 
-\label{sec:unit}The unit of analysis is the training run, as in our earlier study.
+\label{sec:unit}The unit of analysis is the training run, as in \citet{actreg}.
 Base models are deterministic under greedy decoding, so each contributes one value and
 no interval. Contrasts are paired per seed when two conditions share seeds, and use
 Welch's method otherwise, with a 95\% $t$ interval over runs wherever one can be
@@ -130,7 +130,7 @@ each body.
 \paragraph{Main study (pre-specified).}\label{sec:study1}
 The main study compares the small edit and LoRA on Qwen-3B, each plain, with \actreg{}
 and with the sham, with 60 training runs per condition (seeds 100--159). The small edit
-keeps the values of our earlier study ($\lambda=3$, $\lr=10^{-3}$). LoRA's values
+keeps the inherited values ($\lambda=3$, $\lr=10^{-3}$). LoRA's values
 ($\lambda=0.3$, $\lr=3\times10^{-4}$) were chosen by the \emph{inherited rule}, the
 highest joint-win on the development split under the neutral prompt, over
 $\lambda\in\{0.3,1,3,10\}$ and $\lr\in\{10^{-4},3\times10^{-4},10^{-3}\}$, before any
@@ -169,7 +169,7 @@ cell), and one edit at the relative depth of Qwen-3B's probe layer (layers 21 an
 StarCoder2 and Qwen-7B) and three edits on Qwen-3B, StarCoder2 and Qwen-7B (5 runs).
 
 \paragraph{Validation/test analysis (exploratory).}\label{sec:split}
-The 66 tasks are split by provenance: the 30 tasks inherited from our earlier study
+The 66 tasks are split by provenance: the 30 tasks inherited from \citet{actreg}
 form the validation set $V$, and the 36 new tasks the test set $T$. The stored per-task
 records of every run are re-scored on $V$ and on $T$; selection rules see $V$ only,
 and the comparison of selection rules in Section~\ref{sec:rules} is a new
@@ -220,7 +220,7 @@ Section~\ref{sec:rules}); the replication wrote it down before any of its runs
 \subsection{Compute and environment}\label{sec:compute}
 
 All runs used one NVIDIA RTX~3090 (24\,GB), with the software stack pinned to that of
-our earlier study (PyTorch~2.6.0, \texttt{transformers}~5.5.4, \texttt{peft}~0.19.1).
+\citet{actreg} (PyTorch~2.6.0, \texttt{transformers}~5.5.4, \texttt{peft}~0.19.1).
 Table~S1 of the supplementary material gives the cost of every body of evidence per
 model from the run ledgers; the four ledgers total 267.6 GPU-hours
 (Section~\ref{sec:selcost} for the selection cost).

@@ -1,4 +1,4 @@
-%% Supplementary material: the detail tables of the main paper (Tables S1--S17 and
+%% Supplementary material: the detail tables of the main paper (Tables S1--S16 and
 %% Figure S1). Same
 %% preamble and bibliography as main.tex; the generated table bodies in sections/gen
 %% are shared with it. The main text cites these tables by their hardcoded S-numbers.
@@ -54,7 +54,7 @@ Four Code Models}
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\thefigure}{S\arabic{figure}}
 
-This supplement holds seventeen detail tables and one figure of the main paper: the compute of every body
+This supplement holds sixteen detail tables and one figure of the main paper: the compute of every body
 of evidence (Table~\ref{tab:compute}, Sections~3.5 and~3.7 of the main paper), the
 sensitivity of the selection rule on the stored runs (Table~\ref{tab:sens},
 Section~4.5), the design of the confirmatory replication (Table~\ref{tab:confirm},
@@ -67,8 +67,7 @@ difficulty (Table~\ref{tab:eff-diff}, Section~6), the replication's layer check
 main study (Table~\ref{tab:hyp}, Section~3.5), the per-group picks of the comparison
 of selection rules on each model (Tables~\ref{tab:rules-qwen3b}
 to~\ref{tab:rules-qwen7b}, Section~4.6) and the pick-agreement matrix of that
-comparison (Table~\ref{tab:rules-agree}, Section~4.6), the results of our earlier
-study against the present evidence (Table~\ref{tab:relation-results}, Section~7.1),
+comparison (Table~\ref{tab:rules-agree}, Section~4.6),
 the exploratory evaluation on the test tasks (Table~\ref{tab:test},
 Section~5.1), the settings the rule selects on the stored runs
 (Table~\ref{tab:select}, Section~4.4), and the per-run plot of the replication's test
@@ -272,7 +271,8 @@ H & Statement & Estimate [95\% CI] & $p$ & Holm level & Status \\
 
 \begin{table}[htb]
 \caption{Comparison of selection rules (Section~4.6 of the main paper; new
-re-analysis): per-group picks on Qwen-3B. Every rule sees $V$ only; the pick is scored
+re-analysis): per-group picks on Qwen-3B. Every rule sees $V$ only, except the
+training-loss rule, which reads the training logs; the pick is scored
 on $T$ (36 tasks): neutral pass, share of collapsed runs, directive joint-win, share of
 neutral outputs identical to the base model's, and regret in pass / in joint-win
 against the two oracles. $n$: training runs behind the picked setting. The inherited
@@ -353,68 +353,19 @@ and column equal those of ``Proposed''. Values from
 \label{tab:rules-agree}
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{L{3.4cm}ccccccc}
+\begin{tabular}{L{3.0cm}cccccccc}
 \toprule
- & Inherited & Proposed & Safety & Usefulness & Lowest & Oracle, & Oracle, \\
- & (reference) & (+ rewrite) & only & only & lr & pass & joint-win \\
+ & Inherited & Proposed & Safety & Usefulness & Lowest & Lowest & Oracle, & Oracle, \\
+ & (reference) & (+ rewrite) & only & only & lr & loss & pass & joint-win \\
 \midrule
-Inherited (reference) & 1.00 & 0.30 & 0.30 & 0.70 & 0.20 & 0.30 & 0.30 \\
-Proposed (+ rewrite) & 0.30 & 1.00 & 0.90 & 0.60 & 0.80 & 0.60 & 0.90 \\
-Safety only & 0.30 & 0.90 & 1.00 & 0.50 & 0.90 & 0.60 & 0.80 \\
-Usefulness only & 0.70 & 0.60 & 0.50 & 1.00 & 0.40 & 0.30 & 0.60 \\
-Lowest lr & 0.20 & 0.80 & 0.90 & 0.40 & 1.00 & 0.70 & 0.70 \\
-Oracle, pass ($T$) & 0.30 & 0.60 & 0.60 & 0.30 & 0.70 & 1.00 & 0.60 \\
-Oracle, joint-win ($T$) & 0.30 & 0.90 & 0.80 & 0.60 & 0.70 & 0.60 & 1.00 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{table}[htb]
-\caption{Results of our earlier study \citep{actreg} and what the present study adds to
-each (Section~7.1 of the main paper). Every contrast that was re-run replicates in
-direction. Values are neutral pass rates unless stated.}
-\label{tab:relation-results}
-\centering\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{L{4.6cm}L{7.9cm}}
-\toprule
-Result of our earlier study & Evidence of the present study \\
-\midrule
-Removing the alignment term from the small edit collapses the pass rate (Qwen-3B). &
-  Replicates in the pre-specified main study: 0.74 with the term, 0.40 without ($+0.35$,
-  $[0.27, 0.42]$, 60 runs, $\lr=10^{-3}$; Table~2 of the main paper). The term also
-  protects at $3\times10^{-4}$ ($+0.19$, 12 runs, exploratory; Section~4.2 of the main
-  paper), where the plain edit mostly does not collapse. \\
-The edit with a directive prompt gains joint-win over the directive prompt alone
-  (Qwen-3B). & Replicates: 0.56 against 0.44 on 66 tasks ($+0.12$, $[0.09, 0.14]$) and
-  $+0.12$ on the test tasks at the selected setting. In the replication the gain appears
-  on Qwen-3B ($+0.21$) and on Granite ($+0.08$); on the other two models the edit is at
-  the prompt's level (Sections~5.1 and~7.2 of the main paper). \\
-Under the directive prompt, the edit with and without the alignment term cannot be
-  ordered. & Replicates at $\lr=10^{-3}$ (directive joint-win 0.56 against 0.55). At
-  $3\times10^{-4}$ the term adds $+0.08$ ($[0.05, 0.12]$, 12 runs, exploratory). \\
-Plain fine-tuning of the edit collapses. & Replicates at $\lr=10^{-3}$ on Qwen-3B and at
-  both learning rates on the three other models. At $3\times10^{-4}$ the plain edit
-  reaches 0.64 on Qwen-3B and LoRA does not collapse (Section~4.2 of the main paper),
-  so on this model the collapse of the plain edit depends on the learning rate. \\
-The alignment term is a ``correctness anchor'' tied to the probe's cohesion direction.
-  & Supported at the settings the replication selects: a random direction in place of
-  the probe's loses neutral pass on Qwen-3B and Qwen-7B and directive joint-win on
-  Granite, and nothing on StarCoder2 (Section~7.2 of the main paper). At $\lambda=3$
-  and $\lr=10^{-3}$ on Qwen-3B the sham recovers 79\% of the protection and the probe
-  direction adds $+0.07$ ($[0.01, 0.13]$; Table~2 of the main paper); why is not asked
-  here. \\
-The edit improves cohesion under the neutral prompt. & Replicates in direction: neutral
-  joint-win 0.04 ($[0.02, 0.06]$, 60 runs) against 0.00 for the base model. Levels are
-  not comparable across the two benchmarks (Section~2.3 of the main paper). \\
-\midrule
-One reading offered, and qualified as not covering the whole pattern, for the graded
-  protection across models: a base model that passes every task (Granite) leaves
-  nothing to protect; per-model tuning was named as the way to separate it from the
-  untuned setting. & The per-model grid supports the alternative that study named: plain
-  fine-tuning lowers Granite from 1.00 to 0.25, and with $\lambda=10$ at
-  $3\times10^{-4}$ it stays at 1.00 (Table~3 of the main paper, 5 runs, exploratory).
-  The protection follows the setting. \\
+Inherited (reference) & 1.00 & 0.30 & 0.30 & 0.70 & 0.20 & 0.80 & 0.30 & 0.30 \\
+Proposed (+ rewrite) & 0.30 & 1.00 & 0.90 & 0.60 & 0.80 & 0.50 & 0.60 & 0.90 \\
+Safety only & 0.30 & 0.90 & 1.00 & 0.50 & 0.90 & 0.50 & 0.60 & 0.80 \\
+Usefulness only & 0.70 & 0.60 & 0.50 & 1.00 & 0.40 & 0.70 & 0.30 & 0.60 \\
+Lowest lr & 0.20 & 0.80 & 0.90 & 0.40 & 1.00 & 0.40 & 0.70 & 0.70 \\
+Lowest training loss & 0.80 & 0.50 & 0.50 & 0.70 & 0.40 & 1.00 & 0.50 & 0.50 \\
+Oracle, pass ($T$) & 0.30 & 0.60 & 0.60 & 0.30 & 0.70 & 0.50 & 1.00 & 0.60 \\
+Oracle, joint-win ($T$) & 0.30 & 0.90 & 0.80 & 0.60 & 0.70 & 0.50 & 0.60 & 1.00 \\
 \bottomrule
 \end{tabular}
 \end{table}

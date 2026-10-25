@@ -19,24 +19,24 @@ projection weights of every layer (Section~\ref{sec:approaches}). Each of the th
 trained \emph{plain}, with the task loss alone, or with the regularizer below.
 
 \paragraph{The regularizer (\actreg{}).}
-Our earlier study~\citep{actreg} trained the small edit with a task loss plus an
-activation-alignment term that keeps the cohesion direction of a frozen linear probe
-readable on the edited activations; we call this \actreg{} and treat it as one of the
-six approaches. The probe and the alignment term act at one layer $\lstar$, the
-\emph{probe layer}, where a linear cohesion probe is most accurate. Let $z(x)$ be the
-standardized last-token activation of code text $x$ at $\lstar$; a logistic probe gives
+\citet{actreg} trained the small edit with a task loss plus an activation-alignment
+term that keeps the cohesion direction of a frozen linear probe readable on the edited
+activations; we call this \actreg{} and treat it as one of the six approaches. The
+probe and the alignment term act at one layer $\lstar$, the \emph{probe layer}, where
+a linear cohesion probe is most accurate. Let $z(x)$ be the standardized last-token
+activation of code text $x$ at $\lstar$; a logistic probe gives
 \begin{equation}
 \Pr[\text{cohesive}\mid x] = \sigma\big(s(x)\big),\qquad s(x) = w^\top z(x) + b .
 \label{eq:probe}
 \end{equation}
-The probes were fit in our earlier study, one per model, on the training part of a
-120-pair subsample of a 170-pair corpus of real Python classes (96 training pairs,
-80/20 split by pair; cross-validated AUCs 0.976 on Qwen-3B, 0.997 on StarCoder2,
-1.000 on Granite and 0.996 on Qwen-7B)~\citep{actreg}, then frozen with their scaler;
-they are never re-fit here. Unless a layer is named, the small edit is at the probe
-layer. Each training pair has a low-cohesion class $x$ and a behavior-preserving
-refactored target $y$. With $\mathcal{T}$ the target positions and $z'_t$ the
-standardized edited activation at $\lstar$,
+The probes were fit in that study, one per model, on the training part of a 120-pair
+subsample of a 170-pair corpus of real Python classes (96 training pairs, 80/20 split
+by pair; cross-validated AUCs 0.976 on Qwen-3B, 0.997 on StarCoder2, 1.000 on Granite
+and 0.996 on Qwen-7B)~\citep{actreg}, then frozen with their scaler; they are never
+re-fit here. Unless a layer is named, the small edit is at the probe layer. Each
+training pair has a low-cohesion class $x$ and a behavior-preserving refactored
+target $y$. With $\mathcal{T}$ the target positions and $z'_t$ the standardized
+edited activation at $\lstar$,
 \begin{align}
 \Ltask &= -\tfrac{1}{|\mathcal{T}|}\textstyle\sum_{t\in\mathcal{T}}
   \log p_\theta\big(y_t\mid x, y_{<t}\big), \label{eq:ltask}\\
@@ -53,41 +53,26 @@ method-specific parameter; plain training is $\lambda=0$. A \emph{sham} replaces
 in Eq.~\eqref{eq:lalign} by a random direction orthogonal to $w$, at the same
 $\lambda$, and is the control for the content of the direction.
 
-\subsection{What our earlier study established}\label{sec:p1}
+\subsection{What is inherited and what is new}\label{sec:p1}\label{sec:reuse}
 
-Our earlier study~\citep{actreg} evaluated the small edit on a 30-task benchmark with
-Qwen2.5-Coder-3B and eight training runs per trained condition, at one configuration:
-$\lambda=3$, $\lr=10^{-3}$, the edit at the probe layer. \emph{The edit adds to the
-prompt:} the directive joint-win of 0.65 against 0.53 for the prompt alone was
-reached by the plain edit as well (0.68), so the term was not the source of this
-gain, and that study claimed no ordering between the two. \emph{The alignment term
-prevents the collapse:} the neutral pass rate of 0.73 with the term against 0.23
-without it, with the sham at 0.47 and the base model at 0.77. Its findings hold at
-its setting (Section~\ref{sec:relation}). The open questions that motivate the present
-study: every condition used the same edit and the same learning rate, so no contrast
-separated the kind of edit from the data and the objective; the alignment strength
-was chosen on a development split for Qwen2.5-Coder-3B and carried, without tuning,
-to three other models with three runs each, where the protection was graded, as that
-study noted when it named per-model calibration as work for a confirmatory study
-(neutral pass with \actreg{} against plain: 0.47 against 0.22 on StarCoder2-3B, 0.29
-against 0.29 on Granite-3B; the Qwen2.5-Coder-7B base model itself passed 0.20); and
-the sham recovered about half of the protection on Qwen2.5-Coder-3B.
-
-\subsection{What is reused and what is new}\label{sec:reuse}
-
-The probe, the loss, the form of the gate, the training corpus, the 30 benchmark tasks
-and the outcome metric are taken from our earlier study without change, except the
-gate threshold, which that study froze at Youden's index (2.73 on Qwen-3B) and which
-we set per model, by bisection on $\tau$, to the gate rate of 0.19 that this threshold
-gives on Qwen-3B. New are the per-model choice of $\lambda$, the learning rate and the
-edited layers, LoRA and the three-edit variant, 36 new benchmark tasks, a run-level
+The probe layer and the frozen probe of each model, the loss, the form of the gate,
+the 90-pair training corpus, the 30 benchmark tasks and the outcome metric are
+inherited without change from our earlier study \citep{actreg}, which evaluated the
+small edit with the regularizer at one configuration ($\lambda=3$, $\lr=10^{-3}$, the
+edit at the probe layer) on Qwen2.5-Coder-3B with eight runs per condition, carried
+it without tuning to three other models, and named per-model calibration as work for
+a confirmatory study; its findings hold at its setting
+(Section~\ref{sec:repl-changes}). One inherited quantity is reset: the gate
+threshold, which that study froze at Youden's index (2.73 on Qwen-3B), is set per
+model, by bisection on $\tau$, to the gate rate of 0.19 that this threshold gives on
+Qwen-3B. New are the per-model choice of $\lambda$, the learning rate and the edited
+layers, LoRA and the three-edit variant, 36 new benchmark tasks, a run-level
 definition of the collapse, the selection rule and its comparison with alternatives.
-The neutral prompt is the reworded version that our earlier study fixed for
-confirmatory work, and the decoding configuration differs as well
-(Section~\ref{sec:data-bench}); under this prompt wording and decoding the base
-model's neutral pass rate on the 30 shared tasks is 0.57, against 0.77 under the
-original wording in our earlier study, so levels are not compared across the two
-papers. The earlier study's other results, and the question of what causes the
+The neutral prompt is the reworded version that study fixed for confirmatory work,
+and the decoding configuration differs as well (Section~\ref{sec:data-bench}); under
+this prompt wording and decoding the base model's neutral pass rate on the 30 shared
+tasks is 0.57, against 0.77 under the original wording, so levels are not compared
+across the two papers. Its other results, and the question of what causes the
 collapse and how the term protects the edit, are outside this paper's scope.
 
 \subsection{Related work}\label{sec:related}
@@ -97,21 +82,22 @@ The outcome of fine-tuning varies with the seed and the data order
 \citep{dodge2020finetuning}, a small learning rate and longer training reduce
 instability \citep{mosbach2021stability,zhang2021revisiting}, LoRA's two adapter
 matrices want different rates \citep{hayou2024loraplus}, LoRA learns and forgets less
-than full fine-tuning at tuned rates \citep{biderman2024lora}, and LoRA variants
-reach about the same peak once each is given its own learning rate
-\citep{lee2026lrmatters}; from this line we take the requirement that methods be
-compared at tuned settings, and we treat the learning rate as the first quantity the
-rule must choose. \citet{dodge2019showyourwork} ask that a comparison report the
-expected validation performance as a function of the number of configurations tried,
-since a method with a wider search looks better; our rule comparison follows this
-with a budget curve over the stored candidates (Section~\ref{sec:rules}). For code
-models, parameter-efficient fine-tuning has been compared across methods and sizes
-\citep{weyssow2025peftcode}, with the configuration chosen per method on a
-development set; none of these works treats a functional-correctness constraint as
-part of the selection, which is the gap of RQ1. The classical response to
-catastrophic forgetting restrains the change of important parameters
-\citep{kirkpatrick2017ewc}, and fine-tuning on benign data can erode a base model's
-safety behavior \citep{qi2024finetuning}.
+than full fine-tuning at tuned rates \citep{biderman2024lora}, LoRA variants reach
+about the same peak once each is given its own learning rate
+\citep{lee2026lrmatters}, and the learning rate regulates how much a fine-tuned model
+forgets of what it could do before \citep{rofin2026lrovertraining}; from this line we
+take the requirement that methods be compared at tuned settings, and we treat the
+learning rate as the first quantity the rule must choose. \citet{dodge2019showyourwork}
+ask that a comparison report the expected validation performance as a function of
+the number of configurations tried, since a method with a wider search looks better;
+our rule comparison follows this with a budget curve over the stored candidates
+(Section~\ref{sec:rules}). For code models, parameter-efficient fine-tuning has been
+compared across methods and sizes \citep{weyssow2025peftcode}, with the configuration
+chosen per method on a development set; none of these works treats a
+functional-correctness constraint as part of the selection, which is the gap of RQ1.
+The classical response to catastrophic forgetting restrains the change of important
+parameters \citep{kirkpatrick2017ewc}, and fine-tuning on benign data can erode a
+base model's safety behavior \citep{qi2024finetuning}.
 
 \paragraph{Training on internal representations.}
 Activation steering adds a fixed direction at inference time
@@ -139,9 +125,7 @@ method penalizes the hidden representations, for generalization rather than for 
 quality direction \citep{wang2025ibcodeft}; activation-level control of code models
 has been applied at inference time
 \citep{securitysteer2025,sandoval2026surgical,readabilitysteer2026,rahman2026langlib,sui2026tact}
-and in weight space \citep{wang2026taskvectors}; benchmarks and agents
-\citep{swebench2023,yang2024sweagent,chatdev2023,metagpt2023} score whether an issue
-is resolved, not the design. A structural metric that rewards a rewrite which breaks
+and in weight space \citep{wang2026taskvectors}. A structural metric that rewards a rewrite which breaks
 behavior is a proxy optimized in place of the goal
 \citep{skalse2022defining,akter2026evaluatorstress}; the executable test guards
 against it, and RQ3 guards the other direction, a model that passes every test by

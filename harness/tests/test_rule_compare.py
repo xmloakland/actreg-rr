@@ -22,6 +22,7 @@ sys.path.insert(0, os.path.join(HARNESS, "analysis"))
 
 import rule_compare as RC  # noqa: E402
 import rule_compare_data as D  # noqa: E402
+import rule_compare_oos as O  # noqa: E402
 import rule_compare_rules as R  # noqa: E402
 import select_config as sc  # noqa: E402
 
@@ -30,8 +31,8 @@ real = pytest.mark.skipif(not HAVE_RUNS, reason="stored run trees not on this ma
 
 
 # ----------------------------------------------------------------------------- synthetic
-def _setting(lam, lr, v_pass, v_joint, v_unch, t_pass, t_joint, fam="edit@probe", n=3):
-    row = [v_pass, v_joint, v_unch, t_pass, t_joint, 0.0, 3.0, 2.0, 0.0]   # red_sum 3 over 2 passing
+def _setting(lam, lr, v_pass, v_joint, v_unch, t_pass, t_joint, fam="edit@probe", n=3, loss=1.0):
+    row = [v_pass, v_joint, v_unch, t_pass, t_joint, 0.0, 3.0, 2.0, 0.0, loss]   # red_sum 3 over 2 passing
     return {"key": ["m", fam, "probe", "sel", lam, lr], "model": "m", "fam": fam, "lam": lam,
             "lr": lr, "three": "." in fam, "layers": D.layers_of("qwen3b", fam),
             "seeds": list(range(n)), "n": n, "runs": np.array([row] * n, float)}
@@ -39,10 +40,10 @@ def _setting(lam, lr, v_pass, v_joint, v_unch, t_pass, t_joint, fam="edit@probe"
 
 def _toy():
     """Base V pass 0.80, T pass 0.80. Safe on V (>= 0.75): A, B, C. T-safe: A, C."""
-    A = _setting(1.0, 1e-3, .80, .50, .9, .85, .40)
-    B = _setting(3.0, 1e-3, .78, .70, .6, .70, .90)
-    C = _setting(1.0, 3e-4, .90, .60, .3, .90, .60)
-    Dd = _setting(3.0, 3e-4, .60, .95, .1, .50, .95)
+    A = _setting(1.0, 1e-3, .80, .50, .9, .85, .40, loss=.05)   # lowest loss
+    B = _setting(3.0, 1e-3, .78, .70, .6, .70, .90, loss=.20)
+    C = _setting(1.0, 3e-4, .90, .60, .3, .90, .60, loss=.30)
+    Dd = _setting(3.0, 3e-4, .60, .95, .1, .50, .95, loss=.10)
     ctx = {"bV": .80, "bT": .80, "inherited": {"lam": 3.0, "lr": 1e-3}}
     return [A, B, C, Dd], ctx
 
@@ -53,9 +54,20 @@ def test_toy_every_rule_has_the_expected_answer():
     p = R.apply_rules(full, ctx)
     want = {"R-inherited": (3.0, 1e-3), "R-proposed": (3.0, 1e-3), "R-rewrite": (1.0, 3e-4),
             "R-safety": (1.0, 3e-4), "R-usefulness": (3.0, 3e-4), "R-lowlr": (1.0, 3e-4),
-            "oracle_pass": (1.0, 3e-4), "oracle_joint": (1.0, 3e-4)}
+            "R-loss": (1.0, 1e-3), "oracle_pass": (1.0, 3e-4), "oracle_joint": (1.0, 3e-4)}
     for r, (lam, lr) in want.items():
         assert (p[r]["lam"], p[r]["lr"]) == (lam, lr), r
+    assert p["R-none"]["loss"] == pytest.approx((.05 + .20 + .30 + .10) / 4)
+    # a run without a sidecar value is left out of the mean; a candidate with none is not pickable
+    A2 = _setting(1.0, 1e-3, .80, .50, .9, .85, .40, loss=.05)
+    A2["runs"][0, 9] = float("nan")
+    sA = D.summarize(A2)
+    assert sA["loss"] == pytest.approx(.05) and sA["n_loss_missing"] == 1
+    nan_only = [D.summarize(_setting(1.0, 1e-3, .8, .5, 0, .8, .5, loss=float("nan")))]
+    assert R.r_loss(nan_only, ctx) is None and nan_only[0]["n_loss_missing"] == 3
+    # a subset of rules (the out-of-sample mode) and the OOS tie-break on loss
+    sub = R.apply_rules(full, ctx, R.OOS_RULES)
+    assert set(sub) == set(R.OOS_RULES) and sub["R-loss"]["key"] == p["R-loss"]["key"]
     assert p["R-none"]["T_neutral"] == pytest.approx((.85 + .70 + .90 + .50) / 4)
     assert p["R-none"]["T_directive"] == pytest.approx((.40 + .90 + .60 + .95) / 4)
     assert p["R-none"]["n"] == 12 and p["R-none"]["key"] is None
@@ -238,6 +250,44 @@ def test_real_candidates_have_both_prompts_and_enough_runs(real_groups):
             for s in full:
                 assert s["n"] >= D.MIN_RUNS and 0 <= s["unchanged"] <= 1 and 0 <= s["collapsed"] <= 1
     assert manifest["hashes"][os.path.join(D.MAIN_TREE, "RESULTS.json").replace("\\", "/")] is not None
+
+
+@real
+def test_real_loss_sidecars_cover_every_candidate_run(real_groups):
+    out, _ = real_groups
+    for m in sc.MODELS:
+        cov = D.loss_coverage(out[m]["groups"])
+        assert cov["n_runs"] > 0 and cov["n_loss_missing"] == 0, (m, cov)
+        for name, kind, full, ctx, p in out[m]["analysis"]:
+            assert p["R-loss"] is not None and all(s["loss"] == s["loss"] and s["loss"] > 0 for s in full)
+
+
+@pytest.mark.skipif(not os.path.isdir(os.path.join(O.CONFIRM_TREE, "qwen3b", "cells")),
+                    reason="confirm tree not on this machine")
+def test_real_oos_proposed_picks_are_the_settings_scored_on_T():
+    oos = O.analyse()
+    assert oos["all_selected_json_match"]
+    n = 0
+    for m in sc.MODELS:
+        mres = oos["models"][m]
+        assert set(mres["groups"]) == set(O.APPR)
+        for a, g in mres["groups"].items():
+            p = g["rules"]["R-proposed"]
+            assert p is not None and p["scored_on_T"] and p["equals_proposed"], (m, a)
+            assert p["T"]["cell"] == "test." + {"edit plain": "edit_plain", "edit + ActReg": "edit_actreg",
+                                                 "LoRA plain": "lora_plain", "LoRA + ActReg": "lora_actreg"}[a]
+            assert p["T"]["n_T"] == len(O.SEEDS_TEST), (m, a)
+            assert all(c["n"] >= O.MIN_SEEDS for c in g["candidates"])
+            for r in R.OOS_RULES:
+                q = g["rules"][r]
+                assert q is not None
+                assert q["scored_on_T"] == (q["T"] is not None)
+                if r != "R-none" and not q["scored_on_T"]:
+                    assert q["adapters"] and all(x.endswith(".pt") for x in q["adapters"])
+            n += 1
+    assert n == 16
+    assert oos["n_picks_scored_on_T"] + oos["n_picks_not_scored_on_T"] == 16 * (len(R.OOS_RULES) - 1)
+    assert oos["n_s1b_settings"] == len({(s["model"], s["stem"]) for s in oos["s1b_settings_to_score"]})
 
 
 @real
