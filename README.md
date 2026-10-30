@@ -1,12 +1,11 @@
-# Choosing fine-tuning configurations per code model: manuscript and replication package
+# What evidence does configuring code-model fine-tuning need? Manuscript and replication package
 
 Xuemei Li and Dae-Kyoo Kim
 
 This repository holds the manuscript and the replication package of
 
-> **Choosing Fine-Tuning Configurations per Code Model from Validation Tasks: A
-> Correctness-Constrained Selection Rule, Its Alternatives and Its Pre-Specified Evaluation on
-> Six Approaches and Four Code Models** (working title)
+> **What Evidence Does Configuring Code-Model Fine-Tuning Need? Learning Rate, Executable
+> Validation and Selection Rules**
 
 The study asks how a fine-tuning configuration (the learning rate, the edited layers and any
 method-specific regularization strength) can be chosen per code model from a small set of
