@@ -1,28 +1,33 @@
 \section{Conclusion}\label{sec:conclusion}
 
-The correctness constraint does the work. On the stored candidates of six approaches
-on four code models, every selection rule that includes a constraint on the neutral
-pass rate of 30 validation tasks avoided every avoidable collapse on the 36 held-out
-test tasks, and the simplest of them, the lowest learning rate among the safe
-settings, did as well as the proposed objective (regret 0.042 against 0.039 in test
-pass rate; the same pick in 9 of 10 groups), whereas the rules without it, the
-usefulness-only rule, the lowest training loss and the inherited development-split
-criterion, left 8 or 9 of the 10 candidate groups unsafe; among the rules that
-include the constraint, no rule beats another where a safe candidate exists, and
-the unconstrained lowest rate wins only where
-nothing is safe, where the remedy is to escalate the number of edits. Three limits
-of selection from validation tasks follow: a validation set of easy tasks does not
-see the loss on hard tasks (LoRA on Qwen2.5-Coder-3B passes the check and collapses
-on the hard tasks, and no validation-only rule catches it); 4 of 13 picks rest on a
-margin of 0.03 or less, and a tie rule to the lower rate changes no pick on the
-stored grid and 4 of 16 on the replication's candidates; and the edited layer,
-fixed per model in advance, was not selected, although the layer check indicates it
-should be. The comparison is a re-analysis in which the proposed rule is in-sample;
-on the replication's own candidates, where it was prospective, the alternatives'
-picks have a test outcome only where they coincide with a scored setting (54 of 96;
-the lowest safe rate differs in 6 of 16 groups, none scored), so no rule is shown to
-beat another there, and the one remaining step, about 7 GPU-hours of evaluation on
-the stored selection-stage adapters of the 24 unselected settings, is pending.
+Functional correctness on executable tasks belongs in the selection of a fine-tuning
+configuration, as a check: the criteria that ignore it pick high rates and ship
+broken code, and only an executable check reveals where nothing is safe, although
+the check does not beat the unconstrained lowest learning rate on average. The
+evidence on six approaches and four code models is that the learning rate a
+criterion picks largely decides whether it ships broken code: out of sample, on the
+16 candidate groups of the replication with every pick scored on the 36 held-out test
+tasks from the same stored training runs, selecting for usefulness or for the lowest
+training loss, or keeping the development-split setting, picks a rate above
+$10^{-4}$ in 8 of 16, 12 of 16 and 5 of 5 groups and leaves 10 of 16, 11 of 16 and 5
+of 5 unsafe, against 6 of 16 for the lowest learning rate among the settings safe on
+30 validation tasks. The pre-specified joint-win objective did not hold up: the
+lowest safe rate does as well or better (test pass 0.622 against 0.587; difference
+0.035, $[0.003, 0.079]$), and neither is better on joint-win (difference $-0.013$,
+$[-0.043, 0.013]$). The constraint is not shown to do more than the lowest rate
+alone on average, and its pre-stated strict test fails; what the executable
+validation set provides is the report that in 4 of the 16 groups nothing in the
+searched space is safe, two of them already with three edited layers and two with
+all-layer LoRA, so that none of their settings should be shipped and the approach
+itself must change. On the stored candidates, where the objective is
+in-sample, the same rule families separated in the same way. Selection from
+validation tasks has three further limits: easy validation tasks do not see the loss
+on hard tasks (LoRA on Qwen2.5-Coder-3B passes the check and collapses on the hard
+tasks); near-ties leave the pick to chance (4 of 13 stored picks rest on a margin of
+0.03 or less); and the edited layer, fixed per model in advance, also needs
+selecting, since in the replication's layer check a single regularized edit on
+Qwen2.5-Coder-7B reaches 0.62 at a quarter of the depth against 0.20 at the fixed
+layer.
 
 Under the rule, in a replication whose rule, seeds and tests were written before its
 runs, by approach: the plain edit is safe with one layer on Qwen2.5-Coder-3B and
@@ -40,13 +45,13 @@ three 3B models and are neutral at an equal number of edits on the fourth. Every
 condition that rewrites fails almost all of the hard test tasks (directive joint-win
 0.00 to 0.09), and a rewrite constraint changes no pick, because no candidate that
 rewrites passes the safety check on the validation tasks. The results repeat over
-training runs, not over new tasks, four models were studied, and the rule, whose
-validation tasks are all easy, cannot see the loss on hard tasks.
+training runs, not over new tasks.
 
 \paragraph{Future work.}
-Score the non-selected candidates' stored selection-stage adapters on the test tasks,
-so that every rule's pick has an out-of-sample outcome; then a repaired rule (an
-absolute pass rate, the layer as a selected quantity with the same layer options for
-every approach, the tie rule, a rewrite constraint with candidates that can satisfy
-it, a validation set with tasks of the deployment's difficulty), more models and
-methods, and data mined from real projects.
+A prospective run of the lowest learning rate among the safe settings, written down
+before its runs and scored on new training runs and new tasks, which no analysis here
+provides, with the edited layer selected on the validation tasks like the other
+quantities and the same layer options for every approach; with it a repaired rule
+(an absolute pass rate, the tie rule, a rewrite constraint with candidates that can satisfy it, a validation set with
+tasks of the deployment's difficulty), more models and methods, and data mined from
+real projects.

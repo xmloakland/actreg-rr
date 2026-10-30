@@ -14,21 +14,30 @@ validation tasks with executable tests, when fine-tuning a model to refactor can
 code. Six approaches (one-layer and three-layer residual edits and all-layer LoRA, each plain
 or with the activation-alignment regularizer of our earlier paper, submitted to ACM TOSEM),
 four code models (Qwen2.5-Coder-3B, StarCoder2-3B, Granite-3B-Code, Qwen2.5-Coder-7B) and 66
-executable refactoring tasks. It compares the proposed rule with eight alternative selection
-rules on the same stored candidates, reports the pre-specified comparison of the approaches
-under the rule in a replication written before its runs, and separates the configurations that
-refactor from those that are safe because they leave the code unchanged. The headline: the
-correctness constraint does the work. Every rule that includes it avoided every avoidable
-collapse on the test tasks, and its simplest instance, the lowest learning rate among the safe
-settings, does as well as the proposed objective (regret 0.042 against 0.039 in test pass rate;
-the same pick in 9 of 10 groups); no rule beats another where a safe candidate exists, and the
-unconstrained lowest rate wins only where nothing is safe. A validation set of easy tasks does
-not see the loss on hard tasks, 4 of 13 picks rest on a validation margin of 0.03 or less, and
-the alternatives are scored out of sample only where they coincide with the proposed rule.
+executable refactoring tasks. It compares the pre-specified joint-win objective with eight
+alternative selection rules on the same candidates, in-sample and out of sample, reports the
+pre-specified comparison of the approaches under the rule in a replication written before its
+runs, and separates the configurations that refactor from those that are safe because they leave
+the code unchanged. The headline: the learning rate a selection criterion picks largely decides
+whether it ships broken code. Out of sample, on the replication's 16 candidate groups with every
+pick scored on the test tasks from the same stored selection-stage runs (240 evaluation cells),
+selecting for usefulness or for the lowest training loss, or keeping the development-split
+setting, picks a rate above 1e-4 in 8 of 16, 12 of 16 and 5 of 5 groups and leaves 10 of 16, 11 of
+16 and 5 of 5 unsafe, against 6 of 16 for the lowest learning rate among the settings safe on the
+validation tasks. The pre-specified joint-win
+objective did not hold up: the lowest safe rate does as well or better (test pass 0.622 against
+0.587; difference 0.035, [0.003, 0.079], 16 groups, three runs per outcome, comparison made after
+the fact), and neither is better on joint-win (difference -0.013, [-0.043, 0.013]). The constraint is not shown to beat the lowest
+rate taken without it on average (0.623), and its pre-stated strict test fails; what the
+executable validation set adds is the report that in 4 of the 16 groups nothing in the searched
+space is safe (two already escalated to three edits, two with all-layer LoRA), so none of their
+settings should be shipped. A
+validation set of easy tasks does not see the loss on hard tasks, and the edited layer, fixed in
+advance, also needs selecting.
 
-**Current paper:** [`paper/manuscript/main.pdf`](paper/manuscript/main.pdf) (33 pages) and
+**Current paper:** [`paper/manuscript/main.pdf`](paper/manuscript/main.pdf) (36 pages) and
 [`paper/manuscript/supplement.pdf`](paper/manuscript/supplement.pdf) (15 pages); build of
-25 October 2026, venue not yet chosen (ACM template without a journal name). Every number in
+30 October 2026, venue not yet chosen (ACM template without a journal name). Every number in
 the manuscript is traced to a result file in
 [`paper/manuscript/NUMBERS_K.md`](paper/manuscript/NUMBERS_K.md).
 
@@ -36,7 +45,7 @@ the manuscript is traced to a result file in
 
 | RQ | Question | Analysis |
 |---|---|---|
-| RQ1 | How can the configuration be chosen per model from validation tasks alone, and how does the proposed rule compare with alternative selection rules (eight, including the lowest safe learning rate) on the same candidates, under other validation/test splits and under near-ties? | `harness/analysis/select_config.py`, `rule_sensitivity.py`, `cost.py`, `rule_compare.py` (+ `rule_compare_data.py`, `rule_compare_rules.py`, `rule_compare_oos.py`) |
+| RQ1 | How can the configuration be chosen per model from validation tasks alone, and how does the proposed rule compare with alternative selection rules (eight, including the lowest safe learning rate) on the same candidates, in-sample on the stored grid and out of sample on the replication's candidates, under other validation/test splits and under near-ties? | `harness/analysis/select_config.py`, `rule_sensitivity.py`, `cost.py`, `rule_compare.py` (+ `rule_compare_data.py`, `rule_compare_rules.py`, `rule_compare_oos.py`, `rule_compare_oos_table.py`); out-of-sample scoring of the stored selection-stage adapters by `harness/score_s1b.py` (and `--settings proposed`), records in `runs_s1b/` |
 | RQ2 | Under the rule, how do the six approaches compare on held-out test tasks, in a replication whose rule, seeds and tests were written before its runs? | `harness/actreg2/confirm.py`, `confirm2.py`; tables by `fill_confirm.py`, `fill_confirm2.py`, `fill_hypotheses.py` |
 | RQ3 | Which selected configurations refactor, and which are safe because they leave the code unchanged? | `harness/analysis/effectiveness.py` |
 

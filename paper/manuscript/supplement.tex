@@ -78,6 +78,37 @@ second round on Qwen-7B, its design, selection and outcomes
 written by the analysis scripts of the replication package \citep{actregrr};
 abbreviations and settings are those of the main paper.
 
+\section*{The pre-registered contrasts of the regularized edit}\label{sec:supp-contrasts}
+Moved from Section~5.2.4 of the main paper, which keeps a summary.
+The replication's eight pre-registered tests, its sham arm, the two comparisons added
+after the first results and the post hoc second round on Qwen-7B all concern one
+approach, the regularized small edit; they are the replication's pre-specified tests
+of one regularized variant, and they are reported in full in this supplement (Tables~\ref{tab:confirm-primary}, \ref{tab:confirm-secondary}, \ref{tab:added} and~\ref{tab:confirm2}, with~\ref{tab:confirm2-tests}), with the main study's five
+pre-registered hypotheses in Table~\ref{tab:hyp}. Their outcomes, each with its label.
+(i)~\emph{Pre-specified}: all eight tests of the regularized edit against the plain
+edit (a) and against plain LoRA (b), paired over 20 seeds with Holm correction over
+the eight, are significant (Table~\ref{tab:confirm-primary}); six favour it on the three 3B models ($+0.22$,
+$+0.53$, $+0.56$ against the plain edit; $+0.09$, $+0.39$, $+0.51$ against LoRA),
+three of them against baselines that had no safe setting on $V$, and two go against
+it on Qwen-7B ($-0.38$, $-0.21$), where the rule had given it one edit against three.
+(ii)~\emph{Pre-specified, secondary}: against the sham direction at the same setting
+the regularized edit is safer on Qwen-3B ($+0.31$) and Qwen-7B ($+0.13$), more useful
+on Qwen-3B ($+0.22$) and Granite ($+0.15$), and equal on StarCoder2 ($+0.01$,
+$+0.01$), where both are inert (Table~\ref{tab:confirm-secondary}). (iii)~\emph{Post hoc}: with three edits
+each, the regularized and the plain edit are equally safe on Qwen-7B (0.71 against
+0.70; Table~\ref{tab:added}), and a second round that gave both edits the same layer options
+selected the regularized edit with three edits and reversed the sign of both tests
+($+0.29$, $+0.16$; Tables~\ref{tab:confirm2} and~\ref{tab:confirm2-tests}); so at an equal number of edits the regularizer
+adds nothing on Qwen-7B, the pre-specified tests went against it there, and a post
+hoc round with three edits reversed the sign. (iv)~\emph{Pre-specified, main study}:
+of the five hypotheses on Qwen-3B (Table~\ref{tab:hyp}), the positive control, that the
+regularized edit's protection exceeds zero at $\lr=10^{-3}$, passed; the check that a
+collapse exists in LoRA failed, so the two hypotheses on protecting LoRA were not
+applicable; the directive gain of plain LoRA over the prompt alone was supported; and
+the gate contrast and the equivalence of the two plain approaches were not
+(Section~3.5 of the main paper).
+
+
 \begin{table}[htb]
 \caption{Compute per model and body of evidence, from the run ledgers. Evaluations:
 one model on one task set under one prompt. Selection: GPU-hours of the replication's
@@ -199,7 +230,7 @@ Contrast & Neutral pass on $T$ & $p$ & Directive joint-win on $T$ \\
 \begin{table}[htb]
 \caption{Directive joint-win on the test tasks by difficulty label (6 easy, 15 medium
 and 15 hard tasks; mean (SD) over the 20 runs), at the selected settings of
-Table~10 of the main paper.}
+Table~11 of the main paper.}
 \label{tab:eff-diff}
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -254,7 +285,7 @@ model (Table~\ref{tab:confirm-primary}) reflect the number of edits.
 \caption{The two comparisons added to the replication after its first results
 (Section~5.2.4 of the main paper): test tasks $T$, 20 runs per condition, mean (SD).
 $^{*}$: condition added; the other rows repeat conditions of the first round
-(Table~9 of the main paper) for comparison.}
+(Table~10 of the main paper) for comparison.}
 \label{tab:added}
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -463,7 +494,7 @@ Qwen-7B & one edit, $\lambda=1$, $10^{-3}$ & 0.20 & three edits, $\lambda=3$, $\
 \centering
 \includegraphics[width=\linewidth]{figs/fig_confirm_test.pdf}
 \caption{Pre-specified replication (Section~5.2.3 of the main paper): outcomes on the
-test tasks $T$ at the settings of Table~8 of the main paper. Small points: the 20 training runs of a condition;
+test tasks $T$ at the settings of Table~9 of the main paper. Small points: the 20 training runs of a condition;
 large markers: their means; dashed line: the base model (top row) or the directive
 prompt alone (bottom row). The plain small edit has three edits on StarCoder2-3B,
 Granite-3B and Qwen-7B.}

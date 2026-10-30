@@ -157,6 +157,22 @@ def test_toy_same_source_variant_uses_the_s1b_outcome_for_every_rule():
     assert "m / edit plain / R-proposed" in ss2["missing"] and "m / edit plain / R-loss" in ss2["missing"]
 
 
+def test_toy_write_tex_same_writes_the_same_source_rows_and_status(tmp_path):
+    rule_tex = {r: r for r in OT.ROWS}
+    c = "% c" + chr(10)
+    ot = OT.analyse(_toy_oos(_t("s1b", .80, .45), _t("s1b", .75, .55)))
+    OT.write_tex_same(ot, str(tmp_path / "same.tex"), c, rule_tex)
+    tex = (tmp_path / "same.tex").read_text(encoding="utf-8")
+    assert "SAME SOURCE" in tex and "Status: complete" in tex
+    assert "R-proposed & 1 & 0.80 $[0.80, 0.80]$" in tex and "R-inherited & 0 & --" in tex
+    assert tex.rstrip().endswith(chr(92) + "bottomrule") and tex.count(chr(92) * 2 + chr(10)) == len(OT.ROWS)
+    ot2 = {"same_source": OT.same_source(_toy_oos(None)), "B": OT.B_OOS, "seed": OT.SEED}   # S1c not scored yet
+    OT.write_tex_same(ot2, str(tmp_path / "same2.tex"), c, rule_tex)
+    tex2 = (tmp_path / "same2.tex").read_text(encoding="utf-8")
+    assert "INCOMPLETE until S1c" in tex2 and "R-proposed & 0 & --" in tex2
+    OT.write_tex(ot, str(tmp_path / "mixed.tex"), c, rule_tex)
+    assert "R-proposed & 1 (1 / 0) & 0.85" in (tmp_path / "mixed.tex").read_text(encoding="utf-8")
+
 # ----------------------------------------------------------------------------- real data
 @pytest.fixture(scope="module")
 def oos():
@@ -165,12 +181,13 @@ def oos():
 
 @real
 def test_real_s1b_cells_are_read_144_cells_24_settings():
-    total, settings = 0, 0
+    total, settings, all_cells = 0, 0, 0
     for m in sc.MODELS:
         _, _, test, s1b, n = O.read_tree(m)
         assert n["tag_s1b"] == S1B_CELLS[m] and n["s1b"] == n["tag_s1b"] + n.get("tag_s1c", 0), (m, n)
         s1b = {s: t for s, t in s1b.items() if t["cell"] == "s1b"}        # the S1b cells (S1c may be added later)
         assert len(s1b) == S1B_SETTINGS[m] and not set(s1b) & set(test), m
+        all_cells += n["s1b"]                                                    # S1b and S1c cells together
         n = {**n, "s1b": sum(len(pr) for t in s1b.values() for pr in t["seeds"].values()), "s1b_settings": len(s1b)}
         assert n["s1b"] == S1B_CELLS[m]
         for stem, t in s1b.items():
@@ -179,7 +196,7 @@ def test_real_s1b_cells_are_read_144_cells_24_settings():
         total, settings = total + n["s1b"], settings + n["s1b_settings"]
     assert (total, settings) == (144, 24)
     with open(os.path.join(O.S1B_TREE, "ledger.jsonl"), encoding="utf-8") as fh:
-        assert sum(1 for line in fh if line.strip()) == 144
+        assert sum(1 for line in fh if line.strip()) == all_cells == 240        # one ledger line per cell: 144 S1b + 96 S1c
 
 
 @real
@@ -187,6 +204,7 @@ def test_real_merged_outcome_table_has_no_missing_cell(oos):
     assert oos["n_picks_scored_on_T"] == 112 and oos["n_picks_not_scored_on_T"] == 0
     assert oos["n_picks_scored_by_source"] == {"confirm": 70, "s1b": 42}
     assert oos["n_s1b_settings"] == 24 == oos["n_s1b_settings_scored"] and oos["s1b_cells"] == S1B_CELLS
+    assert oos["s1c_cells"] == {m: 24 for m in S1B_CELLS}                     # S1c: 4 proposed picks x 6 cells per model, complete
     assert all(s["s1b_scored"] and s["n_T"] == 3 for s in oos["s1b_settings_to_score"])
     ot = oos["outcomes"]
     assert ot["n_missing"] == 0 and ot["missing"] == [] and ot["n_groups"] == 16 and OT.RULES == TABLE_RULES
@@ -258,3 +276,14 @@ def test_real_score_s1b_plans_the_same_144_cells_from_the_json():
     assert d["design"]["trees"]["s1b"] == O.S1B_TREE
     assert d["confirm_oos"]["outcomes"]["n_missing"] == 0
     assert set(d["summary"]["rules"]) == set(R.RULES)                 # in-sample keys still present
+
+
+@real
+def test_real_same_source_variant_is_complete_and_pins_the_headline(oos):
+    """The paper's headline (same-source pooled means, 2026-10-30) comes from a complete same-source table."""
+    s = oos["outcomes"]["same_source"]
+    assert s["complete"] and s["n_missing"] == 0 and s["n_proposed_missing"] == 0
+    p = s["pooled"]
+    assert round(p["R-proposed"]["mean_T_neutral"], 3) == 0.587
+    assert round(p["R-lowlr-safe"]["mean_T_neutral"], 3) == 0.622
+    assert p["R-proposed"]["n_groups"] == p["R-lowlr-safe"]["n_groups"] == 16

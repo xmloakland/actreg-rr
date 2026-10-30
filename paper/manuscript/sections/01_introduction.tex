@@ -47,8 +47,8 @@ which every result is reported.
 \paragraph{Research questions.}
 \begin{description}
 \item[RQ1 (rule and alternatives).] How can the configuration be chosen per model
-from validation tasks alone, and how does the proposed rule compare with alternative
-selection procedures on the same candidates?
+from validation tasks alone, and how does the pre-specified joint-win objective
+compare with alternative selection procedures on the same candidates?
 \item[RQ2 (pre-specified evaluation).] Under the rule, how do the six approaches
 compare on held-out test tasks in a replication whose rule, seeds and tests were
 written before its runs?
@@ -57,57 +57,68 @@ are safe because they leave the code unchanged?
 \end{description}
 
 \paragraph{Findings.}
-\emph{RQ1 (exploratory, and a new re-analysis).} The correctness constraint does the
-work: on the stored candidates, every selection rule that includes it avoided every
-avoidable collapse on the test tasks, and its simplest instance, the lowest learning
-rate among the safe settings, did as well as the proposed rule (regret 0.042 against
-0.039 in test pass rate; the same pick in 9 of 10 groups), whereas rules without the
-constraint, the usefulness-only rule, the lowest training loss and the
-development-split criterion, left most candidate groups unsafe; among the rules that
-include the constraint, no rule beats another where a safe candidate exists, and the
-unconstrained lowest rate wins only where
-nothing is safe, where the remedy is to escalate the number of edits, not to pick.
-The proposed rule itself selects the lower learning rate, a stronger regularizer on
-StarCoder2 and Granite and three edited layers on Qwen-7B; it is in-sample in this
-comparison, on the replication's own candidates the alternatives are scored only
-where their picks coincide with its own, a validation set of easy tasks does not see
-the loss on hard tasks, and 4 of 13 picks rest on a validation margin of 0.03 or
-less; the edited layer was fixed per model in advance, not selected.
-\emph{RQ2 (pre-specified; one post hoc round).} Under the rule, the plain edit has a safe
-setting on $V$ on Qwen-3B and, with three edits, on Qwen-7B, and none on StarCoder2
-and Granite; plain LoRA has one on Qwen-3B, StarCoder2 and Qwen-7B and none on
-Granite, and its StarCoder2 setting fell below the base model on $T$; LoRA with the
-regularizer is safe on $T$ on Qwen-7B only; the one-layer edit with
-the regularizer is safe on all four models and more useful than the prompt alone on
-Qwen-3B and Granite, and on StarCoder2 and Granite it is safe because it is nearly
-inert; three edits are the safe configuration on Qwen-7B, plain or regularized, and
-at an equal number of edits the regularizer adds nothing there. The pre-registered
-contrasts of the regularized edit against the plain edit and LoRA are reported in
-Section~\ref{sec:confirm-res-primary} and in the supplementary material.
-\emph{RQ3 (post hoc).} Safety and usefulness come apart by model: on Qwen-3B the
-selected edit rewrites every input and gains over the prompt alone, on StarCoder2 and
-Granite it leaves 89\% and 97\% of the neutral outputs unchanged, and every condition
-that rewrites fails the hard tasks almost entirely; a rewrite constraint changes no
-pick, because where it would bind no candidate passes the safety check on $V$.
+\emph{RQ1 (exploratory; out-of-sample re-analysis):} out of sample, the lowest
+learning rate among the settings safe on $V$ matches or beats the pre-specified
+joint-win objective (test pass 0.622 against 0.587), the usefulness-only and
+lowest-loss rules pick a rate above $10^{-4}$ in half or more of the groups and leave
+most of them unsafe, and only the executable check reveals the quarter of the groups
+in which nothing in the searched space is safe.
+\emph{RQ2 (pre-specified; one post hoc round):} under the rule, the regularized
+one-layer edit is safe on all four models, the plain edit on Qwen-3B with one layer
+and on Qwen-7B with three, and plain LoRA on two models, while adding the regularizer
+to LoRA helps on none.
+\emph{RQ3 (post hoc):} safe can mean inert, since on StarCoder2 and Granite the
+selected edit leaves 89\% and 97\% of the neutral outputs unchanged, and every
+condition that rewrites fails the hard tasks almost entirely.
+
+\paragraph{What is new, if the answer is a low learning rate.}
+That a small learning rate makes fine-tuning more stable is known
+\citep{mosbach2021stability}, and the rule this study ends with is close to it; what
+the study adds is the evidence a configuration of code-model fine-tuning needs, and
+what goes wrong without it. The criteria in common use often pick high rates and
+then ship broken code: on Qwen2.5-Coder-3B's plain edit, the development-split criterion, the
+lowest training loss and the usefulness-only rule all pick a learning rate of
+$10^{-3}$, whose fine-tuned model passes 0.46 of the held-out tasks against the base
+model's 0.61, whereas the lowest rate among the settings safe on the validation tasks,
+$10^{-4}$, passes 0.79 (out of sample, scored on the same stored training runs;
+Section~\ref{sec:rules-oos}). And the smallest rate alone is not a procedure: where no
+setting in the searched space is safe, which happens for a quarter of the approach
+and model pairs here, two of them already with three edited layers and two with
+all-layer LoRA, only an executable validation set says so, and the practitioner
+learns not to ship any of their settings or to change the approach; a validation set
+of easy tasks cannot say it for hard ones. The principle the study supports is that
+functional correctness on executable tasks belongs in the selection of a
+configuration, as a check: the criteria that ignore it (usefulness only, the lowest
+training loss, the development split) pick a rate above $10^{-4}$ in 8 of 16, 12 of
+16 and 5 of 5 groups and leave most of them unsafe, and only
+an executable check reveals the groups where nothing is safe. The check is not shown
+to beat the lowest rate taken without it on average, and the strict test that every
+rule with the constraint does at least as well as every rule without it fails
+(Section~\ref{sec:rules-oos}).
 
 \paragraph{Contributions.}
-(1)~A correctness constraint on the selection of a fine-tuning configuration, which
-no prior configuration study includes, embodied in a rule for the learning rate, the
-edited layers and a method-specific regularization strength that needs only a small
-validation set with executable tests and never the held-out test tasks, with its
-sensitivity and its cost; the lowest learning rate among the safe settings is the
-constraint's simplest instance (RQ1). (2)~A head-to-head comparison of that rule with
-eight alternative selection procedures on the same candidates, validation data and
-held-out tasks, in which every rule without the constraint (development split,
-lowest training loss, usefulness only) misses the collapse, with regret on both axes,
-hit rates against two oracles, a pick-agreement matrix, a budget curve, the
-sensitivity of the picks to the difficulty of the validation tasks and to near-ties,
-and an out-of-sample check on the replication's candidates (RQ1). (3)~A pre-specified evaluation of six approaches under the rule on
-four models, including the pre-registered hypotheses of the main study and a
-replication written before its runs, with one post hoc round reported as such (RQ2).
-(4)~An analysis that separates a model that refactors safely from one that has
-stopped refactoring, and a rewrite constraint that makes the trade-off explicit
-(RQ3).
+(1)~An empirical study of what evidence the configuration of code-model fine-tuning
+needs, on six approaches and four code models: which learning rate a selection
+criterion picks largely decides whether the fine-tuned model breaks the code, the
+criteria that do not check correctness on executable tasks (usefulness only, the
+lowest training loss, the development split) pick a rate above $10^{-4}$ in half or
+more of the groups, against 3 of 16 for the lowest safe rate, and an executable
+validation set is what reveals that an approach has no safe setting in the searched
+space, so that none of its settings should be shipped (RQ1). (2)~A pre-specified
+selection objective, the highest validation joint-win among the safe settings,
+tested against eight alternative selection procedures in-sample and seven out of
+sample, on the same candidates, validation data and held-out tasks, with every
+out-of-sample pick scored from the same stored selection-stage runs (240 evaluation
+cells): the objective fails out of sample, and the lowest learning rate among the
+safe settings does as well or better. The comparison reports regret on both axes,
+hit rates against two oracles, a pick-agreement matrix and a budget curve, and it
+sets out the limits that easy validation tasks, near-ties and a fixed edited layer
+impose (RQ1). (3)~A pre-specified evaluation of six
+approaches under the rule on four models, including the pre-registered hypotheses of
+the main study and a replication written before its runs, with one post hoc round
+reported as such (RQ2). (4)~An analysis that separates a model that refactors safely
+from one that has stopped refactoring, and a rewrite constraint that makes the
+trade-off explicit (RQ3).
 
 \paragraph{Status of the evidence.}\label{sec:status}
 Four labels are used throughout. \emph{Pre-specified}: the five hypotheses of the
@@ -119,9 +130,11 @@ itself and its sensitivity, all written after the stored runs had been seen
 (Section~\ref{sec:split}). \emph{Post hoc}: the second round on Qwen-7B, designed
 after the first round's results, and the effectiveness analysis of RQ3.
 \emph{New re-analysis}: the comparison of selection rules on the stored grid and on
-the replication's candidates (Sections~\ref{sec:rules} to~\ref{sec:rules-ties}), in which the proposed rule is
+the replication's candidates (Sections~\ref{sec:rules} to~\ref{sec:rules-ties}), in which the joint-win objective is
 in-sample on the grid and prospective on the replication, and every other rule is
-defined after the fact. Each result paragraph carries its label.
+defined after the fact, when the test-stage outcomes of the joint-win picks were
+known; only the selection-stage outcomes that decide the out-of-sample comparison
+were produced after every rule was fixed (Section~\ref{sec:threats-scope}). Each result paragraph carries its label.
 Sections~\ref{sec:background} and~\ref{sec:method} give the background and the
 setting, Sections~\ref{sec:rq1}--\ref{sec:rq3} answer the three questions, and
 Sections~\ref{sec:discussion}--\ref{sec:conclusion} discuss, qualify and conclude.

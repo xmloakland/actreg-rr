@@ -14,7 +14,8 @@ Writes harness/analysis/rule_compare.{json,md}, rule_compare_curve_<model>.csv a
 bodies paper/manuscript/sections/gen/rule_compare_<model>.tex, rule_compare_summary.tex,
 rule_compare_lowlr.tex (lowest safe lr, rule_compare_lowlr.py), rule_compare_hardv.tex (split
 sensitivity, rule_compare_splits.py), rule_compare_ties.tex (rule_compare_ties.py) and
-rule_compare_oos.tex (every rule's pick scored out of sample, rule_compare_oos_table.py).
+rule_compare_oos.tex and rule_compare_oos_same.tex (every rule's pick scored out of sample, mixed and same source,
+rule_compare_oos_table.py).
 Running it twice gives byte-identical JSON (sorted keys, fixed seeds, no timestamps).
 """
 from __future__ import annotations
@@ -425,6 +426,7 @@ def main(argv: list | None = None) -> int:
     SP.write_tex(res["splits"], os.path.join(a.gen, "rule_compare_hardv.tex"), tex_comment(), RULE_TEX)
     TI.write_tex(res["ties"], os.path.join(a.gen, "rule_compare_ties.tex"), tex_comment(), NAMES, APPR_TEX)
     OT.write_tex(res["confirm_oos"]["outcomes"], os.path.join(a.gen, "rule_compare_oos.tex"), tex_comment(), RULE_TEX)
+    OT.write_tex_same(res["confirm_oos"]["outcomes"], os.path.join(a.gen, "rule_compare_oos_same.tex"), tex_comment(), RULE_TEX)
     for m, per in res["select_config_check"].items():
         for g, rec in per.items():
             if rec["stored"] is not None or rec["ours"] is not None:

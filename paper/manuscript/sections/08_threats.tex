@@ -29,17 +29,42 @@ refactors better; RQ3 separates the two, and the claim is that the selected edit
 safe on every model and useful on some, and never on the hard tasks.
 
 \paragraph{The rule comparison.}
-Section~\ref{sec:rules} is a re-analysis of stored runs: the proposed rule was written
+Section~\ref{sec:rules} is a re-analysis of stored runs: the joint-win objective was written
 after those runs had been seen, so it is in-sample, and every alternative rule was
 defined afterwards; the candidate sets are what happened to be stored, 2 to 7
 settings per group with 5 runs behind most of them, and the aggregates run over 10
-groups. No test is run between rules and no rule is claimed to beat another; the
-numbers describe the picks on one grid. Out of sample, on the replication's own
-candidates, the proposed rule was prospective and the alternatives are applied after
-the fact; their picks have a test outcome only where they coincide with a scored
-setting (54 of 96; the lowest safe rate differs from the proposed pick in 6 of 16
-groups, none scored), so the comparison there is of picks, not of outcomes, until
-the 24 non-selected settings are scored on $T$ (Section~\ref{sec:rules}). The only
+groups. On the stored runs no test is run between rules; the numbers describe the
+picks on one grid. Out of sample (Section~\ref{sec:rules-oos}), on the replication's
+own candidates, the joint-win objective was prospective and the alternatives were applied
+after the fact. They were written after the replication's test stage, when the test
+outcomes of the joint-win picks were known (the out-of-sample comparison was first
+reported on 25 October 2026 and the lowest-safe-lr rule committed later that day),
+and 70 of the 112 picks of the seven rules, 54 of the 96 picks of the six
+alternatives, are settings that stage had already scored. Only the selection-stage
+outcomes used for the comparison were produced after every rule had been fixed. This
+is a selection effect: an alternative could have been shaped, knowingly or not, by
+the test-stage outcomes of the settings it shares with the objective, and the lowest
+safe rate in particular was coded after the in-sample comparison and after the
+out-of-sample counts of the test stage were known.
+The comparison that decides scores every pick on the three selection-stage runs
+whose $V$ outcome the rules read, so each outcome rests on three runs and carries the
+same selection effect for every rule; the levels are therefore optimistic (over the
+scored settings, $T$ pass falls short of the setting's own $V$ pass by 0.090 on these
+runs and by 0.134 on the test stage's new runs). The paired differences no longer
+mix sources, although a rule that maximizes a validation score, as the joint-win
+objective maximizes joint-win, can still carry more of that seed luck into the same
+score on $T$ than a rule that does not, which would favor the objective on joint-win.
+The first, mixed-source pass gave the same
+ordering of the lowest safe rate and the joint-win objective. The intervals are over 16
+groups, and the paired difference in $T$ pass between the two rules (lowest safe rate
+minus objective, $+0.035$) has a lower end of $0.003$, so the advantage of the lowest
+safe rate is small and its interval close to zero; the joint-win difference is not
+resolved in either direction. The credit the comparison gives the correctness check
+is limited: the pre-stated strict test that every constrained rule does at least as
+well as every unconstrained one fails, the unconstrained lowest rate ties the lowest
+safe rate on average, the rules the check beats differ from it mainly in the learning
+rates they choose, and the check's measured benefit as a filter is one group of three
+runs. The only
 loss-based rule possible is the lowest training loss, since no validation loss can be
 scored on tasks without a reference refactoring. The split sensitivity
 (Section~\ref{sec:rules-hardv}) and the tie analysis (Section~\ref{sec:rules-ties})
@@ -78,7 +103,7 @@ provenance; plain LoRA passed the safety check on $V$ and fell below the base mo
 on $T$, and the trained models fail the hard tasks that $V$ does not contain;
 Section~\ref{sec:rules-hardv} quantifies this: no $V$-only rule detects that LoRA on
 Qwen-3B, safe on $V$, passes 0.071 and 0.108 of the hard tasks against the base
-model's 0.667, and 3 of the proposed rule's 13 picks are safe on $V$ and unsafe on
+model's 0.667, and 3 of the joint-win objective's 13 picks are safe on $V$ and unsafe on
 the hard tasks. What
 the rule would have seen had $V$ matched $T$ is visible in Table~S6 of the
 supplementary material: restricted to the 6 easy test tasks, the conditions that

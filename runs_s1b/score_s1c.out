@@ -1,0 +1,207 @@
+START command: harness/score_s1b.py --settings proposed
+commit 1912d9cbed19b1cec3363de65515f8ad086dcdf8; environment {"python": "3.11.16", "platform": "Windows-10-10.0.26300-SP0", "torch": "2.6.0+cu124", "cuda": "12.4", "gpu": "NVIDIA GeForce RTX 3090"}
+confirm tree D:/actreg_rr_locus/runs_confirm; out D:\actreg_rr\runs_s1b; settings proposed (cell tag s1c); 96 cells; estimate {"per_model": {"granite3b": {"n_cells": 24, "n_unknown": 0, "gpu_hours": 2.54}, "qwen3b": {"n_cells": 24, "n_unknown": 0, "gpu_hours": 0.73}, "qwen7b": {"n_cells": 24, "n_unknown": 0, "gpu_hours": 1.23}, "sc2_3b": {"n_cells": 24, "n_unknown": 0, "gpu_hours": 0.53}}, "n_cells": 96, "gpu_hours": 5.03, "basis": "mean seconds per cfT cell by (model, family) in the confirm ledger"}
+[04:54:32] loading ibm-granite/granite-3b-code-instruct-2k @ 7bba6a5cc837e53ded2c92209e256d48f4c25f00
+Loading weights:   0%|          | 0/514 [00:00<?, ?it/s]Loading weights:   8%|▊         | 40/514 [00:00<00:01, 393.19it/s]Loading weights:  16%|█▋        | 84/514 [00:00<00:01, 416.67it/s]Loading weights:  26%|██▌       | 132/514 [00:00<00:00, 439.07it/s]Loading weights:  35%|███▌      | 180/514 [00:00<00:00, 439.63it/s]Loading weights:  44%|████▍     | 228/514 [00:00<00:00, 442.37it/s]Loading weights:  53%|█████▎    | 273/514 [00:00<00:00, 444.85it/s]Loading weights:  62%|██████▏   | 321/514 [00:00<00:00, 433.54it/s]Loading weights:  71%|███████▏  | 367/514 [00:00<00:00, 438.30it/s]Loading weights:  81%|████████  | 417/514 [00:00<00:00, 435.59it/s]Loading weights:  90%|█████████ | 463/514 [00:01<00:00, 435.76it/s]Loading weights:  99%|█████████▊| 507/514 [00:01<00:00, 424.90it/s]Loading weights: 100%|██████████| 514/514 [00:01<00:00, 436.67it/s]
+Passing `generation_config` together with generation-related arguments=({'max_new_tokens'}) is deprecated and will be removed in future versions. Please pass either a `generation_config` object OR all generation parameters explicitly, but not both.
+[04:57:14]   cfT__nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s400__neutral: pass 1.000 joint 0.028 parse 1.000
+cell cfT__nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s400__neutral sec 170.2 pass 1.000 joint 0.028 (1 done, 0 skipped)
+[05:00:38]   cfT__nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s400__directive: pass 0.806 joint 0.778 parse 1.000
+cell cfT__nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s400__directive sec 203.7 pass 0.806 joint 0.778 (2 done, 0 skipped)
+[05:03:32]   cfT__nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s401__neutral: pass 1.000 joint 0.028 parse 1.000
+cell cfT__nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s401__neutral sec 174.1 pass 1.000 joint 0.028 (3 done, 0 skipped)
+[05:07:11]   cfT__nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s401__directive: pass 0.806 joint 0.778 parse 1.000
+cell cfT__nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s401__directive sec 219.1 pass 0.806 joint 0.778 (4 done, 0 skipped)
+[05:10:06]   cfT__nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s402__neutral: pass 0.972 joint 0.028 parse 1.000
+cell cfT__nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s402__neutral sec 175.0 pass 0.972 joint 0.028 (5 done, 0 skipped)
+[05:13:33]   cfT__nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s402__directive: pass 0.833 joint 0.806 parse 1.000
+cell cfT__nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s402__directive sec 206.8 pass 0.833 joint 0.806 (6 done, 0 skipped)
+[05:16:32]   cfT__nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0003__s400__neutral: pass 0.556 joint 0.556 parse 1.000
+cell cfT__nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0003__s400__neutral sec 179.7 pass 0.556 joint 0.556 (7 done, 0 skipped)
+[05:20:07]   cfT__nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0003__s400__directive: pass 0.417 joint 0.417 parse 0.972
+cell cfT__nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0003__s400__directive sec 215.1 pass 0.417 joint 0.417 (8 done, 0 skipped)
+[05:23:06]   cfT__nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0003__s401__neutral: pass 0.500 joint 0.500 parse 1.000
+cell cfT__nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0003__s401__neutral sec 179.0 pass 0.500 joint 0.500 (9 done, 0 skipped)
+[05:26:35]   cfT__nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0003__s401__directive: pass 0.472 joint 0.472 parse 1.000
+cell cfT__nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0003__s401__directive sec 209.1 pass 0.472 joint 0.472 (10 done, 0 skipped)
+[05:29:37]   cfT__nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0003__s402__neutral: pass 0.500 joint 0.500 parse 1.000
+cell cfT__nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0003__s402__neutral sec 181.2 pass 0.500 joint 0.500 (11 done, 0 skipped)
+[05:33:10]   cfT__nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0003__s402__directive: pass 0.417 joint 0.417 parse 0.972
+cell cfT__nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0003__s402__directive sec 213.6 pass 0.417 joint 0.417 (12 done, 0 skipped)
+[05:37:27]   cfT__nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0003__s400__neutral: pass 0.278 joint 0.278 parse 1.000
+cell cfT__nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0003__s400__neutral sec 256.5 pass 0.278 joint 0.278 (13 done, 0 skipped)
+[05:42:10]   cfT__nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0003__s400__directive: pass 0.444 joint 0.444 parse 1.000
+cell cfT__nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0003__s400__directive sec 283.2 pass 0.444 joint 0.444 (14 done, 0 skipped)
+[05:46:23]   cfT__nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0003__s401__neutral: pass 0.583 joint 0.389 parse 1.000
+cell cfT__nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0003__s401__neutral sec 253.4 pass 0.583 joint 0.389 (15 done, 0 skipped)
+[05:51:03]   cfT__nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0003__s401__directive: pass 0.278 joint 0.278 parse 1.000
+cell cfT__nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0003__s401__directive sec 279.3 pass 0.278 joint 0.278 (16 done, 0 skipped)
+[05:55:17]   cfT__nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0003__s402__neutral: pass 0.556 joint 0.556 parse 1.000
+cell cfT__nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0003__s402__neutral sec 254.8 pass 0.556 joint 0.556 (17 done, 0 skipped)
+[05:59:53]   cfT__nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0003__s402__directive: pass 0.528 joint 0.528 parse 1.000
+cell cfT__nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0003__s402__directive sec 275.3 pass 0.528 joint 0.528 (18 done, 0 skipped)
+[06:04:04]   cfT__nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s400__neutral: pass 0.500 joint 0.500 parse 1.000
+cell cfT__nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s400__neutral sec 251.3 pass 0.500 joint 0.500 (19 done, 0 skipped)
+[06:09:27]   cfT__nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s400__directive: pass 0.528 joint 0.500 parse 1.000
+cell cfT__nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s400__directive sec 323.1 pass 0.528 joint 0.500 (20 done, 0 skipped)
+[06:15:14]   cfT__nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s401__neutral: pass 0.472 joint 0.472 parse 1.000
+cell cfT__nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s401__neutral sec 347.0 pass 0.472 joint 0.472 (21 done, 0 skipped)
+[06:21:39]   cfT__nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s401__directive: pass 0.444 joint 0.444 parse 1.000
+cell cfT__nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s401__directive sec 384.7 pass 0.444 joint 0.444 (22 done, 0 skipped)
+[06:27:31]   cfT__nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s402__neutral: pass 0.528 joint 0.528 parse 1.000
+cell cfT__nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s402__neutral sec 352.1 pass 0.528 joint 0.528 (23 done, 0 skipped)
+[06:33:51]   cfT__nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s402__directive: pass 0.528 joint 0.528 parse 1.000
+cell cfT__nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s402__directive sec 380.1 pass 0.528 joint 0.528 (24 done, 0 skipped)
+[06:33:53] loading Qwen/Qwen2.5-Coder-3B-Instruct @ 488639f1ff808d1d3d0ba301aef8c11461451ec5
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:   0%|          | 1/434 [00:00<03:04,  2.35it/s]Loading weights:  11%|█▏        | 49/434 [00:00<00:03, 120.34it/s]Loading weights:  20%|██        | 87/434 [00:00<00:01, 185.20it/s]Loading weights:  30%|██▉       | 129/434 [00:00<00:01, 247.73it/s]Loading weights:  39%|███▉      | 171/434 [00:00<00:00, 293.52it/s]Loading weights:  48%|████▊     | 209/434 [00:00<00:00, 313.09it/s]Loading weights:  59%|█████▉    | 255/434 [00:01<00:00, 340.84it/s]Loading weights:  68%|██████▊   | 297/434 [00:01<00:00, 362.63it/s]Loading weights:  78%|███████▊  | 337/434 [00:01<00:00, 367.47it/s]Loading weights:  87%|████████▋ | 376/434 [00:01<00:00, 365.88it/s]Loading weights:  97%|█████████▋| 421/434 [00:01<00:00, 379.41it/s]Loading weights: 100%|██████████| 434/434 [00:01<00:00, 289.95it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[06:35:54]   cfT__nx__qwen3b__F1@L25__syn__probe__sel__lam10__lr0.0001__s400__neutral: pass 0.889 joint 0.000 parse 1.000
+cell cfT__nx__qwen3b__F1@L25__syn__probe__sel__lam10__lr0.0001__s400__neutral sec 122.5 pass 0.889 joint 0.000 (25 done, 0 skipped)
+[06:37:35]   cfT__nx__qwen3b__F1@L25__syn__probe__sel__lam10__lr0.0001__s400__directive: pass 0.583 joint 0.528 parse 1.000
+cell cfT__nx__qwen3b__F1@L25__syn__probe__sel__lam10__lr0.0001__s400__directive sec 101.5 pass 0.583 joint 0.528 (26 done, 0 skipped)
+[06:39:13]   cfT__nx__qwen3b__F1@L25__syn__probe__sel__lam10__lr0.0001__s401__neutral: pass 0.889 joint 0.000 parse 1.000
+cell cfT__nx__qwen3b__F1@L25__syn__probe__sel__lam10__lr0.0001__s401__neutral sec 97.4 pass 0.889 joint 0.000 (27 done, 0 skipped)
+[06:41:01]   cfT__nx__qwen3b__F1@L25__syn__probe__sel__lam10__lr0.0001__s401__directive: pass 0.556 joint 0.556 parse 1.000
+cell cfT__nx__qwen3b__F1@L25__syn__probe__sel__lam10__lr0.0001__s401__directive sec 108.4 pass 0.556 joint 0.556 (28 done, 0 skipped)
+[06:42:38]   cfT__nx__qwen3b__F1@L25__syn__probe__sel__lam10__lr0.0001__s402__neutral: pass 0.917 joint 0.000 parse 1.000
+cell cfT__nx__qwen3b__F1@L25__syn__probe__sel__lam10__lr0.0001__s402__neutral sec 97.0 pass 0.917 joint 0.000 (29 done, 0 skipped)
+[06:44:20]   cfT__nx__qwen3b__F1@L25__syn__probe__sel__lam10__lr0.0001__s402__directive: pass 0.528 joint 0.528 parse 1.000
+cell cfT__nx__qwen3b__F1@L25__syn__probe__sel__lam10__lr0.0001__s402__directive sec 101.9 pass 0.528 joint 0.528 (30 done, 0 skipped)
+[06:46:18]   cfT__nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0003__s400__neutral: pass 0.500 joint 0.028 parse 0.889
+cell cfT__nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0003__s400__neutral sec 117.8 pass 0.500 joint 0.028 (31 done, 0 skipped)
+[06:48:04]   cfT__nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0003__s400__directive: pass 0.389 joint 0.361 parse 1.000
+cell cfT__nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0003__s400__directive sec 106.0 pass 0.389 joint 0.361 (32 done, 0 skipped)
+[06:49:51]   cfT__nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0003__s401__neutral: pass 0.806 joint 0.000 parse 1.000
+cell cfT__nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0003__s401__neutral sec 107.5 pass 0.806 joint 0.000 (33 done, 0 skipped)
+[06:51:35]   cfT__nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0003__s401__directive: pass 0.417 joint 0.389 parse 1.000
+cell cfT__nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0003__s401__directive sec 103.6 pass 0.417 joint 0.389 (34 done, 0 skipped)
+[06:53:11]   cfT__nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0003__s402__neutral: pass 0.806 joint 0.000 parse 1.000
+cell cfT__nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0003__s402__neutral sec 95.9 pass 0.806 joint 0.000 (35 done, 0 skipped)
+[06:54:51]   cfT__nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0003__s402__directive: pass 0.333 joint 0.278 parse 1.000
+cell cfT__nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0003__s402__directive sec 100.5 pass 0.333 joint 0.278 (36 done, 0 skipped)
+[06:57:51]   cfT__nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0003__s400__neutral: pass 0.528 joint 0.528 parse 1.000
+cell cfT__nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0003__s400__neutral sec 179.4 pass 0.528 joint 0.528 (37 done, 0 skipped)
+[07:00:55]   cfT__nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0003__s400__directive: pass 0.583 joint 0.583 parse 1.000
+cell cfT__nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0003__s400__directive sec 184.3 pass 0.583 joint 0.583 (38 done, 0 skipped)
+[07:04:08]   cfT__nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0003__s401__neutral: pass 0.833 joint 0.833 parse 1.000
+cell cfT__nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0003__s401__neutral sec 192.8 pass 0.833 joint 0.833 (39 done, 0 skipped)
+[07:07:04]   cfT__nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0003__s401__directive: pass 0.583 joint 0.583 parse 1.000
+cell cfT__nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0003__s401__directive sec 175.7 pass 0.583 joint 0.583 (40 done, 0 skipped)
+[07:10:12]   cfT__nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0003__s402__neutral: pass 0.222 joint 0.222 parse 0.972
+cell cfT__nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0003__s402__neutral sec 188.2 pass 0.222 joint 0.222 (41 done, 0 skipped)
+[07:13:25]   cfT__nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0003__s402__directive: pass 0.583 joint 0.583 parse 1.000
+cell cfT__nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0003__s402__directive sec 192.8 pass 0.583 joint 0.583 (42 done, 0 skipped)
+[07:16:44]   cfT__nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s400__neutral: pass 0.778 joint 0.778 parse 0.917
+cell cfT__nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s400__neutral sec 198.9 pass 0.778 joint 0.778 (43 done, 0 skipped)
+[07:19:55]   cfT__nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s400__directive: pass 0.667 joint 0.667 parse 1.000
+cell cfT__nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s400__directive sec 191.9 pass 0.667 joint 0.667 (44 done, 0 skipped)
+[07:23:13]   cfT__nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s401__neutral: pass 0.889 joint 0.889 parse 1.000
+cell cfT__nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s401__neutral sec 197.6 pass 0.889 joint 0.889 (45 done, 0 skipped)
+[07:26:27]   cfT__nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s401__directive: pass 0.556 joint 0.556 parse 1.000
+cell cfT__nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s401__directive sec 193.9 pass 0.556 joint 0.556 (46 done, 0 skipped)
+[07:29:33]   cfT__nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s402__neutral: pass 0.861 joint 0.861 parse 1.000
+cell cfT__nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s402__neutral sec 186.1 pass 0.861 joint 0.861 (47 done, 0 skipped)
+[07:32:41]   cfT__nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s402__directive: pass 0.583 joint 0.556 parse 1.000
+cell cfT__nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s402__directive sec 188.0 pass 0.583 joint 0.556 (48 done, 0 skipped)
+[07:32:41] loading Qwen/Qwen2.5-Coder-7B-Instruct @ c03e6d358207e414f1eca0bb1891e29f1db0e242
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   0%|          | 1/339 [00:00<03:05,  1.83it/s]Loading weights:   1%|          | 2/339 [00:00<01:40,  3.36it/s]Loading weights:   8%|▊         | 28/339 [00:00<00:05, 58.16it/s]Loading weights:  12%|█▏        | 41/339 [00:00<00:04, 73.73it/s]Loading weights:  19%|█▉        | 64/339 [00:01<00:02, 92.92it/s]Loading weights:  25%|██▍       | 84/339 [00:01<00:02, 111.24it/s]Loading weights:  29%|██▉       | 100/339 [00:01<00:02, 112.74it/s]Loading weights:  35%|███▌      | 120/339 [00:01<00:01, 132.88it/s]Loading weights:  40%|████      | 136/339 [00:01<00:01, 118.14it/s]Loading weights:  47%|████▋     | 160/339 [00:01<00:01, 129.00it/s]Loading weights:  54%|█████▎    | 182/339 [00:01<00:01, 145.07it/s]Loading weights:  58%|█████▊    | 198/339 [00:02<00:01, 125.83it/s]Loading weights:  65%|██████▍   | 220/339 [00:02<00:00, 131.10it/s]Loading weights:  69%|██████▉   | 234/339 [00:02<00:00, 128.46it/s]Loading weights:  76%|███████▌  | 256/339 [00:02<00:00, 129.88it/s]Loading weights:  80%|███████▉  | 270/339 [00:02<00:00, 131.33it/s]Loading weights:  86%|████████▌ | 292/339 [00:02<00:00, 139.38it/s]Loading weights:  91%|█████████ | 307/339 [00:02<00:00, 139.26it/s]Loading weights:  95%|█████████▍| 322/339 [00:03<00:00, 122.27it/s]Loading weights: 100%|██████████| 339/339 [00:03<00:00, 112.42it/s]
+[07:35:30]   cfT__nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s400__neutral: pass 0.694 joint 0.694 parse 1.000
+cell cfT__nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s400__neutral sec 168.5 pass 0.694 joint 0.694 (49 done, 0 skipped)
+[07:38:09]   cfT__nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s400__directive: pass 0.528 joint 0.528 parse 1.000
+cell cfT__nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s400__directive sec 159.4 pass 0.528 joint 0.528 (50 done, 0 skipped)
+[07:40:51]   cfT__nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s401__neutral: pass 0.694 joint 0.694 parse 1.000
+cell cfT__nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s401__neutral sec 162.5 pass 0.694 joint 0.694 (51 done, 0 skipped)
+[07:43:31]   cfT__nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s401__directive: pass 0.528 joint 0.528 parse 1.000
+cell cfT__nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s401__directive sec 159.9 pass 0.528 joint 0.528 (52 done, 0 skipped)
+[07:46:09]   cfT__nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s402__neutral: pass 0.694 joint 0.694 parse 1.000
+cell cfT__nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s402__neutral sec 157.8 pass 0.694 joint 0.694 (53 done, 0 skipped)
+[07:48:48]   cfT__nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s402__directive: pass 0.556 joint 0.556 parse 1.000
+cell cfT__nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s402__directive sec 158.9 pass 0.556 joint 0.556 (54 done, 0 skipped)
+[07:51:20]   cfT__nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s400__neutral: pass 0.361 joint 0.000 parse 0.944
+cell cfT__nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s400__neutral sec 151.7 pass 0.361 joint 0.000 (55 done, 0 skipped)
+[07:53:43]   cfT__nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s400__directive: pass 0.611 joint 0.611 parse 1.000
+cell cfT__nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s400__directive sec 143.7 pass 0.611 joint 0.611 (56 done, 0 skipped)
+[07:56:01]   cfT__nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s401__neutral: pass 0.167 joint 0.000 parse 0.972
+cell cfT__nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s401__neutral sec 137.1 pass 0.167 joint 0.000 (57 done, 0 skipped)
+[07:58:25]   cfT__nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s401__directive: pass 0.556 joint 0.556 parse 1.000
+cell cfT__nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s401__directive sec 144.8 pass 0.556 joint 0.556 (58 done, 0 skipped)
+[08:00:39]   cfT__nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s402__neutral: pass 0.361 joint 0.000 parse 0.944
+cell cfT__nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s402__neutral sec 133.8 pass 0.361 joint 0.000 (59 done, 0 skipped)
+[08:03:14]   cfT__nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s402__directive: pass 0.556 joint 0.556 parse 1.000
+cell cfT__nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s402__directive sec 154.6 pass 0.556 joint 0.556 (60 done, 0 skipped)
+[08:08:10]   cfT__nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0001__s400__neutral: pass 0.417 joint 0.389 parse 1.000
+cell cfT__nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0001__s400__neutral sec 296.4 pass 0.417 joint 0.389 (61 done, 0 skipped)
+[08:13:01]   cfT__nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0001__s400__directive: pass 0.528 joint 0.528 parse 0.972
+cell cfT__nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0001__s400__directive sec 290.8 pass 0.528 joint 0.528 (62 done, 0 skipped)
+[08:18:03]   cfT__nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0001__s401__neutral: pass 0.444 joint 0.444 parse 0.972
+cell cfT__nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0001__s401__neutral sec 302.2 pass 0.444 joint 0.444 (63 done, 0 skipped)
+[08:23:15]   cfT__nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0001__s401__directive: pass 0.389 joint 0.389 parse 1.000
+cell cfT__nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0001__s401__directive sec 311.5 pass 0.389 joint 0.389 (64 done, 0 skipped)
+[08:27:56]   cfT__nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0001__s402__neutral: pass 0.417 joint 0.389 parse 1.000
+cell cfT__nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0001__s402__neutral sec 281.0 pass 0.417 joint 0.389 (65 done, 0 skipped)
+[08:33:25]   cfT__nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0001__s402__directive: pass 0.528 joint 0.528 parse 1.000
+cell cfT__nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0001__s402__directive sec 329.4 pass 0.528 joint 0.528 (66 done, 0 skipped)
+[08:39:16]   cfT__nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0001__s400__neutral: pass 0.583 joint 0.583 parse 1.000
+cell cfT__nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0001__s400__neutral sec 350.9 pass 0.583 joint 0.583 (67 done, 0 skipped)
+[08:44:49]   cfT__nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0001__s400__directive: pass 0.556 joint 0.556 parse 1.000
+cell cfT__nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0001__s400__directive sec 333.5 pass 0.556 joint 0.556 (68 done, 0 skipped)
+[08:50:17]   cfT__nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0001__s401__neutral: pass 0.444 joint 0.444 parse 1.000
+cell cfT__nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0001__s401__neutral sec 327.7 pass 0.444 joint 0.444 (69 done, 0 skipped)
+[08:55:02]   cfT__nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0001__s401__directive: pass 0.556 joint 0.556 parse 1.000
+cell cfT__nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0001__s401__directive sec 284.5 pass 0.556 joint 0.556 (70 done, 0 skipped)
+[08:59:48]   cfT__nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0001__s402__neutral: pass 0.583 joint 0.583 parse 1.000
+cell cfT__nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0001__s402__neutral sec 286.1 pass 0.583 joint 0.583 (71 done, 0 skipped)
+[09:04:35]   cfT__nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0001__s402__directive: pass 0.583 joint 0.583 parse 1.000
+cell cfT__nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0001__s402__directive sec 287.8 pass 0.583 joint 0.583 (72 done, 0 skipped)
+[09:04:36] loading bigcode/starcoder2-3b @ 733247c55e3f73af49ce8e9c7949bf14af205928
+Loading weights:   0%|          | 0/483 [00:00<?, ?it/s]Loading weights:   0%|          | 1/483 [00:00<01:28,  5.43it/s]Loading weights:   8%|▊         | 37/483 [00:00<00:02, 156.24it/s]Loading weights:  18%|█▊        | 85/483 [00:00<00:01, 248.38it/s]Loading weights:  28%|██▊       | 133/483 [00:00<00:01, 290.91it/s]Loading weights:  37%|███▋      | 181/483 [00:00<00:00, 324.39it/s]Loading weights:  45%|████▍     | 215/483 [00:00<00:00, 325.90it/s]Loading weights:  54%|█████▍    | 261/483 [00:00<00:00, 335.94it/s]Loading weights:  63%|██████▎   | 304/483 [00:01<00:00, 360.91it/s]Loading weights:  71%|███████   | 341/483 [00:01<00:00, 330.35it/s]Loading weights:  79%|███████▉  | 383/483 [00:01<00:00, 336.60it/s]Loading weights:  87%|████████▋ | 421/483 [00:01<00:00, 332.07it/s]Loading weights:  97%|█████████▋| 469/483 [00:01<00:00, 347.86it/s]Loading weights: 100%|██████████| 483/483 [00:01<00:00, 317.72it/s]
+[09:06:02]   cfT__nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.0001__s400__neutral: pass 0.306 joint 0.222 parse 1.000
+cell cfT__nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.0001__s400__neutral sec 86.1 pass 0.306 joint 0.222 (73 done, 0 skipped)
+[09:07:18]   cfT__nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.0001__s400__directive: pass 0.361 joint 0.361 parse 0.944
+cell cfT__nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.0001__s400__directive sec 76.2 pass 0.361 joint 0.361 (74 done, 0 skipped)
+[09:08:38]   cfT__nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.0001__s401__neutral: pass 0.250 joint 0.167 parse 1.000
+cell cfT__nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.0001__s401__neutral sec 79.8 pass 0.250 joint 0.167 (75 done, 0 skipped)
+[09:09:57]   cfT__nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.0001__s401__directive: pass 0.361 joint 0.361 parse 0.917
+cell cfT__nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.0001__s401__directive sec 79.9 pass 0.361 joint 0.361 (76 done, 0 skipped)
+[09:11:07]   cfT__nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.0001__s402__neutral: pass 0.250 joint 0.167 parse 1.000
+cell cfT__nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.0001__s402__neutral sec 69.9 pass 0.250 joint 0.167 (77 done, 0 skipped)
+[09:12:22]   cfT__nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.0001__s402__directive: pass 0.333 joint 0.333 parse 0.917
+cell cfT__nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.0001__s402__directive sec 75.1 pass 0.333 joint 0.333 (78 done, 0 skipped)
+[09:13:33]   cfT__nx__sc2_3b__F1@L25__syn__probe__sel__lam10__lr0.0003__s400__neutral: pass 0.806 joint 0.028 parse 1.000
+cell cfT__nx__sc2_3b__F1@L25__syn__probe__sel__lam10__lr0.0003__s400__neutral sec 70.7 pass 0.806 joint 0.028 (79 done, 0 skipped)
+[09:14:50]   cfT__nx__sc2_3b__F1@L25__syn__probe__sel__lam10__lr0.0003__s400__directive: pass 0.694 joint 0.528 parse 1.000
+cell cfT__nx__sc2_3b__F1@L25__syn__probe__sel__lam10__lr0.0003__s400__directive sec 76.5 pass 0.694 joint 0.528 (80 done, 0 skipped)
+[09:16:04]   cfT__nx__sc2_3b__F1@L25__syn__probe__sel__lam10__lr0.0003__s401__neutral: pass 0.806 joint 0.056 parse 1.000
+cell cfT__nx__sc2_3b__F1@L25__syn__probe__sel__lam10__lr0.0003__s401__neutral sec 74.4 pass 0.806 joint 0.056 (81 done, 0 skipped)
+[09:17:17]   cfT__nx__sc2_3b__F1@L25__syn__probe__sel__lam10__lr0.0003__s401__directive: pass 0.722 joint 0.556 parse 1.000
+cell cfT__nx__sc2_3b__F1@L25__syn__probe__sel__lam10__lr0.0003__s401__directive sec 73.1 pass 0.722 joint 0.556 (82 done, 0 skipped)
+[09:18:25]   cfT__nx__sc2_3b__F1@L25__syn__probe__sel__lam10__lr0.0003__s402__neutral: pass 0.806 joint 0.056 parse 1.000
+cell cfT__nx__sc2_3b__F1@L25__syn__probe__sel__lam10__lr0.0003__s402__neutral sec 68.4 pass 0.806 joint 0.056 (83 done, 0 skipped)
+[09:19:38]   cfT__nx__sc2_3b__F1@L25__syn__probe__sel__lam10__lr0.0003__s402__directive: pass 0.694 joint 0.556 parse 1.000
+cell cfT__nx__sc2_3b__F1@L25__syn__probe__sel__lam10__lr0.0003__s402__directive sec 72.4 pass 0.694 joint 0.556 (84 done, 0 skipped)
+[09:21:44]   cfT__nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0003__s400__neutral: pass 0.361 joint 0.361 parse 1.000
+cell cfT__nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0003__s400__neutral sec 126.6 pass 0.361 joint 0.361 (85 done, 0 skipped)
+[09:24:03]   cfT__nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0003__s400__directive: pass 0.389 joint 0.389 parse 1.000
+cell cfT__nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0003__s400__directive sec 138.2 pass 0.389 joint 0.389 (86 done, 0 skipped)
+[09:26:12]   cfT__nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0003__s401__neutral: pass 0.556 joint 0.556 parse 1.000
+cell cfT__nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0003__s401__neutral sec 129.1 pass 0.556 joint 0.556 (87 done, 0 skipped)
+[09:28:28]   cfT__nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0003__s401__directive: pass 0.583 joint 0.583 parse 1.000
+cell cfT__nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0003__s401__directive sec 136.4 pass 0.583 joint 0.583 (88 done, 0 skipped)
+[09:30:39]   cfT__nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0003__s402__neutral: pass 0.556 joint 0.556 parse 1.000
+cell cfT__nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0003__s402__neutral sec 131.4 pass 0.556 joint 0.556 (89 done, 0 skipped)
+[09:32:56]   cfT__nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0003__s402__directive: pass 0.583 joint 0.583 parse 1.000
+cell cfT__nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0003__s402__directive sec 137.0 pass 0.583 joint 0.583 (90 done, 0 skipped)
+[09:35:17]   cfT__nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0003__s400__neutral: pass 0.528 joint 0.528 parse 1.000
+cell cfT__nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0003__s400__neutral sec 140.7 pass 0.528 joint 0.528 (91 done, 0 skipped)
+[09:37:29]   cfT__nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0003__s400__directive: pass 0.583 joint 0.583 parse 1.000
+cell cfT__nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0003__s400__directive sec 131.8 pass 0.583 joint 0.583 (92 done, 0 skipped)
+[09:39:43]   cfT__nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0003__s401__neutral: pass 0.417 joint 0.417 parse 1.000
+cell cfT__nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0003__s401__neutral sec 134.3 pass 0.417 joint 0.417 (93 done, 0 skipped)
+[09:42:00]   cfT__nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0003__s401__directive: pass 0.417 joint 0.417 parse 1.000
+cell cfT__nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0003__s401__directive sec 137.1 pass 0.417 joint 0.417 (94 done, 0 skipped)
+[09:44:11]   cfT__nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0003__s402__neutral: pass 0.333 joint 0.333 parse 1.000
+cell cfT__nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0003__s402__neutral sec 130.9 pass 0.333 joint 0.333 (95 done, 0 skipped)
+[09:46:21]   cfT__nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0003__s402__directive: pass 0.278 joint 0.278 parse 1.000
+cell cfT__nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0003__s402__directive sec 130.2 pass 0.278 joint 0.278 (96 done, 0 skipped)
+all cells present: 96 scored now, 0 already stored
+END exit=0

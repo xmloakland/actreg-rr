@@ -168,32 +168,13 @@ Model & Condition & Runs & pass (SD) & Collapsed & joint-win (SD) \\
 
 The replication's eight pre-registered tests, its sham arm, the two comparisons added
 after the first results and the post hoc second round on Qwen-7B all concern one
-approach, the regularized small edit; they are the replication's pre-specified tests
-of one regularized variant, and they are reported in full in the supplementary
-material (Tables~S17, S4, S8 and S18, with S5), with the main study's five
-pre-registered hypotheses in Table~S9. Their outcomes, each with its label.
-(i)~\emph{Pre-specified}: all eight tests of the regularized edit against the plain
-edit (a) and against plain LoRA (b), paired over 20 seeds with Holm correction over
-the eight, are significant (Table~S17); six favour it on the three 3B models ($+0.22$,
-$+0.53$, $+0.56$ against the plain edit; $+0.09$, $+0.39$, $+0.51$ against LoRA),
-three of them against baselines that had no safe setting on $V$, and two go against
-it on Qwen-7B ($-0.38$, $-0.21$), where the rule had given it one edit against three.
-(ii)~\emph{Pre-specified, secondary}: against the sham direction at the same setting
-the regularized edit is safer on Qwen-3B ($+0.31$) and Qwen-7B ($+0.13$), more useful
-on Qwen-3B ($+0.22$) and Granite ($+0.15$), and equal on StarCoder2 ($+0.01$,
-$+0.01$), where both are inert (Table~S4). (iii)~\emph{Post hoc}: with three edits
-each, the regularized and the plain edit are equally safe on Qwen-7B (0.71 against
-0.70; Table~S8), and a second round that gave both edits the same layer options
-selected the regularized edit with three edits and reversed the sign of both tests
-($+0.29$, $+0.16$; Tables~S18 and~S5); so at an equal number of edits the regularizer
-adds nothing on Qwen-7B, the pre-specified tests went against it there, and a post
-hoc round with three edits reversed the sign. (iv)~\emph{Pre-specified, main study}:
-of the five hypotheses on Qwen-3B (Table~S9), the positive control, that the
-regularized edit's protection exceeds zero at $\lr=10^{-3}$, passed; the check that a
-collapse exists in LoRA failed, so the two hypotheses on protecting LoRA were not
-applicable; the directive gain of plain LoRA over the prompt alone was supported; and
-the gate contrast and the equivalence of the two plain approaches were not
-(Section~\ref{sec:study1}).
+approach, the regularized small edit, and are reported, with their labels, in the
+section ``The pre-registered contrasts of the regularized edit'' of the
+supplementary material, together with the main study's five pre-registered
+hypotheses (Table~S9). In brief: the pre-specified tests against the plain edit and
+against plain LoRA favour the regularized edit on the three 3B models and go against
+it on Qwen-7B, where the rule had given it one edit against three; at an equal number
+of edits the regularizer adds nothing on Qwen-7B (post hoc).
 
 \subsubsection{Layer check}\label{sec:confirm-res-layer}
 

@@ -6,7 +6,9 @@
 $V$ was safe on $T$ in the replication except the two LoRA approaches on StarCoder2
 and regularized LoRA on Qwen-3B, and every approach without one broke the code; on the
 stored grid the same held for every rule that constrained the pass rate on $V$
-(Section~\ref{sec:rules}). \emph{Safety by approach:} on Qwen-3B and Qwen-7B the plain
+(Section~\ref{sec:rules}), although out of sample the strict form of that reading
+fails and the lowest rate without the check does as well on average
+(Section~\ref{sec:rules-oos}). \emph{Safety by approach:} on Qwen-3B and Qwen-7B the plain
 edit and plain LoRA are safe once configured by the rule, so the regularizer is not
 needed for safety there; on StarCoder2 and Granite only the regularized one-layer
 edit is safe, and it is safe because it is nearly inert. \emph{Usefulness:} the
@@ -48,10 +50,10 @@ the output (3, against 11, 5 and 17; Table~\ref{tab:models}).
 
 \subsection{Implications for practitioners}\label{sec:practice}
 
-For a practitioner the result is modest: a fine-tuned refactoring model can be
-configured so that a request to rewrite a class does not break it more often than the
-base model does, and on two of the four models the directive prompt alone is as
-useful as the selected setting, at no training cost. The rule as a procedure:
+A fine-tuned refactoring model can be configured so that a request to rewrite a
+class does not break it more often than the base model does; on two of the four
+models the directive prompt alone is as useful as the selected setting, at no
+training cost. The procedure:
 \begin{enumerate}
 \item \emph{Assemble a validation set of executable tasks from outside the training
 distribution,} 30 here, with tasks of the difficulty the deployment cares about
@@ -68,16 +70,24 @@ absolute pass rate as well: with $p_0=0.20$ the relative threshold accepted a se
 that only equaled the base model.
 \item \emph{Among the safe settings, take the lowest learning rate, and treat
 candidates within 0.03 of each other on the validation set as tied, resolved to the
-lower rate.} The constraint, not the objective, does the work: the safety-only
-rule, the lowest safe learning rate and the proposed objective were unsafe on the
-test tasks in the same 4 of 10 groups, the objective (directive joint-win) changed
-one pick, and the lowest safe rate does as well as the proposed objective (regret 0.042
-against 0.039; Section~\ref{sec:rules-lowlr}); where no candidate is safe, do not
-pick among the unsafe settings but escalate the number of edits (step 6 of
-Section~ef{sec:rule}). A
+lower rate.} Do not maximize a usefulness objective among the safe settings: out of
+sample the lowest safe learning rate did as well as or better than the pre-specified
+joint-win objective on test pass rate (0.622 against 0.587; lowest safe rate minus
+objective $+0.035$, $[0.003, 0.079]$) and neither was better on joint-win
+($-0.013$, $[-0.043, 0.013]$), and the objective's one extra unsafe group
+came from taking a higher rate for a higher validation joint-win
+(Section~\ref{sec:rules-oos}); on the stored candidates the two could not be told
+apart (regret 0.042 against 0.039; Section~\ref{sec:rules-lowlr}). Where no
+candidate is safe, do not pick among the unsafe settings but escalate the number of
+edits (step 6 of Section~\ref{sec:rule}); where nothing is safe even then, or the
+approach already edits every layer, as in 4 of the 16 groups out of sample, ship none
+of its settings and change the approach. The executable validation set is what
+shows that nothing is safe. The check is not shown to beat the lowest rate taken
+without it on average, and the pre-stated strict test of the constraint failed out
+of sample (Section~\ref{sec:rules-oos}). A
 neutral-prompt score rewards unrequested rewriting, and the training loss is no
-substitute for the constraint (the lowest-loss rule picked the highest rate in 9 of
-13 groups and was unsafe in 8 of 10). The tie rule changes no pick on the stored
+substitute for a check on correctness: it selects high rates (the lowest-loss rule
+picked the highest rate in 9 of 13 stored groups and was unsafe in 8 of 10). The tie rule changes no pick on the stored
 grid and 4 of 16 on the replication's candidates (Section~\ref{sec:rules-ties}).
 \item \emph{Give every approach the same choice of how many layers to edit:} on
 Qwen-7B the two edits differ in safety only when their numbers of edits differ
@@ -105,9 +115,12 @@ once each has its own rate \citep{lee2026lrmatters} and that the rate regulates 
 much is forgotten \citep{rofin2026lrovertraining}. A selection rule, likewise, cannot
 be read as better than its alternatives from the performance of the methods it
 configures; it needs its own comparison on the same candidates, with regret on each
-axis, a budget curve \citep{dodge2019showyourwork} and an out-of-sample check, and the
-comparison here shows the constraint, not the rule's objective, doing the work
-(Section~\ref{sec:rules}). A control on the content of a representation constraint,
+axis, a budget curve \citep{dodge2019showyourwork} and an out-of-sample check in which
+every rule's pick is scored from the same source; here that check found the
+pre-specified joint-win objective worse on test pass rate than the lowest learning
+rate among the same safe settings, which the in-sample comparison could not show,
+and it found that the rules that lose differ mainly in the learning rates they pick
+(Section~\ref{sec:rules-oos}). A control on the content of a representation constraint,
 such as our sham, is needed at each selected setting, since its answer depends on the
 setting (79\% of the protection recovered at the inherited setting on Qwen-3B; neutral
 pass or joint-win lost on three of four models at the selected settings), which bears

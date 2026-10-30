@@ -514,3 +514,69 @@ the Answer to RQ1.
 | counts of \actreg / "regulariz" (abstract, 01, 09) before -> after this pass | see the report of this pass (grep -o on the abstract of main.tex, sections/01, sections/09) |
 
 | 2026-10-25 | "about 7 GPU-hours", 144 cells, 24 settings (04 RQ1 answer, 09 conclusion) | harness/analysis/score_s1b_dryrun.txt (score_s1b.py --dry-run; estimate from the confirm ledger mean seconds per cfT cell) | 6.93 GPU-h |
+
+## Advisor round 2, fifth pass (2026-10-30): the out-of-sample comparison written once, from the same-source table (D-12)
+
+Sources: `harness/analysis/rule_compare.md` section "Out of sample: the confirmatory tree", subsections "Out-of-sample
+outcomes per rule: every pick scored" (mixed sources) and "Same-source variant: every outcome from the selection-stage
+adapters (S1b + S1c)"; `harness/analysis/rule_compare.json` `confirm_oos.outcomes` (mixed) and
+`confirm_oos.outcomes.same_source` (same source), each with its `claims` block. Run records: S1b =
+`harness/score_s1b.py` (144 cells, 24 settings, 2026-10-26, commit 25c469c, `runs_s1b/score_s1b.out`, END exit=0); S1c =
+`harness/score_s1b.py --settings proposed` (96 cells, 16 settings, 2026-10-30, commit 1912d9c, `runs_s1b/score_s1c.out`,
+END exit=0); ledger `runs_s1b/ledger.jsonl` (240 lines, one per cell); analysis rerun `runs_s1b/rule_compare_after_s1c.out`.
+New table: tab:rules-oos = Table 6 (gen/rule_compare_oos.tex upper block, gen/rule_compare_oos_same.tex lower block), new
+Section 4.8 (sec:rules-oos); so tab:rules-hardv is Table 7, tab:rules-ties 8, tab:confirm-select 9, tab:confirm-test 10,
+tab:eff 11 (supplement captions of Table S6 / S8 / Figure S1 updated to 11 / 10 / 9); hardv is Section 4.9, ties 4.10,
+selcost 4.11. Text rounds to three decimals as in the md; the gen tables round to two.
+
+| number (where used) | source |
+|---|---|
+| same source, lowest safe lr: mean T pass 0.622 [0.521, 0.731], mean T joint 0.498 [0.446, 0.553], unsafe on T 6, regret pass 0.009 [0.000, 0.024] (abstract, 01 Findings, 4.8, RQ1 answer, 07 step 4, 09, README) | rule_compare.md "Same source, pooled", row R-lowlr-safe; gen/rule_compare_oos_same.tex row "Lowest safe lr" |
+| same source, proposed: 0.587 [0.492, 0.691], 0.512 [0.461, 0.564], unsafe 7, regret pass 0.044 [0.012, 0.091] (same places) | same table, row R-proposed; gen row "Proposed" |
+| same source, unconstrained lowest lr 0.623 / 0.502, unsafe 6, regret pass 0.009 (0.008681 in json); safety only 0.613 / 0.506, unsafe 6, regret pass 0.018; usefulness only 0.492 / 0.490, unsafe 10; lowest training loss 0.465 / 0.454, unsafe 11; inherited outcome in 5 of 16 groups, unsafe 5, T pass 0.257 (4.8; abstract and 01 and 09 use 0.623, 10, 11, 6) | same table, rows R-lowlr, R-safety, R-usefulness, R-loss, R-inherited; json same_source.claims.constraint_does_the_work (regret_pass_unconstrained, unsafe_unconstrained) |
+| paired, proposed minus lowest safe lr: T pass -0.035 [-0.079, -0.003] (text "0.035, [0.003, 0.079]" in the lowest safe rate's favor), T joint +0.013 [-0.013, 0.043]; 6 groups differ, 0 cross-source; proposed better / worse on T pass 1 / 5, on T joint 3 / 3 | rule_compare.md same-source "Proposed minus each rule, paired over the 16 groups", row R-lowlr-safe; json same_source.claims.lowest_safe_lr_equals_proposed (delta_T_pass -0.034722, ci [-0.078718, -0.003472]) |
+| paired, proposed minus unconstrained lowest lr: T pass -0.035 [-0.082, 0.001], joint +0.010; minus safety only: -0.026 [-0.072, 0.008]; minus usefulness only: +0.095 [0.025, 0.178], joint +0.021 [-0.032, 0.102]; minus lowest loss: +0.123 [0.057, 0.202], joint +0.058 [-0.014, 0.143] (4.8, RQ1 answer) | same paired table, rows R-lowlr, R-safety, R-usefulness, R-loss |
+| the six differing groups: four at 3e-4 for the objective (qwen3b edit plain, qwen3b LoRA + ActReg, sc2_3b edit + ActReg, sc2_3b LoRA + ActReg), two at 1e-4 with another lambda (qwen3b edit + ActReg, qwen7b LoRA + ActReg); qwen3b LoRA + ActReg proposed 0.528 (unsafe) against lowest safe lr 0.852 (4.8; 07 step 4 "the objective's one extra unsafe group") | rule_compare.md same-source "Groups where the lowest safe lr and the proposed rule differ" |
+| three readings (same source): lowest safe lr = proposed DOES NOT HOLD; constraint does the work DOES NOT HOLD (proposed 7 unsafe and regret 0.044 against 6 and 0.009 unconstrained lowest lr, 6 and 0.018 safety); unconstrained wins only where nothing is safe HOLDS: safe-V group sc2_3b LoRA plain -0.056 (lowlr minus lowlr-safe, T pass), no-safe-V groups granite3b LoRA + ActReg +0.111, granite3b edit plain (escalated) -0.046 (4.8 "The three in-sample readings, tested"; 01 and RQ1 answer "worse ... in the one group where they differ and a safe candidate exists") | rule_compare.json confirm_oos.outcomes.same_source.claims (holds false / false / true; groups_safe_V, groups_no_safe_V) |
+| groups with no candidate safe on V: 4 of 16 (sc2_3b edit plain (escalated), granite3b edit plain (escalated), granite3b LoRA plain, granite3b LoRA + ActReg) (4.8 Reading) | rule_compare.md "Per group: candidates with an outcome ..." column "cands (safe V)" = (0) |
+| mixed first pass: proposed 0.569 / 0.499; lowest safe lr 0.610 / 0.492; paired proposed minus lowest safe lr T pass -0.041 [-0.091, -0.004]; unconstrained lowest lr 0.623, paired -0.054 [-0.107, -0.011] (4.8 "First pass"; 08 "same ordering") | rule_compare.md "Pooled over the 16 groups" and its paired table, rows R-proposed, R-lowlr-safe, R-lowlr; gen/rule_compare_oos.tex |
+| T pass minus own V pass over scored settings: -0.134 test-stage outcomes (18 settings), -0.090 selection-stage outcomes (24 settings) (4.8 "First pass"; 08) | rule_compare.md mixed "Caveat on every difference above" |
+| bootstrap over groups, B = 2000, seed 0, one group draw shared by every rule; regret against the best candidate with an outcome in the group (4.8, Table 6 caption) | rule_compare.md mixed subsection header paragraph |
+| replication selection stage: 24 candidates on Qwen-3B, 36 on each other model; 16 groups; seeds 400-402; test stage 20 seeds (500-519) (4.8) | rule_compare.md "Out of sample: the confirmatory tree" per-model headers and tree paragraph |
+| 240 evaluation cells = 144 (S1b, 24 settings) + 96 (S1c, 16 settings) (01 contribution 2, 4.8, RQ1 answer, README) | runs_s1b/score_s1b.out and score_s1c.out ("144 done", "96 done", END exit=0); runs_s1b/ledger.jsonl 240 lines |
+| SUPERSEDED, FALSE (see sixth pass): ~~alternatives' definitions fixed before any of their picks had a test outcome (01 Status, 4.8, 08)~~ | git log of harness/analysis/rule_compare_rules.py: last commit 25c469c (2026-10-25 19:15 -0400); S1b ran at that commit from 2026-10-26 05:58 (score_s1b.out START line; first ledger line) |
+| ties, out of sample: 4 picks changed, 3 with a T outcome: qwen3b edit plain 0.79 vs proposed 0.69; sc2_3b edit + ActReg 0.78 vs 0.80; granite3b edit plain (escalated) 0.47 vs 0.44; qwen3b LoRA + ActReg lambda 10 not scored (4.10) | rule_compare.md "Ties (K6)" out-of-sample table (header "4 picks changed (3 with a T outcome)"); gen/rule_compare_ties.tex lower block |
+| 2026-10-30 | GPU-hours: S1b estimated 6.93 (text 6.9), 144 cells (4.8, RQ1 answer) | harness/analysis/score_s1b_dryrun.txt ("gpu_hours": 6.93, basis mean seconds per cfT cell in the confirm ledger) |
+| 2026-10-30 | GPU-hours: S1c estimated 5.03 (text 5.0), 96 cells (4.8, RQ1 answer) | harness/analysis/score_s1c_dryrun.txt ("gpu_hours": 5.03) |
+| superseded by this pass: "54 of 96 picks scored", "70 of 112", "none of those 6 picks is scored", "about 7 GPU-hours ... pending", "no rule beats another where a safe candidate exists" (abstract, 01, 4.6, 4.7, RQ1 answer, 08, 09) | removed from the text; the fourth-pass rows above stay as the record of what was then said |
+
+## Advisor round 2, sixth pass (2026-10-30): reframe (what evidence configuring needs), number-check fixes
+
+Same sources as the fifth pass. The fifth-pass row "alternatives' definitions fixed before any of their picks had a test
+outcome" is WRONG and superseded here: 70 of 112 picks (54 of the 96 picks of the six alternatives other than the
+inherited reference) are settings the replication's test stage had already scored; the out-of-sample comparison was first
+reported in commit c32ac56 (2026-10-25 11:47 -0400) and R-lowlr-safe committed in 25c469c (2026-10-25 19:15 -0400). What
+is true: the S1b (from 2026-10-26 05:58) and S1c (2026-10-30) selection-stage outcomes were produced after every rule was
+fixed (01 Status, 4.8 design paragraph, 08 "The rule comparison"). Sign convention from this pass: every paired
+difference is the other rule minus the joint-win objective (so lowest safe lr +0.035 [0.003, 0.079]; json stores
+proposed minus rule, so the signs are flipped from rule_compare.md/json). "Proposed" in the gen tables = the joint-win
+objective (pre-specified) in the text.
+
+| number (where used) | source |
+|---|---|
+| lowest safe lr minus joint-win: T pass +0.035 [0.003, 0.079], T joint -0.013 [-0.043, 0.013]; unconstrained lowest lr +0.035 [-0.001, 0.082]; safety +0.026 [-0.008, 0.072]; usefulness -0.095 [-0.178, -0.025], joint -0.021 [-0.102, 0.032]; loss -0.123 [-0.202, -0.057], joint -0.058 [-0.143, 0.014] (4.8, RQ1 answer, 07 step 4, 08, abstract, 09, README) | rule_compare.md same-source paired table (proposed minus rule), signs flipped |
+| picks above 1e-4 over the 16 OOS groups: usefulness 8 (1e-3 in 5), lowest loss 12 (1e-3 in 8), joint-win 7 (never 1e-3), lowest safe lr 3 (never 1e-3), unconstrained lowest lr 0 (1e-4 in all 16); inherited 1e-3 in all 5 groups with an outcome (4.8 "What separates the rules", RQ1 answer, 01, abstract, 09) | rule_compare.md OOS per-model tables, column "pick", rows per rule (counted by C:/Users/yangx/AppData/Local/Temp/claude/D--se-quality/841a011c-2357-42a8-a435-cf435f31ec92/scratchpad/oos_lr.py); inherited: rule_compare.json confirm_oos.outcomes.groups[*].rules.R-inherited.lr |
+| inherited: 5 of 5 groups with an outcome unsafe (abstract "5 of 5", 01, 09, README) | rule_compare.json confirm_oos.outcomes.groups[*].rules.R-inherited.unsafe_T (all true); md same-source pooled R-inherited unsafe 5 |
+| 01 example, Qwen-3B plain edit: development split, lowest loss and usefulness all pick lr 1e-3, T pass 0.463 (text 0.46), 1 of 3 runs collapsed; base T pass 0.611 (text 0.61); lowest safe lr 1e-4, T pass 0.787 (text 0.79); all from the selection-stage runs (S1b) | rule_compare.md OOS Qwen-3B table rows "edit plain" R-usefulness, R-loss, R-lowlr-safe; header "base ... T pass 0.611"; json groups["qwen3b / edit plain"].rules.R-inherited (lr 0.001, T_neutral 0.463, s1b) |
+| check's benefit as a filter: one group, sc2_3b LoRA plain, -0.056 (unconstrained minus lowest safe); +0.065 summed for the unconstrained rate in the two no-safe-V groups (+0.111 granite3b LoRA + ActReg, -0.046 granite3b edit plain) (4.8, RQ1 answer, 08) | rule_compare.json confirm_oos.outcomes.same_source.claims.unconstrained_wins_only_where_nothing_is_safe (groups_safe_V, groups_no_safe_V, sum_delta_no_safe_V 0.0648) |
+| ties, same source: tie pick vs joint-win pick T pass 0.787 vs 0.704 (qwen3b edit plain), 0.778 vs 0.806 (sc2_3b edit + ActReg), 0.472 vs 0.519 (granite3b edit plain, escalated) (4.10) | json same_source.paired_vs_proposed.R-lowlr-safe.groups_differ (qwen3b edit plain proposed 0.7037, sc2_3b edit + ActReg proposed 0.806); R-lowlr.groups_differ granite3b edit plain (proposed 0.519, other lr 1e-4 L 5,10,15 0.472 = the tie pick, md "Ties (K6)" row granite3b) |
+| 01 Findings: "a quarter of the groups" = 4 of 16 with no safe candidate on V | rule_compare.md mixed per-group table "cands (safe V)" (0) in 4 rows |
+| 01, 09: layer check 0.62 at a quarter depth vs 0.20 at the fixed layer on Qwen-7B (also RQ1 answer) | 05 layer check text; gen/confirm_layer.tex (Table S7) |
+
+## Advisor round 2, seventh pass (2026-10-30): no-safe groups, tie intervals, precision
+
+| number (where used) | source |
+|---|---|
+| the 4 OOS groups with no candidate safe on V: sc2_3b edit plain (escalated, 6 candidates incl. three-edit settings, 0 safe), granite3b edit plain (escalated, 6, 0), granite3b LoRA plain (3, 0), granite3b LoRA + ActReg (9, 0); LoRA edits every layer, so no escalation exists; text: nothing in the searched space is safe, ship none (abstract, 01 What is new and contribution 1, 4.8 Reading, RQ1 answer, 07 step 4, 09, README) | rule_compare.md mixed "Per group" table, column "cands (safe V)" |
+| joint-win tie stated with its interval: lowest safe lr minus objective -0.013 [-0.043, 0.013] (abstract, 09, README) | rule_compare.md same-source paired table row R-lowlr-safe (+0.013 [-0.013, 0.043], proposed minus rule), sign flipped |
+| out of sample seven alternatives (R-none in-sample only; R-inherited partial coverage) (01 contribution 2) | rule_compare.md same-source pooled table rows (no R-none row) |

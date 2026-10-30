@@ -55,30 +55,31 @@ Four Code Models}
 \begin{abstract}
 Fine-tuning a code model to refactor can break the code: asked only to rewrite a
 class, the fine-tuned model returns one that fails tests the original passed. Whether
-a method breaks the code depends on its learning rate, edited layers and any
-method-specific regularization strength, and the safe configuration differs by
-model. We study how to choose it per code model from 30 validation tasks with
-executable tests, for six approaches (one-layer and three-layer residual edits and
-all-layer LoRA, each plain or with an activation-alignment regularizer, \actreg{}) on
-four code models, scored on 36 held-out tasks. The contribution is a correctness
-constraint on the selection, which no prior configuration study includes: compared
-with eight alternatives on the same stored candidates, the development-split,
-lowest-training-loss and usefulness-only rules all miss the collapse, whereas every
-rule that includes the constraint avoided every avoidable collapse, and its simplest
-instance, the lowest learning rate among the safe settings, did as well as the
-proposed objective (regret 0.042 against 0.039 in test pass rate; the same pick in 9
-of 10 groups); among the rules that include the constraint, no rule beats another
-where a safe candidate exists. Three limits
-follow: a validation set of easy tasks does not see a loss on hard tasks, near-ties
-on the validation set (4 of 13 picks rest on a margin of 0.03 or less) leave the
-pick to chance, and out of sample the
-alternatives are scored only where they coincide with the proposed rule. Under the
-rule, in a replication designed before its runs, the one-layer edit is safe on all
-four models with the regularizer, on two of them because it leaves 89\% and 97\% of
-outputs unchanged, and on one model without it; three edits, with or without it, are
-the safe configuration on Qwen2.5-Coder-7B; plain LoRA is safe on two models,
-and adding the regularizer to LoRA helps on none.
-Results repeat over training runs, not over tasks.
+it does depends on the learning rate, the edited layers and any method-specific
+regularization strength, and the safe configuration differs by model. We study what
+evidence choosing that configuration needs, for six approaches (one-layer and
+three-layer residual edits and all-layer LoRA, each plain or with a probe-guided
+activation regularizer from earlier work \citep{actreg}) on four code models, with 30
+validation tasks with executable tests and 36 held-out test tasks. Out of sample, on
+the 16 candidate groups of a replication with every pick scored from the same stored
+training runs, the learning rate a criterion picks largely decides whether it ships
+broken code: selecting for usefulness or for the lowest training loss, or keeping the
+development-split setting, picks a rate above $10^{-4}$ in 8 of 16, 12 of 16 and 5 of
+5 groups and leaves 10 of 16, 11 of 16 and 5 of 5 unsafe on the test tasks, against 6
+of 16 for the lowest learning rate among the safe settings. A pre-specified objective, the highest
+validation joint-win among the settings safe on the validation tasks, did not hold
+up: the lowest learning rate among those safe settings does as well or better (test
+pass 0.622 against 0.587; difference 0.035, 95\% interval $[0.003, 0.079]$; joint-win
+difference $-0.013$, $[-0.043, 0.013]$), in an after-the-fact comparison of 16 groups
+with three training runs per outcome. The executable validation set is what reveals
+the 4 groups in which nothing in the searched space is safe, already escalated to
+three edits or all-layer LoRA, so that none of their settings should be shipped,
+although on average the check does not beat taking the lowest rate without it; its
+tasks, all easy, cannot see a loss on hard tasks. Under the rule, the regularized one-layer edit is safe on all four models, on
+two of them because it leaves 89\% and 97\% of outputs unchanged; three edits are the
+safe configuration on Qwen2.5-Coder-7B; plain LoRA is safe on two models, and adding
+the regularizer to LoRA helps on none. Results repeat over training runs, not over
+tasks.
 \end{abstract}
 
 %% ACM CCS 2012 concepts, reused from the authors' previous paper.

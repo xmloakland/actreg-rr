@@ -272,7 +272,8 @@ def analyse(inherited: dict | None = None) -> dict:
                 "n_picks_not_scored_on_T": unscored,
                 "s1b_settings_to_score": [s1b[k] for k in sorted(s1b)], "n_s1b_settings": len(s1b),
                 "n_s1b_settings_scored": sum(v["s1b_scored"] for v in s1b.values()),
-                "s1b_cells": {m: mres["cells"]["s1b"] for m, mres in res["models"].items()},
+                "s1b_cells": {m: mres["cells"].get("tag_s1b", 0) for m, mres in res["models"].items()},
+                "s1c_cells": {m: mres["cells"].get("tag_s1c", 0) for m, mres in res["models"].items()},
                 "all_selected_json_match": all(rec["match"] for mres in res["models"].values()
                                                for rec in mres["selected_json_check"]["groups"].values())})
     res["outcomes"] = OT.analyse(res)

@@ -1,0 +1,43 @@
+  reference qwen3b     edit plain        stored [0.0, 0.0003] ours [0.0, 0.0003] ok
+  reference qwen3b     edit + ActReg     stored [3.0, 0.0003] ours [3.0, 0.0003] ok
+  reference qwen3b     LoRA plain        stored [0.0, 0.0003] ours [0.0, 0.0003] ok
+  reference qwen3b     LoRA + ActReg     stored [0.3, 0.0003] ours [0.3, 0.0003] ok
+  reference qwen3b     3 edits plain     stored [0.0, 0.001] ours [0.0, 0.001] ok
+  reference qwen3b     3 edits + ActReg  stored [3.0, 0.001] ours [3.0, 0.001] ok
+  reference sc2_3b     edit plain        stored [0.0, 0.001] ours [0.0, 0.001] ok
+  reference sc2_3b     edit + ActReg     stored [10.0, 0.0003] ours [10.0, 0.0003] ok
+  reference sc2_3b     3 edits plain     stored [0.0, 0.001] ours [0.0, 0.001] ok
+  reference sc2_3b     3 edits + ActReg  stored [3.0, 0.001] ours [3.0, 0.001] ok
+  reference granite3b  edit plain        stored [0.0, 0.0003] ours [0.0, 0.0003] ok
+  reference granite3b  edit + ActReg     stored [10.0, 0.0003] ours [10.0, 0.0003] ok
+  reference qwen7b     edit plain        stored [0.0, 0.0003] ours [0.0, 0.0003] ok
+  reference qwen7b     edit + ActReg     stored [3.0, 0.0003] ours [3.0, 0.0003] ok
+  reference qwen7b     3 edits plain     stored [0.0, 0.001] ours [0.0, 0.001] ok
+  reference qwen7b     3 edits + ActReg  stored [3.0, 0.001] ours [3.0, 0.001] ok
+  R-inherited   groups 10 unsafe_T 9  T pass 0.316  T joint 0.431  regret pass 0.215 joint 0.057
+  R-proposed    groups 10 unsafe_T 4  T pass 0.492  T joint 0.481  regret pass 0.039 joint 0.007
+  R-rewrite     groups 10 unsafe_T 4  T pass 0.492  T joint 0.481  regret pass 0.039 joint 0.007
+  R-safety      groups 10 unsafe_T 4  T pass 0.489  T joint 0.479  regret pass 0.042 joint 0.008
+  R-usefulness  groups 10 unsafe_T 8  T pass 0.378  T joint 0.458  regret pass 0.153 joint 0.030
+  R-lowlr       groups 10 unsafe_T 4  T pass 0.515  T joint 0.479  regret pass 0.016 joint 0.009
+  R-lowlr-safe  groups 10 unsafe_T 4  T pass 0.489  T joint 0.479  regret pass 0.042 joint 0.008
+  R-loss        groups 10 unsafe_T 8  T pass 0.355  T joint 0.421  regret pass 0.176 joint 0.067
+  R-none        groups 10 unsafe_T 8  T pass 0.400  T joint 0.404  regret pass 0.131 joint 0.084
+  oracle_pass   groups 10 unsafe_T 4  T pass 0.531  T joint 0.477  regret pass 0.000 joint 0.011
+  oracle_joint  groups 10 unsafe_T 4  T pass 0.499  T joint 0.487  regret pass 0.032 joint 0.000
+  confirm tree: selected.json all match; picks scored on T 112 (confirm 70, S1b 42), not scored 0; S1b settings 24 scored of 24 (144 cells)
+  oos R-proposed    groups 16 unsafe_T 7  T pass 0.569  T joint 0.499  regret pass 0.059 joint 0.026
+  oos R-rewrite     groups 16 unsafe_T 7  T pass 0.569  T joint 0.499  regret pass 0.059 joint 0.026
+  oos R-safety      groups 16 unsafe_T 6  T pass 0.595  T joint 0.494  regret pass 0.033 joint 0.031
+  oos R-usefulness  groups 16 unsafe_T 10  T pass 0.492  T joint 0.490  regret pass 0.136 joint 0.034
+  oos R-lowlr       groups 16 unsafe_T 6  T pass 0.623  T joint 0.496  regret pass 0.005 joint 0.028
+  oos R-lowlr-safe  groups 16 unsafe_T 6  T pass 0.610  T joint 0.492  regret pass 0.018 joint 0.033
+  oos R-loss        groups 16 unsafe_T 11  T pass 0.461  T joint 0.449  regret pass 0.167 joint 0.076
+  oos R-inherited   groups  5 unsafe_T 5  T pass 0.257  T joint 0.424  regret pass 0.313 joint 0.090
+  lowlr-safe check R-proposed    unsafe_T 4  T pass 0.492  regret pass 0.039 joint 0.007  agree proposed 1.00
+  lowlr-safe check R-lowlr-safe  unsafe_T 4  T pass 0.489  regret pass 0.042 joint 0.008  agree proposed 0.90
+  lowlr-safe check R-lowlr       unsafe_T 4  T pass 0.515  regret pass 0.016 joint 0.009  agree proposed 0.80
+  split swapped  picks changed: {'R-inherited': 0, 'R-proposed': 3, 'R-rewrite': 4, 'R-safety': 4, 'R-usefulness': 3, 'R-lowlr': 2, 'R-lowlr-safe': 4, 'R-loss': 0, 'oracle_pass': 4, 'oracle_joint': 2}
+  split hardV    picks changed: {'R-inherited': 0, 'R-proposed': 4, 'R-rewrite': 4, 'R-safety': 4, 'R-usefulness': 3, 'R-lowlr': 2, 'R-lowlr-safe': 4, 'R-loss': 0, 'oracle_pass': 1, 'oracle_joint': 2}
+  ties: in-sample changed 0 of 13; oos changed 4 of 16
+wrote D:\actreg_rr\harness\analysis\rule_compare.json D:\actreg_rr\harness\analysis\rule_compare.md tex bodies in D:\actreg_rr\paper\manuscript\sections\gen and curve CSVs in D:\actreg_rr\harness\analysis

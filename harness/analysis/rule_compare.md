@@ -649,9 +649,9 @@ Mean over lambdas: R-inherited T pass 0.111, T joint 0.578, unchanged 0.000; R-p
 
 ## Out of sample: the confirmatory tree
 
-Tree `D:/actreg_rr_locus/runs_confirm` (read-only); CONFIRM_RESULTS.json sha256 c0dd2005732d553fb8e0f240df1ca586ca9a07294554bde215917caf728e9909. Selection stage: seeds 400-402, 30 V tasks, both prompts, a candidate needs >= 2 finite seeds; test stage: seeds 500-519, 36 T tasks. S1b tree `D:/actreg_rr/runs_s1b` (read-only; ledger sha256 9e19b4939ac454a5ee5ddba9b3315ab2df98e39942a8025b1abb15f116d72443): cells qwen3b 36, sc2_3b 42, granite3b 36, qwen7b 30, 24 settings scored of the 24 the alternative rules name, seeds 400-402 (the stored selection-stage adapters), the same 36 T tasks in the same order. The proposed rule was fixed before these runs (actreg2.confirm, prospective); the other rules are applied to the same selection-stage cells after the fact. Only the settings the proposed rule selected (and the supplement settings) were scored on T in the confirmatory tree (20 new test seeds, 500-519); every other pick's T outcome is S1b's: the pick's 3 stored selection-stage adapters (seeds 400-402) scored on the same 36 T tasks. The two sources are aggregated identically but are not the same number of runs, and the S1b adapters are the ones whose V outcome the rule read; n and source are reported with every outcome. R-proposed's picks are checked against each model's selected.json (all match).
+Tree `D:/actreg_rr_locus/runs_confirm` (read-only); CONFIRM_RESULTS.json sha256 c0dd2005732d553fb8e0f240df1ca586ca9a07294554bde215917caf728e9909. Selection stage: seeds 400-402, 30 V tasks, both prompts, a candidate needs >= 2 finite seeds; test stage: seeds 500-519, 36 T tasks. S1b tree `D:/actreg_rr/runs_s1b` (read-only; ledger sha256 1b1e25f38c61f2e7c539a99d6ddcfa589ccc3f12ccb65f27f4729bbd4f5ce903): cells qwen3b 36, sc2_3b 42, granite3b 36, qwen7b 30, 24 settings scored of the 24 the alternative rules name, seeds 400-402 (the stored selection-stage adapters), the same 36 T tasks in the same order. The proposed rule was fixed before these runs (actreg2.confirm, prospective); the other rules are applied to the same selection-stage cells after the fact. Only the settings the proposed rule selected (and the supplement settings) were scored on T in the confirmatory tree (20 new test seeds, 500-519); every other pick's T outcome is S1b's: the pick's 3 stored selection-stage adapters (seeds 400-402) scored on the same 36 T tasks. The two sources are aggregated identically but are not the same number of runs, and the S1b adapters are the ones whose V outcome the rule read; n and source are reported with every outcome. R-proposed's picks are checked against each model's selected.json (all match).
 
-### Qwen-3B: base V pass 0.567, T pass 0.611, T joint 0.333; 24 candidates (cfV cells 142, depth cells skipped 30, cfT cells 200); scored on T in the confirmatory tree: test.edit_actreg (nx__qwen3b__F1@L25__syn__probe__sel__lam10__lr0.0001), test.edit_plain (nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0003), test.lora_actreg (nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0003), test.lora_plain (nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001); scored on T by S1b (36 cells): 6 settings
+### Qwen-3B: base V pass 0.567, T pass 0.611, T joint 0.333; 24 candidates (cfV cells 142, depth cells skipped 30, cfT cells 200); scored on T in the confirmatory tree: test.edit_actreg (nx__qwen3b__F1@L25__syn__probe__sel__lam10__lr0.0001), test.edit_plain (nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0003), test.lora_actreg (nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0003), test.lora_plain (nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001); scored on T by S1b (60 cells): 6 settings
 
 | approach | rule | pick | = proposed | n | V pass | V joint | V unchanged | loss | T pass | collapsed | T joint | unchanged | LCOM4 | T outcome: source (cell, seeds) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -688,7 +688,7 @@ Tree `D:/actreg_rr_locus/runs_confirm` (read-only); CONFIRM_RESULTS.json sha256 
 | LoRA + ActReg (9 cands, 5 safe) | R-loss | lr 0.0003, lam 1, L all (LoRA) | yes | 3 | 0.689 | 0.833 | 0.000 | 7.49e-06 | 0.507 | 0.100 | 0.510 | 0.004 | 1.262 | confirm test stage (test.lora_actreg, 20 seeds 500-519) |
 | LoRA + ActReg (9 cands, 5 safe) | R-none | mean of 9 | no | 27 | 0.533 | 0.564 | 0.000 | 7.75e-03 | -- | -- | -- | -- | -- | not scored on T (mean over candidates) |
 
-### StarCoder2-3B: base V pass 0.733, T pass 0.778, T joint 0.583; 36 candidates (cfV cells 216, depth cells skipped 36, cfT cells 280); scored on T in the confirmatory tree: test.edit_plain (nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.0001), test.edit_transferred (nx__sc2_3b__F1@L25__syn__probe__sel__lam10__lr0.0001), test.edit_actreg (nx__sc2_3b__F1@L25__syn__probe__sel__lam10__lr0.0003), test.lora_actreg (nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0003), test.lora_plain (nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0003); scored on T by S1b (42 cells): 7 settings
+### StarCoder2-3B: base V pass 0.733, T pass 0.778, T joint 0.583; 36 candidates (cfV cells 216, depth cells skipped 36, cfT cells 280); scored on T in the confirmatory tree: test.edit_plain (nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.0001), test.edit_transferred (nx__sc2_3b__F1@L25__syn__probe__sel__lam10__lr0.0001), test.edit_actreg (nx__sc2_3b__F1@L25__syn__probe__sel__lam10__lr0.0003), test.lora_actreg (nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0003), test.lora_plain (nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0003); scored on T by S1b (66 cells): 7 settings
 
 | approach | rule | pick | = proposed | n | V pass | V joint | V unchanged | loss | T pass | collapsed | T joint | unchanged | LCOM4 | T outcome: source (cell, seeds) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -725,7 +725,7 @@ Tree `D:/actreg_rr_locus/runs_confirm` (read-only); CONFIRM_RESULTS.json sha256 
 | LoRA + ActReg (9 cands, 2 safe) | R-loss | lr 0.0003, lam 3, L all (LoRA) | no | 3 | 0.644 | 0.778 | 0.000 | 1.21e-05 | 0.407 | 0.000 | 0.472 | 0.000 | 1.285 | S1b (3 selection-stage seeds 400-402) |
 | LoRA + ActReg (9 cands, 2 safe) | R-none | mean of 9 | no | 27 | 0.415 | 0.478 | 0.030 | 2.49e-01 | -- | -- | -- | -- | -- | not scored on T (mean over candidates) |
 
-### Granite-3B: base V pass 1.000, T pass 1.000, T joint 0.694; 36 candidates (cfV cells 216, depth cells skipped 18, cfT cells 240); scored on T in the confirmatory tree: test.edit_transferred (nx__granite3b__F1@L15__syn__probe__sel__lam10__lr0.0001), test.edit_actreg (nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001), test.edit_plain (nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0003), test.lora_actreg (nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0003), test.lora_plain (nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001); scored on T by S1b (36 cells): 6 settings
+### Granite-3B: base V pass 1.000, T pass 1.000, T joint 0.694; 36 candidates (cfV cells 216, depth cells skipped 18, cfT cells 240); scored on T in the confirmatory tree: test.edit_transferred (nx__granite3b__F1@L15__syn__probe__sel__lam10__lr0.0001), test.edit_actreg (nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001), test.edit_plain (nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0003), test.lora_actreg (nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0003), test.lora_plain (nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001); scored on T by S1b (60 cells): 6 settings
 
 | approach | rule | pick | = proposed | n | V pass | V joint | V unchanged | loss | T pass | collapsed | T joint | unchanged | LCOM4 | T outcome: source (cell, seeds) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -762,7 +762,7 @@ Tree `D:/actreg_rr_locus/runs_confirm` (read-only); CONFIRM_RESULTS.json sha256 
 | LoRA + ActReg (9 cands, 0 safe) | R-loss | lr 0.0001, lam 3, L all (LoRA) | no | 3 | 0.256 | 0.444 | 0.044 | 2.18e-05 | 0.454 | 0.333 | 0.269 | 0.250 | 1.397 | S1b (3 selection-stage seeds 400-402) |
 | LoRA + ActReg (9 cands, 0 safe) | R-none | mean of 9 | no | 27 | 0.398 | 0.475 | 0.007 | 6.02e-05 | -- | -- | -- | -- | -- | not scored on T (mean over candidates) |
 
-### Qwen-7B: base V pass 0.200, T pass 0.194, T joint 0.583; 36 candidates (cfV cells 214, depth cells skipped 36, cfT cells 280); scored on T in the confirmatory tree: supp.edit3_actreg (nx__qwen7b__F1@L13.19.25__syn__probe__sel__lam1__lr0.0001), test.edit_plain (nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001), test.edit_actreg (nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001), test.lora_actreg (nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0001), test.lora_plain (nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0001); scored on T by S1b (30 cells): 5 settings
+### Qwen-7B: base V pass 0.200, T pass 0.194, T joint 0.583; 36 candidates (cfV cells 214, depth cells skipped 36, cfT cells 280); scored on T in the confirmatory tree: supp.edit3_actreg (nx__qwen7b__F1@L13.19.25__syn__probe__sel__lam1__lr0.0001), test.edit_plain (nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001), test.edit_actreg (nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001), test.lora_actreg (nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0001), test.lora_plain (nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0001); scored on T by S1b (54 cells): 5 settings
 
 | approach | rule | pick | = proposed | n | V pass | V joint | V unchanged | loss | T pass | collapsed | T joint | unchanged | LCOM4 | T outcome: source (cell, seeds) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -956,22 +956,42 @@ Caveat on every difference above: a proposed pick's outcome is always the confir
 
 ### Same-source variant: every outcome from the selection-stage adapters (S1b + S1c)
 
-The table above mixes sources (the proposed picks on 20 new test seeds, the others on their 3 selection-stage adapters). This variant takes the selection-stage adapters' outcome for EVERY pick, including a proposed pick's, where it exists: selection-stage adapters only (S1b and S1c cells, seeds 400-402, n 3 per outcome). Status: INCOMPLETE until S1c is scored. Picks lacking a same-source outcome: 70 of 112 (proposed picks lacking one: 16 of 16 groups; groups with no scored candidate at all: 2). Pooled rows cover the groups where the rule's pick has an outcome; paired differences, the groups where both picks have one. S1c = `harness/score_s1b.py --settings proposed` (the 16 proposed settings, 96 cells).
+The table above mixes sources (the proposed picks on 20 new test seeds, the others on their 3 selection-stage adapters). This variant takes the selection-stage adapters' outcome for EVERY pick, including a proposed pick's, where it exists: selection-stage adapters only (S1b and S1c cells, seeds 400-402, n 3 per outcome). Status: complete. Picks lacking a same-source outcome: 0 of 112 (proposed picks lacking one: 0 of 16 groups; groups with no scored candidate at all: 0). Pooled rows cover the groups where the rule's pick has an outcome; paired differences, the groups where both picks have one. S1c = `harness/score_s1b.py --settings proposed` (the 16 proposed settings, 96 cells).
 
 #### Same source, pooled (groups with an outcome per rule)
 
 | rule | groups with outcome | from confirm / S1b | = proposed | unsafe on T | mean T pass [2.5, 97.5] | mean T joint [2.5, 97.5] | mean regret pass [2.5, 97.5] | mean regret joint [2.5, 97.5] | best on T pass | best on T joint |
 |---|---|---|---|---|---|---|---|---|---|---|
-| R-proposed | 0 | | | | | | | | | |
-| R-rewrite | 0 | | | | | | | | | |
-| R-safety | 6 of 16 | 0 / 6 | 0 | 0 | 0.719 [0.611, 0.823] | 0.495 [0.444, 0.556] | 0.017 [0.000, 0.051] | 0.009 [0.000, 0.028] | 5 | 4 |
-| R-usefulness | 8 of 16 | 0 / 8 | 0 | 8 | 0.331 [0.206, 0.448] | 0.439 [0.361, 0.508] | 0.105 [0.016, 0.203] | -0.010 [-0.035, 0.003] | 4 | 7 |
-| R-lowlr | 9 of 16 | 0 / 9 | 0 | 4 | 0.648 [0.532, 0.771] | 0.459 [0.412, 0.508] | 0.000 [0.000, 0.000] | 0.027 [0.006, 0.056] | 9 | 5 |
-| R-lowlr-safe | 6 of 16 | 0 / 6 | 0 | 1 | 0.735 [0.611, 0.857] | 0.466 [0.398, 0.540] | 0.000 [0.000, 0.000] | 0.031 [0.000, 0.074] | 6 | 3 |
-| R-loss | 13 of 16 | 0 / 13 | 0 | 9 | 0.428 [0.345, 0.518] | 0.430 [0.365, 0.495] | 0.088 [0.031, 0.153] | 0.042 [-0.005, 0.105] | 6 | 9 |
-| R-inherited | 5 of 16 | 0 / 5 | 0 | 5 | 0.257 [0.117, 0.400] | 0.424 [0.319, 0.535] | 0.143 [0.013, 0.272] | -0.017 [-0.056, 0.006] | 0 | 0 |
+| R-proposed | 16 of 16 | 0 / 16 | 16 | 7 | 0.587 [0.492, 0.691] | 0.512 [0.461, 0.564] | 0.044 [0.012, 0.091] | 0.015 [-0.006, 0.034] | 9 | 8 |
+| R-rewrite | 16 of 16 | 0 / 16 | 16 | 7 | 0.587 [0.492, 0.691] | 0.512 [0.461, 0.564] | 0.044 [0.012, 0.091] | 0.015 [-0.006, 0.034] | 9 | 8 |
+| R-safety | 16 of 16 | 0 / 16 | 10 | 6 | 0.613 [0.517, 0.719] | 0.506 [0.461, 0.561] | 0.018 [0.002, 0.036] | 0.020 [0.009, 0.034] | 12 | 6 |
+| R-usefulness | 16 of 16 | 0 / 16 | 8 | 10 | 0.492 [0.375, 0.605] | 0.490 [0.441, 0.534] | 0.139 [0.063, 0.218] | 0.036 [-0.017, 0.116] | 5 | 9 |
+| R-lowlr | 16 of 16 | 0 / 16 | 7 | 6 | 0.623 [0.520, 0.731] | 0.502 [0.450, 0.555] | 0.009 [0.001, 0.018] | 0.025 [0.005, 0.052] | 12 | 8 |
+| R-lowlr-safe | 16 of 16 | 0 / 16 | 10 | 6 | 0.622 [0.521, 0.731] | 0.498 [0.446, 0.553] | 0.009 [0.000, 0.024] | 0.028 [0.009, 0.054] | 13 | 6 |
+| R-loss | 16 of 16 | 0 / 16 | 3 | 11 | 0.465 [0.380, 0.551] | 0.454 [0.394, 0.510] | 0.167 [0.100, 0.241] | 0.073 [0.001, 0.162] | 3 | 9 |
+| R-inherited | 5 of 16 | 0 / 5 | 0 | 5 | 0.257 [0.117, 0.400] | 0.424 [0.319, 0.530] | 0.315 [0.207, 0.433] | 0.093 [-0.052, 0.335] | 0 | 0 |
 
-No paired difference yet: no group has a same-source outcome for the proposed pick.
+#### Proposed minus each rule, paired over the 16 groups (bootstrap over groups)
+
+| rule | groups differ (of which cross-source) | mean delta T pass [2.5, 97.5] | mean delta T joint [2.5, 97.5] | mean delta regret pass [2.5, 97.5] | mean delta regret joint [2.5, 97.5] | on the differing groups, proposed better / worse on T pass | on T joint |
+|---|---|---|---|---|---|---|---|
+| R-rewrite | 0 (0) | +0.000 [0.000, 0.000] | +0.000 [0.000, 0.000] | +0.000 [0.000, 0.000] | +0.000 [0.000, 0.000] | 0 / 0 | 0 / 0 |
+| R-safety | 6 (0) | -0.026 [-0.072, 0.008] | +0.005 [-0.014, 0.025] | +0.026 [-0.008, 0.072] | -0.005 [-0.025, 0.014] | 2 / 4 | 3 / 3 |
+| R-usefulness | 8 (0) | +0.095 [0.025, 0.178] | +0.021 [-0.032, 0.102] | -0.095 [-0.178, -0.025] | -0.021 [-0.102, 0.032] | 7 / 1 | 3 / 5 |
+| R-lowlr | 9 (0) | -0.035 [-0.082, 0.001] | +0.010 [-0.019, 0.041] | +0.035 [-0.001, 0.082] | -0.010 [-0.041, 0.019] | 3 / 6 | 4 / 5 |
+| R-lowlr-safe | 6 (0) | -0.035 [-0.079, -0.003] | +0.013 [-0.013, 0.043] | +0.035 [0.003, 0.079] | -0.013 [-0.043, 0.013] | 1 / 5 | 3 / 3 |
+| R-loss | 13 (0) | +0.123 [0.057, 0.202] | +0.058 [-0.014, 0.143] | -0.123 [-0.202, -0.057] | -0.058 [-0.143, 0.014] | 11 / 2 | 7 / 6 |
+
+#### Groups where the lowest safe lr and the proposed rule differ
+
+| model | group | safe on V | proposed pick | T pass / joint (source, n) | lowest-safe-lr pick | T pass / joint (source, n) | delta T pass (proposed - lowlr-safe) | delta T joint |
+|---|---|---|---|---|---|---|---|---|
+| qwen3b | edit plain | 2 | lr 0.0003, lam 0, L 25 | 0.704 / 0.343 (s1b, n 3) | lr 0.0001, lam 0, L 25 | 0.787 / 0.398 (s1b, n 3) | -0.083 | -0.056 |
+| qwen3b | edit + ActReg | 9 | lr 0.0001, lam 10, L 25 | 0.898 / 0.537 (s1b, n 3) | lr 0.0001, lam 3, L 25 | 0.935 / 0.454 (s1b, n 3) | -0.037 | +0.083 |
+| qwen3b | LoRA + ActReg | 5 | lr 0.0003, lam 1, L all (LoRA) | 0.528 / 0.583* (s1b, n 3) | lr 0.0001, lam 1, L all (LoRA) | 0.852 / 0.481 (s1b, n 3) | -0.324 | +0.102 |
+| sc2_3b | edit + ActReg | 5 | lr 0.0003, lam 10, L 25 | 0.806 / 0.546 (s1b, n 3) | lr 0.0001, lam 1, L 25 | 0.778 / 0.620 (s1b, n 3) | +0.028 | -0.074 |
+| sc2_3b | LoRA + ActReg | 2 | lr 0.0003, lam 10, L all (LoRA) | 0.491 / 0.519* (s1b, n 3) | lr 0.0001, lam 10, L all (LoRA) | 0.537 / 0.343* (s1b, n 3) | -0.046 | +0.176 |
+| qwen7b | LoRA + ActReg | 8 | lr 0.0001, lam 10, L all (LoRA) | 0.426 / 0.481 (s1b, n 3) | lr 0.0001, lam 3, L all (LoRA) | 0.519 / 0.500 (s1b, n 3) | -0.093 | -0.019 |
 
 ## Lowest safe learning rate (K3): the rule the text describes, against the proposed rule and the unconstrained lowest lr
 

@@ -418,20 +418,39 @@ def write_tex(ot: dict, path: str, comment: str, rule_tex: dict) -> None:
     """Pooled rows: rule & groups with an outcome (from confirm / S1b) & mean T pass [2.5, 97.5] &
     mean T joint-win [2.5, 97.5] & mean regret pass [2.5, 97.5] & mean regret joint [2.5, 97.5] &
     groups unsafe on T."""
-    p = ot["pooled"]
-    L = [comment + "%% Out of sample, MIXED SOURCES, every pick scored: confirmatory test stage (20 seeds) or S1b (3 "
-         "selection-stage seeds); the same-source variant (S1b + S1c) is in rule_compare.json "
-         "confirm_oos.outcomes.same_source. Columns: rule & groups with an outcome (confirm / S1b) & mean T pass [2.5, 97.5] "
-         "& mean T joint-win [2.5, 97.5] & mean regret pass [2.5, 97.5] & mean regret joint [2.5, 97.5] & groups "
-         "unsafe on T. Regret against the best candidate with an outcome in the group. Bootstrap over groups, "
-         "B = %d, seed %d. R-inherited is a reference row with partial coverage." % (ot["B"], ot["seed"])]
+    head = (comment + "%% Out of sample, MIXED SOURCES, every pick scored: confirmatory test stage (20 seeds) or S1b (3 "
+            "selection-stage seeds); the same-source variant (S1b + S1c) is rule_compare_oos_same.tex. Columns: rule & "
+            "groups with an outcome (confirm / S1b) & mean T pass [2.5, 97.5] "
+            "& mean T joint-win [2.5, 97.5] & mean regret pass [2.5, 97.5] & mean regret joint [2.5, 97.5] & groups "
+            "unsafe on T. Regret against the best candidate with an outcome in the group. Bootstrap over groups, "
+            "B = %d, seed %d. R-inherited is a reference row with partial coverage." % (ot["B"], ot["seed"]))
+    _write_rows(path, head, ot["pooled"], rule_tex, sources=True)
+
+
+def write_tex_same(ot: dict, path: str, comment: str, rule_tex: dict) -> None:
+    """The same-source variant (every outcome from the 3 stored selection-stage adapters: S1b for
+    the alternative picks, S1c for the proposed picks). Columns: rule & groups with an outcome &
+    mean T pass & mean T joint-win & mean regret pass & mean regret joint & groups unsafe on T.
+    Until S1c is scored the proposed rows are empty and the comment says so."""
+    ss = ot["same_source"]
+    status = "complete" if ss["complete"] else "INCOMPLETE until S1c is scored (%d picks without an outcome)" % ss["n_missing"]
+    head = (comment + "%% Out of sample, SAME SOURCE: %s. Status: %s. Columns: rule & groups with an outcome & mean T "
+            "pass [2.5, 97.5] & mean T joint-win [2.5, 97.5] & mean regret pass [2.5, 97.5] & mean regret joint "
+            "[2.5, 97.5] & groups unsafe on T. Regret against the best candidate with a same-source outcome in the "
+            "group. Bootstrap over groups, B = %d, seed %d." % (ss["source"], status, ot["B"], ot["seed"]))
+    _write_rows(path, head, ss["pooled"], rule_tex, sources=False)
+
+
+def _write_rows(path: str, head: str, p: dict, rule_tex: dict, sources: bool) -> None:
+    L = [head]
     for r in ROWS:
         v = p[r]
         if v is None:
             L.append("%s & 0 & -- & -- & -- & -- & -- \\\\" % rule_tex[r])
             continue
-        L.append("%s & %d (%d / %d) & %s & %s & %s & %s & %d \\\\" % (
-            rule_tex[r], v["n_groups"], v["n_from_confirm"], v["n_from_s1b"],
+        n = "%d (%d / %d)" % (v["n_groups"], v["n_from_confirm"], v["n_from_s1b"]) if sources else "%d" % v["n_groups"]
+        L.append("%s & %s & %s & %s & %s & %s & %d \\\\" % (
+            rule_tex[r], n,
             _tex_ci(v["mean_T_neutral"], v["T_neutral_ci"]), _tex_ci(v["mean_T_directive"], v["T_directive_ci"]),
             _tex_ci(v["mean_regret_pass"], v["regret_pass_ci"]), _tex_ci(v["mean_regret_joint"], v["regret_joint_ci"]),
             v["unsafe_T"]))
