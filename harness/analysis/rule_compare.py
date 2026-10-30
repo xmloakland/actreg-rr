@@ -13,7 +13,8 @@ Usage, from D:/actreg_rr:
 Writes harness/analysis/rule_compare.{json,md}, rule_compare_curve_<model>.csv and the LaTeX
 bodies paper/manuscript/sections/gen/rule_compare_<model>.tex, rule_compare_summary.tex,
 rule_compare_lowlr.tex (lowest safe lr, rule_compare_lowlr.py), rule_compare_hardv.tex (split
-sensitivity, rule_compare_splits.py) and rule_compare_ties.tex (rule_compare_ties.py).
+sensitivity, rule_compare_splits.py), rule_compare_ties.tex (rule_compare_ties.py) and
+rule_compare_oos.tex (every rule's pick scored out of sample, rule_compare_oos_table.py).
 Running it twice gives byte-identical JSON (sorted keys, fixed seeds, no timestamps).
 """
 from __future__ import annotations
@@ -31,6 +32,7 @@ sys.path.insert(0, HERE)
 import rule_compare_data as D  # noqa: E402
 import rule_compare_lowlr as LW  # noqa: E402
 import rule_compare_oos as O  # noqa: E402
+import rule_compare_oos_table as OT  # noqa: E402
 import rule_compare_rules as R  # noqa: E402
 import rule_compare_splits as SP  # noqa: E402
 import rule_compare_ties as TI  # noqa: E402
@@ -63,7 +65,8 @@ def design() -> dict:
                           "scoring": "rules see the draw's V means; the pick is scored on the full cell's T"},
             "budget_curve": {"B": R.B_CURVE, "seed": R.SEED,
                              "draws": "k of K candidates without replacement, rules on full-data V means"},
-            "trees": {"main": D.MAIN_TREE, "next": D.NEXT_TREE, "confirm": O.CONFIRM_TREE},
+            "trees": {"main": D.MAIN_TREE, "next": D.NEXT_TREE, "confirm": O.CONFIRM_TREE, "s1b": O.S1B_TREE},
+            "oos_bootstrap": {"B": OT.B_OOS, "seed": OT.SEED, "unit": "groups of the confirmatory selection stage"},
             "loss_rule_note": "R-loss is the only loss-like rule: %s. A validation loss cannot be computed "
                               "on V because the benchmark tasks carry no reference refactoring (no target to "
                               "score a loss against); the only other loss-like rule is the development-split "
@@ -199,7 +202,8 @@ def header_lines(manifest: dict) -> list:
          "Cells used per model (main/next): " + "; ".join(
              "%s %d/%d" % (m, v["main"]["n_cells"], v["next"]["n_cells"]) for m, v in manifest["models"].items()) + ". "
          "Adapter sidecars (`<tree>/<model>/adapters/<run>.json`, diag.loss_final) read for R-loss; the "
-         "confirmatory tree `%s` is read by the out-of-sample section." % O.CONFIRM_TREE,
+         "confirmatory tree `%s` and the S1b tree `%s` (`<model>/cells/cfT__*.json`, the alternative rules' "
+         "picks scored on T) are read by the out-of-sample section." % (O.CONFIRM_TREE, O.S1B_TREE),
          "sha256: " + "; ".join("`%s` %s" % (p, h if h else "absent") for p, h in manifest["hashes"].items()) + "."]
     return L
 
@@ -394,7 +398,7 @@ def build(models: list | None = None) -> tuple:
         res["models"][m] = analyse_model(m, cells, base, rngs, draws, curves)
     res["select_config_check"] = check_reference(res, ref)
     res["summary"] = summarize_rules(res, draws)
-    res["confirm_oos"] = O.analyse()
+    res["confirm_oos"] = O.analyse({m: mres["inherited"] for m, mres in res["models"].items()})
     res["lowlr_safe"] = LW.analyse(res, R.PICKERS)
     res["splits"] = SP.analyse(models, (full_cells, full_base))
     res["ties"] = TI.analyse(res)
@@ -420,6 +424,7 @@ def main(argv: list | None = None) -> int:
     LW.write_tex(res["lowlr_safe"], os.path.join(a.gen, "rule_compare_lowlr.tex"), tex_comment(), NAMES, APPR_TEX, RULE_TEX)
     SP.write_tex(res["splits"], os.path.join(a.gen, "rule_compare_hardv.tex"), tex_comment(), RULE_TEX)
     TI.write_tex(res["ties"], os.path.join(a.gen, "rule_compare_ties.tex"), tex_comment(), NAMES, APPR_TEX)
+    OT.write_tex(res["confirm_oos"]["outcomes"], os.path.join(a.gen, "rule_compare_oos.tex"), tex_comment(), RULE_TEX)
     for m, per in res["select_config_check"].items():
         for g, rec in per.items():
             if rec["stored"] is not None or rec["ours"] is not None:
@@ -430,9 +435,17 @@ def main(argv: list | None = None) -> int:
             r, v["n_groups"], v["unsafe_T"], v["mean_T_neutral"], v["mean_T_directive"],
             v["mean_regret_pass"], v["mean_regret_joint"]))
     oos = res["confirm_oos"]
-    print("  confirm tree: selected.json %s; picks scored on T %d, not scored %d; S1b settings %d" % (
-        "all match" if oos["all_selected_json_match"] else "MISMATCH", oos["n_picks_scored_on_T"],
-        oos["n_picks_not_scored_on_T"], oos["n_s1b_settings"]))
+    print("  confirm tree: selected.json %s; picks scored on T %d (confirm %d, S1b %d), not scored %d; S1b settings "
+          "%d scored of %d (%d cells)" % (
+              "all match" if oos["all_selected_json_match"] else "MISMATCH", oos["n_picks_scored_on_T"],
+              oos["n_picks_scored_by_source"]["confirm"], oos["n_picks_scored_by_source"]["s1b"],
+              oos["n_picks_not_scored_on_T"], oos["n_s1b_settings_scored"], oos["n_s1b_settings"],
+              sum(oos["s1b_cells"].values())))
+    for r, v in oos["outcomes"]["pooled"].items():
+        if v:
+            print("  oos %-13s groups %2d unsafe_T %d  T pass %.3f  T joint %.3f  regret pass %.3f joint %.3f" % (
+                r, v["n_groups"], v["unsafe_T"], v["mean_T_neutral"], v["mean_T_directive"],
+                v["mean_regret_pass"], v["mean_regret_joint"]))
     for r in LW.THREE:
         v = res["lowlr_safe"]["pooled"][r]
         print("  lowlr-safe check %-13s unsafe_T %d  T pass %.3f  regret pass %.3f joint %.3f  agree proposed %.2f" % (

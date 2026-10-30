@@ -1,0 +1,128 @@
+granite3b cfT__nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s400__neutral  [edit + ActReg / R-proposed]
+granite3b cfT__nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s400__directive  [edit + ActReg / R-proposed]
+granite3b cfT__nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s401__neutral  [edit + ActReg / R-proposed]
+granite3b cfT__nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s401__directive  [edit + ActReg / R-proposed]
+granite3b cfT__nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s402__neutral  [edit + ActReg / R-proposed]
+granite3b cfT__nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s402__directive  [edit + ActReg / R-proposed]
+granite3b cfT__nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0003__s400__neutral  [edit plain / R-proposed]
+granite3b cfT__nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0003__s400__directive  [edit plain / R-proposed]
+granite3b cfT__nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0003__s401__neutral  [edit plain / R-proposed]
+granite3b cfT__nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0003__s401__directive  [edit plain / R-proposed]
+granite3b cfT__nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0003__s402__neutral  [edit plain / R-proposed]
+granite3b cfT__nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0003__s402__directive  [edit plain / R-proposed]
+granite3b cfT__nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0003__s400__neutral  [LoRA + ActReg / R-proposed]
+granite3b cfT__nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0003__s400__directive  [LoRA + ActReg / R-proposed]
+granite3b cfT__nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0003__s401__neutral  [LoRA + ActReg / R-proposed]
+granite3b cfT__nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0003__s401__directive  [LoRA + ActReg / R-proposed]
+granite3b cfT__nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0003__s402__neutral  [LoRA + ActReg / R-proposed]
+granite3b cfT__nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0003__s402__directive  [LoRA + ActReg / R-proposed]
+granite3b cfT__nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s400__neutral  [LoRA plain / R-proposed]
+granite3b cfT__nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s400__directive  [LoRA plain / R-proposed]
+granite3b cfT__nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s401__neutral  [LoRA plain / R-proposed]
+granite3b cfT__nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s401__directive  [LoRA plain / R-proposed]
+granite3b cfT__nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s402__neutral  [LoRA plain / R-proposed]
+granite3b cfT__nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s402__directive  [LoRA plain / R-proposed]
+qwen3b cfT__nx__qwen3b__F1@L25__syn__probe__sel__lam10__lr0.0001__s400__neutral  [edit + ActReg / R-proposed]
+qwen3b cfT__nx__qwen3b__F1@L25__syn__probe__sel__lam10__lr0.0001__s400__directive  [edit + ActReg / R-proposed]
+qwen3b cfT__nx__qwen3b__F1@L25__syn__probe__sel__lam10__lr0.0001__s401__neutral  [edit + ActReg / R-proposed]
+qwen3b cfT__nx__qwen3b__F1@L25__syn__probe__sel__lam10__lr0.0001__s401__directive  [edit + ActReg / R-proposed]
+qwen3b cfT__nx__qwen3b__F1@L25__syn__probe__sel__lam10__lr0.0001__s402__neutral  [edit + ActReg / R-proposed]
+qwen3b cfT__nx__qwen3b__F1@L25__syn__probe__sel__lam10__lr0.0001__s402__directive  [edit + ActReg / R-proposed]
+qwen3b cfT__nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0003__s400__neutral  [edit plain / R-proposed]
+qwen3b cfT__nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0003__s400__directive  [edit plain / R-proposed]
+qwen3b cfT__nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0003__s401__neutral  [edit plain / R-proposed]
+qwen3b cfT__nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0003__s401__directive  [edit plain / R-proposed]
+qwen3b cfT__nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0003__s402__neutral  [edit plain / R-proposed]
+qwen3b cfT__nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0003__s402__directive  [edit plain / R-proposed]
+qwen3b cfT__nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0003__s400__neutral  [LoRA + ActReg / R-proposed]
+qwen3b cfT__nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0003__s400__directive  [LoRA + ActReg / R-proposed]
+qwen3b cfT__nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0003__s401__neutral  [LoRA + ActReg / R-proposed]
+qwen3b cfT__nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0003__s401__directive  [LoRA + ActReg / R-proposed]
+qwen3b cfT__nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0003__s402__neutral  [LoRA + ActReg / R-proposed]
+qwen3b cfT__nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0003__s402__directive  [LoRA + ActReg / R-proposed]
+qwen3b cfT__nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s400__neutral  [LoRA plain / R-proposed]
+qwen3b cfT__nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s400__directive  [LoRA plain / R-proposed]
+qwen3b cfT__nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s401__neutral  [LoRA plain / R-proposed]
+qwen3b cfT__nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s401__directive  [LoRA plain / R-proposed]
+qwen3b cfT__nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s402__neutral  [LoRA plain / R-proposed]
+qwen3b cfT__nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s402__directive  [LoRA plain / R-proposed]
+qwen7b cfT__nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s400__neutral  [edit plain / R-proposed]
+qwen7b cfT__nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s400__directive  [edit plain / R-proposed]
+qwen7b cfT__nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s401__neutral  [edit plain / R-proposed]
+qwen7b cfT__nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s401__directive  [edit plain / R-proposed]
+qwen7b cfT__nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s402__neutral  [edit plain / R-proposed]
+qwen7b cfT__nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s402__directive  [edit plain / R-proposed]
+qwen7b cfT__nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s400__neutral  [edit + ActReg / R-proposed]
+qwen7b cfT__nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s400__directive  [edit + ActReg / R-proposed]
+qwen7b cfT__nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s401__neutral  [edit + ActReg / R-proposed]
+qwen7b cfT__nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s401__directive  [edit + ActReg / R-proposed]
+qwen7b cfT__nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s402__neutral  [edit + ActReg / R-proposed]
+qwen7b cfT__nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s402__directive  [edit + ActReg / R-proposed]
+qwen7b cfT__nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0001__s400__neutral  [LoRA + ActReg / R-proposed]
+qwen7b cfT__nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0001__s400__directive  [LoRA + ActReg / R-proposed]
+qwen7b cfT__nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0001__s401__neutral  [LoRA + ActReg / R-proposed]
+qwen7b cfT__nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0001__s401__directive  [LoRA + ActReg / R-proposed]
+qwen7b cfT__nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0001__s402__neutral  [LoRA + ActReg / R-proposed]
+qwen7b cfT__nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0001__s402__directive  [LoRA + ActReg / R-proposed]
+qwen7b cfT__nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0001__s400__neutral  [LoRA plain / R-proposed]
+qwen7b cfT__nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0001__s400__directive  [LoRA plain / R-proposed]
+qwen7b cfT__nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0001__s401__neutral  [LoRA plain / R-proposed]
+qwen7b cfT__nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0001__s401__directive  [LoRA plain / R-proposed]
+qwen7b cfT__nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0001__s402__neutral  [LoRA plain / R-proposed]
+qwen7b cfT__nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0001__s402__directive  [LoRA plain / R-proposed]
+sc2_3b cfT__nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.0001__s400__neutral  [edit plain / R-proposed]
+sc2_3b cfT__nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.0001__s400__directive  [edit plain / R-proposed]
+sc2_3b cfT__nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.0001__s401__neutral  [edit plain / R-proposed]
+sc2_3b cfT__nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.0001__s401__directive  [edit plain / R-proposed]
+sc2_3b cfT__nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.0001__s402__neutral  [edit plain / R-proposed]
+sc2_3b cfT__nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.0001__s402__directive  [edit plain / R-proposed]
+sc2_3b cfT__nx__sc2_3b__F1@L25__syn__probe__sel__lam10__lr0.0003__s400__neutral  [edit + ActReg / R-proposed]
+sc2_3b cfT__nx__sc2_3b__F1@L25__syn__probe__sel__lam10__lr0.0003__s400__directive  [edit + ActReg / R-proposed]
+sc2_3b cfT__nx__sc2_3b__F1@L25__syn__probe__sel__lam10__lr0.0003__s401__neutral  [edit + ActReg / R-proposed]
+sc2_3b cfT__nx__sc2_3b__F1@L25__syn__probe__sel__lam10__lr0.0003__s401__directive  [edit + ActReg / R-proposed]
+sc2_3b cfT__nx__sc2_3b__F1@L25__syn__probe__sel__lam10__lr0.0003__s402__neutral  [edit + ActReg / R-proposed]
+sc2_3b cfT__nx__sc2_3b__F1@L25__syn__probe__sel__lam10__lr0.0003__s402__directive  [edit + ActReg / R-proposed]
+sc2_3b cfT__nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0003__s400__neutral  [LoRA + ActReg / R-proposed]
+sc2_3b cfT__nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0003__s400__directive  [LoRA + ActReg / R-proposed]
+sc2_3b cfT__nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0003__s401__neutral  [LoRA + ActReg / R-proposed]
+sc2_3b cfT__nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0003__s401__directive  [LoRA + ActReg / R-proposed]
+sc2_3b cfT__nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0003__s402__neutral  [LoRA + ActReg / R-proposed]
+sc2_3b cfT__nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0003__s402__directive  [LoRA + ActReg / R-proposed]
+sc2_3b cfT__nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0003__s400__neutral  [LoRA plain / R-proposed]
+sc2_3b cfT__nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0003__s400__directive  [LoRA plain / R-proposed]
+sc2_3b cfT__nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0003__s401__neutral  [LoRA plain / R-proposed]
+sc2_3b cfT__nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0003__s401__directive  [LoRA plain / R-proposed]
+sc2_3b cfT__nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0003__s402__neutral  [LoRA plain / R-proposed]
+sc2_3b cfT__nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0003__s402__directive  [LoRA plain / R-proposed]
+{
+ "settings": "proposed",
+ "cell_tag": "s1c",
+ "out": "D:\\actreg_rr\\runs_s1b",
+ "confirm": "D:/actreg_rr_locus/runs_confirm",
+ "n_settings": 16,
+ "per_model": {
+  "granite3b": {
+   "n_cells": 24,
+   "n_unknown": 0,
+   "gpu_hours": 2.54
+  },
+  "qwen3b": {
+   "n_cells": 24,
+   "n_unknown": 0,
+   "gpu_hours": 0.73
+  },
+  "qwen7b": {
+   "n_cells": 24,
+   "n_unknown": 0,
+   "gpu_hours": 1.23
+  },
+  "sc2_3b": {
+   "n_cells": 24,
+   "n_unknown": 0,
+   "gpu_hours": 0.53
+  }
+ },
+ "n_cells": 96,
+ "gpu_hours": 5.03,
+ "basis": "mean seconds per cfT cell by (model, family) in the confirm ledger"
+}
