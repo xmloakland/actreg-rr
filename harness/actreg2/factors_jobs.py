@@ -14,6 +14,9 @@ Studies (task-only objective, lambda 0, everywhere):
           fullft_layer (every weight of one decoder layer: probe / last).
   fullft  gated pilot on Qwen2.5-Coder-1.5B-Instruct: full fine-tuning of every weight (8-bit
           Adam, fp32 master weights) with F1 at ~72% depth and all-layer LoRA as comparators.
+  s6      probe-ranked layer selection on qwen3b / sc2_3b, V and T, both prompts: LoRA r8 on
+          the top-k decoder layers by probe AUC (`probe_rank`, every layer probed) vs
+          S6_DRAWS random k-sets, k in S6_KS, and on all layers (runs_factors/DESIGN_s6.md).
 
 Layer convention as in `nextexp`: a layer index is a DECODER layer; hidden-state index h is
 the output of decoder layer h - 1. Job keys start with `fx__` (trainings) or `fx<part>__`
@@ -53,8 +56,13 @@ S5_EXAMPLES = 200                   # examples seen, matched across batch sizes
 LAYER_LRS = (3e-6, 1e-5, 3e-5, 1e-4)
 FULL_MODEL = "qwen1p5b"
 FULL_LRS = LAYER_LRS
-PARTS = {"s4": ("T",), "diag": ("T",), "s5": ("V", "T"), "fullft": ("V", "T")}
-STUDIES = ("s4", "diag", "s5", "fullft")
+S6_MODELS = S5_MODELS
+S6_KS = (1, 3, 5, 10, 15)           # top-k / random-k LoRA layer sets; k = all is s5's F2@all
+S6_DRAWS = 3                        # random layer sets per k
+S6_LRS = (3e-4, 1e-3)               # LoRA on a layer subset; selection on V, scored on T
+S6_DRAW_SEED = 20261031
+PARTS = {"s4": ("T",), "diag": ("T",), "s5": ("V", "T"), "fullft": ("V", "T"), "s6": ("V", "T")}
+STUDIES = ("s4", "diag", "s5", "fullft", "s6")
 KINDS = ("F1", "F2", "layer", "full")
 
 
@@ -242,7 +250,34 @@ def cells(study: str) -> list:
         return [c for m in S5_MODELS for c in _s5_model_cells(m)]
     if study == "fullft":
         return _fullft_cells()
+    if study == "s6":
+        return [c for m in S6_MODELS for c in _s6_model_cells(m)]
     raise ValueError("unknown study %r" % study)
+
+
+def random_layers(model: str, k: int, draw: int) -> tuple:
+    """Draw `draw` of k decoder layers, uniform without replacement, fixed by S6_DRAW_SEED."""
+    import random
+    rng = random.Random(S6_DRAW_SEED + 1000 * k + draw)
+    return tuple(sorted(rng.sample(range(N_LAYERS[model]), k)))
+
+
+def _s6_model_cells(m: str) -> list:
+    """Top-k decoder layers by probe AUC (`probe_rank`) vs S6_DRAWS random k-sets, LoRA r8,
+    plus all layers (shared with s5's F2@all at the lrs both use)."""
+    from .probe_rank import load_ranking
+    rank = load_ranking(m)
+    c = []
+    for k in S6_KS:
+        sets = [("top%d" % k, "top", tuple(sorted(rank[:k])))]
+        sets += [("rand%dd%d" % (k, d), "random", random_layers(m, k, d))
+                 for d in range(S6_DRAWS)]
+        for name, level, lays in sets:
+            c += [Cell("s6", level, "s6.%s.%s.lr%s" % (m, name, lr_s(lr)), m,
+                       FSpec("F2", lr, lora_layers=lays)) for lr in S6_LRS]
+    c += [Cell("s6", "all", "s6.%s.all.lr%s" % (m, lr_s(lr)), m, FSpec("F2", lr))
+          for lr in S6_LRS]
+    return c
 
 
 def parse_seeds(text: str | None) -> tuple:

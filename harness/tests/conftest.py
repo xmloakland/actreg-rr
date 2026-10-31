@@ -75,3 +75,17 @@ def probe_npz(tmp_path_factory):
 def probe(probe_npz):
     from actreg2.modeling import Probe
     return Probe(npz=probe_npz)
+
+# s6 reads a probe ranking per model; tests get a fixed fake one (never the real sweep).
+FAKE_RANKS = {"qwen3b": [25, 24, 26, 23, 27, 22, 28, 21, 29, 20, 30, 19, 31, 18, 32, 17],
+              "sc2_3b": [25, 26, 24, 27, 23, 28, 22, 29, 21, 20, 19, 18, 17, 16, 15, 14]}
+
+
+@pytest.fixture(autouse=True)
+def fake_probe_ranks(tmp_path_factory, monkeypatch):
+    from actreg2 import probe_rank as PR
+    d = tmp_path_factory.mktemp("probe_rank")
+    for m, r in FAKE_RANKS.items():
+        (d / ("%s.json" % m)).write_text(json.dumps({"ranking": r}), encoding="utf-8")
+    monkeypatch.setattr(PR, "rank_dir", lambda: str(d))
+    return d
