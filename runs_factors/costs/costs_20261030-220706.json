@@ -1,0 +1,15 @@
+{
+ "train_sec_per_example": {
+  "qwen3b|F1": 0.166,
+  "qwen3b|F2": 0.623,
+  "qwen3b|layer": 0.175
+ },
+ "diag_point_sec": {
+  "qwen3b": 9.7
+ },
+ "eval_sec_per_task": {
+  "qwen3b|F1": 3.552777777777778,
+  "qwen3b|F2": 6.533333333333333,
+  "qwen3b|layer": 3.530555555555556
+ }
+}

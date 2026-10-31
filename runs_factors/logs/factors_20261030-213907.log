@@ -1,0 +1,15 @@
+[2026-10-30 21:39:07] START command: C:\Users\yangx\miniconda3\envs\actreg2\python.exe -m actreg2.factors --smoke s4 lora layer
+[2026-10-30 21:39:07] commit: d3dfc0259699ff4919abc2c0bf34409ad2dec307 (harness has uncommitted changes)
+[2026-10-30 21:39:14] env: {"python": "3.11.16", "platform": "Windows-10-10.0.26300-SP0", "torch": "2.6.0+cu124", "transformers": "5.5.4", "cuda": "12.4", "gpu": "NVIDIA GeForce RTX 3090", "bitsandbytes": "0.50.2"}
+[2026-10-30 21:39:14] output: D:\actreg_rr\runs_factors
+[2026-10-30 21:48:01] TRAIN fx__qwen3b__F1@L25__bs1__st200__lr0.001__s700 sec 42.9 vram 7.97 loss 0.1110->0.0000 n_params 32768 edit_norm 3.1
+[2026-10-30 21:50:16] EVAL fxT__fx__qwen3b__F1@L25__bs1__st200__lr0.001__s700__neutral sec 134.9 pass 0.167 joint 0.167 n 36
+[2026-10-30 21:52:17] EVAL fxT__fx__qwen3b__F1@L25__bs1__st200__lr0.001__s700__directive sec 120.9 pass 0.500 joint 0.500 n 36
+[2026-10-30 21:54:22] TRAIN fx__qwen3b__F2@all__bs1__st200__lr0.0003__s700 sec 124.6 vram 11.63 loss 0.1110->0.0000 n_params 14966784 edit_norm 9.913
+[2026-10-30 21:58:16] EVAL fxT__fx__qwen3b__F2@all__bs1__st200__lr0.0003__s700__neutral sec 232.9 pass 0.639 joint 0.639 n 36
+[2026-10-30 22:02:15] EVAL fxT__fx__qwen3b__F2@all__bs1__st200__lr0.0003__s700__directive sec 237.5 pass 0.611 joint 0.611 n 36
+[2026-10-30 22:02:51] TRAIN fx__qwen3b__layer@L25__bs1__st200__lr1e-05__s700 sec 35.0 vram 9.13 loss 0.1110->0.0000 n_params 77076992 edit_norm 1.631
+[2026-10-30 22:05:01] EVAL fxT__fx__qwen3b__layer@L25__bs1__st200__lr1e-05__s700__neutral sec 129.8 pass 0.722 joint 0.000 n 36
+[2026-10-30 22:07:06] EVAL fxT__fx__qwen3b__layer@L25__bs1__st200__lr1e-05__s700__directive sec 124.4 pass 0.444 joint 0.444 n 36
+[2026-10-30 22:07:06] SMOKE measured {"train_sec_per_example": {"qwen3b|F1": 0.166, "qwen3b|F2": 0.623, "qwen3b|layer": 0.175}, "diag_point_sec": {"qwen3b": 9.7}, "eval_sec_per_task": {"qwen3b|F1": 3.552777777777778, "qwen3b|F2": 6.533333333333333, "qwen3b|layer": 3.530555555555556}}
+[2026-10-30 22:07:06] END exit=0 smoke done

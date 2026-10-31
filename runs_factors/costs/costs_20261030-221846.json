@@ -1,0 +1,9 @@
+{
+ "train_sec_per_example": {
+  "qwen1p5b|full": 0.7215
+ },
+ "eval_sec_per_task": {
+  "qwen1p5b|full": 2.7694444444444444,
+  "qwen1p5b|base": 2.834722222222222
+ }
+}

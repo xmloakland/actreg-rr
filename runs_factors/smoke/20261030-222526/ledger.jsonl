@@ -1,0 +1,5 @@
+{"t": "2026-10-30T22:27:16", "kind": "fx_eval", "key": "fxT__base-qwen1p5b__neutral", "n": 36, "pass": 0.5833333333333334, "joint": 0.0, "parses": 1.0, "mean_red": 0.1527777777777778, "sec": 94.7, "smoke": false}
+{"t": "2026-10-30T22:28:49", "kind": "fx_eval", "key": "fxT__base-qwen1p5b__directive", "n": 36, "pass": 0.1111111111111111, "joint": 0.1111111111111111, "parses": 1.0, "mean_red": 2.101388888888889, "sec": 92.8, "smoke": false}
+{"t": "2026-10-30T22:35:05", "kind": "fx_eval", "key": "fxT__fx__qwen1p5b__full@all__bs1__st200__lr1e-05__s700__neutral", "n": 36, "pass": 0.4444444444444444, "joint": 0.4444444444444444, "parses": 1.0, "mean_red": 1.8407407407407408, "sec": 105.5, "smoke": false}
+{"t": "2026-10-30T22:36:52", "kind": "fx_eval", "key": "fxT__fx__qwen1p5b__full@all__bs1__st200__lr1e-05__s700__directive", "n": 36, "pass": 0.5, "joint": 0.5, "parses": 1.0, "mean_red": 1.8606481481481483, "sec": 107.9, "smoke": false}
+{"t": "2026-10-30T22:36:52", "kind": "fx_train", "key": "fx__qwen1p5b__full@all__bs1__st200__lr1e-05__s700", "sec": 144.4, "vram_gb": 17.39, "loss_final": 1.3345326806302182e-05, "n_params": 1543714304, "smoke": false}

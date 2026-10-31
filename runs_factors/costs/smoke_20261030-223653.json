@@ -1,0 +1,72 @@
+{
+ "fullft": {
+  "model": "qwen1p5b",
+  "hf": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "lr": 1e-05,
+  "seed": 700,
+  "fits": true,
+  "base_reproduces": true,
+  "error": null,
+  "card_gb": 25.77,
+  "repro_same_gens": 36,
+  "repro_n": 36,
+  "repro_need": 34,
+  "repro_loss_maxdiff": 0.0,
+  "repro_loss_fp16": [
+   0.17611877620220184,
+   0.1207481175661087,
+   0.1190805435180664,
+   0.16995877027511597,
+   0.11025745421648026,
+   0.12054784595966339,
+   0.17084959149360657,
+   0.1777053028345108
+  ],
+  "repro_loss_train_fwd": [
+   0.17611877620220184,
+   0.1207481175661087,
+   0.1190805435180664,
+   0.16995877027511597,
+   0.11025745421648026,
+   0.12054784595966339,
+   0.17084959149360657,
+   0.1777053028345108
+  ],
+  "peak_vram_gb": 17.39,
+  "train_sec": 144.4,
+  "n_params": 1543714304,
+  "optimizer": "bitsandbytes.optim.Adam8bit 0.50.2",
+  "loss0": 0.12710097432136536,
+  "loss_final": 1.3345326806302182e-05,
+  "total_sec": 373.1
+ },
+ "fullft_cells": {
+  "train_key": "fx__qwen1p5b__full@all__bs1__st200__lr1e-05__s700",
+  "train_sec": 144.4,
+  "diag_point_sec": 0.0,
+  "vram_gb": 17.39,
+  "n_params": 1543714304,
+  "loss0": 0.12710097432136536,
+  "loss_final": 1.3345326806302182e-05,
+  "edit_norm": 4.844239950548292,
+  "precision": "fp32 master + fp16 autocast",
+  "evals": {
+   "neutral": {
+    "sec": 105.5,
+    "n": 36,
+    "pass": 0.4444444444444444,
+    "joint": 0.4444444444444444,
+    "parses": 1.0,
+    "mean_red": 1.8407407407407408
+   },
+   "directive": {
+    "sec": 107.9,
+    "n": 36,
+    "pass": 0.5,
+    "joint": 0.5,
+    "parses": 1.0,
+    "mean_red": 1.8606481481481483
+   }
+  }
+ }
+}
