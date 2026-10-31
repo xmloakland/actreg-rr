@@ -38,14 +38,25 @@ def test_s6_cells_top_random_all():
     cs = J.cells("s6")
     for m in J.S6_MODELS:
         mc = [c for c in cs if c.model == m]
-        n_sets = len(J.S6_KS) * (1 + J.S6_DRAWS) + 1
-        assert len(mc) == n_sets * len(J.S6_LRS)
+        n = J.N_LAYERS[m]
+        n_sets = 1
         for k in J.S6_KS:
+            top_k = tuple(sorted(FAKE_RANKS[m][:k]))
             top = {c.spec.lora_layers for c in mc if c.name.startswith("s6.%s.top%d." % (m, k))}
-            assert top == {tuple(sorted(FAKE_RANKS[m][:k]))}
+            assert top == {top_k}
             rnd = {c.spec.lora_layers for c in mc if ".rand%dd" % k in c.name}
-            assert len(rnd) == J.S6_DRAWS and all(len(s) == k for s in rnd)
-            assert all(0 <= x < J.N_LAYERS[m] for s in rnd for x in s)
+            last = {c.spec.lora_layers for c in mc if ".last%d." % k in c.name}
+            if k in J.S6_RANDOM_KS:
+                assert len(rnd) == J.S6_DRAWS and all(len(s) == k for s in rnd)
+                assert all(0 <= x < n for s in rnd for x in s)
+            else:
+                assert not rnd
+            if k in J.S6_LAST_KS:
+                assert last == {tuple(range(n - k, n))}     # the fake top-k is never the last k
+            else:
+                assert not last
+            n_sets += 1 + len(rnd) + len(last)
+        assert len(mc) == n_sets * len(J.S6_LRS)
         assert {c.spec.lora_layers for c in mc if c.level == "all"} == {None}
         assert all(c.spec.kind == "F2" for c in mc)
 
@@ -72,3 +83,31 @@ def test_s6_keys_unique_and_paths_short():
     # adapter and cell paths live under D:\actreg_rr\runs_factors\<model>\...; stay well
     # under the Windows 260-character limit
     assert max(len(k) for k in keys) <= 150
+
+
+def test_last_k_arm_skipped_when_it_equals_top_k(fake_probe_ranks):
+    import json
+    n = J.N_LAYERS["qwen3b"]
+    deep = list(range(n - 1, -1, -1))                  # ranking = deepest first
+    (fake_probe_ranks / "qwen3b.json").write_text(json.dumps({"ranking": deep}), encoding="utf-8")
+    names = [c.name for c in J.cells("s6") if c.model == "qwen3b"]
+    assert not any(".last" in x for x in names)
+
+
+def test_spearman_depth_signs():
+    assert PR.spearman_depth([5, 4, 3, 2, 1, 0]) == pytest.approx(-1.0)
+    assert PR.spearman_depth([0, 1, 2, 3, 4, 5]) == pytest.approx(1.0)
+
+
+def test_boot_rankings_find_the_informative_layer_and_stability_rule():
+    from actreg2 import probe_boot as PB
+    rng = np.random.RandomState(1)
+    y = np.tile([0, 1], 30)
+    g = np.repeat(np.arange(30).astype(str), 2)
+    F = rng.randn(60, 5, 4)                       # 4 decoder layers (hidden 1..4)
+    F[:, 3, :] += 2.5 * y[:, None]                # hidden 3 -> decoder layer 2 informative
+    boots = PB.boot_rankings(F, y, g, 8)
+    assert all(r[0] == 2 for r in boots)
+    st = PB.stability([2, 0, 1, 3], boots, (1, 2))
+    assert st["1"]["mean_jaccard"] == 1.0 and not st["1"]["noise"]
+    assert st["1"]["p_in_top"][2] == 1.0

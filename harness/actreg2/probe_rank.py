@@ -143,12 +143,30 @@ def sweep(model: str, repeats: int = REPEATS) -> dict:
     ranking = rank_layers(per_layer)
     reps = [sorted(per_layer, key=lambda d: (-per_layer[d]["c0_reps"][r], -d))
             for r in range(repeats)]
+    np.savez_compressed(features_path(model), F0=F0, F2=F2, y=y, g=g)
     return {"model": model, "hf": J.model_hf(model), "n_layers": n_layers,
             "n_train_pairs": int(len(train)), "n_holdout_pairs": len(hold), "repeats": repeats,
             "per_layer": {str(d): v for d, v in per_layer.items()},
             "ranking": ranking, "ranking_per_repeat": reps,
+            "ranking_c2": sorted(per_layer, key=lambda d: (-per_layer[d]["c2_auc"], -d)),
+            "spearman_rank_vs_depth": spearman_depth(ranking),
+            "auc_gain_by_layer": {str(d): per_layer[d]["c0_auc"] - (per_layer[d - 1]["c0_auc"]
+                                                                   if d > 0 else 0.5)
+                                  for d in per_layer},
             "plain_groupkfold_auc_by_hidden": {str(h): a for h, a in plain.items()},
             "stage0_check": stage0_check(model, plain), "runtime_sec": round(time.time() - t0, 1)}
+
+
+def features_path(model: str) -> str:
+    return os.path.join(rank_dir(), "%s_features.npz" % model)
+
+
+def spearman_depth(ranking: list) -> float:
+    """Spearman correlation of rank position (best = 0) with depth; -1 = 'deepest first'."""
+    n = len(ranking)
+    pos = np.arange(n, dtype=float)
+    dep = np.array(ranking, dtype=float)
+    return float(np.corrcoef(pos - pos.mean(), np.argsort(np.argsort(dep)) - (n - 1) / 2)[0, 1])
 
 
 def stage0_check(model: str, plain: dict) -> dict:

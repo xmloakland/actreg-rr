@@ -16,7 +16,8 @@ Studies (task-only objective, lambda 0, everywhere):
           Adam, fp32 master weights) with F1 at ~72% depth and all-layer LoRA as comparators.
   s6      probe-ranked layer selection on qwen3b / sc2_3b, V and T, both prompts: LoRA r8 on
           the top-k decoder layers by probe AUC (`probe_rank`, every layer probed) vs
-          S6_DRAWS random k-sets, k in S6_KS, and on all layers (runs_factors/DESIGN_s6.md).
+          S6_DRAWS random k-sets (k in S6_RANDOM_KS), the last k layers where they differ from the
+          top k (k in S6_LAST_KS), and all layers (runs_factors/DESIGN_s6.md).
 
 Layer convention as in `nextexp`: a layer index is a DECODER layer; hidden-state index h is
 the output of decoder layer h - 1. Job keys start with `fx__` (trainings) or `fx<part>__`
@@ -59,6 +60,8 @@ FULL_LRS = LAYER_LRS
 S6_MODELS = S5_MODELS
 S6_KS = (1, 3, 5, 10, 15)           # top-k / random-k LoRA layer sets; k = all is s5's F2@all
 S6_DRAWS = 3                        # random layer sets per k
+S6_RANDOM_KS = (1, 3, 5, 10)        # board: no random draws at k = 15 (half overlap with top-15)
+S6_LAST_KS = (1, 3, 5)              # board: last-k (depth-matched) arm where it differs from top-k
 S6_LRS = (3e-4, 1e-3)               # LoRA on a layer subset; selection on V, scored on T
 S6_DRAW_SEED = 20261031
 PARTS = {"s4": ("T",), "diag": ("T",), "s5": ("V", "T"), "fullft": ("V", "T"), "s6": ("V", "T")}
@@ -269,9 +272,14 @@ def _s6_model_cells(m: str) -> list:
     rank = load_ranking(m)
     c = []
     for k in S6_KS:
-        sets = [("top%d" % k, "top", tuple(sorted(rank[:k])))]
-        sets += [("rand%dd%d" % (k, d), "random", random_layers(m, k, d))
-                 for d in range(S6_DRAWS)]
+        top = tuple(sorted(rank[:k]))
+        sets = [("top%d" % k, "top", top)]
+        last = tuple(range(N_LAYERS[m] - k, N_LAYERS[m]))
+        if k in S6_LAST_KS and last != top:      # depth-matched control, only where it differs
+            sets.append(("last%d" % k, "last", last))
+        if k in S6_RANDOM_KS:
+            sets += [("rand%dd%d" % (k, d), "random", random_layers(m, k, d))
+                     for d in range(S6_DRAWS)]
         for name, level, lays in sets:
             c += [Cell("s6", level, "s6.%s.%s.lr%s" % (m, name, lr_s(lr)), m,
                        FSpec("F2", lr, lora_layers=lays)) for lr in S6_LRS]
