@@ -31,3 +31,16 @@ def test_select_rule_safe_floor_and_ties(monkeypatch):
     for r in rows.values():
         r["V_neutral_pass"] = 0.1
     assert R.select(rows) == (1e-4, False)
+
+
+def test_s7_one_cell_per_layer_shares_s6_single_layer_trainings():
+    cs = J.cells("s7")
+    for m in J.S7_MODELS:
+        mc = [c for c in cs if c.model == m]
+        assert sorted(c.spec.lora_layers for c in mc) == [(d,) for d in range(J.N_LAYERS[m])]
+        assert all(c.spec.kind == "F2" and c.spec.lr == J.S7_LR for c in mc)
+    s6 = {J.FTrain(c.model, c.spec, 700).key for c in J.cells("s6")}
+    s7 = {J.FTrain(c.model, c.spec, 700).key for c in cs}
+    assert s6 & s7                                   # top1 / last1 / rand1 at 3e-4 are reused
+    ev = [j for j in J.jobs("s7", (700,)) if isinstance(j, J.FEval) and j.train]
+    assert {j.part for j in ev} == {"T"}

@@ -18,6 +18,8 @@ Studies (task-only objective, lambda 0, everywhere):
           the top-k decoder layers by probe AUC (`probe_rank`, every layer probed) vs
           S6_DRAWS random k-sets (k in S6_RANDOM_KS), the last k layers where they differ from the
           top k (k in S6_LAST_KS), and all layers (runs_factors/DESIGN_s6.md).
+  s7      single-layer sweep on qwen3b / sc2_3b, T only, both prompts: LoRA r8 on each decoder
+          layer alone at S7_LR, one seed (runs_factors/DESIGN_s7.md).
 
 Layer convention as in `nextexp`: a layer index is a DECODER layer; hidden-state index h is
 the output of decoder layer h - 1. Job keys start with `fx__` (trainings) or `fx<part>__`
@@ -64,8 +66,11 @@ S6_RANDOM_KS = (1, 3, 5, 10)        # board: no random draws at k = 15 (half ove
 S6_LAST_KS = (1, 3, 5)              # board: last-k (depth-matched) arm where it differs from top-k
 S6_LRS = (3e-4, 1e-3)               # LoRA on a layer subset; selection on V, scored on T
 S6_DRAW_SEED = 20261031
-PARTS = {"s4": ("T",), "diag": ("T",), "s5": ("V", "T"), "fullft": ("V", "T"), "s6": ("V", "T")}
-STUDIES = ("s4", "diag", "s5", "fullft", "s6")
+S7_MODELS = S5_MODELS
+S7_LR = 3e-4                        # the lr s6 selected for most layer sets; no selection in s7
+PARTS = {"s4": ("T",), "diag": ("T",), "s5": ("V", "T"), "fullft": ("V", "T"), "s6": ("V", "T"),
+         "s7": ("T",)}
+STUDIES = ("s4", "diag", "s5", "fullft", "s6", "s7")
 KINDS = ("F1", "F2", "layer", "full")
 
 
@@ -255,6 +260,10 @@ def cells(study: str) -> list:
         return _fullft_cells()
     if study == "s6":
         return [c for m in S6_MODELS for c in _s6_model_cells(m)]
+    if study == "s7":
+        return [Cell("s7", "single", "s7.%s.L%d.lr%s" % (m, d, lr_s(S7_LR)), m,
+                     FSpec("F2", S7_LR, lora_layers=(d,)))
+                for m in S7_MODELS for d in range(N_LAYERS[m])]
     raise ValueError("unknown study %r" % study)
 
 
