@@ -1,0 +1,14 @@
+[
+ "s4.qwen3b.F1.lr0.0005",
+ "s4.qwen3b.F1.lr0.001",
+ "s4.qwen3b.F2.lr0.0005",
+ "s4.qwen3b.F2.lr0.001",
+ "s4.sc2_3b.F1.lr0.0003",
+ "s4.sc2_3b.F1.lr0.0005",
+ "s4.sc2_3b.F2.lr0.0003",
+ "s4.sc2_3b.F2.lr0.0005",
+ "s4.granite3b.F1.lr3e-05",
+ "s4.granite3b.F1.lr0.0001",
+ "s4.qwen7b.F1.lr3e-05",
+ "s4.qwen7b.F1.lr0.0001"
+]

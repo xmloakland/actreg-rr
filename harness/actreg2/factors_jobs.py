@@ -304,10 +304,12 @@ def evals_of(t: FTrain, parts) -> list:
     return [FEval(t.model, t, pr, part, at) for at in ats for part in parts for pr in PROMPTS]
 
 
-def jobs(study: str, seeds=SEEDS_DEFAULT, models=None) -> list:
+def jobs(study: str, seeds=SEEDS_DEFAULT, models=None, names=None) -> list:
     """Model by model (one load each), base cells first, then seed-major: the trainings of
-    seed s, then their evaluations. Duplicate keys (shared trainings) appear once."""
-    cs = [c for c in cells(study) if models is None or c.model in models]
+    seed s, then their evaluations. Duplicate keys (shared trainings) appear once. `names`
+    restricts to those cell names (the third-seed rule's cells)."""
+    cs = [c for c in cells(study) if (models is None or c.model in models)
+          and (names is None or c.name in names)]
     parts = PARTS[study]
     out, seen = [], set()
 

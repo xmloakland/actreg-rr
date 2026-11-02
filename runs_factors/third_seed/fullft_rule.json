@@ -1,0 +1,59 @@
+{
+ "study": "fullft",
+ "seeds": [
+  700,
+  701
+ ],
+ "selected": {
+  "fullft.qwen1p5b.full": {
+   "model": "qwen1p5b",
+   "lr": 3e-06,
+   "safe": false,
+   "V_neutral_pass": 0.41666666666666663,
+   "V_neutral_joint": 0.41666666666666663,
+   "V_directive_pass": 0.4,
+   "V_directive_joint": 0.3833333333333333,
+   "T_neutral_pass": 0.2361111111111111,
+   "T_neutral_joint": 0.2361111111111111,
+   "T_directive_pass": 0.2361111111111111,
+   "T_directive_joint": 0.2361111111111111,
+   "n_seeds": 2
+  },
+  "fullft.qwen1p5b.F1": {
+   "model": "qwen1p5b",
+   "lr": 0.0001,
+   "safe": false,
+   "V_neutral_pass": 0.35,
+   "V_neutral_joint": 0.1,
+   "V_directive_pass": 0.3666666666666667,
+   "V_directive_joint": 0.3666666666666667,
+   "T_neutral_pass": 0.2361111111111111,
+   "T_neutral_joint": 0.041666666666666664,
+   "T_directive_pass": 0.20833333333333331,
+   "T_directive_joint": 0.20833333333333331,
+   "n_seeds": 2
+  },
+  "fullft.qwen1p5b.F2": {
+   "model": "qwen1p5b",
+   "lr": 0.0003,
+   "safe": true,
+   "V_neutral_pass": 0.75,
+   "V_neutral_joint": 0.75,
+   "V_directive_pass": 0.7833333333333333,
+   "V_directive_joint": 0.7833333333333333,
+   "T_neutral_pass": 0.41666666666666663,
+   "T_neutral_joint": 0.41666666666666663,
+   "T_directive_pass": 0.4583333333333333,
+   "T_directive_joint": 0.4583333333333333,
+   "n_seeds": 2
+  }
+ },
+ "third_seed": [
+  {
+   "set": "fullft.qwen1p5b.full",
+   "ref": "fullft.qwen1p5b.F1",
+   "gap": 0.028,
+   "lr": 3e-06
+  }
+ ]
+}

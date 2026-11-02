@@ -80,11 +80,11 @@ def level_params(study: str, frozen: dict) -> dict:
 
 
 # =========================================================================== dry run
-def dry_run(studies, seeds, frozen: dict, params: bool = True) -> dict:
+def dry_run(studies, seeds, frozen: dict, params: bool = True, names=None) -> dict:
     costs = J.Costs(J.load_measured(K.OUT))
     out = {"output": K.OUT, "seeds": list(seeds), "studies": {}}
     for st in studies:
-        js = J.jobs(st, seeds)
+        js = J.jobs(st, seeds, names=names)
         left = FR.pending(js)
         cs = J.cells(st)
         rec = {"cells": len(cs), "levels": sorted({c.level for c in cs}),
@@ -105,7 +105,7 @@ def dry_run(studies, seeds, frozen: dict, params: bool = True) -> dict:
         out["studies"][st] = rec
     allj = []
     for st in studies:
-        allj += J.jobs(st, seeds)
+        allj += J.jobs(st, seeds, names=names)
     uniq = list({j.key: j for j in allj}.values())
     out["total_unique_jobs"] = costs.estimate(uniq)
     out["cost_sources"] = dict(sorted(costs.sources.items()))
@@ -187,6 +187,7 @@ def _parse(argv):
     ap.add_argument("--no-params", action="store_true", help="dry run without n_params")
     ap.add_argument("--status", action="store_true")
     ap.add_argument("--max-hours", type=float)
+    ap.add_argument("--cells-from", help="JSON list of cell names to run (factors_report --cells)")
     ap.add_argument("--smoke", nargs="+", choices=SMOKE_CHOICES + ("all",))
     return ap, ap.parse_args(argv)
 
@@ -199,7 +200,7 @@ def main(argv=None):
     studies = [a.study] if a.study else list(J.STUDIES)
     if a.dry_run or a.status:
         frozen = D.load_frozen(required=False)
-        res = (dry_run(studies, seeds, frozen, not a.no_params) if a.dry_run
+        res = (dry_run(studies, seeds, frozen, not a.no_params, _names(a)) if a.dry_run
                else {st: FR.status(st, seeds) for st in studies})
         print(json.dumps(res, indent=1))
         return res
@@ -226,6 +227,13 @@ def main(argv=None):
     return res
 
 
+def _names(a):
+    if not a.cells_from:
+        return None
+    with open(a.cells_from, encoding="utf-8") as f:
+        return set(json.load(f))
+
+
 def _run(a, frozen: dict, log, out: str, seeds) -> dict:
     if a.smoke:
         which = list(SMOKE_CHOICES) if "all" in a.smoke else a.smoke
@@ -233,7 +241,7 @@ def _run(a, frozen: dict, log, out: str, seeds) -> dict:
     if a.study == "fullft":
         from . import factors_full as FF
         FF.require_gate(out)
-    js = J.jobs(a.study, seeds)
+    js = J.jobs(a.study, seeds, names=_names(a))
     costs = J.Costs(J.load_measured(out))
     est = costs.estimate(FR.pending(js))
     log.line("study %s seeds %s: %d jobs, %d remaining (%d train, %d eval), about %.1f GPU-h"
