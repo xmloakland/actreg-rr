@@ -1,0 +1,166 @@
+[2026-11-03 14:45:05] START command: C:\Users\yangx\miniconda3\envs\actreg2\python.exe -m actreg2.factors --study s6 --seeds 702 --cells-from ../runs_factors/third_seed/s6_cells.json --max-hours 4
+[2026-11-03 14:45:05] commit: eec1811e55a72922765b796cb8683c0a9574c7f6 (harness has uncommitted changes)
+[2026-11-03 14:45:10] env: {"python": "3.11.16", "platform": "Windows-10-10.0.26300-SP0", "torch": "2.6.0+cu124", "transformers": "5.5.4", "cuda": "12.4", "gpu": "NVIDIA GeForce RTX 3090", "bitsandbytes": "0.50.2"}
+[2026-11-03 14:45:10] output: D:\actreg_rr\runs_factors
+[2026-11-03 14:45:10] study s6 seeds [702]: 164 jobs, 160 remaining (32 train, 128 eval), about 6.4 GPU-h
+[2026-11-03 14:45:49] TRAIN fx__qwen3b__F2@L32__bs1__st200__lr0.0003__s702 sec 23.6 vram 7.6 loss 0.1628->0.0000 n_params 415744 edit_norm 7.476
+[2026-11-03 14:46:12] TRAIN fx__qwen3b__F2@L32__bs1__st200__lr0.001__s702 sec 23.0 vram 7.6 loss 0.1628->0.0000 n_params 415744 edit_norm 14.77
+[2026-11-03 14:46:45] TRAIN fx__qwen3b__F2@L13__bs1__st200__lr0.0003__s702 sec 32.8 vram 8.93 loss 0.1628->0.0000 n_params 415744 edit_norm 4.91
+[2026-11-03 14:47:16] TRAIN fx__qwen3b__F2@L13__bs1__st200__lr0.001__s702 sec 31.3 vram 8.93 loss 0.1628->0.0000 n_params 415744 edit_norm 11.27
+[2026-11-03 14:47:40] TRAIN fx__qwen3b__F2@L27__bs1__st200__lr0.0003__s702 sec 23.8 vram 7.95 loss 0.1628->0.0000 n_params 415744 edit_norm 5.207
+[2026-11-03 14:48:04] TRAIN fx__qwen3b__F2@L27__bs1__st200__lr0.001__s702 sec 24.1 vram 7.95 loss 0.1628->0.0001 n_params 415744 edit_norm 13.38
+[2026-11-03 14:48:29] TRAIN fx__qwen3b__F2@L25__bs1__st200__lr0.0003__s702 sec 24.1 vram 8.09 loss 0.1628->0.0001 n_params 415744 edit_norm 4.762
+[2026-11-03 14:48:55] TRAIN fx__qwen3b__F2@L25__bs1__st200__lr0.001__s702 sec 25.8 vram 8.09 loss 0.1628->0.0001 n_params 415744 edit_norm 13.28
+[2026-11-03 14:49:18] TRAIN fx__qwen3b__F2@L32-34__bs1__st200__lr0.0003__s702 sec 23.3 vram 7.7 loss 0.1628->0.0000 n_params 1247232 edit_norm 7.211
+[2026-11-03 14:49:43] TRAIN fx__qwen3b__F2@L32-34__bs1__st200__lr0.001__s702 sec 24.4 vram 7.7 loss 0.1628->0.0000 n_params 1247232 edit_norm 23.5
+[2026-11-03 14:50:14] TRAIN fx__qwen3b__F2@L18.21.33__bs1__st200__lr0.0003__s702 sec 31.2 vram 8.68 loss 0.1628->0.0000 n_params 1247232 edit_norm 5.553
+[2026-11-03 14:50:48] TRAIN fx__qwen3b__F2@L18.21.33__bs1__st200__lr0.001__s702 sec 33.3 vram 8.68 loss 0.1628->0.0000 n_params 1247232 edit_norm 19.53
+[2026-11-03 14:51:30] TRAIN fx__qwen3b__F2@L0.8.15__bs1__st200__lr0.0003__s702 sec 42.6 vram 9.94 loss 0.1628->0.0000 n_params 1247232 edit_norm 5.987
+[2026-11-03 14:52:14] TRAIN fx__qwen3b__F2@L0.8.15__bs1__st200__lr0.001__s702 sec 43.1 vram 9.94 loss 0.1628->0.0000 n_params 1247232 edit_norm 21.33
+[2026-11-03 14:52:45] TRAIN fx__qwen3b__F2@L20.25.33__bs1__st200__lr0.0003__s702 sec 30.9 vram 8.54 loss 0.1628->0.0000 n_params 1247232 edit_norm 5.642
+[2026-11-03 14:53:15] TRAIN fx__qwen3b__F2@L20.25.33__bs1__st200__lr0.001__s702 sec 30.0 vram 8.54 loss 0.1628->0.0000 n_params 1247232 edit_norm 21.57
+[2026-11-03 14:54:44] EVAL fxV__fx__qwen3b__F2@L32__bs1__st200__lr0.0003__s702__neutral sec 88.7 pass 0.833 joint 0.000 n 30
+[2026-11-03 14:56:06] EVAL fxV__fx__qwen3b__F2@L32__bs1__st200__lr0.0003__s702__directive sec 82.1 pass 0.667 joint 0.667 n 30
+[2026-11-03 14:57:27] EVAL fxT__fx__qwen3b__F2@L32__bs1__st200__lr0.0003__s702__neutral sec 81.0 pass 0.750 joint 0.000 n 36
+[2026-11-03 14:58:50] EVAL fxT__fx__qwen3b__F2@L32__bs1__st200__lr0.0003__s702__directive sec 81.9 pass 0.528 joint 0.528 n 36
+[2026-11-03 15:00:10] EVAL fxV__fx__qwen3b__F2@L32__bs1__st200__lr0.001__s702__neutral sec 79.9 pass 0.367 joint 0.167 n 30
+[2026-11-03 15:01:45] EVAL fxV__fx__qwen3b__F2@L32__bs1__st200__lr0.001__s702__directive sec 95.6 pass 0.833 joint 0.833 n 30
+[2026-11-03 15:03:30] EVAL fxT__fx__qwen3b__F2@L32__bs1__st200__lr0.001__s702__neutral sec 104.2 pass 0.722 joint 0.056 n 36
+[2026-11-03 15:05:14] EVAL fxT__fx__qwen3b__F2@L32__bs1__st200__lr0.001__s702__directive sec 104.5 pass 0.556 joint 0.556 n 36
+[2026-11-03 15:07:01] EVAL fxV__fx__qwen3b__F2@L13__bs1__st200__lr0.0003__s702__neutral sec 106.4 pass 0.900 joint 0.000 n 30
+[2026-11-03 15:08:46] EVAL fxV__fx__qwen3b__F2@L13__bs1__st200__lr0.0003__s702__directive sec 104.5 pass 0.967 joint 0.967 n 30
+[2026-11-03 15:10:33] EVAL fxT__fx__qwen3b__F2@L13__bs1__st200__lr0.0003__s702__neutral sec 107.0 pass 0.944 joint 0.000 n 36
+[2026-11-03 15:11:58] EVAL fxT__fx__qwen3b__F2@L13__bs1__st200__lr0.0003__s702__directive sec 84.9 pass 0.583 joint 0.583 n 36
+[2026-11-03 15:13:35] EVAL fxV__fx__qwen3b__F2@L13__bs1__st200__lr0.001__s702__neutral sec 96.5 pass 0.500 joint 0.500 n 30
+[2026-11-03 15:15:13] EVAL fxV__fx__qwen3b__F2@L13__bs1__st200__lr0.001__s702__directive sec 98.3 pass 0.300 joint 0.300 n 30
+[2026-11-03 15:16:46] EVAL fxT__fx__qwen3b__F2@L13__bs1__st200__lr0.001__s702__neutral sec 92.8 pass 0.500 joint 0.500 n 36
+[2026-11-03 15:18:19] EVAL fxT__fx__qwen3b__F2@L13__bs1__st200__lr0.001__s702__directive sec 92.2 pass 0.333 joint 0.333 n 36
+[2026-11-03 15:19:49] EVAL fxV__fx__qwen3b__F2@L27__bs1__st200__lr0.0003__s702__neutral sec 90.6 pass 0.167 joint 0.100 n 30
+[2026-11-03 15:21:26] EVAL fxV__fx__qwen3b__F2@L27__bs1__st200__lr0.0003__s702__directive sec 96.3 pass 0.367 joint 0.367 n 30
+[2026-11-03 15:23:04] EVAL fxT__fx__qwen3b__F2@L27__bs1__st200__lr0.0003__s702__neutral sec 98.0 pass 0.222 joint 0.028 n 36
+[2026-11-03 15:24:36] EVAL fxT__fx__qwen3b__F2@L27__bs1__st200__lr0.0003__s702__directive sec 91.3 pass 0.417 joint 0.417 n 36
+[2026-11-03 15:26:01] EVAL fxV__fx__qwen3b__F2@L27__bs1__st200__lr0.001__s702__neutral sec 85.1 pass 0.700 joint 0.000 n 30
+[2026-11-03 15:27:29] EVAL fxV__fx__qwen3b__F2@L27__bs1__st200__lr0.001__s702__directive sec 88.1 pass 0.600 joint 0.600 n 30
+[2026-11-03 15:28:51] EVAL fxT__fx__qwen3b__F2@L27__bs1__st200__lr0.001__s702__neutral sec 81.3 pass 0.778 joint 0.000 n 36
+[2026-11-03 15:30:20] EVAL fxT__fx__qwen3b__F2@L27__bs1__st200__lr0.001__s702__directive sec 89.6 pass 0.444 joint 0.444 n 36
+[2026-11-03 15:31:43] EVAL fxV__fx__qwen3b__F2@L25__bs1__st200__lr0.0003__s702__neutral sec 82.6 pass 0.767 joint 0.000 n 30
+[2026-11-03 15:33:09] EVAL fxV__fx__qwen3b__F2@L25__bs1__st200__lr0.0003__s702__directive sec 86.2 pass 0.633 joint 0.633 n 30
+[2026-11-03 15:34:38] EVAL fxT__fx__qwen3b__F2@L25__bs1__st200__lr0.0003__s702__neutral sec 88.8 pass 0.722 joint 0.000 n 36
+[2026-11-03 15:36:10] EVAL fxT__fx__qwen3b__F2@L25__bs1__st200__lr0.0003__s702__directive sec 90.9 pass 0.444 joint 0.444 n 36
+[2026-11-03 15:37:35] EVAL fxV__fx__qwen3b__F2@L25__bs1__st200__lr0.001__s702__neutral sec 85.1 pass 0.567 joint 0.000 n 30
+[2026-11-03 15:39:01] EVAL fxV__fx__qwen3b__F2@L25__bs1__st200__lr0.001__s702__directive sec 85.7 pass 0.767 joint 0.767 n 30
+[2026-11-03 15:40:29] EVAL fxT__fx__qwen3b__F2@L25__bs1__st200__lr0.001__s702__neutral sec 88.1 pass 0.750 joint 0.028 n 36
+[2026-11-03 15:41:53] EVAL fxT__fx__qwen3b__F2@L25__bs1__st200__lr0.001__s702__directive sec 84.0 pass 0.528 joint 0.528 n 36
+[2026-11-03 15:43:33] EVAL fxV__fx__qwen3b__F2@L32-34__bs1__st200__lr0.0003__s702__neutral sec 100.1 pass 0.600 joint 0.033 n 30
+[2026-11-03 15:45:12] EVAL fxV__fx__qwen3b__F2@L32-34__bs1__st200__lr0.0003__s702__directive sec 98.6 pass 0.667 joint 0.600 n 30
+[2026-11-03 15:46:43] EVAL fxT__fx__qwen3b__F2@L32-34__bs1__st200__lr0.0003__s702__neutral sec 90.5 pass 0.694 joint 0.000 n 36
+[2026-11-03 15:48:16] EVAL fxT__fx__qwen3b__F2@L32-34__bs1__st200__lr0.0003__s702__directive sec 93.2 pass 0.444 joint 0.444 n 36
+[2026-11-03 15:49:54] EVAL fxV__fx__qwen3b__F2@L32-34__bs1__st200__lr0.001__s702__neutral sec 98.1 pass 0.067 joint 0.033 n 30
+[2026-11-03 15:51:23] EVAL fxV__fx__qwen3b__F2@L32-34__bs1__st200__lr0.001__s702__directive sec 88.3 pass 0.733 joint 0.700 n 30
+[2026-11-03 15:52:54] EVAL fxT__fx__qwen3b__F2@L32-34__bs1__st200__lr0.001__s702__neutral sec 90.8 pass 0.472 joint 0.083 n 36
+[2026-11-03 15:54:27] EVAL fxT__fx__qwen3b__F2@L32-34__bs1__st200__lr0.001__s702__directive sec 92.8 pass 0.528 joint 0.528 n 36
+[2026-11-03 15:55:57] EVAL fxV__fx__qwen3b__F2@L18.21.33__bs1__st200__lr0.0003__s702__neutral sec 90.0 pass 0.600 joint 0.600 n 30
+[2026-11-03 15:57:30] EVAL fxV__fx__qwen3b__F2@L18.21.33__bs1__st200__lr0.0003__s702__directive sec 92.7 pass 0.600 joint 0.600 n 30
+[2026-11-03 15:59:00] EVAL fxT__fx__qwen3b__F2@L18.21.33__bs1__st200__lr0.0003__s702__neutral sec 90.1 pass 0.528 joint 0.528 n 36
+[2026-11-03 16:00:31] EVAL fxT__fx__qwen3b__F2@L18.21.33__bs1__st200__lr0.0003__s702__directive sec 90.7 pass 0.389 joint 0.389 n 36
+[2026-11-03 16:01:59] EVAL fxV__fx__qwen3b__F2@L18.21.33__bs1__st200__lr0.001__s702__neutral sec 88.1 pass 0.467 joint 0.467 n 30
+[2026-11-03 16:03:32] EVAL fxV__fx__qwen3b__F2@L18.21.33__bs1__st200__lr0.001__s702__directive sec 93.0 pass 0.467 joint 0.467 n 30
+[2026-11-03 16:05:02] EVAL fxT__fx__qwen3b__F2@L18.21.33__bs1__st200__lr0.001__s702__neutral sec 89.1 pass 0.306 joint 0.306 n 36
+[2026-11-03 16:06:36] EVAL fxT__fx__qwen3b__F2@L18.21.33__bs1__st200__lr0.001__s702__directive sec 94.0 pass 0.444 joint 0.444 n 36
+[2026-11-03 16:08:05] EVAL fxV__fx__qwen3b__F2@L0.8.15__bs1__st200__lr0.0003__s702__neutral sec 88.7 pass 0.500 joint 0.333 n 30
+[2026-11-03 16:09:41] EVAL fxV__fx__qwen3b__F2@L0.8.15__bs1__st200__lr0.0003__s702__directive sec 95.8 pass 0.667 joint 0.667 n 30
+[2026-11-03 16:11:16] EVAL fxT__fx__qwen3b__F2@L0.8.15__bs1__st200__lr0.0003__s702__neutral sec 94.9 pass 0.139 joint 0.028 n 36
+[2026-11-03 16:12:50] EVAL fxT__fx__qwen3b__F2@L0.8.15__bs1__st200__lr0.0003__s702__directive sec 94.2 pass 0.472 joint 0.472 n 36
+[2026-11-03 16:14:23] EVAL fxV__fx__qwen3b__F2@L0.8.15__bs1__st200__lr0.001__s702__neutral sec 92.4 pass 0.733 joint 0.733 n 30
+[2026-11-03 16:15:54] EVAL fxV__fx__qwen3b__F2@L0.8.15__bs1__st200__lr0.001__s702__directive sec 91.0 pass 0.733 joint 0.733 n 30
+[2026-11-03 16:17:21] EVAL fxT__fx__qwen3b__F2@L0.8.15__bs1__st200__lr0.001__s702__neutral sec 87.2 pass 0.556 joint 0.556 n 36
+[2026-11-03 16:18:59] EVAL fxT__fx__qwen3b__F2@L0.8.15__bs1__st200__lr0.001__s702__directive sec 96.9 pass 0.472 joint 0.472 n 36
+[2026-11-03 16:20:30] EVAL fxV__fx__qwen3b__F2@L20.25.33__bs1__st200__lr0.0003__s702__neutral sec 91.5 pass 0.567 joint 0.533 n 30
+[2026-11-03 16:22:04] EVAL fxV__fx__qwen3b__F2@L20.25.33__bs1__st200__lr0.0003__s702__directive sec 93.2 pass 0.500 joint 0.500 n 30
+[2026-11-03 16:23:35] EVAL fxT__fx__qwen3b__F2@L20.25.33__bs1__st200__lr0.0003__s702__neutral sec 91.6 pass 0.361 joint 0.361 n 36
+[2026-11-03 16:25:10] EVAL fxT__fx__qwen3b__F2@L20.25.33__bs1__st200__lr0.0003__s702__directive sec 94.0 pass 0.472 joint 0.472 n 36
+[2026-11-03 16:26:42] EVAL fxV__fx__qwen3b__F2@L20.25.33__bs1__st200__lr0.001__s702__neutral sec 92.5 pass 0.700 joint 0.700 n 30
+[2026-11-03 16:28:27] EVAL fxV__fx__qwen3b__F2@L20.25.33__bs1__st200__lr0.001__s702__directive sec 104.3 pass 0.367 joint 0.367 n 30
+[2026-11-03 16:30:14] EVAL fxT__fx__qwen3b__F2@L20.25.33__bs1__st200__lr0.001__s702__neutral sec 107.1 pass 0.361 joint 0.361 n 36
+[2026-11-03 16:32:14] EVAL fxT__fx__qwen3b__F2@L20.25.33__bs1__st200__lr0.001__s702__directive sec 119.5 pass 0.472 joint 0.472 n 36
+[2026-11-03 16:32:51] TRAIN fx__sc2_3b__F2@L20__bs1__st200__lr0.0003__s702 sec 25.1 vram 7.31 loss 0.1259->0.0000 n_params 397312 edit_norm 3.769
+[2026-11-03 16:33:15] TRAIN fx__sc2_3b__F2@L20__bs1__st200__lr0.001__s702 sec 24.1 vram 7.31 loss 0.1259->0.0000 n_params 397312 edit_norm 10.27
+[2026-11-03 16:33:47] TRAIN fx__sc2_3b__F2@L6__bs1__st200__lr0.0003__s702 sec 31.8 vram 8.34 loss 0.1259->0.0000 n_params 397312 edit_norm 4.609
+[2026-11-03 16:34:19] TRAIN fx__sc2_3b__F2@L6__bs1__st200__lr0.001__s702 sec 31.9 vram 8.34 loss 0.1259->0.0001 n_params 397312 edit_norm 11.1
+[2026-11-03 16:34:47] TRAIN fx__sc2_3b__F2@L13__bs1__st200__lr0.0003__s702 sec 27.7 vram 7.83 loss 0.1259->0.0000 n_params 397312 edit_norm 3.554
+[2026-11-03 16:35:15] TRAIN fx__sc2_3b__F2@L13__bs1__st200__lr0.001__s702 sec 27.8 vram 7.83 loss 0.1259->0.0000 n_params 397312 edit_norm 6.436
+[2026-11-03 16:35:43] TRAIN fx__sc2_3b__F2@L12__bs1__st200__lr0.0003__s702 sec 28.4 vram 7.9 loss 0.1259->0.0000 n_params 397312 edit_norm 3.489
+[2026-11-03 16:36:12] TRAIN fx__sc2_3b__F2@L12__bs1__st200__lr0.001__s702 sec 28.2 vram 7.9 loss 0.1259->0.0000 n_params 397312 edit_norm 6.572
+[2026-11-03 16:36:39] TRAIN fx__sc2_3b__F2@L20-22__bs1__st200__lr0.0003__s702 sec 26.9 vram 7.45 loss 0.1259->0.0000 n_params 1191936 edit_norm 4.381
+[2026-11-03 16:37:06] TRAIN fx__sc2_3b__F2@L20-22__bs1__st200__lr0.001__s702 sec 26.5 vram 7.45 loss 0.1259->0.0000 n_params 1191936 edit_norm 30.33
+[2026-11-03 16:37:38] TRAIN fx__sc2_3b__F2@L10.16.22__bs1__st200__lr0.0003__s702 sec 31.9 vram 8.19 loss 0.1259->0.0001 n_params 1191936 edit_norm 4.37
+[2026-11-03 16:38:09] TRAIN fx__sc2_3b__F2@L10.16.22__bs1__st200__lr0.001__s702 sec 31.0 vram 8.19 loss 0.1259->0.0000 n_params 1191936 edit_norm 21.31
+[2026-11-03 16:38:47] TRAIN fx__sc2_3b__F2@L0.4.7__bs1__st200__lr0.0003__s702 sec 37.4 vram 8.92 loss 0.1259->0.0000 n_params 1191936 edit_norm 4.681
+[2026-11-03 16:39:21] TRAIN fx__sc2_3b__F2@L0.4.7__bs1__st200__lr0.001__s702 sec 34.2 vram 8.92 loss 0.1259->0.0000 n_params 1191936 edit_norm 10.75
+[2026-11-03 16:39:51] TRAIN fx__sc2_3b__F2@L10.12.16__bs1__st200__lr0.0003__s702 sec 29.6 vram 8.19 loss 0.1259->0.0000 n_params 1191936 edit_norm 3.884
+[2026-11-03 16:40:20] TRAIN fx__sc2_3b__F2@L10.12.16__bs1__st200__lr0.001__s702 sec 29.2 vram 8.19 loss 0.1259->0.0000 n_params 1191936 edit_norm 11.98
+[2026-11-03 16:41:21] EVAL fxV__fx__sc2_3b__F2@L20__bs1__st200__lr0.0003__s702__neutral sec 61.2 pass 0.300 joint 0.300 n 30
+[2026-11-03 16:42:24] EVAL fxV__fx__sc2_3b__F2@L20__bs1__st200__lr0.0003__s702__directive sec 62.7 pass 0.367 joint 0.367 n 30
+[2026-11-03 16:43:22] EVAL fxT__fx__sc2_3b__F2@L20__bs1__st200__lr0.0003__s702__neutral sec 57.8 pass 0.056 joint 0.056 n 36
+[2026-11-03 16:44:24] EVAL fxT__fx__sc2_3b__F2@L20__bs1__st200__lr0.0003__s702__directive sec 61.9 pass 0.167 joint 0.167 n 36
+[2026-11-03 16:45:25] EVAL fxV__fx__sc2_3b__F2@L20__bs1__st200__lr0.001__s702__neutral sec 60.6 pass 0.067 joint 0.067 n 30
+[2026-11-03 16:46:26] EVAL fxV__fx__sc2_3b__F2@L20__bs1__st200__lr0.001__s702__directive sec 60.6 pass 0.567 joint 0.567 n 30
+[2026-11-03 16:47:29] EVAL fxT__fx__sc2_3b__F2@L20__bs1__st200__lr0.001__s702__neutral sec 63.1 pass 0.028 joint 0.028 n 36
+[2026-11-03 16:48:32] EVAL fxT__fx__sc2_3b__F2@L20__bs1__st200__lr0.001__s702__directive sec 62.6 pass 0.472 joint 0.472 n 36
+[2026-11-03 16:49:36] EVAL fxV__fx__sc2_3b__F2@L6__bs1__st200__lr0.0003__s702__neutral sec 64.6 pass 0.667 joint 0.667 n 30
+[2026-11-03 16:50:39] EVAL fxV__fx__sc2_3b__F2@L6__bs1__st200__lr0.0003__s702__directive sec 62.7 pass 0.433 joint 0.433 n 30
+[2026-11-03 16:51:43] EVAL fxT__fx__sc2_3b__F2@L6__bs1__st200__lr0.0003__s702__neutral sec 63.1 pass 0.278 joint 0.278 n 36
+[2026-11-03 16:52:49] EVAL fxT__fx__sc2_3b__F2@L6__bs1__st200__lr0.0003__s702__directive sec 66.6 pass 0.500 joint 0.500 n 36
+[2026-11-03 16:53:53] EVAL fxV__fx__sc2_3b__F2@L6__bs1__st200__lr0.001__s702__neutral sec 63.5 pass 0.300 joint 0.267 n 30
+[2026-11-03 16:54:54] EVAL fxV__fx__sc2_3b__F2@L6__bs1__st200__lr0.001__s702__directive sec 60.8 pass 0.333 joint 0.333 n 30
+[2026-11-03 16:56:00] EVAL fxT__fx__sc2_3b__F2@L6__bs1__st200__lr0.001__s702__neutral sec 65.6 pass 0.389 joint 0.361 n 36
+[2026-11-03 16:57:05] EVAL fxT__fx__sc2_3b__F2@L6__bs1__st200__lr0.001__s702__directive sec 65.4 pass 0.250 joint 0.250 n 36
+[2026-11-03 16:58:07] EVAL fxV__fx__sc2_3b__F2@L13__bs1__st200__lr0.0003__s702__neutral sec 61.6 pass 0.400 joint 0.400 n 30
+[2026-11-03 16:59:12] EVAL fxV__fx__sc2_3b__F2@L13__bs1__st200__lr0.0003__s702__directive sec 65.0 pass 0.367 joint 0.367 n 30
+[2026-11-03 17:00:11] EVAL fxT__fx__sc2_3b__F2@L13__bs1__st200__lr0.0003__s702__neutral sec 58.9 pass 0.278 joint 0.278 n 36
+[2026-11-03 17:01:21] EVAL fxT__fx__sc2_3b__F2@L13__bs1__st200__lr0.0003__s702__directive sec 69.8 pass 0.389 joint 0.389 n 36
+[2026-11-03 17:02:30] EVAL fxV__fx__sc2_3b__F2@L13__bs1__st200__lr0.001__s702__neutral sec 68.5 pass 0.733 joint 0.667 n 30
+[2026-11-03 17:03:32] EVAL fxV__fx__sc2_3b__F2@L13__bs1__st200__lr0.001__s702__directive sec 62.1 pass 0.433 joint 0.433 n 30
+[2026-11-03 17:04:38] EVAL fxT__fx__sc2_3b__F2@L13__bs1__st200__lr0.001__s702__neutral sec 65.3 pass 0.444 joint 0.444 n 36
+[2026-11-03 17:05:41] EVAL fxT__fx__sc2_3b__F2@L13__bs1__st200__lr0.001__s702__directive sec 63.0 pass 0.472 joint 0.472 n 36
+[2026-11-03 17:06:46] EVAL fxV__fx__sc2_3b__F2@L12__bs1__st200__lr0.0003__s702__neutral sec 64.7 pass 0.433 joint 0.400 n 30
+[2026-11-03 17:07:45] EVAL fxV__fx__sc2_3b__F2@L12__bs1__st200__lr0.0003__s702__directive sec 58.8 pass 0.367 joint 0.367 n 30
+[2026-11-03 17:08:54] EVAL fxT__fx__sc2_3b__F2@L12__bs1__st200__lr0.0003__s702__neutral sec 68.7 pass 0.306 joint 0.306 n 36
+[2026-11-03 17:09:56] EVAL fxT__fx__sc2_3b__F2@L12__bs1__st200__lr0.0003__s702__directive sec 61.8 pass 0.472 joint 0.472 n 36
+[2026-11-03 17:11:01] EVAL fxV__fx__sc2_3b__F2@L12__bs1__st200__lr0.001__s702__neutral sec 65.5 pass 0.667 joint 0.633 n 30
+[2026-11-03 17:12:09] EVAL fxV__fx__sc2_3b__F2@L12__bs1__st200__lr0.001__s702__directive sec 67.1 pass 0.533 joint 0.500 n 30
+[2026-11-03 17:13:10] EVAL fxT__fx__sc2_3b__F2@L12__bs1__st200__lr0.001__s702__neutral sec 61.2 pass 0.389 joint 0.389 n 36
+[2026-11-03 17:14:17] EVAL fxT__fx__sc2_3b__F2@L12__bs1__st200__lr0.001__s702__directive sec 66.8 pass 0.417 joint 0.417 n 36
+[2026-11-03 17:15:20] EVAL fxV__fx__sc2_3b__F2@L20-22__bs1__st200__lr0.0003__s702__neutral sec 63.1 pass 0.100 joint 0.100 n 30
+[2026-11-03 17:16:30] EVAL fxV__fx__sc2_3b__F2@L20-22__bs1__st200__lr0.0003__s702__directive sec 69.2 pass 0.400 joint 0.400 n 30
+[2026-11-03 17:17:36] EVAL fxT__fx__sc2_3b__F2@L20-22__bs1__st200__lr0.0003__s702__neutral sec 66.2 pass 0.028 joint 0.028 n 36
+[2026-11-03 17:18:43] EVAL fxT__fx__sc2_3b__F2@L20-22__bs1__st200__lr0.0003__s702__directive sec 67.0 pass 0.250 joint 0.250 n 36
+[2026-11-03 17:19:48] EVAL fxV__fx__sc2_3b__F2@L20-22__bs1__st200__lr0.001__s702__neutral sec 64.7 pass 0.333 joint 0.333 n 30
+[2026-11-03 17:20:55] EVAL fxV__fx__sc2_3b__F2@L20-22__bs1__st200__lr0.001__s702__directive sec 67.2 pass 0.533 joint 0.533 n 30
+[2026-11-03 17:22:07] EVAL fxT__fx__sc2_3b__F2@L20-22__bs1__st200__lr0.001__s702__neutral sec 70.9 pass 0.139 joint 0.139 n 36
+[2026-11-03 17:23:14] EVAL fxT__fx__sc2_3b__F2@L20-22__bs1__st200__lr0.001__s702__directive sec 66.9 pass 0.250 joint 0.250 n 36
+[2026-11-03 17:24:25] EVAL fxV__fx__sc2_3b__F2@L10.16.22__bs1__st200__lr0.0003__s702__neutral sec 71.6 pass 0.233 joint 0.233 n 30
+[2026-11-03 17:25:28] EVAL fxV__fx__sc2_3b__F2@L10.16.22__bs1__st200__lr0.0003__s702__directive sec 62.9 pass 0.700 joint 0.700 n 30
+[2026-11-03 17:26:34] EVAL fxT__fx__sc2_3b__F2@L10.16.22__bs1__st200__lr0.0003__s702__neutral sec 65.5 pass 0.167 joint 0.167 n 36
+[2026-11-03 17:27:36] EVAL fxT__fx__sc2_3b__F2@L10.16.22__bs1__st200__lr0.0003__s702__directive sec 61.3 pass 0.444 joint 0.444 n 36
+[2026-11-03 17:28:39] EVAL fxV__fx__sc2_3b__F2@L10.16.22__bs1__st200__lr0.001__s702__neutral sec 63.7 pass 0.267 joint 0.233 n 30
+[2026-11-03 17:29:44] EVAL fxV__fx__sc2_3b__F2@L10.16.22__bs1__st200__lr0.001__s702__directive sec 64.3 pass 0.433 joint 0.433 n 30
+[2026-11-03 17:30:50] EVAL fxT__fx__sc2_3b__F2@L10.16.22__bs1__st200__lr0.001__s702__neutral sec 65.9 pass 0.306 joint 0.306 n 36
+[2026-11-03 17:31:59] EVAL fxT__fx__sc2_3b__F2@L10.16.22__bs1__st200__lr0.001__s702__directive sec 68.7 pass 0.250 joint 0.250 n 36
+[2026-11-03 17:33:14] EVAL fxV__fx__sc2_3b__F2@L0.4.7__bs1__st200__lr0.0003__s702__neutral sec 74.5 pass 0.767 joint 0.700 n 30
+[2026-11-03 17:34:21] EVAL fxV__fx__sc2_3b__F2@L0.4.7__bs1__st200__lr0.0003__s702__directive sec 67.0 pass 0.267 joint 0.267 n 30
+[2026-11-03 17:35:23] EVAL fxT__fx__sc2_3b__F2@L0.4.7__bs1__st200__lr0.0003__s702__neutral sec 61.8 pass 0.500 joint 0.500 n 36
+[2026-11-03 17:36:29] EVAL fxT__fx__sc2_3b__F2@L0.4.7__bs1__st200__lr0.0003__s702__directive sec 66.2 pass 0.333 joint 0.306 n 36
+[2026-11-03 17:37:34] EVAL fxV__fx__sc2_3b__F2@L0.4.7__bs1__st200__lr0.001__s702__neutral sec 65.0 pass 0.800 joint 0.700 n 30
+[2026-11-03 17:38:41] EVAL fxV__fx__sc2_3b__F2@L0.4.7__bs1__st200__lr0.001__s702__directive sec 66.8 pass 0.533 joint 0.500 n 30
+[2026-11-03 17:39:46] EVAL fxT__fx__sc2_3b__F2@L0.4.7__bs1__st200__lr0.001__s702__neutral sec 64.2 pass 0.472 joint 0.444 n 36
+[2026-11-03 17:40:48] EVAL fxT__fx__sc2_3b__F2@L0.4.7__bs1__st200__lr0.001__s702__directive sec 62.2 pass 0.361 joint 0.333 n 36
+[2026-11-03 17:41:55] EVAL fxV__fx__sc2_3b__F2@L10.12.16__bs1__st200__lr0.0003__s702__neutral sec 67.1 pass 0.300 joint 0.200 n 30
+[2026-11-03 17:43:05] EVAL fxV__fx__sc2_3b__F2@L10.12.16__bs1__st200__lr0.0003__s702__directive sec 69.9 pass 0.500 joint 0.333 n 30
+[2026-11-03 17:44:05] EVAL fxT__fx__sc2_3b__F2@L10.12.16__bs1__st200__lr0.0003__s702__neutral sec 59.6 pass 0.083 joint 0.083 n 36
+[2026-11-03 17:45:04] EVAL fxT__fx__sc2_3b__F2@L10.12.16__bs1__st200__lr0.0003__s702__directive sec 58.6 pass 0.333 joint 0.278 n 36
+[2026-11-03 17:46:02] EVAL fxV__fx__sc2_3b__F2@L10.12.16__bs1__st200__lr0.001__s702__neutral sec 58.1 pass 0.567 joint 0.567 n 30
+[2026-11-03 17:47:00] EVAL fxV__fx__sc2_3b__F2@L10.12.16__bs1__st200__lr0.001__s702__directive sec 57.5 pass 0.433 joint 0.433 n 30
+[2026-11-03 17:47:59] EVAL fxT__fx__sc2_3b__F2@L10.12.16__bs1__st200__lr0.001__s702__neutral sec 58.6 pass 0.333 joint 0.333 n 36
+[2026-11-03 17:48:57] EVAL fxT__fx__sc2_3b__F2@L10.12.16__bs1__st200__lr0.001__s702__directive sec 57.9 pass 0.278 joint 0.278 n 36
+[2026-11-03 17:48:57] END exit=0 {"done": 160, "skipped": 4, "remaining": 0, "excluded": 0, "stopped_on_budget": false, "hours": 3.06}

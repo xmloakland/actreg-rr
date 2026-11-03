@@ -1,0 +1,5 @@
+{
+ "key": "fx__qwen1p5b__full@all__bs1__st200__lr0.0001__s702",
+ "seed": 702,
+ "error": "fx__qwen1p5b__full@all__bs1__st200__lr0.0001__s702 seed 702 step 6: non-finite gradient"
+}
