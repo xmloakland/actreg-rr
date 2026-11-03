@@ -148,3 +148,16 @@ def test_s6_derived_gap_and_kstar_from_accessor():
     assert d["gap"][1][0] == pytest.approx(0.2) and d["gap_last"][1][0] == pytest.approx(0.1)
     assert d["kstar_top"][0] == 1 and d["kstar_random"][0] == 3
     assert d["all_minus_top1"][0] == pytest.approx(0.1)
+
+
+def test_s6_third_pooled_gap_sign_and_shape():
+    import numpy as np
+    from actreg2 import factors_jobs as J
+    from actreg2 import s6_third as T
+    rng = np.random.RandomState(0)
+    n = 36
+    arrs = {m: {"top1": np.ones((1, 3, n)), "top3": np.ones((1, 3, n)),
+                "random1": (rng.rand(3, 3, n) < 0.2).astype(float),
+                "random3": (rng.rand(3, 3, n) < 0.2).astype(float)} for m in J.S6_MODELS}
+    g = T.pooled_gap(arrs, b=200)
+    assert g["pooled_gap_1_3"]["value"] > 0.7 and g["verdict"] == "held"
