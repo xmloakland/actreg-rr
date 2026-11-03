@@ -1,4 +1,5 @@
 """CPU tests for the third-seed tooling (actreg2.factors_report, jobs(names=...))."""
+import pytest
 from actreg2 import factors_jobs as J
 from actreg2 import factors_report as R
 
@@ -44,3 +45,12 @@ def test_s7_one_cell_per_layer_shares_s6_single_layer_trainings():
     assert s6 & s7                                   # top1 / last1 / rand1 at 3e-4 are reused
     ev = [j for j in J.jobs("s7", (700,)) if isinstance(j, J.FEval) and j.train]
     assert {j.part for j in ev} == {"T"}
+
+
+def test_s7_report_stats():
+    from actreg2 import s7_report as S
+    assert S.spearman([1, 2, 3, 4], [10, 20, 30, 40]) == pytest.approx(1.0)
+    assert S.spearman([1, 2, 3, 4], [4, 3, 2, 1]) == pytest.approx(-1.0)
+    assert S.perm_p(list(range(12)), list(range(12)), n=500) < 0.01
+    z = list(range(10))
+    assert S.partial_spearman([3, 1, 4, 1.5, 5, 9, 2, 6, 7, 0], [3, 1, 4, 1.5, 5, 9, 2, 6, 7, 0], z) == pytest.approx(1.0)
