@@ -29,6 +29,24 @@ selecting, since in the replication's layer check a single regularized edit on
 Qwen2.5-Coder-7B reaches 0.62 at a quarter of the depth against 0.20 at the fixed
 layer.
 
+Three configuration studies, with the task loss alone and 17 predictions frozen
+before their runs, show how the learning rate acts and what else must be chosen.
+Raising the rate above $10^{-4}$ lowers the neutral pass rate on all four models,
+while the directive joint-win has no common peak: nearly every directive output
+reduces \lcomm{} at every rate, so the joint-win follows whether the refactored output
+still passes, and the size of each step matters, not only the total update. Within a
+grid of batch sizes, edited layers, LoRA placements and one-layer full fine-tuning on
+two models, the rate explains more of the variance in safety than the choice itself
+(eta-squared 0.700 and 0.778), yet at one rate the single trained layer moves the
+neutral pass rate from 0.028 to 0.889 on StarCoder2-3B, where LoRA on one layer is
+safer than LoRA on all layers by 0.380 and 0.417; full fine-tuning of every weight of
+a 1.5B model is no more useful than the small edit ($+0.009$ in joint-win) and lowers
+the neutral pass rate by 0.60 or more from $3\times10^{-5}$. The probe layer is not a
+special place for the plain edit, layers ranked by probe accuracy are not resolved
+from random layers (pooled gap $-0.057$, $[-0.133, 0.020]$), a layer's probe accuracy
+does not predict how useful it is to train, and StarCoder2-3B's fragile band of layers
+19 to 21 is unexplained.
+
 Under the rule, in a replication whose rule, seeds and tests were written before its
 runs, by approach: the plain edit is safe with one layer on Qwen2.5-Coder-3B and
 breaks the code on StarCoder2-3B and Granite-3B, where it had no safe setting with
@@ -54,4 +72,5 @@ provides, with the edited layer selected on the validation tasks like the other
 quantities and the same layer options for every approach; with it a repaired rule
 (an absolute pass rate, the tie rule, a rewrite constraint with candidates that can satisfy it, a validation set with
 tasks of the deployment's difficulty), more models and methods, and data mined from
-real projects.
+real projects. The configuration studies leave LoRA's rank, the batch size of LoRA, the
+regularized approaches and the cause of fragile layers untested.

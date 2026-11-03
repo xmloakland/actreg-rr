@@ -33,6 +33,13 @@ and \path{harness/analysis/cost.py}, the comparison of selection rules by
 \path{harness/analysis/rule_compare.md} lists the input trees, their hashes and the
 design), and the effectiveness analysis of RQ3 by
 \path{harness/analysis/effectiveness.py}; all read the stored per-task records and run
-ledgers and need only a CPU. On acceptance, all adapters and
+ledgers and need only a CPU. The configuration studies of RQ1 are in
+\path{runs_factors}: their frozen designs (\path{DESIGN.md}, \path{DESIGN_s6.md},
+\path{DESIGN_s7.md}) and reports (\path{k_report.md} and \path{.json},
+\path{s6_report.md} and \path{.json}, \path{s6_third_seed.json},
+\path{s7_report.json}), written by \path{harness/actreg2/k_report.py},
+\path{s6_report.py}, \path{s6_third.py} and \path{s7_report.py}; the layer rankings
+are produced by \path{harness/actreg2/probe_rank.py} and \path{probe_boot.py}, and the
+runs by \path{harness/actreg2/factors*.py}. On acceptance, all adapters and
 per-generation records will be deposited with the package in an archival open-science
 repository with a DOI.\par}

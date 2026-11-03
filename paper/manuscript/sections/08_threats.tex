@@ -10,7 +10,11 @@ the collapse: why a lower learning rate helps the plain edit on Qwen-3B and not 
 StarCoder2 and Granite, and whether the failure sits in particular layers or
 activations, are outside its scope; where it touches them
 (Section~\ref{sec:repl-changes}), it reports associations over four models and
-labels them as such. The rule is empirical and its settings differ by model; an
+labels them as such. The configuration studies map which single layers are fragile to
+train and test two explanations of that fragility, neither of which holds
+(Section~\ref{sec:layers-probe}); they establish no cause, and StarCoder2's fragile
+band of layers 19 to 21 is unexplained. The rule is empirical and its settings differ
+by model; an
 account that would predict the setting from the model before any run is not claimed.
 
 \paragraph{Isolation of the regularizer's contribution.}
@@ -22,6 +26,31 @@ Granite and Qwen-7B, where the plain edit entered the test stage with three edit
 and only on Qwen-7B did this reverse the sign of the test; and a random direction is
 as safe as the probe direction on StarCoder2 and Granite, so there the safety margin
 over the baselines is not attributed to the learned direction.
+
+\paragraph{The configuration studies.}
+Their designs and predictions were frozen before their cells ran, but they were
+written after every other result of this paper had been seen, and they are
+exploratory with respect to the replication. They train with the task loss alone, so
+they say nothing about the regularized approaches. The factor and layer studies cover
+Qwen-3B and StarCoder2 only, full fine-tuning of every weight one smaller model,
+Qwen2.5-Coder-1.5B, and the dense grid has no validation stage, so its curves involve
+no selection. Most cells rest on two seeds, some on three where a rule added one, and
+the single-layer study on one. The factor study's reference for the third seed of
+full fine-tuning, the small edit, was chosen because the design named none. LoRA's
+rank was not varied (rank 8 throughout), the batch size was varied for the small edit
+only and with the number of examples seen held fixed, and training length only
+through the checkpoints of the route test, for the small edit on two models. Several
+verdicts are decided on point estimates whose intervals cross the line: K8's
+difference between full fine-tuning and the small edit is $+0.009$ with an upper end
+of 0.130 against the line of 0.10, StarCoder2's contrasts in S6-1 have lower ends of
+0.000 and $-0.028$ against 0.10, and the one rise of the refactor rate in K1 has the
+interval $[-0.139, 0.148]$. The confirmatory contrast S6-2 is not resolved: its
+interval, $[-0.133, 0.020]$, includes zero, and gaps smaller than about 0.15 were
+below the design's resolution. The eta-squared of K3 is a share of variance within
+the factor study's grid of rates, not a measure of the importance of the rate in
+general. On Qwen-3B the ranking by probe accuracy follows depth, so its comparison with
+random layers is one of depth, and on both models the top-1 and top-3 sets are
+arbitrary sets from near-tied layers.
 
 \paragraph{Effectiveness.}
 Preserving the pass rate shows that a setting does no harm, not that the model
@@ -74,7 +103,14 @@ intervals; they are descriptive.
 \subsection{Construct validity}\label{sec:threats-construct}
 
 The study measures one quality facet, LCOM4 class cohesion, on one kind of refactoring,
-Extract Class. A refactoring that passes the test of a task can still change behavior
+Extract Class. The joint-win counts as a refactoring any reduction of \lcomm{} over the
+classes of the output; in the configuration studies, where the stored generations
+were also classified post hoc, nearly every directive output meets it (0.64 to 1.00
+of a cell in the dense grid), whereas a stricter reading that also requires the class
+the test uses to lose cohesion and to keep the interface the test calls holds for
+0.031 of the directive outputs on average over the cells (Section~\ref{sec:lr-route}),
+so the joint-win is mostly a pass rate on outputs that split the class in some way.
+A refactoring that passes the test of a task can still change behavior
 that the test does not exercise, so the pass rate is an upper bound on behavior
 preservation; a model that returns its input unchanged passes every test, so the
 neutral pass rate is read only as safety, with the directive joint-win and, in RQ3,
@@ -96,7 +132,9 @@ structural, not measured, and the 6 easy test tasks are few.
 The stored runs use two learning rates and, for the small edit, three values of
 $\lambda$ (four for LoRA on Qwen-3B), the replication three and three; a best learning
 rate has not been located for any approach, and the claim is only that the selected
-settings are safe among those tried. The validation/test split is a confound: $V$ is
+settings are safe among those tried. The dense grid of the configuration studies,
+with the task loss alone, finds the joint-win of the small edit highest at an end of
+its seven rates on three of four models (Section~\ref{sec:lr-route}). The validation/test split is a confound: $V$ is
 the 30 inherited easy tasks and $T$ the 36 AI-drafted medium and hard tasks, so a
 difference between $V$ and $T$ mixes held-out status with task difficulty and
 provenance; plain LoRA passed the safety check on $V$ and fell below the base model
@@ -129,7 +167,9 @@ and the three-edit escalation is the only choice of layers the rule makes; the
 replication's layer check (Section~\ref{sec:confirm-res-layer}) finds that layer
 best on one model of four, and on Qwen-7B a quarter of the depth reaches 0.62
 against 0.20 at the fixed layer, so the layer is a selected quantity the rule left
-out, and no result here says which layer the rule would have chosen.
+out, and no result here says which layer the rule would have chosen. Nor is a ranking
+by probe accuracy shown to choose better layers than chance, for training with the
+task loss alone (Section~\ref{sec:layers-probe}).
 
 \subsection{External validity}\label{sec:threats-external}
 
@@ -143,8 +183,10 @@ hard tasks (Sections~\ref{sec:rq3} and~\ref{sec:rules-hardv}). All
 adapters train on one corpus of 90 synthetic refactorings, and the benchmark consists
 of 66 self-contained Python classes without dependencies across files or a project
 history; whether the findings hold for data mined from real projects, or for
-refactoring inside a repository, is open. One LoRA configuration (rank 8, all layers)
-was run; full fine-tuning and other parameter-efficient methods were not.
+refactoring inside a repository, is open. LoRA was run at rank 8 only, on all layers
+and, in the configuration studies, on one layer and on ranked and random sets of
+layers; full fine-tuning was run on one layer of two 3B models and on every weight of
+one 1.5B model only, and other parameter-efficient methods were not run.
 
 \subsection{Conclusion validity}\label{sec:threats-conclusion}
 
@@ -161,4 +203,7 @@ four (Granite, StarCoder2 at the transferred setting, Qwen-7B) include zero. The
 secondary contrasts, the layer check, the added comparisons, the sensitivity
 analysis, the rule comparison and the whole of RQ3 are descriptive and not corrected
 for multiplicity, and the added comparisons and the rule of the post hoc second
-round were chosen with the first results in view.
+round were chosen with the first results in view. The seventeen predictions of the
+configuration studies are each decided as written, with no correction for
+multiplicity; their intervals are over the 36 test tasks (and, in the top-$k$ study,
+seeds and random draws) and are descriptive except for S6-2 and S6-3.

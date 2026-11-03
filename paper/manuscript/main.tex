@@ -77,8 +77,16 @@ although on average the check does not beat taking the lowest rate without it; i
 tasks, all easy, cannot see a loss on hard tasks. Under the rule, the regularized one-layer edit is safe on all four models, on
 two of them because it leaves 89\% and 97\% of outputs unchanged; three edits are the
 safe configuration on Qwen2.5-Coder-7B; plain LoRA is safe on two models, and adding
-the regularizer to LoRA helps on none. Results repeat over training runs, not over
-tasks.
+the regularizer to LoRA helps on none. Three further studies, with the task loss alone and
+predictions frozen before their runs, find that a higher rate lowers the neutral pass
+rate on every model while the joint-win, which follows whether the refactored outputs
+still pass, has no common peak; that within a grid of batch sizes, edited layers, LoRA
+placements and one-layer full fine-tuning the rate explains more of the variance in
+safety than the choice itself, although at one rate the single trained layer moves
+the neutral pass rate from 0.03 to 0.89; that full fine-tuning of a 1.5B model is no
+more useful than the small edit; and that layers ranked by probe accuracy are not
+resolved from random layers (gap $-0.057$, $[-0.133, 0.020]$). Results repeat over
+training runs, not over tasks.
 \end{abstract}
 
 %% ACM CCS 2012 concepts, reused from the authors' previous paper.

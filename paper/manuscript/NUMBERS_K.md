@@ -580,3 +580,130 @@ objective (pre-specified) in the text.
 | the 4 OOS groups with no candidate safe on V: sc2_3b edit plain (escalated, 6 candidates incl. three-edit settings, 0 safe), granite3b edit plain (escalated, 6, 0), granite3b LoRA plain (3, 0), granite3b LoRA + ActReg (9, 0); LoRA edits every layer, so no escalation exists; text: nothing in the searched space is safe, ship none (abstract, 01 What is new and contribution 1, 4.8 Reading, RQ1 answer, 07 step 4, 09, README) | rule_compare.md mixed "Per group" table, column "cands (safe V)" |
 | joint-win tie stated with its interval: lowest safe lr minus objective -0.013 [-0.043, 0.013] (abstract, 09, README) | rule_compare.md same-source paired table row R-lowlr-safe (+0.013 [-0.013, 0.043], proposed minus rule), sign flipped |
 | out of sample seven alternatives (R-none in-sample only; R-inherited partial coverage) (01 contribution 2) | rule_compare.md same-source pooled table rows (no R-none row) |
+
+## Round 3 (2026-11-03): configuration studies (K1-K8, S6, S7) answering Q4 and Q5
+
+New text: 03 paragraph "Configuration studies" (sec:factors-design); 04 new subsections 4.12 "How the learning rate
+acts" (sec:lr-route), 4.13 "Which other configuration choices matter" (sec:factors), 4.14 "Layers chosen by probe
+accuracy, and single layers" (sec:layers-probe), new Table 9 (tab:factors) and a new paragraph at the end of "Answer
+to RQ1"; abstract; 01 RQ1 wording, RQ1 findings, contribution (5), status label "Frozen-prediction studies"; 07 step 2,
+step 5, researchers paragraph; 08 scope, new paragraph "The configuration studies", construct, internal, external,
+conclusion validity; 09 new paragraph and future work; 10 data availability; supplement Tables S19-S23
+(tab:factors-s4, -diag, -s5, -s6, -s7) and the main-paper table numbers it hardcodes (eff 11->12, confirm-test 10->11,
+confirm-select 9->10, because tab:factors is now Table 9).
+
+Abbreviations (paths relative to `D:\actreg_rr\runs_factors`):
+- `DESIGN` = `DESIGN.md` (S4, diag, S5, fullft; K1-K8; selection rule; third-seed rule; tag `factors-design-v1`,
+  commit f0fd789); `DESIGN_s6` = `DESIGN_s6.md` (tag `s6-design-v2`, 039b4b6); `DESIGN_s7` = `DESIGN_s7.md` (tag
+  `s7-design-v1`, d9c3802).
+- `kr` = `k_report.json` (`kr.k1` ... `kr.k8`, `kr.secondary`, `kr.missing_third_seed`, `kr.inputs`); `kr.md` =
+  `k_report.md` (verdicts, Readings, K tables, "Secondary outcomes" table, "Missing").
+- `s6` = `s6_report.json` / `s6_report.md` (seeds 700-701); `s6t` = `s6_third_seed.json` (S6-2 on 700-702).
+- `s7` = `s7_report.json` (per-layer `rows`, `s7_1`..`s7_4`).
+- `pr` = `probe_rank/<model>.json`; `boot` = `probe_rank/<model>_boot.json`.
+- `third` = `third_seed/{s4,s5,fullft}_rule.json`; selection code `harness/actreg2/factors_report.py` `select()`
+  (no safe lr -> the lowest lr), `ref_of()` (fullft reference = F1).
+- Supplement Tables S19-S23 were written by
+  `C:/Users/yangx/AppData/Local/Temp/claude/D--se-quality/841a011c-2357-42a8-a435-cf435f31ec92/scratchpad/k3/gen_tables.py`
+  from `kr.secondary` (S19), `kr.k2.per_model.<m>.neutral_t_pass` / `edit_norm` (S20), the `kr.md` "Secondary outcomes"
+  table plus `kr.k4.per_level.<set>.lowest_safe_lr` (safe column) and `kr.k8.selected` (S21),
+  `s6.selected.per_model.<m>.curves.{directive_joint,neutral_pass}` (S22), and `s7.<m>.rows` (S23); each cell is that
+  key's value to 3 decimals (edit norms to 2).
+
+### Design facts (03 sec:factors-design, 4.12-4.14 design sentences, 08)
+
+| number / fact (where used) | source |
+|---|---|
+| task loss only (lambda 0), Adam, constant lr, batch 1, 200 steps, seeds 700 701; V first 30, T last 36; selection = highest V directive joint among lrs with V neutral pass >= base V neutral pass - 0.05, ties lower lr | DESIGN "Common" |
+| no safe lr -> the lowest lr enters (K studies); s6: enters at 3e-4 (its lower lr) | factors_report.py `select()`; DESIGN_s6 "Analysis" (intention to treat) |
+| third seed 702: S5/fullft levels whose V-selected T joint differs from ref by < 0.15; S4 at the two lrs bracketing each model's largest drop; fullft reference = F1 (DESIGN names none) | DESIGN "Third seed rule"; factors_report.py `ref_of()`; third/fullft_rule.json (`ref: fullft.qwen1p5b.F1`) |
+| s6 third seed only for S6-2 if its CI straddles 0 after 700-701 | DESIGN_s6 "Third seed rule (v2)"; s6.md "Third-seed rule (v2)" (fires: True) |
+| missing cell fx__qwen1p5b__full@all__bs1__st200__lr0.0001__s702, non-finite gradient, not imputed | kr.md "Missing"; kr.missing_third_seed |
+| bootstrap: 95% percentile over the 36 T tasks, B = 10000, seed 20261103, paired across cells; s6 hierarchical (draws, seeds, tasks) | kr.md "Readings"; kr.inputs.bootstrap; s6.md "Readings" |
+| tags factors-design-v1, s6-design-v2, s7-design-v1 committed before any cell | `git log -1 <tag>` in D:\actreg_rr (f0fd789 2026-10-30 22:46 -0400; 039b4b6 2026-10-31 19:26 -0400; d9c3802 2026-11-02 15:20 -0500); DESIGN headers "frozen ... before any study cell" |
+| S4: F1 7 lrs 3e-5..2e-3 on 4 models; F2 6 lrs 3e-5..1e-3 on qwen3b, sc2_3b; T only | DESIGN "S4 dense learning rate" |
+| diag: F1, qwen3b and sc2_3b, lr {2.5e-4, 5e-4, 1e-3, 2e-3}, 800-step run evaluated at 100/200/400/800; diagonal (2e-3,100), (1e-3,200), (5e-4,400), (2.5e-4,800); two seeds | DESIGN "diag route test"; kr.md Readings ("diag has no third seed") |
+| S5 levels and lrs; batch {4,8} at 200 examples seen, lr x sqrt(b); locus probe-3, probe+3, last; LoRA all/probe/last {1e-4,3e-4,1e-3}; one-layer full FT {3e-6,1e-5,3e-5,1e-4} | DESIGN "S5 factors" |
+| probe layer 25 on qwen3b and sc2_3b, so probe-3 = 22, probe+3 = 28; last layer 35 and 29 | Table 1 (03) probe layers; layer counts 36 and 30 |
+| fullft: Qwen2.5-Coder-1.5B-Instruct, all weights, 8-bit Adam, fp32 master, lr {3e-6,1e-5,3e-5,1e-4}; F1 at layer 19 (~0.72 depth, no probe); all-layer LoRA {1e-4,3e-4,1e-3} | DESIGN "fullft" |
+| 35 cells and 11 levels per model (K3) | kr.k3.per_model.<m>.n_cells 35, n_levels 11 |
+| s6 arms: top k {1,3,5,10,15}, random 3 draws k {1,3,5,10}, last k {1,3,5}, all; lr {3e-4, 1e-3} | DESIGN_s6 "Arms" |
+| s6 minimum detectable gap about 0.15-0.18 | DESIGN_s6 "Analysis" (Resolution) |
+| s7: LoRA r8 one layer, every layer of qwen3b (36) and sc2_3b (30), lr 3e-4, seed 700, T; SE about 0.08, differences below about 0.2 not read | DESIGN_s7 "Arms", "Resolution" |
+| E1-E3 wording (S7-1..S7-3) | DESIGN_s7 "Question" |
+| 17 predictions: 5 held (K3, K5, K8, S7-1, S7-4), 10 not held (K1, K2, K4, K6, K7, S6-1, S6-4, S6-5, S7-2, S7-3), 2 not resolved (S6-2, S6-3) (01 contribution 5, 09) | kr.md Verdicts; s6.md Verdicts and s6t.verdict; s7.held |
+| verdicts on point estimates except where a prediction names an interval (Table 9 caption) | kr.md Readings ("Held / not held is decided on the point estimates"); DESIGN_s6 S6-2/S6-3 (intervals) |
+
+### 4.12 How the learning rate acts (K1, K2, route, length), Table 9 rows K1-K2
+
+| number (where used) | source |
+|---|---|
+| K1 not held, 0 of 4 models; Spearman(lr, T neutral pass), lr >= 1e-4: -1.000, -0.943, -0.486, -0.928 (qwen3b, sc2_3b, granite3b, qwen7b); neutral falls held on all 4 | kr.md K1 table; kr.k1.per_model.<m>.spearman_lr_neutral_pass_lr_ge_1e-4.value, held_neutral_falls |
+| "the rise on 1, the inner peak on 1" (Table 9) | kr.k1.per_model: held_copyex_rises True only sc2_3b; held_peak_inside True only qwen7b |
+| neutral pass 1e-4 -> 2e-3: 0.833 -> 0.139 (qwen3b), 0.741 -> 0.194 (sc2_3b) | kr.secondary s4.qwen3b.F1.lr0.0001 / lr0.002 neutral_pass; s4.sc2_3b.F1.lr0.0001 / lr0.002 |
+| joint-win peaks: sc2_3b 0.625 at 3e-5; granite3b 0.519 at 3e-5; qwen3b 0.514 at 2e-3, 0.500 at 3e-5, 0.306 at 2e-4; qwen7b 0.611 at 1e-3 (neutral 0.028 there), range 0.509-0.611 | kr.k1.per_model.<m>.t_directive_joint_by_lr; kr.secondary s4.qwen7b.F1.lr0.001 neutral_pass 0.028 |
+| copy-excluded refactor rate 0.64-1.00 in every S4 cell; equal to the harness refactor rate in every record | kr.secondary s4.* copyex (min 0.639 s4.qwen3b.F2.lr0.001); refac == copyex for all 152 entries (checked by script) |
+| copy-excluded rise 5e-4 minus 3e-5: -0.074, +0.005 [-0.139, 0.148], -0.116, 0.000 | kr.k1.per_model.<m>.copyex_rise_5e-4_minus_3e-5 |
+| pass without refactor at most 0.153 (sc2_3b, 3e-5) and at most 0.065 elsewhere (granite3b 3e-5) | kr.secondary s4.* pass_norefac |
+| refactor-and-fail 0.22 to 0.99 of a cell | kr.secondary s4.* fail_refac (min 0.222 s4.sc2_3b.F1.lr3e-05; max 0.986 s4.sc2_3b.F2.lr0.001) |
+| strict refactor 0.031 on average over the 139 distinct cells (152 entries, 13 duplicate keys shared between s4 and s5), at most 0.176 (also 08 construct) | kr.secondary strict (mean over distinct entries 0.0309; max 0.1759 s5.qwen3b.bs8.lr0.0003); "strict refactor ~3%" in the brief |
+| K2 not held; qwen3b range on diagonal 0.500, at 200 steps 0.514, ratio 0.973 [0.846, 1.132], Spearman(edit norm, pass) -0.854 [-0.935, -0.696]; sc2_3b 0.097, 0.333, ratio 0.292 [0.081, 0.818], -0.478 [-0.878, -0.091]; "per-step size matters" | kr.md K2 table and note; kr.k2.per_model.<m> |
+| edit norm changes at most 0.43 from 100 to 800 steps on qwen3b (1e-3: 2.81 -> 3.23); 1.36 to 4.23 across lrs at 200 steps | kr.k2.per_model.qwen3b.edit_norm ("0.001@100" 2.805, "0.001@800" 3.232; "0.00025@200" 1.364, "0.002@200" 4.229) |
+| training length: neutral pass changes at most 0.18 from 100 to 800 steps at every lr on qwen3b and at 3 of 4 lrs on sc2_3b (max 0.181 at 1e-3, both models); sc2_3b at 2.5e-4: 0.611 -> 0.181 | kr.k2.per_model.<m>.neutral_t_pass (Table S20) |
+| diag two seeds | kr.inputs.diag_seeds [700, 701] |
+
+### 4.13 Which other configuration choices matter (K3-K8), Table 9 rows K3-K8
+
+| number (where used) | source |
+|---|---|
+| K3 held: eta-squared lr within level 0.700 vs level 0.300 (qwen3b), 0.778 vs 0.222 (sc2_3b); differences 0.400 [0.278, 0.501], 0.556 [0.461, 0.633] (4.13, abstract, 01, 07, 09, RQ1 answer) | kr.md K3 table; kr.k3.per_model |
+| lr spans a factor of ten or more within every level | DESIGN S5 lr grids ({1e-4..1e-3}, x sqrt(b) for batch; {3e-6..1e-4} for one-layer full FT) |
+| s6 at each lr unselected: qwen3b arms below base - 0.10: 1 at 3e-4 (top15), 12 of 13 at 1e-3; sc2_3b 12 of 13 at 3e-4, 13 of 13 at 1e-3 | s6.md "Sensitivity: both lrs unselected", S6-5 basis rows for lr 0.0003 and 0.001 (13 arms per model: top 1,3,5,10,15; last 1,3,5; random 1,3,5,10; all) |
+| K6 not held: qwen3b bs4 joint +0.139 [0.000, 0.278], neutral +0.111 [-0.074, 0.287]; bs8 joint +0.056, neutral +0.139 [-0.046, 0.324]; sc2_3b bs4 +0.056, +0.074; bs8 joint +0.153 [-0.051, 0.352], neutral +0.065; 4 of 8 above 0.10, 7 of 8 intervals include 0, the eighth starts at 0.000 | kr.md K6 table; kr.k6.per_model (qwen3b bs4 joint lo 1.1e-16) |
+| K5 held: qwen3b probe minus probe-3 -0.194 [-0.333, -0.065], minus probe+3 -0.083 [-0.222, 0.046]; sc2_3b +0.139 [-0.009, 0.296], -0.208 [-0.394, -0.014] | kr.md K5 table; kr.k5.per_model |
+| probe-3 has no safe lr on either model; T neutral pass 0.213 (qwen3b), 0.481 (sc2_3b); base T neutral 0.611, 0.778 | kr.k4.per_level s5.<m>.F1@probe-3 (lowest_safe_lr null); kr.md Secondary s5.qwen3b.F1@probe-3 neutral 0.213, s5.sc2_3b.F1@probe-3 0.481; s7.<m>.base_t_neutral_pass |
+| K7 not held: qwen3b one-layer minus all, T neutral pass -0.014 [-0.181, 0.167] (probe), -0.014 [-0.194, 0.171] (last); lift lr probe 1e-4 = all 1e-4; sc2_3b +0.380 [0.259, 0.509], +0.417 [0.269, 0.565]; no lift lr for any sc2 placement | kr.md K7 table; kr.k7.per_model (lowest_lift_lr_T; all_layer_lowest_lift_lr_T null on sc2_3b) |
+| one-layer full FT selected at 3e-6 in 3 of 4 levels (qwen3b layer@last at 3e-5) | kr.md Secondary s5.<m>.layer@{probe,last} lr |
+| K8 held: full minus F1 T joint +0.009 [-0.111, 0.130]; full minus F2 -0.236 [-0.375, -0.102]; drop at 3e-5 0.602 [0.444, 0.759] (seeds 700-702), at 1e-4 0.611 [0.444, 0.778] (seeds 700-701); base T neutral 0.611 | kr.md K8 table; kr.k8 |
+| full FT has no safe lr on V, enters at 3e-6; F1 no safe lr (1e-4 enters); LoRA safe at 3e-4 | kr.k8.selected (full lr 3e-6 safe False; F1 1e-4 False; F2 3e-4 True) |
+| T joint 0.222 (full), 0.213 (F1), 0.458 (LoRA); T neutral 0.296, 0.269, 0.417 | kr.md Secondary fullft.qwen1p5b.{full,F1,F2} |
+| K4 not held: 14 of 22 = 0.636; among levels with a safe lr 0.875 (14 of 16); 6 levels with no safe lr (qwen3b bs4, F1@probe-3; sc2_3b ref, F1@probe-3, F2@last, layer@last); exceptions qwen3b F2@probe 0.167 [0.028, 0.306], layer@probe 0.102 [0.000, 0.222] | kr.md K4 table; kr.k4 (n_within 14, share 0.636, share_among_levels_with_a_safe_lr 0.875) |
+| batch levels keyed by the bs-1 lr they were scaled from (S21 caption) | kr.md Readings (K6) |
+
+### 4.14 Layers chosen by probe accuracy, and single layers (S6, S7), Table 9 rows S6-1..S7-4
+
+| number (where used) | source |
+|---|---|
+| protocol: 120-pair sample, 96 training pairs (24 held out), standardized logistic regression, 5-fold GroupKFold by pair, 5 repeats; rank by mean C0 AUC | DESIGN_s6 "Ranking"; pr.<m> n_train_pairs 96, n_holdout_pairs 24, repeats 5 |
+| AUCs reproduce paper 1 exactly at its four layers on all four models; 0.976 at qwen3b probe layer (hidden 26) | pr.<m>.stage0_check (paper1 == sweep at hidden 8/14/20/26, granite 8/16/24/30); qwen3b "26": 0.97588 |
+| Spearman(rank, depth): qwen3b -0.918, qwen7b -0.935, sc2_3b -0.760 (granite -0.257, not quoted) | pr.<m>.spearman_rank_vs_depth |
+| qwen3b top five 32, 34, 33, 35, 29; sc2_3b top layer 20 | pr.<m>.ranking |
+| granite AUC >= 0.999 at 25 of 32 layers | pr.granite3b.per_layer c0_auc (counted by script) |
+| top-15 AUC span 0.953-0.995 (qwen3b), 0.985-0.993 (sc2_3b) | pr.<m>.per_layer c0_auc at ranking[:15] |
+| mean Jaccard top-k: qwen3b k1 0.29, k3 0.45; sc2_3b 0.12, 0.17, k5 0.23; rule < 0.5; 100 resamples | s6.md "How the claim reads"; boot.<m>.by_k.<k>.mean_jaccard, b 100, rule_noise_jaccard_below 0.5 |
+| qwen3b reads as deepest-k vs random-k | s6.md "How the claim reads" |
+| S6-2 2 seeds: -0.027 [-0.113, 0.061] (trigger only); 3 seeds: -0.057 [-0.133, 0.020], 90% [-0.120, 0.007], not resolved; per model qwen3b k1 -0.012, k3 -0.031; sc2_3b -0.127, -0.059 (abstract, 01, 4.14, RQ1 answer, 08, 09, Table 9) | s6.md Verdicts (S6-2); s6t.pooled_gap_1_3, s6t.per_model_gap, s6t.verdict |
+| S6-3 not resolved: qwen3b Gap(10) -0.042, 90% [-0.153, 0.065]; sc2_3b -0.139, 90% [-0.296, 0.014] | s6.md Gap tables k = 10 |
+| S6-1 not held: all - top1 0.028 [-0.194, 0.222], all - random1 0.046 (qwen3b); 0.208 [0.000, 0.472], 0.162 [-0.028, 0.343] (sc2_3b) | s6.md "all - top(1)", "all - random(1)" lines |
+| S6-4 not held: k* top 1 (qwen3b), 15 (sc2_3b) | s6.md k* lines |
+| S6-5 not held: qwen3b random10 0.486, top15 0.444 (2 arms); sc2_3b 12 arms incl. all 0.542, top1/3/5 0.083, top10 0.056, random 0.292-0.454; last1 0.806 not below | s6.md Verdicts S6-5 basis; curves "T neutral pass" |
+| base T: qwen3b neutral 0.611, joint 0.333; sc2_3b 0.778, 0.583 | s6.md curve headers; s7.<m>.base_* |
+| sc2_3b every arm below base in joint-win, 0.236-0.514 | s6.md sc2_3b "T directive joint" curve (min last3 0.236, max all 0.514) |
+| qwen3b last1 joint 0.167, top1 0.431, Gap_last(1) 0.264 [0.083, 0.444]; top1 = layer 32 | s6.md qwen3b curves and Gap_last; pr.qwen3b.ranking[0] |
+| S7-1 held: Spearman(AUC, T joint) -0.04 (p 0.82), -0.16 (p 0.39); partial on depth 0.05, -0.08 | s7.<m>.s7_1 (spearman, p, partial_depth) |
+| S7-2 not held: last-3 mean 0.611 vs median 0.667 (qwen3b), 0.667 vs 0.486 (sc2_3b) | s7.<m>.s7_2 |
+| S7-3 not held: Spearman(C2 gain, harm) -0.05, -0.09 | s7.<m>.s7_3.spearman_gain_harm |
+| Spearman(AUC, harm) sc2_3b -0.06 | s7.sc2_3b.s7_3.spearman_auc_harm (-0.0636) |
+| S7-4 held: sc2_3b layer 20 harm 0.750, rank 1 of 30; not independent (shared key with s6 top1) | s7.sc2_3b.s7_4 |
+| single-layer T neutral pass range 0.333 (L29) - 0.972 (L9) qwen3b; 0.028 (L20) - 0.889 (L25) sc2_3b (also abstract 0.03-0.89, 01, 07, 09) | s7.<m>.rows t_neutral_pass |
+| fragile band sc2_3b layers 19, 20, 21: 0.167, 0.028, 0.083 vs base 0.778 | s7.sc2_3b.rows[19..21].t_neutral_pass; base_t_neutral_pass |
+| probe layer 25 single-layer neutral pass 0.861 (qwen3b), 0.889 (sc2_3b) | s7.<m>.rows[25].t_neutral_pass |
+
+### RQ1 answer, 07, 08, 09, 01, abstract (restatements)
+
+| number (where used) | source |
+|---|---|
+| all restated values (0.700/0.300, 0.778/0.222; 0.028-0.889; 0.380, 0.417; +0.009; 0.602, 0.611 "0.60 or more"; -0.057 [-0.133, 0.020]; 14 of 16, 6 of 22) | rows above |
+| 08: K8 upper end 0.130 vs line 0.10; S6-1 sc2 lower ends 0.000 and -0.028 vs 0.10; K1 rise interval [-0.139, 0.148] | kr.k8.full_minus.F1.hi; s6.md all - top(1) / all - random(1) sc2_3b; kr.k1.per_model.sc2_3b.copyex_rise_5e-4_minus_3e-5 |
+| 08 internal: joint-win of the small edit highest at an end of its seven rates on three of four models | kr.k1.per_model.<m>.peak_lrs (qwen3b 2e-3, sc2_3b 3e-5, granite3b 3e-5; qwen7b 1e-3 interior) |
+| 07: LoRA forgets less (citation only) | \citep{biderman2024lora} (already in refs.bib) |

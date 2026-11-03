@@ -124,8 +124,9 @@ correction is applied; the intervals are descriptive.
 The rule is developed (RQ1) and first evaluated (RQ2) on the stored runs of the main
 study and of four exploratory follow-up experiments, every run evaluated on the 66
 benchmark tasks with no seeds shared between blocks; the replication is specified in
-Section~\ref{sec:confirm}; Table~S1 of the supplementary material counts the runs of
-each body.
+Section~\ref{sec:confirm}, and three configuration studies added to RQ1 are described
+at the end of this section; Table~S1 of the supplementary material counts the runs of
+the main study, the follow-up experiments and the replication.
 
 \paragraph{Main study (pre-specified).}\label{sec:study1}
 The main study compares the small edit and LoRA on Qwen-3B, each plain, with \actreg{}
@@ -179,6 +180,34 @@ benchmark-level results had been seen, and a setting is evaluated on $T$ with th
 training runs that were scored on $V$, so the test tasks are held out but the training
 seeds are not. The replication removes the second limit and reduces the first.
 
+\paragraph{Configuration studies (predictions frozen before their runs).}\label{sec:factors-design}
+Three studies, run after the comparison of selection rules, ask how the learning rate
+acts and which other configuration choices matter (Sections~\ref{sec:lr-route}
+to~\ref{sec:layers-probe}): a dense learning-rate grid with a route test, a factor
+study with full fine-tuning on one smaller model, and two layer studies. Each design
+and its predictions were committed to the replication repository before any of its
+cells ran (tags \texttt{factors-design-v1}, \texttt{s6-design-v2} and
+\texttt{s7-design-v1}), and each prediction is reported as held, not held or not
+resolved, as its design defines; the studies are new runs, exploratory with respect to
+the replication. All train with the task loss alone ($\lambda=0$, no regularizer) on
+the inherited corpus, with Adam at a constant learning rate, a batch size of one and
+200 steps unless stated, and seeds 700 and 701 (700 alone in the single-layer
+study), and are scored on $T$ under both prompts with the decoding of
+Section~\ref{sec:data-bench}, and on $V$ where a rate is selected (the factor study,
+full fine-tuning and the top-$k$ study). There a setting is chosen on $V$ by the
+joint-win objective among the rates within 0.05 of the base model's $V$ neutral pass
+rate; results are on $T$, and a cell is the mean over its seeds. A third
+seed, 702, was added by rules fixed in the designs: in the factor study for every
+level whose selected test joint-win was within 0.15 of the reference's after two
+seeds (for full fine-tuning, where the design names no reference, the small edit was
+used as the reference), in the dense grid at the two rates bracketing each model's
+largest drop in neutral pass, and in the layer study for its confirmatory contrast;
+so some cells rest on three seeds and others on two. One such run, full fine-tuning
+at $10^{-4}$ with seed 702, stopped at a non-finite gradient and is reported missing,
+not imputed. Intervals are 95\% percentile bootstrap intervals over the 36 test tasks
+(10,000 draws, paired across the cells compared; the layer study also resamples seeds
+and random draws), descriptive except where a prediction is decided on one.
+
 \subsection{Protocol: configuring each approach without the test tasks}\label{sec:rule}
 
 The rule chooses a configuration from a small validation set of executable tasks, $V$
@@ -227,7 +256,8 @@ All runs used one NVIDIA RTX~3090 (24\,GB), with the software stack pinned to th
 the inherited stack (PyTorch~2.6.0, \texttt{transformers}~5.5.4, \texttt{peft}~0.19.1).
 Table~S1 of the supplementary material gives the cost of every body of evidence per
 model from the run ledgers; the four ledgers total 267.6 GPU-hours
-(Section~\ref{sec:selcost} for the selection cost).
+(Section~\ref{sec:selcost} for the selection cost). The configuration studies have a
+ledger of their own and are not included in this total.
 
 \paragraph{Use of AI tools in the conduct of this research.}
 Generative AI assistants (Anthropic's Claude, through the Claude Code command-line

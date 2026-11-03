@@ -52,7 +52,7 @@ Code-Model Fine-Tuning Need? Learning Rate, Executable Validation and Selection 
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\thefigure}{S\arabic{figure}}
 
-This supplement holds eighteen detail tables and one figure of the main paper: the compute of every body
+This supplement holds twenty-three detail tables and one figure of the main paper: the compute of every body
 of evidence (Table~\ref{tab:compute}, Sections~3.5 and~3.7 of the main paper), the
 sensitivity of the selection rule on the stored runs (Table~\ref{tab:sens},
 Section~4.5), the design of the pre-specified replication (Table~\ref{tab:confirm},
@@ -72,7 +72,9 @@ Section~5.1), the settings the rule selects on the stored runs
 outcomes (Figure~\ref{fig:confirm-test}, Section~5.2.3), the replication's eight
 pre-registered tests (Table~\ref{tab:confirm-primary}, Section~5.2.4) and the post hoc
 second round on Qwen-7B, its design, selection and outcomes
-(Table~\ref{tab:confirm2}, Section~5.2.4). Table bodies are
+(Table~\ref{tab:confirm2}, Section~5.2.4), and the detail tables of the three
+configuration studies (Tables~\ref{tab:factors-s4} to~\ref{tab:factors-s7},
+Sections~4.12 to~4.14). Table bodies are
 written by the analysis scripts of the replication package \citep{actregrr};
 abbreviations and settings are those of the main paper.
 
@@ -228,7 +230,7 @@ Contrast & Neutral pass on $T$ & $p$ & Directive joint-win on $T$ \\
 \begin{table}[htb]
 \caption{Directive joint-win on the test tasks by difficulty label (6 easy, 15 medium
 and 15 hard tasks; mean (SD) over the 20 runs), at the selected settings of
-Table~11 of the main paper.}
+Table~12 of the main paper.}
 \label{tab:eff-diff}
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -283,7 +285,7 @@ model (Table~\ref{tab:confirm-primary}) reflect the number of edits.
 \caption{The two comparisons added to the replication after its first results
 (Section~5.2.4 of the main paper): test tasks $T$, 20 runs per condition, mean (SD).
 $^{*}$: condition added; the other rows repeat conditions of the first round
-(Table~10 of the main paper) for comparison.}
+(Table~11 of the main paper) for comparison.}
 \label{tab:added}
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -492,7 +494,7 @@ Qwen-7B & one edit, $\lambda=1$, $10^{-3}$ & 0.20 & three edits, $\lambda=3$, $\
 \centering
 \includegraphics[width=\linewidth]{figs/fig_confirm_test.pdf}
 \caption{Pre-specified replication (Section~5.2.3 of the main paper): outcomes on the
-test tasks $T$ at the settings of Table~9 of the main paper. Small points: the 20 training runs of a condition;
+test tasks $T$ at the settings of Table~10 of the main paper. Small points: the 20 training runs of a condition;
 large markers: their means; dashed line: the base model (top row) or the directive
 prompt alone (bottom row). The plain small edit has three edits on StarCoder2-3B,
 Granite-3B and Qwen-7B.}
@@ -582,6 +584,241 @@ Condition & Edit at & $\lambda$ & $\lr$ & pass / joint-win & pass (SD) & Collaps
 \rawinput{sections/gen/confirm2_test}
 \bottomrule
 \end{tabular}}
+\end{table}
+
+\FloatBarrier
+\section*{The configuration studies}\label{sec:supp-factors}
+Detail tables of the three configuration studies (Sections~4.12 to~4.14 of the main
+paper), written from the reports \path{runs_factors/k_report.json},
+\path{s6_report.json} and \path{s7_report.json} of the replication package. Task loss
+only; outcomes on the 36 test tasks $T$; cell means over the seeds present.
+
+\begin{table}[htb]
+\caption{Dense learning-rate grid (Section~4.12 of the main paper): the plain small
+edit at the probe layer on four models and plain LoRA on two, 200 steps, test tasks.
+Neutral pass; directive joint-win; directive outputs that pass without reducing
+\lcomm{}; refactor rate under the directive prompt with outputs identical to the input
+and renamed copies excluded; number of seeds (a third seed at the two rates bracketing
+each model's largest drop in neutral pass). Base models on $T$: neutral pass 0.611,
+0.778, 1.000 and 0.194.}
+\label{tab:factors-s4}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{L{3.0cm}L{3.0cm}ccccccc}
+\toprule
+Model, approach & Outcome on $T$ & $3\times10^{-5}$ & $10^{-4}$ & $2\times10^{-4}$ &
+  $3\times10^{-4}$ & $5\times10^{-4}$ & $10^{-3}$ & $2\times10^{-3}$ \\
+\midrule
+Qwen-3B, small edit & neutral pass & 0.597 & 0.833 & 0.750 & 0.657 & 0.583 & 0.231 & 0.139 \\
+ & directive joint-win & 0.500 & 0.389 & 0.306 & 0.333 & 0.417 & 0.509 & 0.514 \\
+ & pass, no refactor & 0.028 & 0.009 & 0.014 & 0.009 & 0.019 & 0.000 & 0.000 \\
+ & refactor, copies excl. & 0.972 & 0.954 & 0.861 & 0.833 & 0.898 & 0.981 & 0.986 \\
+ & seeds & 2 & 3 & 2 & 3 & 3 & 3 & 2 \\
+\midrule
+StarCoder2-3B, small edit & neutral pass & 0.778 & 0.741 & 0.528 & 0.417 & 0.222 & 0.130 & 0.194 \\
+ & directive joint-win & 0.625 & 0.361 & 0.319 & 0.333 & 0.324 & 0.324 & 0.306 \\
+ & pass, no refactor & 0.153 & 0.111 & 0.097 & 0.074 & 0.028 & 0.009 & 0.000 \\
+ & refactor, copies excl. & 0.847 & 0.806 & 0.764 & 0.806 & 0.852 & 0.917 & 0.917 \\
+ & seeds & 2 & 3 & 2 & 3 & 3 & 3 & 2 \\
+\midrule
+Granite-3B, small edit & neutral pass & 0.972 & 0.444 & 0.111 & 0.222 & 0.181 & 0.264 & 0.097 \\
+ & directive joint-win & 0.519 & 0.250 & 0.292 & 0.333 & 0.306 & 0.431 & 0.333 \\
+ & pass, no refactor & 0.065 & 0.000 & 0.000 & 0.000 & 0.014 & 0.000 & 0.000 \\
+ & refactor, copies excl. & 0.935 & 0.861 & 0.819 & 0.875 & 0.819 & 0.875 & 0.903 \\
+ & seeds & 3 & 3 & 2 & 2 & 2 & 2 & 2 \\
+\midrule
+Qwen-7B, small edit & neutral pass & 0.315 & 0.222 & 0.181 & 0.181 & 0.111 & 0.028 & 0.042 \\
+ & directive joint-win & 0.556 & 0.509 & 0.569 & 0.583 & 0.583 & 0.611 & 0.597 \\
+ & pass, no refactor & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 \\
+ & refactor, copies excl. & 1.000 & 0.972 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 \\
+ & seeds & 3 & 3 & 2 & 2 & 2 & 2 & 2 \\
+\midrule
+Qwen-3B, LoRA & neutral pass & 0.778 & 0.653 & 0.569 & 0.569 & 0.528 & 0.157 & -- \\
+ & directive joint-win & 0.625 & 0.583 & 0.569 & 0.458 & 0.556 & 0.139 & -- \\
+ & pass, no refactor & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & -- \\
+ & refactor, copies excl. & 1.000 & 1.000 & 1.000 & 0.847 & 1.000 & 0.639 & -- \\
+ & seeds & 2 & 2 & 2 & 2 & 3 & 3 & -- \\
+\midrule
+StarCoder2-3B, LoRA & neutral pass & 0.403 & 0.472 & 0.278 & 0.454 & 0.296 & 0.000 & -- \\
+ & directive joint-win & 0.472 & 0.500 & 0.333 & 0.481 & 0.259 & 0.000 & -- \\
+ & pass, no refactor & 0.000 & 0.000 & 0.000 & 0.009 & 0.000 & 0.000 & -- \\
+ & refactor, copies excl. & 0.958 & 0.986 & 0.750 & 0.935 & 0.981 & 0.986 & -- \\
+ & seeds & 2 & 2 & 2 & 3 & 3 & 2 & -- \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[htb]
+\caption{Route test (Section~4.12 of the main paper): the small edit at the probe layer
+trained for 800 steps and evaluated after 100, 200, 400 and 800 steps (two seeds).
+Each cell: test neutral pass (final norm of the edit). The equal-product diagonal is
+$2\times10^{-3}$ at 100 steps, $10^{-3}$ at 200, $5\times10^{-4}$ at 400 and
+$2.5\times10^{-4}$ at 800.}
+\label{tab:factors-diag}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcccc}
+\toprule
+Model & $\lr$ & 100 steps & 200 steps & 400 steps & 800 steps \\
+\midrule
+Qwen-3B & $2.5\times10^{-4}$ & 0.569 (1.35) & 0.653 (1.36) & 0.639 (1.37) & 0.639 (1.37) \\
+ & $5\times10^{-4}$ & 0.681 (1.79) & 0.639 (1.81) & 0.625 (1.83) & 0.583 (1.86) \\
+ & $10^{-3}$ & 0.167 (2.81) & 0.292 (3.22) & 0.347 (3.22) & 0.347 (3.23) \\
+ & $2\times10^{-3}$ & 0.139 (4.23) & 0.139 (4.23) & 0.153 (4.22) & 0.208 (4.21) \\
+\midrule
+StarCoder2-3B & $2.5\times10^{-4}$ & 0.611 (1.98) & 0.500 (2.24) & 0.431 (2.34) & 0.181 (2.47) \\
+ & $5\times10^{-4}$ & 0.208 (2.68) & 0.194 (2.76) & 0.139 (2.84) & 0.111 (2.96) \\
+ & $10^{-3}$ & 0.264 (3.49) & 0.167 (3.57) & 0.139 (3.64) & 0.083 (3.74) \\
+ & $2\times10^{-3}$ & 0.236 (5.55) & 0.194 (5.58) & 0.153 (5.61) & 0.194 (5.66) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htb]
+\caption{Factor study and full fine-tuning (Section~4.13 of the main paper): each
+level at the rate selected on $V$ (the joint-win objective among the rates within 0.05
+of the base model's $V$ neutral pass; a level with no safe rate, ``no'', enters at its
+lowest rate). Batch levels are keyed by the batch-size-1 rate they were scaled from.
+Probe layer: 25 on both 3B models; the last layer is 35 on Qwen-3B and 29 on
+StarCoder2. Test tasks; directive prompt unless the column says neutral. Strict
+refactor: the class the test uses loses cohesion and keeps the interface the test
+calls (post hoc classifier). The seed-702 run of full fine-tuning at $10^{-4}$ stopped
+at a non-finite gradient and is missing.}
+\label{tab:factors-s5}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lL{4.6cm}ccccccccccc}
+\toprule
+ & & & & Safe & Neutral & Joint- & Pass, no & Fail, & Fail, no & Refactor, & Strict \\
+Model & Level & $\lr$ & Seeds & rate & pass & win & refactor & refactor & refactor &
+  copies excl. & refactor \\
+\midrule
+Qwen-3B & base model & -- & -- & -- & 0.611 & 0.333 & -- & -- & -- & -- & -- \\
+ & small edit, probe layer, batch 1 (reference) & $3\times10^{-4}$ & 3 & yes & 0.657 & 0.333 & 0.009 & 0.500 & 0.157 & 0.833 & 0.019 \\
+ & batch 4 & $10^{-4}$ & 3 & no & 0.769 & 0.472 & 0.000 & 0.528 & 0.000 & 1.000 & 0.028 \\
+ & batch 8 & $3\times10^{-4}$ & 3 & yes & 0.796 & 0.389 & 0.083 & 0.472 & 0.056 & 0.861 & 0.176 \\
+ & small edit, probe layer $-3$ & $10^{-4}$ & 3 & no & 0.213 & 0.528 & 0.009 & 0.463 & 0.000 & 0.991 & 0.028 \\
+ & small edit, probe layer $+3$ & $10^{-4}$ & 3 & yes & 0.731 & 0.417 & 0.000 & 0.583 & 0.000 & 1.000 & 0.037 \\
+ & small edit, last layer & $10^{-4}$ & 3 & yes & 0.528 & 0.296 & 0.037 & 0.546 & 0.120 & 0.843 & 0.037 \\
+ & LoRA, all layers & $10^{-4}$ & 2 & yes & 0.653 & 0.583 & 0.000 & 0.417 & 0.000 & 1.000 & 0.069 \\
+ & LoRA, probe layer only & $10^{-4}$ & 2 & yes & 0.639 & 0.542 & 0.000 & 0.458 & 0.000 & 1.000 & 0.042 \\
+ & LoRA, last layer only & $3\times10^{-4}$ & 3 & yes & 0.639 & 0.278 & 0.009 & 0.481 & 0.231 & 0.759 & 0.009 \\
+ & full fine-tuning of the probe layer & $3\times10^{-6}$ & 3 & yes & 0.630 & 0.472 & 0.000 & 0.528 & 0.000 & 1.000 & 0.000 \\
+ & full fine-tuning of the last layer & $3\times10^{-5}$ & 3 & yes & 0.667 & 0.380 & 0.000 & 0.593 & 0.028 & 0.972 & 0.028 \\
+\midrule
+StarCoder2-3B & base model & -- & -- & -- & 0.778 & 0.583 & -- & -- & -- & -- & -- \\
+ & small edit, probe layer, batch 1 (reference) & $10^{-4}$ & 3 & no & 0.741 & 0.361 & 0.111 & 0.444 & 0.083 & 0.806 & 0.037 \\
+ & batch 4 & $10^{-4}$ & 3 & yes & 0.815 & 0.417 & 0.194 & 0.315 & 0.074 & 0.731 & 0.000 \\
+ & batch 8 & $10^{-4}$ & 2 & yes & 0.806 & 0.514 & 0.194 & 0.292 & 0.000 & 0.806 & 0.028 \\
+ & small edit, probe layer $-3$ & $10^{-4}$ & 3 & no & 0.481 & 0.222 & 0.074 & 0.546 & 0.157 & 0.769 & 0.046 \\
+ & small edit, probe layer $+3$ & $10^{-4}$ & 2 & yes & 0.819 & 0.569 & 0.153 & 0.250 & 0.028 & 0.819 & 0.069 \\
+ & small edit, last layer & $10^{-4}$ & 3 & yes & 0.880 & 0.370 & 0.130 & 0.435 & 0.065 & 0.806 & 0.037 \\
+ & LoRA, all layers & $3\times10^{-4}$ & 3 & yes & 0.454 & 0.481 & 0.009 & 0.454 & 0.056 & 0.935 & 0.028 \\
+ & LoRA, probe layer only & $10^{-4}$ & 3 & yes & 0.833 & 0.407 & 0.139 & 0.407 & 0.046 & 0.815 & 0.009 \\
+ & LoRA, last layer only & $10^{-4}$ & 3 & no & 0.870 & 0.361 & 0.093 & 0.537 & 0.009 & 0.898 & 0.028 \\
+ & full fine-tuning of the probe layer & $3\times10^{-6}$ & 2 & yes & 0.750 & 0.667 & 0.208 & 0.125 & 0.000 & 0.792 & 0.028 \\
+ & full fine-tuning of the last layer & $3\times10^{-6}$ & 3 & no & 0.917 & 0.231 & 0.111 & 0.593 & 0.065 & 0.824 & 0.000 \\
+\midrule
+Qwen-1.5B & base model & -- & -- & -- & 0.611 & -- & -- & -- & -- & -- & -- \\
+ & full fine-tuning, all weights & $3\times10^{-6}$ & 3 & no & 0.296 & 0.222 & 0.000 & 0.778 & 0.000 & 1.000 & 0.111 \\
+ & small edit, layer 19 & $10^{-4}$ & 3 & no & 0.269 & 0.213 & 0.000 & 0.759 & 0.028 & 0.972 & 0.000 \\
+ & LoRA, all layers & $3\times10^{-4}$ & 2 & yes & 0.417 & 0.458 & 0.000 & 0.542 & 0.000 & 1.000 & 0.000 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[htb]
+\caption{Top-$k$ study (Section~4.14 of the main paper): LoRA on the top $k$ layers of
+the ranking by probe AUC, on the $k$ deepest layers and on random $k$ layers (mean over
+three draws), at the rate selected on $V$ (seeds 700 and 701; the third seed of the
+confirmatory contrast is in the main text). Top-1 and top-3 on both models, and top-5
+on StarCoder2, are arbitrary $k$-sets from near-tied layers by the design's stability
+rule; on Qwen-3B the ranking follows depth. ``--'': arm not in the design.}
+\label{tab:factors-s6}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{Qwen-3B} & \multicolumn{3}{c}{StarCoder2-3B} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+$k$ & Top & Deepest & Random & Top & Deepest & Random \\
+\midrule
+\multicolumn{7}{l}{\emph{$T$ directive joint-win}} \\
+0 (base) & 0.333 &  &  & 0.583 &  &  \\
+1 & 0.431 & 0.167 & 0.412 & 0.306 & 0.264 & 0.352 \\
+3 & 0.403 & 0.333 & 0.440 & 0.347 & 0.236 & 0.389 \\
+5 & 0.528 & 0.361 & 0.546 & 0.361 & 0.347 & 0.394 \\
+10 & 0.472 & -- & 0.514 & 0.264 & -- & 0.403 \\
+15 & 0.486 & -- & -- & 0.458 & -- & -- \\
+all & 0.458 &  &  & 0.514 &  &  \\
+\midrule
+\multicolumn{7}{l}{\emph{$T$ neutral pass}} \\
+0 (base) & 0.611 &  &  & 0.778 &  &  \\
+1 & 0.806 & 0.611 & 0.644 & 0.083 & 0.806 & 0.449 \\
+3 & 0.528 & 0.583 & 0.542 & 0.083 & 0.611 & 0.361 \\
+5 & 0.653 & 0.639 & 0.718 & 0.083 & 0.556 & 0.292 \\
+10 & 0.514 & -- & 0.486 & 0.056 & -- & 0.454 \\
+15 & 0.444 & -- & -- & 0.458 & -- & -- \\
+all & 0.569 &  &  & 0.542 &  &  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htb]
+\caption{Single-layer study (Section~4.14 of the main paper): LoRA on one decoder layer
+at a time, $\lr=3\times10^{-4}$, seed 700, test tasks. AUC: mean cross-validated AUC
+of the linear cohesion probe at that layer. Base models: neutral pass 0.611 and
+0.778, directive joint-win 0.333 and 0.583. One seed: a single layer's rate has a
+binomial standard error of about 0.08.}
+\label{tab:factors-s7}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rcccccc}
+\toprule
+ & \multicolumn{3}{c}{Qwen-3B} & \multicolumn{3}{c}{StarCoder2-3B} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Layer & AUC & Neutral pass & Joint-win & AUC & Neutral pass & Joint-win \\
+\midrule
+0 & 0.722 & 0.639 & 0.389 & 0.786 & 0.778 & 0.444 \\
+1 & 0.764 & 0.500 & 0.083 & 0.933 & 0.556 & 0.556 \\
+2 & 0.892 & 0.722 & 0.500 & 0.983 & 0.806 & 0.417 \\
+3 & 0.904 & 0.917 & 0.556 & 0.988 & 0.833 & 0.389 \\
+4 & 0.893 & 0.639 & 0.139 & 0.984 & 0.833 & 0.250 \\
+5 & 0.874 & 0.806 & 0.361 & 0.985 & 0.361 & 0.278 \\
+6 & 0.912 & 0.889 & 0.500 & 0.979 & 0.611 & 0.528 \\
+7 & 0.886 & 0.667 & 0.333 & 0.982 & 0.361 & 0.306 \\
+8 & 0.924 & 0.917 & 0.500 & 0.980 & 0.472 & 0.500 \\
+9 & 0.940 & 0.972 & 0.194 & 0.978 & 0.222 & 0.139 \\
+10 & 0.951 & 0.889 & 0.361 & 0.966 & 0.444 & 0.528 \\
+11 & 0.935 & 0.917 & 0.583 & 0.965 & 0.500 & 0.417 \\
+12 & 0.912 & 0.861 & 0.472 & 0.966 & 0.361 & 0.389 \\
+13 & 0.899 & 0.667 & 0.500 & 0.973 & 0.472 & 0.222 \\
+14 & 0.903 & 0.694 & 0.528 & 0.982 & 0.333 & 0.389 \\
+15 & 0.918 & 0.444 & 0.528 & 0.984 & 0.333 & 0.361 \\
+16 & 0.894 & 0.444 & 0.472 & 0.986 & 0.611 & 0.444 \\
+17 & 0.922 & 0.472 & 0.306 & 0.989 & 0.389 & 0.444 \\
+18 & 0.933 & 0.500 & 0.389 & 0.985 & 0.306 & 0.278 \\
+19 & 0.939 & 0.361 & 0.306 & 0.990 & 0.167 & 0.417 \\
+20 & 0.981 & 0.500 & 0.417 & 0.993 & 0.028 & 0.417 \\
+21 & 0.953 & 0.583 & 0.306 & 0.992 & 0.083 & 0.361 \\
+22 & 0.936 & 0.778 & 0.278 & 0.992 & 0.556 & 0.278 \\
+23 & 0.958 & 0.722 & 0.417 & 0.991 & 0.833 & 0.556 \\
+24 & 0.965 & 0.667 & 0.333 & 0.990 & 0.667 & 0.472 \\
+25 & 0.972 & 0.861 & 0.417 & 0.991 & 0.889 & 0.389 \\
+26 & 0.982 & 0.667 & 0.500 & 0.991 & 0.694 & 0.333 \\
+27 & 0.981 & 0.444 & 0.306 & 0.989 & 0.472 & 0.278 \\
+28 & 0.985 & 0.444 & 0.444 & 0.989 & 0.833 & 0.472 \\
+29 & 0.989 & 0.333 & 0.389 & 0.990 & 0.694 & 0.194 \\
+30 & 0.988 & 0.472 & 0.417 &  &  &  \\
+31 & 0.982 & 0.778 & 0.417 &  &  &  \\
+32 & 0.995 & 0.778 & 0.472 &  &  &  \\
+33 & 0.993 & 0.639 & 0.444 &  &  &  \\
+34 & 0.995 & 0.556 & 0.417 &  &  &  \\
+35 & 0.993 & 0.639 & 0.194 &  &  &  \\
+\bottomrule
+\end{tabular}
 \end{table}
 
 \FloatBarrier

@@ -46,9 +46,10 @@ which every result is reported.
 
 \paragraph{Research questions.}
 \begin{description}
-\item[RQ1 (rule and alternatives).] How can the configuration be chosen per model
-from validation tasks alone, and how does the pre-specified joint-win objective
-compare with alternative selection procedures on the same candidates?
+\item[RQ1 (rule, alternatives and configuration choices).] How can the configuration
+be chosen per model from validation tasks alone: how does the pre-specified joint-win
+objective compare with alternative selection procedures on the same candidates, how
+does the learning rate act, and which other configuration choices matter?
 \item[RQ2 (pre-specified evaluation).] Under the rule, how do the six approaches
 compare on held-out test tasks in a replication whose rule, seeds and tests were
 written before its runs?
@@ -63,6 +64,14 @@ joint-win objective (test pass 0.622 against 0.587), the usefulness-only and
 lowest-loss rules pick a rate above $10^{-4}$ in half or more of the groups and leave
 most of them unsafe, and only the executable check reveals the quarter of the groups
 in which nothing in the searched space is safe.
+\emph{RQ1 (configuration studies; predictions frozen before their runs; task loss
+only):} a higher rate lowers the neutral pass rate on every model, while the
+joint-win, which follows whether the refactored outputs still pass, has no common
+peak; within a grid of batch sizes, edited layers, LoRA placements and one-layer full
+fine-tuning the rate explains more of the variance in safety than the choice itself,
+although at one rate the single trained layer moves the neutral pass rate from 0.03
+to 0.89; full fine-tuning of a 1.5B model is no more useful than the small edit; and
+layers ranked by probe accuracy are not resolved from random layers.
 \emph{RQ2 (pre-specified; one post hoc round):} under the rule, the regularized
 one-layer edit is safe on all four models, the plain edit on Qwen-3B with one layer
 and on Qwen-7B with three, and plain LoRA on two models, while adding the regularizer
@@ -118,10 +127,15 @@ approaches under the rule on four models, including the pre-registered hypothese
 the main study and a replication written before its runs, with one post hoc round
 reported as such (RQ2). (4)~An analysis that separates a model that refactors safely
 from one that has stopped refactoring, and a rewrite constraint that makes the
-trade-off explicit (RQ3).
+trade-off explicit (RQ3). (5)~Three configuration studies whose 17 predictions were
+frozen before their runs (5 held, 10 not held, 2 not resolved): how the learning rate
+acts on safety and on the joint-win, whether batch size, training length, the edited
+layer, LoRA on one layer or all, and full fine-tuning of one layer or of every weight
+matter once the rate is chosen, and whether layers ranked by probe accuracy, or any
+single layer, are better places to train (RQ1).
 
 \paragraph{Status of the evidence.}\label{sec:status}
-Four labels are used throughout. \emph{Pre-specified}: the five hypotheses of the
+Five labels are used throughout. \emph{Pre-specified}: the five hypotheses of the
 main study on Qwen-3B, committed before data collection (tag
 \texttt{design-freeze-2026-09-30}; Section~\ref{sec:study1}), and the design of the
 replication, dated by the order of its run ledger (Section~\ref{sec:confirm-design}).
@@ -134,7 +148,12 @@ the replication's candidates (Sections~\ref{sec:rules} to~\ref{sec:rules-ties}),
 in-sample on the grid and prospective on the replication, and every other rule is
 defined after the fact, when the test-stage outcomes of the joint-win picks were
 known; only the selection-stage outcomes that decide the out-of-sample comparison
-were produced after every rule was fixed (Section~\ref{sec:threats-scope}). Each result paragraph carries its label.
+were produced after every rule was fixed (Section~\ref{sec:threats-scope}).
+\emph{Frozen-prediction studies}: the three configuration studies
+(Sections~\ref{sec:lr-route} to~\ref{sec:layers-probe}), new runs whose designs and
+predictions were committed before any of their cells ran
+(Section~\ref{sec:factors-design}); they are exploratory with respect to the
+replication. Each result paragraph carries its label.
 Sections~\ref{sec:background} and~\ref{sec:method} give the background and the
 setting, Sections~\ref{sec:rq1}--\ref{sec:rq3} answer the three questions, and
 Sections~\ref{sec:discussion}--\ref{sec:conclusion} discuss, qualify and conclude.
