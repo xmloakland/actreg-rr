@@ -319,7 +319,7 @@ def evaluate() -> dict:
     res["inputs"] = {"out_dir": R.out_dir(), "seeds": list(SEEDS), "diag_seeds": list(DIAG_SEEDS),
                      "bootstrap": {"b": S.B_DEFAULT, "seed": S.SEED_DEFAULT, "level": 0.95,
                                    "kind": "percentile, over the 36 T tasks, paired across cells"},
-                     "actreg3_src": C.ACTREG3_SRC, "actreg3_commit": C.actreg3_commit()}
+                     "classifiers": C.CLASSIFIERS}
     return res
 
 

@@ -36,9 +36,9 @@ READINGS = [
     "the same on V is given as a sensitivity. If one-layer LoRA has no such lr in the grid, (b) holds.",
     "K8(b): the drop is base T neutral pass minus full fine-tuning's T neutral pass, at each lr >= 3e-5 "
     "(3e-5 and 1e-4); both must reach 0.15.",
-    "Secondary outcomes use actreg3's classifiers imported read-only (they are not in this harness): "
-    "copy-excluded refactor = alias.py's `refac` (not exact copy, not strict renamed copy, mean_red > 0); "
-    "strict refactor = prim_red > 0 and failacct_ast.account finds code and no interface break.",
+    "Secondary outcomes use the post hoc classifiers of actreg2.fx_classify: "
+    "copy-excluded refactor (not exact copy, not strict renamed copy, mean_red > 0); "
+    "strict refactor = prim_red > 0 and the output has code and no interface break.",
 ]
 
 
@@ -168,8 +168,9 @@ def markdown(res: dict) -> str:
     i = res["inputs"]
     L = ["# K1-K8: configuration-factor predictions (DESIGN.md, frozen 2026-10-31)", "",
          "Command: `python -m actreg2.k_report --out ../runs_factors/k_report.json` (CPU only). "
-         "Harness HEAD at run time %s (the report code is committed together with this report); actreg3 classifiers at %s (%s). Inputs: %s." % (
-             i.get("harness_commit"), i["actreg3_commit"], i["actreg3_src"], i["out_dir"]), "",
+         "Harness HEAD at run time %s (the report code is committed together with this report); classifiers %s. Inputs: %s." % (
+             i.get("harness_commit"), i.get("classifiers") or "at %s (%s)" % (i.get("actreg3_commit"), i.get("actreg3_src")),
+             i["out_dir"]), "",
          "Everything here is exploratory with respect to the registered replication. Two seeds (three "
          "where the rule added one) are few, and are stated as such.", "",
          "## Verdicts", "", "| prediction | verdict |", "|---|---|"]

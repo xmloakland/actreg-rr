@@ -75,7 +75,10 @@ second round on Qwen-7B, its design, selection and outcomes
 (Table~\ref{tab:confirm2}, Section~5.2.4), and the detail tables of the three
 configuration studies (Tables~\ref{tab:factors-s4} to~\ref{tab:factors-s7},
 Sections~4.12 to~4.14). Table bodies are
-written by the analysis scripts of the replication package \citep{actregrr};
+written by the analysis scripts of the replication package \citep{actregrr}, those of
+Tables~\ref{tab:factors-s4} to~\ref{tab:factors-s7} by
+\path{paper/manuscript/gen_round3_tables.py} from the reports of the configuration
+studies;
 abbreviations and settings are those of the main paper.
 
 \section*{The pre-registered contrasts of the regularized edit}\label{sec:supp-contrasts}
@@ -589,9 +592,10 @@ Condition & Edit at & $\lambda$ & $\lr$ & pass / joint-win & pass (SD) & Collaps
 \FloatBarrier
 \section*{The configuration studies}\label{sec:supp-factors}
 Detail tables of the three configuration studies (Sections~4.12 to~4.14 of the main
-paper), written from the reports \path{runs_factors/k_report.json},
-\path{s6_report.json} and \path{s7_report.json} of the replication package. Task loss
-only; outcomes on the 36 test tasks $T$; cell means over the seeds present.
+paper), written by \path{paper/manuscript/gen_round3_tables.py} from the reports
+\path{runs_factors/k_report.json}, \path{s6_report.json} and \path{s7_report.json} of
+the replication package. Task loss only; outcomes on the 36 test tasks $T$; cell means
+over the seeds present.
 
 \begin{table}[htb]
 \caption{Dense learning-rate grid (Section~4.12 of the main paper): the plain small
@@ -769,7 +773,10 @@ all & 0.569 &  &  & 0.542 &  &  \\
 \begin{table}[htb]
 \caption{Single-layer study (Section~4.14 of the main paper): LoRA on one decoder layer
 at a time, $\lr=3\times10^{-4}$, seed 700, test tasks. AUC: mean cross-validated AUC
-of the linear cohesion probe at that layer. Base models: neutral pass 0.611 and
+of the linear cohesion probe at that layer (mean over five group-shuffled repeats).
+Eleven cells (Qwen-3B layers 13, 25, 27, 32, 35; StarCoder2 layers 6, 12, 13, 20, 25,
+29) had run in the other studies before this study's design was frozen and are
+shared. Base models: neutral pass 0.611 and
 0.778, directive joint-win 0.333 and 0.583. One seed: a single layer's rate has a
 binomial standard error of about 0.08.}
 \label{tab:factors-s7}

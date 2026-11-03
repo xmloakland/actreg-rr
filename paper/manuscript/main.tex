@@ -83,8 +83,9 @@ rate on every model while the joint-win, which follows whether the refactored ou
 still pass, has no common peak; that within a grid of batch sizes, edited layers, LoRA
 placements and one-layer full fine-tuning the rate explains more of the variance in
 safety than the choice itself, although at one rate the single trained layer moves
-the neutral pass rate from 0.03 to 0.89; that full fine-tuning of a 1.5B model is no
-more useful than the small edit; and that layers ranked by probe accuracy are not
+the neutral pass rate from 0.03 to 0.89; that full fine-tuning of a 1.5B model is not
+shown to be more useful than the small edit (the criterion holds on the point
+estimate); and that layers ranked by probe accuracy are not
 resolved from random layers (gap $-0.057$, $[-0.133, 0.020]$). Results repeat over
 training runs, not over tasks.
 \end{abstract}

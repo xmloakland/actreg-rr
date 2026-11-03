@@ -28,8 +28,8 @@ method-specific strength chosen per model, from tasks with executable tests, wit
 touching the tasks on which the result is reported; how one such strength was
 calibrated once, on one model, in an earlier study is one instance of the problem
 (Section~\ref{sec:reuse}). The cause and the mechanism of the collapse are outside
-this paper's scope; its stored training runs are shared with a companion manuscript
-under review that asks a different question, what the collapse is.
+this paper's scope. The stored runs are also analysed in a separate study; this paper
+uses them only as the candidates and the evidence for configuring the fine-tuning.
 
 \paragraph{This study.}
 We study the choice of a fine-tuning configuration per code model from a small
@@ -70,7 +70,8 @@ joint-win, which follows whether the refactored outputs still pass, has no commo
 peak; within a grid of batch sizes, edited layers, LoRA placements and one-layer full
 fine-tuning the rate explains more of the variance in safety than the choice itself,
 although at one rate the single trained layer moves the neutral pass rate from 0.03
-to 0.89; full fine-tuning of a 1.5B model is no more useful than the small edit; and
+to 0.89; full fine-tuning of a 1.5B model is not shown to be more useful than the
+small edit (the criterion holds on the point estimate); and
 layers ranked by probe accuracy are not resolved from random layers.
 \emph{RQ2 (pre-specified; one post hoc round):} under the rule, the regularized
 one-layer edit is safe on all four models, the plain edit on Qwen-3B with one layer

@@ -100,10 +100,11 @@ grid and 4 of 16 on the replication's candidates (Section~\ref{sec:rules-ties}).
 \item \emph{Give every approach the same choice of how many layers to edit:} on
 Qwen-7B the two edits differ in safety only when their numbers of edits differ
 (Section~\ref{sec:confirm-res-primary}). Select the layers on the validation set as
-well, rather than by probe accuracy: with the task loss, the probe layer was not a
-special place for the plain edit, layers ranked by probe accuracy were not resolved
-from random ones, and a layer's probe accuracy did not predict how useful it was to
-train (Section~\ref{sec:layers-probe}).
+well, rather than by probe accuracy: in these configuration studies, for the plain
+edit trained with the task loss, the probe layer was not special (K5), layers ranked
+by probe accuracy were not resolved from random ones (S6-2), and a layer's probe
+accuracy showed no association with how useful it was to train in the single-layer
+sweep ($|\rho|\le0.16$, one seed; Section~\ref{sec:layers-probe}).
 \item \emph{Before deploying, measure the gain over the prompt alone and the share of
 unchanged outputs on held-out tasks.} In the replication the gains were $+0.21$
 (Qwen-3B), $+0.08$ (Granite), $-0.01$ (StarCoder2) and $-0.05$ (Qwen-7B, three edits,
@@ -140,8 +141,9 @@ on studies that train with such objectives
 \citep{zou2024circuitbreakers,wu2025safetyprobe,wang2026rightmakesmight}; and probe
 accuracy selects a workable layer, not the configuration \citep{hewitt2019control}.
 For training with the task loss alone, the configuration studies add that a layer's
-probe accuracy did not predict how useful it was to train, over every layer of two
-models, and that the near-tied top of a ranking by probe accuracy was unstable under
+probe accuracy showed no association with how useful it was to train in a sweep over
+every layer of two models ($|\rho|\le0.16$, one seed), and that the near-tied top of a
+ranking by probe accuracy was unstable under
 resampling of the probe's training pairs (Section~\ref{sec:layers-probe}); a study
 that chooses layers by probe accuracy needs a random-layer control of the same size.
 And a share of variance explained by the learning rate within one grid

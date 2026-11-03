@@ -565,7 +565,7 @@ objective (pre-specified) in the text.
 | number (where used) | source |
 |---|---|
 | lowest safe lr minus joint-win: T pass +0.035 [0.003, 0.079], T joint -0.013 [-0.043, 0.013]; unconstrained lowest lr +0.035 [-0.001, 0.082]; safety +0.026 [-0.008, 0.072]; usefulness -0.095 [-0.178, -0.025], joint -0.021 [-0.102, 0.032]; loss -0.123 [-0.202, -0.057], joint -0.058 [-0.143, 0.014] (4.8, RQ1 answer, 07 step 4, 08, abstract, 09, README) | rule_compare.md same-source paired table (proposed minus rule), signs flipped |
-| picks above 1e-4 over the 16 OOS groups: usefulness 8 (1e-3 in 5), lowest loss 12 (1e-3 in 8), joint-win 7 (never 1e-3), lowest safe lr 3 (never 1e-3), unconstrained lowest lr 0 (1e-4 in all 16); inherited 1e-3 in all 5 groups with an outcome (4.8 "What separates the rules", RQ1 answer, 01, abstract, 09) | rule_compare.md OOS per-model tables, column "pick", rows per rule (counted by C:/Users/yangx/AppData/Local/Temp/claude/D--se-quality/841a011c-2357-42a8-a435-cf435f31ec92/scratchpad/oos_lr.py); inherited: rule_compare.json confirm_oos.outcomes.groups[*].rules.R-inherited.lr |
+| picks above 1e-4 over the 16 OOS groups: usefulness 8 (1e-3 in 5), lowest loss 12 (1e-3 in 8), joint-win 7 (never 1e-3), lowest safe lr 3 (never 1e-3), unconstrained lowest lr 0 (1e-4 in all 16); inherited 1e-3 in all 5 groups with an outcome (4.8 "What separates the rules", RQ1 answer, 01, abstract, 09) | rule_compare.md OOS per-model tables, column "pick", rows per rule (counted from the per-model tables by a one-off script that was not kept; recount from the column "pick"); inherited: rule_compare.json confirm_oos.outcomes.groups[*].rules.R-inherited.lr |
 | inherited: 5 of 5 groups with an outcome unsafe (abstract "5 of 5", 01, 09, README) | rule_compare.json confirm_oos.outcomes.groups[*].rules.R-inherited.unsafe_T (all true); md same-source pooled R-inherited unsafe 5 |
 | 01 example, Qwen-3B plain edit: development split, lowest loss and usefulness all pick lr 1e-3, T pass 0.463 (text 0.46), 1 of 3 runs collapsed; base T pass 0.611 (text 0.61); lowest safe lr 1e-4, T pass 0.787 (text 0.79); all from the selection-stage runs (S1b) | rule_compare.md OOS Qwen-3B table rows "edit plain" R-usefulness, R-loss, R-lowlr-safe; header "base ... T pass 0.611"; json groups["qwen3b / edit plain"].rules.R-inherited (lr 0.001, T_neutral 0.463, s1b) |
 | check's benefit as a filter: one group, sc2_3b LoRA plain, -0.056 (unconstrained minus lowest safe); +0.065 summed for the unconstrained rate in the two no-safe-V groups (+0.111 granite3b LoRA + ActReg, -0.046 granite3b edit plain) (4.8, RQ1 answer, 08) | rule_compare.json confirm_oos.outcomes.same_source.claims.unconstrained_wins_only_where_nothing_is_safe (groups_safe_V, groups_no_safe_V, sum_delta_no_safe_V 0.0648) |
@@ -603,8 +603,8 @@ Abbreviations (paths relative to `D:\actreg_rr\runs_factors`):
 - `pr` = `probe_rank/<model>.json`; `boot` = `probe_rank/<model>_boot.json`.
 - `third` = `third_seed/{s4,s5,fullft}_rule.json`; selection code `harness/actreg2/factors_report.py` `select()`
   (no safe lr -> the lowest lr), `ref_of()` (fullft reference = F1).
-- Supplement Tables S19-S23 were written by
-  `C:/Users/yangx/AppData/Local/Temp/claude/D--se-quality/841a011c-2357-42a8-a435-cf435f31ec92/scratchpad/k3/gen_tables.py`
+- Supplement Tables S19-S23 were written by `paper/manuscript/gen_round3_tables.py` (run from
+  `paper/manuscript`: `python gen_round3_tables.py <out_dir>`; output identical to the bodies in supplement.tex)
   from `kr.secondary` (S19), `kr.k2.per_model.<m>.neutral_t_pass` / `edit_norm` (S20), the `kr.md` "Secondary outcomes"
   table plus `kr.k4.per_level.<set>.lowest_safe_lr` (safe column) and `kr.k8.selected` (S21),
   `s6.selected.per_model.<m>.curves.{directive_joint,neutral_pass}` (S22), and `s7.<m>.rows` (S23); each cell is that
@@ -707,3 +707,22 @@ Abbreviations (paths relative to `D:\actreg_rr\runs_factors`):
 | 08: K8 upper end 0.130 vs line 0.10; S6-1 sc2 lower ends 0.000 and -0.028 vs 0.10; K1 rise interval [-0.139, 0.148] | kr.k8.full_minus.F1.hi; s6.md all - top(1) / all - random(1) sc2_3b; kr.k1.per_model.sc2_3b.copyex_rise_5e-4_minus_3e-5 |
 | 08 internal: joint-win of the small edit highest at an end of its seven rates on three of four models | kr.k1.per_model.<m>.peak_lrs (qwen3b 2e-3, sc2_3b 3e-5, granite3b 3e-5; qwen7b 1e-3 interior) |
 | 07: LoRA forgets less (citation only) | \citep{biderman2024lora} (already in refs.bib) |
+
+### Verifier wording pass (2026-11-03)
+
+Wording only; no new analysis. 04 sections 4.12-4.14 moved verbatim to `sections/04b_rq1_config.tex` (input from 04;
+numbering unchanged). Classifiers vendored: `harness/actreg2/fx_classify.py` (fx_cells points at it), checked identical
+to the run-time import on 1410 stored records of `runs_factors/*/cells` by `harness/tests/test_fx_classify.py`.
+
+| number / fact (where used) | source |
+|---|---|
+| K8 first part met on the point estimate only: +0.009 [-0.111, 0.130] crosses 0.10 -> "not shown to be more useful" (abstract, 01, 4.13, RQ1 answer, 09) | kr.k8.full_minus.F1 |
+| 11 single-layer cells (F2@L<d>, lr 3e-4, s700) evaluated before tag s7-design-v1 (2026-11-02 15:20 -0500): qwen3b 13, 25, 27, 32, 35; sc2_3b 6, 12, 13, 20, 25, 29; of 66 (03, Table 9 caption, 4.14, 08, S23 caption) | `runs_factors/ledger.jsonl`, first `fx_eval` line of each `fxT__fx__<m>__F2@L<d>__bs1__st200__lr0.0003__s700__*` key (earliest 2026-10-31T17:48:11) against the tag time |
+| S7-2 differences 0.056 (0.667 - 0.611) and 0.181 (0.667 - 0.486), below the design's 0.2 | s7.<m>.s7_2; DESIGN_s7 "Resolution" |
+| S7-1 \|rho\| <= 0.16, no interval in the report | s7.<m>.s7_1 (spearman, p, partial_depth only) |
+| K2 sc2_3b ratio 0.292 [0.081, 0.818] met on the point estimate (< 0.5), fails on rho -0.478 > -0.6; qwen3b ratio 0.973 | kr.k2.per_model.<m> (held_range, held_norm) |
+| copy-excluded refactor 0.639 to 1.000 per dense-grid cell (4.12, RQ1 answer, 08, 09) | kr.secondary s4.* copyex (min s4.qwen3b.F2.lr0.001 0.6389, max 1.000) |
+| batch 4 / 8 at 200 examples seen = 50 / 25 optimizer steps (4.12, 4.13) | DESIGN "S5 factors" (batch {4,8} at 200 examples seen) |
+| seeds per cell: s5 53 of 70 on 3 seeds, fullft 6 of 10, s4 16 of 40, diag 2 seeds (08) | kr.secondary `seeds` lengths (counted by script); kr.inputs.diag_seeds |
+| AUC 0.976 (plain GroupKFold, paper 1's estimator) vs 0.972 (mean C0 over 5 repeats, the ranking and Table S23) at qwen3b layer 25 | pr.qwen3b.stage0_check["26"]; pr.qwen3b.per_layer["25"].c0_auc |
+| s6_third_seed.json supersedes s6_report's two-seed S6-2 (10) | s6t (seeds 700-702); s6.md "Verdicts" (seeds 700-701) |

@@ -32,20 +32,27 @@ layer.
 Three configuration studies, with the task loss alone and 17 predictions frozen
 before their runs, show how the learning rate acts and what else must be chosen.
 Raising the rate above $10^{-4}$ lowers the neutral pass rate on all four models,
-while the directive joint-win has no common peak: nearly every directive output
-reduces \lcomm{} at every rate, so the joint-win follows whether the refactored output
-still passes, and the size of each step matters, not only the total update. Within a
+while the directive joint-win has no common peak; in a post hoc decomposition 0.639
+to 1.000 of the directive outputs reduce \lcomm{} in every cell of the dense grid, so
+the joint-win there follows whether the refactored output still passes. The total
+update is part of the route on each model and all of it on neither: equal products of
+rate and steps do not equalize the neutral pass rate on Qwen2.5-Coder-3B (range ratio
+0.973), and on StarCoder2-3B they do on the point estimate (0.292,
+$[0.081, 0.818]$) while the pass rate follows the edit norm only weakly
+($\rho=-0.478$). Within a
 grid of batch sizes, edited layers, LoRA placements and one-layer full fine-tuning on
 two models, the rate explains more of the variance in safety than the choice itself
 (eta-squared 0.700 and 0.778), yet at one rate the single trained layer moves the
 neutral pass rate from 0.028 to 0.889 on StarCoder2-3B, where LoRA on one layer is
 safer than LoRA on all layers by 0.380 and 0.417; full fine-tuning of every weight of
-a 1.5B model is no more useful than the small edit ($+0.009$ in joint-win) and lowers
-the neutral pass rate by 0.60 or more from $3\times10^{-5}$. The probe layer is not a
-special place for the plain edit, layers ranked by probe accuracy are not resolved
-from random layers (pooled gap $-0.057$, $[-0.133, 0.020]$), a layer's probe accuracy
-does not predict how useful it is to train, and StarCoder2-3B's fragile band of layers
-19 to 21 is unexplained.
+a 1.5B model is not shown to be more useful than the small edit ($+0.009$,
+$[-0.111, 0.130]$, in joint-win; the criterion holds on the point estimate) and lowers
+the neutral pass rate by 0.60 or more from $3\times10^{-5}$. In these studies, for the
+plain edit trained with the task loss, the probe layer was not special; layers ranked
+by probe accuracy are not resolved from random layers (pooled gap $-0.057$,
+$[-0.133, 0.020]$); a layer's probe accuracy showed no association with how useful it
+was to train in the single-layer sweep ($|\rho|\le0.16$, one seed); and
+StarCoder2-3B's fragile band of layers 19 to 21 is unexplained.
 
 Under the rule, in a replication whose rule, seeds and tests were written before its
 runs, by approach: the plain edit is safe with one layer on Qwen2.5-Coder-3B and

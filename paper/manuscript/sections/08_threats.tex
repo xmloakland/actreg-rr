@@ -28,14 +28,17 @@ as safe as the probe direction on StarCoder2 and Granite, so there the safety ma
 over the baselines is not attributed to the learned direction.
 
 \paragraph{The configuration studies.}
-Their designs and predictions were frozen before their cells ran, but they were
-written after every other result of this paper had been seen, and they are
+Their designs and predictions were frozen before their cells ran, except for 11
+single-layer cells shared from the other studies (Section~\ref{sec:factors-design}),
+but they were written after every other result of this paper had been seen, and they are
 exploratory with respect to the replication. They train with the task loss alone, so
 they say nothing about the regularized approaches. The factor and layer studies cover
 Qwen-3B and StarCoder2 only, full fine-tuning of every weight one smaller model,
 Qwen2.5-Coder-1.5B, and the dense grid has no validation stage, so its curves involve
-no selection. Most cells rest on two seeds, some on three where a rule added one, and
-the single-layer study on one. The factor study's reference for the third seed of
+no selection. Where a rule added a third seed, 53 of the 70 cells of the factor study,
+6 of the 10 of full fine-tuning and 16 of the 40 of the dense grid rest on three
+seeds and the rest on two; the route test rests on two seeds, the top-$k$ study on
+two (three for its confirmatory arms) and the single-layer study on one. The factor study's reference for the third seed of
 full fine-tuning, the small edit, was chosen because the design named none. LoRA's
 rank was not varied (rank 8 throughout), the batch size was varied for the small edit
 only and with the number of examples seen held fixed, and training length only
@@ -43,8 +46,12 @@ through the checkpoints of the route test, for the small edit on two models. Sev
 verdicts are decided on point estimates whose intervals cross the line: K8's
 difference between full fine-tuning and the small edit is $+0.009$ with an upper end
 of 0.130 against the line of 0.10, StarCoder2's contrasts in S6-1 have lower ends of
-0.000 and $-0.028$ against 0.10, and the one rise of the refactor rate in K1 has the
-interval $[-0.139, 0.148]$. The confirmatory contrast S6-2 is not resolved: its
+0.000 and $-0.028$ against 0.10, the one rise of the refactor rate in K1 has the
+interval $[-0.139, 0.148]$, StarCoder2's diagonal ratio in K2 is 0.292 with an upper
+end of 0.818 against 0.5, K7's first part on Qwen-3B rests on differences of $-0.014$
+with intervals of about $\pm0.18$, and S7-1 is decided on correlations of $-0.04$ and
+$-0.16$ from one seed, for which the report gives permutation $p$-values and no
+interval. The confirmatory contrast S6-2 is not resolved: its
 interval, $[-0.133, 0.020]$, includes zero, and gaps smaller than about 0.15 were
 below the design's resolution. The eta-squared of K3 is a share of variance within
 the factor study's grid of rates, not a measure of the importance of the rate in
@@ -103,13 +110,12 @@ intervals; they are descriptive.
 \subsection{Construct validity}\label{sec:threats-construct}
 
 The study measures one quality facet, LCOM4 class cohesion, on one kind of refactoring,
-Extract Class. The joint-win counts as a refactoring any reduction of \lcomm{} over the
-classes of the output; in the configuration studies, where the stored generations
-were also classified post hoc, nearly every directive output meets it (0.64 to 1.00
-of a cell in the dense grid), whereas a stricter reading that also requires the class
-the test uses to lose cohesion and to keep the interface the test calls holds for
-0.031 of the directive outputs on average over the cells (Section~\ref{sec:lr-route}),
-so the joint-win is mostly a pass rate on outputs that split the class in some way.
+Extract Class. In the configuration studies (task loss only), where the stored
+generations were also classified post hoc, the copy-excluded refactor rate under the
+directive prompt is 0.639 to 1.000 per cell of the dense grid, whereas a stricter
+reading that also requires the class the test uses to lose cohesion and to keep the
+interface the test calls holds for 0.031 of the directive outputs on average over
+their cells (Section~\ref{sec:lr-route}).
 A refactoring that passes the test of a task can still change behavior
 that the test does not exercise, so the pass rate is an upper bound on behavior
 preservation; a model that returns its input unchanged passes every test, so the

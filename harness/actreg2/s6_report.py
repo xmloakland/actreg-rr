@@ -219,7 +219,7 @@ def evaluate() -> dict:
            "third_seed": third_seed_rule(sel)}
     res["sensitivity_predictions"] = {k: predictions(v) for k, v in res["unselected"].items()}
     res["inputs"] = {"out_dir": R.out_dir(), "seeds": list(SEEDS), "b": B, "boot_seed": BOOT_SEED,
-                     "actreg3_commit": C.actreg3_commit()}
+                     "classifiers": C.CLASSIFIERS}
     return res
 
 

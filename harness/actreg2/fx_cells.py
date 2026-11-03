@@ -6,51 +6,25 @@ Fields per record (0/1):
   pass, joint                   the harness's test_pass and joint (scoring.py)
   refac                         harness refactor: mean LCOM4 reduced (mean_red > 0); unscoreable = 0
   copyex                        copy-excluded refactor: not an exact copy, not a strict renamed copy,
-                                mean_red > 0 (actreg3 alias.py `refac`, its is_exact / copy_flags)
+                                mean_red > 0 (fx_classify.copy_excluded_refactor)
   strict                        primary-class LCOM4 reduced (prim_red > 0) AND the test-used
-                                interface intact (actreg3 failacct_ast.account: code present and
-                                no interface break)
+                                interface intact: code present and no interface break
+                                (fx_classify.strict_refactor)
   pass_norefac, fail_refac, fail_norefac   the rest of the directive 2x2 (joint = pass&refactor)
-The actreg3 classifiers are imported read-only from ACTREG3_SRC (default D:\\actreg3\\src); they
-are not copied into this harness.
+The two classifiers are vendored in actreg2.fx_classify (self-contained); the reports already
+written recorded the commit of the code they imported at run time (`inputs` of k_report.json).
 """
 from __future__ import annotations
-
-import os
-import subprocess
-import sys
-import warnings
 
 import numpy as np
 
 from . import factors_jobs as J
 from . import factors_report as R
+from . import fx_classify as FC
 
-ACTREG3_SRC = os.environ.get("ACTREG3_SRC", r"D:\actreg3\src")
+CLASSIFIERS = "actreg2.fx_classify"
 BASE_FIELDS = ("pass", "joint", "refac", "pass_norefac", "fail_refac", "fail_norefac")
 CLASSIFIER_FIELDS = ("copyex", "strict")
-_A3: dict = {}
-
-
-def actreg3():
-    """(alias, failacct_ast) modules of actreg3, imported once with CUDA hidden."""
-    if not _A3:
-        os.environ["CUDA_VISIBLE_DEVICES"] = ""
-        if ACTREG3_SRC not in sys.path:
-            sys.path.append(ACTREG3_SRC)
-        with warnings.catch_warnings():
-            warnings.simplefilter("ignore")
-            from actreg3 import alias, failacct_ast, inertness  # noqa: F401
-        _A3.update(alias=alias, ast=failacct_ast, sources=failacct_ast.sources())
-    return _A3
-
-
-def actreg3_commit() -> str | None:
-    try:
-        return subprocess.run(["git", "-C", os.path.dirname(ACTREG3_SRC), "rev-parse", "HEAD"],
-                              capture_output=True, text=True, check=True).stdout.strip()
-    except (OSError, subprocess.CalledProcessError):
-        return None
 
 
 def _refac(r: dict) -> bool:
@@ -72,16 +46,9 @@ def indicator(r: dict, field: str) -> float:
         return float(not p and not _refac(r))
     if field not in CLASSIFIER_FIELDS:
         raise ValueError("unknown field %r" % field)
-    a3 = actreg3()
-    src = a3["sources"].get(r["id"])
     if field == "copyex":
-        exact = a3["alias"].is_exact(r, src)
-        strict_copy = (not exact) and a3["alias"].copy_flags(r.get("gen") or "", src)[0]
-        return float(not exact and not strict_copy and _refac(r))
-    if not (r.get("prim_red") is not None and r["prim_red"] > 0):
-        return 0.0
-    acc = a3["ast"].account(r["id"], r.get("gen"), bool(r.get("parses")), r.get("test_err"))
-    return float(acc.cause != "no_code" and acc.breaks.n == 0)
+        return float(FC.copy_excluded_refactor(r, FC.sources().get(r["id"])))
+    return float(FC.strict_refactor(r))
 
 
 _CACHE: dict = {}
