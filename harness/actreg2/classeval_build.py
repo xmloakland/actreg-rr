@@ -2,7 +2,7 @@
 
     python -X utf8 -m actreg2.classeval_build            (from harness/)
 
-Reads the ClassEval parquet downloaded to D:\\bench_data\\classeval (pinned revision, SHA-256
+Reads the ClassEval parquet downloaded to E:\\bench_data\\classeval (pinned revision, SHA-256
 checked), derives Extract-Class tasks in the format of `exec_bench_v3_tasks.json`, keeps a
 task only if its ORIGINAL class passes its whole suite twice in the harness sandbox and its
 LCOM4 is at least 2, and splits the tasks with a fixed seed into a small SMOKE split and the
@@ -25,7 +25,7 @@ from . import classeval_merge as CM
 from . import codeutil as U
 from . import config as K
 
-DATA_DIR = os.environ.get("CLASSEVAL_DATA", r"D:\bench_data\classeval")
+DATA_DIR = os.environ.get("CLASSEVAL_DATA", r"E:\bench_data\classeval")
 SOURCE = {
     "dataset": "FudanSELab/ClassEval (Hugging Face)",
     "paper": "Du et al. 2023, ClassEval, arXiv:2308.01861",
