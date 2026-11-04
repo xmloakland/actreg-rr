@@ -1,0 +1,875 @@
+{
+ "bench": "classeval_extract_v1",
+ "source": {
+  "dataset": "FudanSELab/ClassEval (Hugging Face)",
+  "paper": "Du et al. 2023, ClassEval, arXiv:2308.01861",
+  "url": "https://huggingface.co/datasets/FudanSELab/ClassEval",
+  "revision": "fef204b34e221f207f47904ee660bb920d4c5d1d",
+  "file": "data/test-00000-of-00001-5c45fa6e45572491.parquet",
+  "sha256": "ac2f490a8fa0ca63d8b6d166821ca430a382dc04611209e2067a2714cc89df2a"
+ },
+ "licence": "ClassEval data: CC BY-NC 4.0 per the task brief (the HF card says MIT); derived tasks are NOT in git, see LICENCE.md",
+ "build": {
+  "seed": 20261104,
+  "token_cap": 640,
+  "tokenizer": "Qwen/Qwen2.5-Coder-3B-Instruct",
+  "size_matched_cap": 261,
+  "gen_max_new": 1024,
+  "test_timeout": 20,
+  "oracle_runs": 2,
+  "code_commit": "278f07734ad66d4dfed4720d328cdbdfa8439e75",
+  "tasks_file": "D:\\bench_data\\classeval\\derived\\classeval_extract_v1_tasks.json",
+  "tasks_file_sha256": "d6341d57f44e0781a570241ee17c3f5e7957f851f785d2176d8a991e2a96d890"
+ },
+ "counts": {
+  "smoke": {
+   "natural": 4,
+   "merged": 4
+  },
+  "heldout": {
+   "natural": 19,
+   "merged": 22
+  }
+ },
+ "n_tasks": 49,
+ "tasks": [
+  {
+   "id": "ce_mrg_16_84",
+   "kind": "merged",
+   "entry": "CalculatorTextFileProcessor",
+   "provenance": [
+    "ClassEval_16",
+    "ClassEval_84"
+   ],
+   "split": "smoke",
+   "clusters_lcom4": 2,
+   "stateful_components": 2,
+   "n_methods": 7,
+   "src_tokens": 596,
+   "size_matched": false,
+   "source_sha256": "57b58ee21f331bb0dd0e787e6ae5b888239cb1683130d9078f43254abd639b3f",
+   "test_sha256": "f38e0626eb0950247504a7703fdf01c03e69f5cd9531024cf252f625b0ca4445"
+  },
+  {
+   "id": "ce_mrg_18_83",
+   "kind": "merged",
+   "entry": "CamelCaseMapStudentDatabaseProcessor",
+   "provenance": [
+    "ClassEval_18",
+    "ClassEval_83"
+   ],
+   "split": "heldout",
+   "clusters_lcom4": 2,
+   "stateful_components": 2,
+   "n_methods": 11,
+   "src_tokens": 497,
+   "size_matched": false,
+   "source_sha256": "ea26bc0b7b146ec24da4ee23795c885f50b340676d20425a3818b8002901a026",
+   "test_sha256": "b02898e42e985e93d630e4d8fbdd26568747e45d8619ffc3c4d8b73848a32576"
+  },
+  {
+   "id": "ce_mrg_20_53",
+   "kind": "merged",
+   "entry": "ChatLongestWord",
+   "provenance": [
+    "ClassEval_20",
+    "ClassEval_53"
+   ],
+   "split": "smoke",
+   "clusters_lcom4": 2,
+   "stateful_components": 2,
+   "n_methods": 6,
+   "src_tokens": 324,
+   "size_matched": false,
+   "source_sha256": "4d434e43115336a981283593cc205c2c84436253e6dfb5af5db44fb800408c46",
+   "test_sha256": "a2fb6e46f8030314b347ad5a7d1ca93f10b840c4d9bfac7eddd1a54961208acd"
+  },
+  {
+   "id": "ce_mrg_21_6",
+   "kind": "merged",
+   "entry": "ClassroomAvgPartition",
+   "provenance": [
+    "ClassEval_21",
+    "ClassEval_6"
+   ],
+   "split": "heldout",
+   "clusters_lcom4": 2,
+   "stateful_components": 2,
+   "n_methods": 6,
+   "src_tokens": 397,
+   "size_matched": false,
+   "source_sha256": "e0474b51f3871c4ee10546c5cd262908e07477dc052fd5670f75c7a682113c65",
+   "test_sha256": "f006473737db4bd6409972e7ba503147b3aeeb1f0662603a3482dafaadf2c1bc"
+  },
+  {
+   "id": "ce_mrg_22_89",
+   "kind": "merged",
+   "entry": "ClassRegistrationSystemTwentyFourPointGame",
+   "provenance": [
+    "ClassEval_22",
+    "ClassEval_89"
+   ],
+   "split": "smoke",
+   "clusters_lcom4": 2,
+   "stateful_components": 2,
+   "n_methods": 9,
+   "src_tokens": 550,
+   "size_matched": false,
+   "source_sha256": "5c0ce4fea3805b23c644287412779e4fcb4e91eb8ab32e09c766eafd773f06fe",
+   "test_sha256": "fc0e1c0d5ea1e63a109a530933451a57195986de187fdb2976f882ffc0be2f84"
+  },
+  {
+   "id": "ce_mrg_2_30",
+   "kind": "merged",
+   "entry": "ArgumentParserDataStatistics2",
+   "provenance": [
+    "ClassEval_2",
+    "ClassEval_30"
+   ],
+   "split": "heldout",
+   "clusters_lcom4": 2,
+   "stateful_components": 2,
+   "n_methods": 10,
+   "src_tokens": 416,
+   "size_matched": false,
+   "source_sha256": "4189c43318036b3b5d6350e53fd9e64ca8a5fc2db6e311c6790d5b11a0762968",
+   "test_sha256": "5c907fcede7d03deb36546952911b00ff3f950d071bdeb6ad498c3868695ffdd"
+  },
+  {
+   "id": "ce_mrg_35_91",
+   "kind": "merged",
+   "entry": "EightPuzzleUrlPath",
+   "provenance": [
+    "ClassEval_35",
+    "ClassEval_91"
+   ],
+   "split": "heldout",
+   "clusters_lcom4": 2,
+   "stateful_components": 2,
+   "n_methods": 7,
+   "src_tokens": 616,
+   "size_matched": false,
+   "source_sha256": "b971e8b1965a28f368cffd5de3a28e4036f155f3923415a6bc13d268e1a103d9",
+   "test_sha256": "1b2d1f1b8f402d2416e2a9771caa1c68513aeabfcbed01fb8d5090831f412802"
+  },
+  {
+   "id": "ce_mrg_36_98",
+   "kind": "merged",
+   "entry": "EmailClientXMLProcessor",
+   "provenance": [
+    "ClassEval_36",
+    "ClassEval_98"
+   ],
+   "split": "heldout",
+   "clusters_lcom4": 2,
+   "stateful_components": 2,
+   "n_methods": 9,
+   "src_tokens": 516,
+   "size_matched": false,
+   "source_sha256": "991831d13f0d578672ce2cb673b0265cfaaf65e5ed7d03be3706ece812be7f84",
+   "test_sha256": "9cd366faf43096de5d09501de526ee7075a2ee69919a6534d8b8ea847031b1c9"
+  },
+  {
+   "id": "ce_mrg_40_5",
+   "kind": "merged",
+   "entry": "FitnessTrackerAutomaticGuitarSimulator",
+   "provenance": [
+    "ClassEval_40",
+    "ClassEval_5"
+   ],
+   "split": "heldout",
+   "clusters_lcom4": 2,
+   "stateful_components": 2,
+   "n_methods": 5,
+   "src_tokens": 517,
+   "size_matched": false,
+   "source_sha256": "c93973eaedb946c30ec88a6f7d62858e32f57abb5a7606300206a206bb2737fd",
+   "test_sha256": "a206005bf30234b8e704e1e92406a4778df7b7922ce4ba801b0800407a22fa72"
+  },
+  {
+   "id": "ce_mrg_42_25",
+   "kind": "merged",
+   "entry": "HotelCookiesUtil",
+   "provenance": [
+    "ClassEval_42",
+    "ClassEval_25"
+   ],
+   "split": "heldout",
+   "clusters_lcom4": 2,
+   "stateful_components": 2,
+   "n_methods": 8,
+   "src_tokens": 499,
+   "size_matched": false,
+   "source_sha256": "f93689fcca4bd73f5e63abd92a659165c6e16043bf24161b22b8bd158d86d5e1",
+   "test_sha256": "d20631c67a0ec64b14c33258237bb05526fb0a4baf6a6fc6aeb9ec64587e6ca3"
+  },
+  {
+   "id": "ce_mrg_45_27",
+   "kind": "merged",
+   "entry": "ImageProcessorCurrencyConverter",
+   "provenance": [
+    "ClassEval_45",
+    "ClassEval_27"
+   ],
+   "split": "heldout",
+   "clusters_lcom4": 2,
+   "stateful_components": 2,
+   "n_methods": 9,
+   "src_tokens": 396,
+   "size_matched": false,
+   "source_sha256": "db74668a1deaf9bcacf2066c25870b5f1d7dc6e2a02fd031647540fcc531324d",
+   "test_sha256": "656e25f659d754d50a9603422add8056b424858b5c651d0d2c43f27ef6972edd"
+  },
+  {
+   "id": "ce_mrg_47_28",
+   "kind": "merged",
+   "entry": "IPAddressDatabaseProcessor",
+   "provenance": [
+    "ClassEval_47",
+    "ClassEval_28"
+   ],
+   "split": "heldout",
+   "clusters_lcom4": 2,
+   "stateful_components": 2,
+   "n_methods": 7,
+   "src_tokens": 501,
+   "size_matched": false,
+   "source_sha256": "476d9db88b4f711bd95d652d3d4824fe4e96c769f51dcee58b9eb0e50af80673",
+   "test_sha256": "e1f01f1b7e466ca795968fea910d84f3a7fe7e796bb4f7e564ff318e4a9bb470"
+  },
+  {
+   "id": "ce_mrg_50_94",
+   "kind": "merged",
+   "entry": "JSONProcessorVendingMachine",
+   "provenance": [
+    "ClassEval_50",
+    "ClassEval_94"
+   ],
+   "split": "heldout",
+   "clusters_lcom4": 2,
+   "stateful_components": 2,
+   "n_methods": 8,
+   "src_tokens": 456,
+   "size_matched": false,
+   "source_sha256": "4b441e8f7063b96eb22e9fdfb385e17da485f56d8922ddaf7fcd50f374557f2e",
+   "test_sha256": "02d3ec003f442e244b7ffd91731fef3dafaffe7d157266a91c3cffd272979186"
+  },
+  {
+   "id": "ce_mrg_56_63",
+   "kind": "merged",
+   "entry": "MetricsCalculatorNLPDataProcessor2",
+   "provenance": [
+    "ClassEval_56",
+    "ClassEval_63"
+   ],
+   "split": "heldout",
+   "clusters_lcom4": 2,
+   "stateful_components": 2,
+   "n_methods": 8,
+   "src_tokens": 614,
+   "size_matched": false,
+   "source_sha256": "70156e574060bcbb547939890b2c28c89e1740a5163b19ffaf8bbbfddeaea8d1",
+   "test_sha256": "5425e150de884f0a10a491dbf8d72a41884e3bd3d5195fa098edd04ff3e10f20"
+  },
+  {
+   "id": "ce_mrg_67_59",
+   "kind": "merged",
+   "entry": "OrderMovieBookingSystem",
+   "provenance": [
+    "ClassEval_67",
+    "ClassEval_59"
+   ],
+   "split": "heldout",
+   "clusters_lcom4": 2,
+   "stateful_components": 2,
+   "n_methods": 6,
+   "src_tokens": 464,
+   "size_matched": false,
+   "source_sha256": "c888b46dbf9b4525c419d3f690d996fcb9ebe087f62ab229e2f3f967bd4237a8",
+   "test_sha256": "a313a388dcec521317674a33698bc49745ace9197961b4636fa729b963db2621"
+  },
+  {
+   "id": "ce_mrg_73_0",
+   "kind": "merged",
+   "entry": "RPGCharacterAccessGatewayFilter",
+   "provenance": [
+    "ClassEval_73",
+    "ClassEval_0"
+   ],
+   "split": "heldout",
+   "clusters_lcom4": 2,
+   "stateful_components": 2,
+   "n_methods": 9,
+   "src_tokens": 555,
+   "size_matched": false,
+   "source_sha256": "46c00affb98546a20bd0543e217f4826280c893837df73ac2ceae695a70ed030",
+   "test_sha256": "ddc104f40c951417c63265ecd3cd7da965e12f41e58de56d4ae008c74991433c"
+  },
+  {
+   "id": "ce_mrg_74_85",
+   "kind": "merged",
+   "entry": "ServerThermostat",
+   "provenance": [
+    "ClassEval_74",
+    "ClassEval_85"
+   ],
+   "split": "heldout",
+   "clusters_lcom4": 2,
+   "stateful_components": 2,
+   "n_methods": 12,
+   "src_tokens": 587,
+   "size_matched": false,
+   "source_sha256": "5a6be29267cce58562d80eeb40a615c9d2fc6e64ecefe093cd6fbf0aa98ea02d",
+   "test_sha256": "d1782845ec916a5e39de786d33410d7a6eedbacebb9b440f2ae84b19d39449b8"
+  },
+  {
+   "id": "ce_mrg_75_78",
+   "kind": "merged",
+   "entry": "ShoppingCartSplitSentence",
+   "provenance": [
+    "ClassEval_75",
+    "ClassEval_78"
+   ],
+   "split": "heldout",
+   "clusters_lcom4": 2,
+   "stateful_components": 2,
+   "n_methods": 7,
+   "src_tokens": 299,
+   "size_matched": false,
+   "source_sha256": "cd0d6371c3aba3f7cd3caa16350ef98861e40660f0d3ec6a5a12bad73fda79c5",
+   "test_sha256": "af8b55fed261492d615e354a6a7890122d250bc08709e9689e281dc57c1b3ed0"
+  },
+  {
+   "id": "ce_mrg_76_7",
+   "kind": "merged",
+   "entry": "SignInSystemBalancedBrackets",
+   "provenance": [
+    "ClassEval_76",
+    "ClassEval_7"
+   ],
+   "split": "smoke",
+   "clusters_lcom4": 2,
+   "stateful_components": 2,
+   "n_methods": 7,
+   "src_tokens": 401,
+   "size_matched": false,
+   "source_sha256": "bf25bee4c38edd2e1715111047aa53cfcc51391a2a8f0b74f84d43f0ff619d98",
+   "test_sha256": "9875069cf8bb535ee83edb1ac022c40e083786e6447c1a1cc80e6e921c7c5286"
+  },
+  {
+   "id": "ce_mrg_82_66",
+   "kind": "merged",
+   "entry": "StockPortfolioTrackerNumericEntityUnescaper",
+   "provenance": [
+    "ClassEval_82",
+    "ClassEval_66"
+   ],
+   "split": "heldout",
+   "clusters_lcom4": 2,
+   "stateful_components": 2,
+   "n_methods": 9,
+   "src_tokens": 616,
+   "size_matched": false,
+   "source_sha256": "6eb625f86c722a48680c79fa1ec5c05ebd231536efe8c425e76070b931704ec3",
+   "test_sha256": "e137183a273c61961abe664a16ee5351c30cee93570c9b9cfee0e0614ef0dd41"
+  },
+  {
+   "id": "ce_mrg_86_55",
+   "kind": "merged",
+   "entry": "TicTacToeManacher",
+   "provenance": [
+    "ClassEval_86",
+    "ClassEval_55"
+   ],
+   "split": "heldout",
+   "clusters_lcom4": 2,
+   "stateful_components": 2,
+   "n_methods": 5,
+   "src_tokens": 534,
+   "size_matched": false,
+   "source_sha256": "43484963a2ae3d806f6086d4b5f7dfae8bd6af06d57c90238bc5c09e2904f942",
+   "test_sha256": "9ae360b9e453a80e5a90c4867bc94410bd4f1ee8ac24a39d08d8f88f798816b2"
+  },
+  {
+   "id": "ce_mrg_88_26",
+   "kind": "merged",
+   "entry": "TriCalculatorCSVProcessor",
+   "provenance": [
+    "ClassEval_88",
+    "ClassEval_26"
+   ],
+   "split": "heldout",
+   "clusters_lcom4": 2,
+   "stateful_components": 2,
+   "n_methods": 8,
+   "src_tokens": 522,
+   "size_matched": false,
+   "source_sha256": "59d0f2b4adf450b6314cbd3040d36a3c4ce5083f2016daa91bc1143fbf51b3ee",
+   "test_sha256": "72340092dbca5cfd2e846e4468bdc506db966541c81b0523d611495d6ee91693"
+  },
+  {
+   "id": "ce_mrg_8_13",
+   "kind": "merged",
+   "entry": "BankAccountBookManagement",
+   "provenance": [
+    "ClassEval_8",
+    "ClassEval_13"
+   ],
+   "split": "heldout",
+   "clusters_lcom4": 2,
+   "stateful_components": 2,
+   "n_methods": 8,
+   "src_tokens": 278,
+   "size_matched": false,
+   "source_sha256": "b8c3c8ef6f5beed31230d946db6c21cb4745cde89f23fd8b6478e9e2e7cec144",
+   "test_sha256": "87885e11c77af787ef61c80fed7953202deee4943fb9507bf8550e1e81205a71"
+  },
+  {
+   "id": "ce_mrg_90_62",
+   "kind": "merged",
+   "entry": "URLHandlerNLPDataProcessor",
+   "provenance": [
+    "ClassEval_90",
+    "ClassEval_62"
+   ],
+   "split": "heldout",
+   "clusters_lcom4": 2,
+   "stateful_components": 2,
+   "n_methods": 8,
+   "src_tokens": 490,
+   "size_matched": false,
+   "source_sha256": "6e896de7826c26ff7df58b8a867c09265123dcfe93291166ac284bea25d3425d",
+   "test_sha256": "c3a10c0bd9284cebfe63ae3b0c311b6ac619d255fe57e2aaec9dc5e83205a053"
+  },
+  {
+   "id": "ce_mrg_95_4",
+   "kind": "merged",
+   "entry": "WarehouseAssessmentSystem",
+   "provenance": [
+    "ClassEval_95",
+    "ClassEval_4"
+   ],
+   "split": "heldout",
+   "clusters_lcom4": 2,
+   "stateful_components": 2,
+   "n_methods": 12,
+   "src_tokens": 620,
+   "size_matched": false,
+   "source_sha256": "4d413a8754e64573aa7052fb2047938f493651890b5eddf02aa2bb30f8de1928",
+   "test_sha256": "a2b8c51d98fe792c6f9e8ded4030bdce3781238528bc7d42ff99ade6932c88f4"
+  },
+  {
+   "id": "ce_mrg_96_43",
+   "kind": "merged",
+   "entry": "WeatherSystemHRManagementSystem",
+   "provenance": [
+    "ClassEval_96",
+    "ClassEval_43"
+   ],
+   "split": "heldout",
+   "clusters_lcom4": 2,
+   "stateful_components": 2,
+   "n_methods": 9,
+   "src_tokens": 543,
+   "size_matched": false,
+   "source_sha256": "91f386b760e61b6e3559867ca89bf05cdd55ebd722cbf1520c788b3f983d007c",
+   "test_sha256": "f217a0dd1c0931cb4a1bdf5dfdb54e9e2d3d7cc6e25aa1fb726ff899c4238105"
+  },
+  {
+   "id": "ce_nat_1",
+   "kind": "natural",
+   "entry": "AreaCalculator",
+   "provenance": [
+    "ClassEval_1"
+   ],
+   "split": "heldout",
+   "clusters_lcom4": 2,
+   "stateful_components": 1,
+   "n_methods": 5,
+   "src_tokens": 142,
+   "size_matched": true,
+   "source_sha256": "7c8e92ea57aa1cbab21b3bf87a1b93361e62a9f6c686db181a0a629b215e7368",
+   "test_sha256": "ff45bc861f30639fc1ddf98e941627dbe9b260cfd5d2612d682005e456160c7b"
+  },
+  {
+   "id": "ce_nat_11",
+   "kind": "natural",
+   "entry": "BitStatusUtil",
+   "provenance": [
+    "ClassEval_11"
+   ],
+   "split": "heldout",
+   "clusters_lcom4": 4,
+   "stateful_components": 0,
+   "n_methods": 4,
+   "src_tokens": 163,
+   "size_matched": true,
+   "source_sha256": "ee839e94171229d1f8f0dce31f1343e44c6e88fac4bd32e5bd50aaffa16c570f",
+   "test_sha256": "f8fdefcb5b45610dfa1a1fe2126692e2e49cc599b92f0d683cb4264fde2f663b"
+  },
+  {
+   "id": "ce_nat_12",
+   "kind": "natural",
+   "entry": "BlackjackGame",
+   "provenance": [
+    "ClassEval_12"
+   ],
+   "split": "smoke",
+   "clusters_lcom4": 2,
+   "stateful_components": 1,
+   "n_methods": 3,
+   "src_tokens": 384,
+   "size_matched": false,
+   "source_sha256": "35e8ce805b71434e3b3ee1829d7b50387f736061795cc5bf93a649b2dea61bcd",
+   "test_sha256": "6bc578fdb034e9f5369ea155d1cd3350ff28c5639a22578d22c1b4988764c641"
+  },
+  {
+   "id": "ce_nat_19",
+   "kind": "natural",
+   "entry": "ChandrasekharSieve",
+   "provenance": [
+    "ClassEval_19"
+   ],
+   "split": "heldout",
+   "clusters_lcom4": 2,
+   "stateful_components": 2,
+   "n_methods": 2,
+   "src_tokens": 173,
+   "size_matched": true,
+   "source_sha256": "eeadb5947e3674b37503dd0157c4d431c77441279c2b76ec1c08a4bdd708bfc3",
+   "test_sha256": "7860312f7919070377d925d27403a5cdf417a3a321d70a7f15f08a357abf7b38"
+  },
+  {
+   "id": "ce_nat_23",
+   "kind": "natural",
+   "entry": "CombinationCalculator",
+   "provenance": [
+    "ClassEval_23"
+   ],
+   "split": "smoke",
+   "clusters_lcom4": 3,
+   "stateful_components": 1,
+   "n_methods": 5,
+   "src_tokens": 332,
+   "size_matched": false,
+   "source_sha256": "e8e2660ec694739f446b8860b493db121cc635617f4f78f53517bb016aa49f40",
+   "test_sha256": "2a67634acd6fa3928a894c6827c845b902439d3c72f6ed413eaed85660cbb13d"
+  },
+  {
+   "id": "ce_nat_24",
+   "kind": "natural",
+   "entry": "ComplexCalculator",
+   "provenance": [
+    "ClassEval_24"
+   ],
+   "split": "smoke",
+   "clusters_lcom4": 4,
+   "stateful_components": 0,
+   "n_methods": 4,
+   "src_tokens": 244,
+   "size_matched": true,
+   "source_sha256": "c93b46109cf0c46227395472df70f4bf9ff8b1bbc9b8e068c30d7e0d68604fd1",
+   "test_sha256": "ffad61e8b0a68238f3857871ee474ef4fec35e074b6ab3c63d951698ed06d8e1"
+  },
+  {
+   "id": "ce_nat_29",
+   "kind": "natural",
+   "entry": "DataStatistics",
+   "provenance": [
+    "ClassEval_29"
+   ],
+   "split": "heldout",
+   "clusters_lcom4": 3,
+   "stateful_components": 0,
+   "n_methods": 3,
+   "src_tokens": 155,
+   "size_matched": true,
+   "source_sha256": "d2b6de0549053fdb12ccad3da5cdf0863770e0f038b6f540d8dca6e896e0cc52",
+   "test_sha256": "b1da9a80aaa3d3c3503103c08f8f498fb2592db3ae3dbc249392a93d2a37f8f6"
+  },
+  {
+   "id": "ce_nat_3",
+   "kind": "natural",
+   "entry": "ArrangementCalculator",
+   "provenance": [
+    "ClassEval_3"
+   ],
+   "split": "heldout",
+   "clusters_lcom4": 4,
+   "stateful_components": 1,
+   "n_methods": 5,
+   "src_tokens": 242,
+   "size_matched": true,
+   "source_sha256": "fac624e36c48dc0761a12e91a7c2d2b743556fee91bf5e554d709fd5c10fe067",
+   "test_sha256": "8463f7f44de854870d76c7bea8de3240adb7ecc6a923504bac0bef9f03782a3e"
+  },
+  {
+   "id": "ce_nat_31",
+   "kind": "natural",
+   "entry": "DataStatistics4",
+   "provenance": [
+    "ClassEval_31"
+   ],
+   "split": "heldout",
+   "clusters_lcom4": 4,
+   "stateful_components": 0,
+   "n_methods": 4,
+   "src_tokens": 439,
+   "size_matched": false,
+   "source_sha256": "ae1dbf61a701f2a2de5d658cb2f2439851f3bcbc7180adffdbaed06715544ff2",
+   "test_sha256": "72b09c74a333bd13431b433af6e9d97d3f29bdc7bb0f702457a947e929b10490"
+  },
+  {
+   "id": "ce_nat_32",
+   "kind": "natural",
+   "entry": "DecryptionUtils",
+   "provenance": [
+    "ClassEval_32"
+   ],
+   "split": "heldout",
+   "clusters_lcom4": 3,
+   "stateful_components": 1,
+   "n_methods": 3,
+   "src_tokens": 463,
+   "size_matched": false,
+   "source_sha256": "3f232f1e14df20cfae969a1175f6cb1bd5da721e98e8311bd0719be9c61f94e9",
+   "test_sha256": "c12de74da1b04045483fa260be699e8d7b2b4c5b76f3233944227fec759b003e"
+  },
+  {
+   "id": "ce_nat_33",
+   "kind": "natural",
+   "entry": "DiscountStrategy",
+   "provenance": [
+    "ClassEval_33"
+   ],
+   "split": "heldout",
+   "clusters_lcom4": 4,
+   "stateful_components": 1,
+   "n_methods": 5,
+   "src_tokens": 257,
+   "size_matched": true,
+   "source_sha256": "326e9314ec9a03a29a63447705f10ce42472299f94b282a7c877f02ce4c1b4c5",
+   "test_sha256": "1f6e29ef3b1e58cf9bd60083a5404a7bf830ea442881d4d099fafe3191b3ddd1"
+  },
+  {
+   "id": "ce_nat_37",
+   "kind": "natural",
+   "entry": "EncryptionUtils",
+   "provenance": [
+    "ClassEval_37"
+   ],
+   "split": "heldout",
+   "clusters_lcom4": 3,
+   "stateful_components": 1,
+   "n_methods": 3,
+   "src_tokens": 379,
+   "size_matched": false,
+   "source_sha256": "b759608b4781ba0b7c5f5a8c5e338875d23ebfadd942c5f97da7e98b125d4d1a",
+   "test_sha256": "672c395cf95e677e8877f97f37556a6a2564b4247a578188e1d4cb4fad27e357"
+  },
+  {
+   "id": "ce_nat_46",
+   "kind": "natural",
+   "entry": "Interpolation",
+   "provenance": [
+    "ClassEval_46"
+   ],
+   "split": "heldout",
+   "clusters_lcom4": 2,
+   "stateful_components": 0,
+   "n_methods": 2,
+   "src_tokens": 386,
+   "size_matched": false,
+   "source_sha256": "d09752ff6bd057dbf97c6d0866c2ac94d9401536ccd0ddcefffda9d990f659c7",
+   "test_sha256": "102769002e160084276ef3fa3e77c0353e3ef4a0258d909892f039518abd1123"
+  },
+  {
+   "id": "ce_nat_49",
+   "kind": "natural",
+   "entry": "JobMarketplace",
+   "provenance": [
+    "ClassEval_49"
+   ],
+   "split": "heldout",
+   "clusters_lcom4": 2,
+   "stateful_components": 2,
+   "n_methods": 7,
+   "src_tokens": 298,
+   "size_matched": false,
+   "source_sha256": "8e99334c82b0ba942b109274a1adcc001a8c368ecb7ea01a429a519f22fe6640",
+   "test_sha256": "41c50728602c2beeeddc04410479941cc2fd77a75370c6338d3de08928324669"
+  },
+  {
+   "id": "ce_nat_61",
+   "kind": "natural",
+   "entry": "MusicPlayer",
+   "provenance": [
+    "ClassEval_61"
+   ],
+   "split": "heldout",
+   "clusters_lcom4": 2,
+   "stateful_components": 2,
+   "n_methods": 8,
+   "src_tokens": 332,
+   "size_matched": false,
+   "source_sha256": "b17c5aee61a28c19f3f4157fd9590f6f831cb8f1861c936c2390985ace7b691a",
+   "test_sha256": "874b9e2deed58b8bd71ddedcca212159e52b4139027458225914aadb048446da"
+  },
+  {
+   "id": "ce_nat_64",
+   "kind": "natural",
+   "entry": "NumberConverter",
+   "provenance": [
+    "ClassEval_64"
+   ],
+   "split": "heldout",
+   "clusters_lcom4": 6,
+   "stateful_components": 0,
+   "n_methods": 6,
+   "src_tokens": 176,
+   "size_matched": true,
+   "source_sha256": "08f52a549060e467159ef0df89039deeb65aefb9b3d571427113cafd19ae7c76",
+   "test_sha256": "b4e6074cb4bcf5d8f14ee75cbdbdab5e794530263d27fec50c61f6212880ec43"
+  },
+  {
+   "id": "ce_nat_70",
+   "kind": "natural",
+   "entry": "PersonRequest",
+   "provenance": [
+    "ClassEval_70"
+   ],
+   "split": "heldout",
+   "clusters_lcom4": 3,
+   "stateful_components": 0,
+   "n_methods": 3,
+   "src_tokens": 181,
+   "size_matched": true,
+   "source_sha256": "7d0d7193a603ecdd668a39468e10bac767500764eb3828541b99787880311a50",
+   "test_sha256": "1d045add3890adb3a9144cc3d8ce8aa01f1126bec469aae545483b14cd048f5f"
+  },
+  {
+   "id": "ce_nat_72",
+   "kind": "natural",
+   "entry": "RegexUtils",
+   "provenance": [
+    "ClassEval_72"
+   ],
+   "split": "heldout",
+   "clusters_lcom4": 4,
+   "stateful_components": 3,
+   "n_methods": 10,
+   "src_tokens": 288,
+   "size_matched": false,
+   "source_sha256": "1ae6f6ee976cf5a94d6d7218bdf8220232dd9fdf65b68b770ecbe3ee3706ade3",
+   "test_sha256": "843fb51bcc1fe070a579c6955e3e897c764fa5c57a4619def488930f869308d4"
+  },
+  {
+   "id": "ce_nat_80",
+   "kind": "natural",
+   "entry": "SQLQueryBuilder",
+   "provenance": [
+    "ClassEval_80"
+   ],
+   "split": "smoke",
+   "clusters_lcom4": 4,
+   "stateful_components": 0,
+   "n_methods": 4,
+   "src_tokens": 279,
+   "size_matched": false,
+   "source_sha256": "0ee65c0a3a69b66ebabc5dbdc67a5724ccc9c1b53ab731c47650cd8cfd5aada9",
+   "test_sha256": "2d7c8ed060c9a7686e43302d063a50a1274dd6609040c933bade2aabbf9dc834"
+  },
+  {
+   "id": "ce_nat_81",
+   "kind": "natural",
+   "entry": "Statistics3",
+   "provenance": [
+    "ClassEval_81"
+   ],
+   "split": "heldout",
+   "clusters_lcom4": 7,
+   "stateful_components": 0,
+   "n_methods": 7,
+   "src_tokens": 520,
+   "size_matched": false,
+   "source_sha256": "22553ed9564f2690477a1bd829e8367151cae05144a711f5d922f01f675bc008",
+   "test_sha256": "80ae3d4ef14df6b0579d3687313026579fe48e82be23e76279640fb759df76e9"
+  },
+  {
+   "id": "ce_nat_87",
+   "kind": "natural",
+   "entry": "TimeUtils",
+   "provenance": [
+    "ClassEval_87"
+   ],
+   "split": "heldout",
+   "clusters_lcom4": 4,
+   "stateful_components": 2,
+   "n_methods": 7,
+   "src_tokens": 280,
+   "size_matched": false,
+   "source_sha256": "d1a6ee95d813808a547ccfea993c8662b7d3b5cd365339438f1249606f17f791",
+   "test_sha256": "140d2980caaa107ca8a8e893f4967e40752977dc7faeec01597872a942efdb3d"
+  },
+  {
+   "id": "ce_nat_9",
+   "kind": "natural",
+   "entry": "BigNumCalculator",
+   "provenance": [
+    "ClassEval_9"
+   ],
+   "split": "heldout",
+   "clusters_lcom4": 3,
+   "stateful_components": 0,
+   "n_methods": 3,
+   "src_tokens": 591,
+   "size_matched": false,
+   "source_sha256": "747ae02c407a6cbb5f8efc95fce4d5e1bf9c6c0528874a02249086c73b872880",
+   "test_sha256": "02e5ae8c4c6c7b7a52296878daf4cf78846401262207ab291738b8f118148ed5"
+  },
+  {
+   "id": "ce_nat_99",
+   "kind": "natural",
+   "entry": "ZipFileProcessor",
+   "provenance": [
+    "ClassEval_99"
+   ],
+   "split": "heldout",
+   "clusters_lcom4": 2,
+   "stateful_components": 1,
+   "n_methods": 4,
+   "src_tokens": 216,
+   "size_matched": true,
+   "source_sha256": "340278f9c9c025e617599bfa101c9de1401726a6f85cf99342ae9cfd9a513f11",
+   "test_sha256": "9bc8e89fea6ba97e16bae8a3c90c877583e16701bc2dd8ea26754c497bea50a0"
+  }
+ ],
+ "excluded_classeval": {
+  "ClassEval_10": "cohesive (LCOM4 = 1), unpaired: 14 pair attempts rejected, most often 'merged original fails the union suite'",
+  "ClassEval_14": "cohesive (LCOM4 = 1), unpaired: 56 pair attempts rejected, most often 'merged original fails the union suite'",
+  "ClassEval_15": "cohesive (LCOM4 = 1), unpaired: 22 pair attempts rejected, most often 'merged original fails the union suite'",
+  "ClassEval_17": "cohesive (LCOM4 = 1), not mergeable: original fails its own suite: FAILED (failures=1)",
+  "ClassEval_34": "cohesive (LCOM4 = 1), not mergeable: original fails its own suite: ModuleNotFoundError: No module named 'docx'",
+  "ClassEval_38": "cohesive (LCOM4 = 1), not mergeable: original fails its own suite: ModuleNotFoundError: No module named 'openpyxl'",
+  "ClassEval_39": "cohesive (LCOM4 = 1), not mergeable: source longer than the cap on its own",
+  "ClassEval_41": "cohesive (LCOM4 = 1), unpaired: 11 pair attempts rejected, most often 'merged original fails the union suite'",
+  "ClassEval_44": "cohesive (LCOM4 = 1), not mergeable: original fails its own suite: ModuleNotFoundError: No module named 'gensim'",
+  "ClassEval_48": "natural (LCOM4 >= 2): original fails its own suite: timeout",
+  "ClassEval_51": "natural (LCOM4 >= 2): original fails its own suite: FAILED (errors=11)",
+  "ClassEval_52": "cohesive (LCOM4 = 1), not mergeable: module has code besides imports and one class",
+  "ClassEval_54": "cohesive (LCOM4 = 1), unpaired: 25 pair attempts rejected, most often 'member names collide'",
+  "ClassEval_57": "natural (LCOM4 >= 2): source has 734 tokens > cap 640",
+  "ClassEval_58": "cohesive (LCOM4 = 1), not mergeable: source longer than the cap on its own",
+  "ClassEval_60": "cohesive (LCOM4 = 1), unpaired: 47 pair attempts rejected, most often 'merged original fails the union suite'",
+  "ClassEval_65": "cohesive (LCOM4 = 1), not mergeable: source longer than the cap on its own",
+  "ClassEval_68": "cohesive (LCOM4 = 1), unpaired: 39 pair attempts rejected, most often 'merged original fails the union suite'",
+  "ClassEval_69": "cohesive (LCOM4 = 1), not mergeable: original fails its own suite: ModuleNotFoundError: No module named 'PyPDF2'",
+  "ClassEval_71": "cohesive (LCOM4 = 1), unpaired: 10 pair attempts rejected, most often 'member names collide'",
+  "ClassEval_77": "cohesive (LCOM4 = 1), unpaired: 62 pair attempts rejected, most often 'merged original fails the union suite'",
+  "ClassEval_79": "cohesive (LCOM4 = 1), unpaired: 10 pair attempts rejected, most often 'merged original fails the union suite'",
+  "ClassEval_92": "cohesive (LCOM4 = 1), unpaired: 48 pair attempts rejected, most often 'merged original fails the union suite'",
+  "ClassEval_93": "natural (LCOM4 >= 2): original fails its own suite: ModuleNotFoundError: No module named 'gensim'",
+  "ClassEval_97": "cohesive (LCOM4 = 1), not mergeable: source longer than the cap on its own"
+ },
+ "n_pair_attempts_rejected": 293
+}

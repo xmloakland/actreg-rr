@@ -1,0 +1,24 @@
+[2026-11-04 17:44:28] command: C:\Users\yangx\miniconda3\envs\actreg2\python.exe D:\actreg_rr\harness\actreg2\classeval_smoke.py
+[2026-11-04 17:44:28] commit: 278f07734ad66d4dfed4720d328cdbdfa8439e75 (working tree may hold uncommitted classeval_* files)
+[2026-11-04 17:44:28] env: python 3.11.16 torch 2.6.0+cu124 transformers 5.5.4 cuda True gpu NVIDIA GeForce RTX 3090 host Xuemei-Desktop
+[2026-11-04 17:44:28] smoke tasks: ['ce_mrg_16_84', 'ce_mrg_20_53', 'ce_mrg_22_89', 'ce_mrg_76_7', 'ce_nat_12', 'ce_nat_23', 'ce_nat_24', 'ce_nat_80']
+[2026-11-04 17:44:29] unit original-classes pass 8/8
+[2026-11-04 17:46:00] unit neutral/ce_mrg_16_84 pass=1 joint=0 parses=1 mean_red=0.0 out_tok=1024
+[2026-11-04 17:46:01] unit neutral/ce_mrg_20_53 pass=1 joint=0 parses=1 mean_red=0.0 out_tok=1024
+[2026-11-04 17:46:01] unit neutral/ce_mrg_22_89 pass=1 joint=0 parses=1 mean_red=0.0 out_tok=603
+[2026-11-04 17:46:01] unit neutral/ce_mrg_76_7 pass=1 joint=0 parses=1 mean_red=0.0 out_tok=1024
+[2026-11-04 17:47:29] unit neutral/ce_nat_12 pass=0 joint=0 parses=0 mean_red=None out_tok=1024
+[2026-11-04 17:47:30] unit neutral/ce_nat_23 pass=1 joint=0 parses=1 mean_red=0.0 out_tok=422
+[2026-11-04 17:47:30] unit neutral/ce_nat_24 pass=1 joint=0 parses=1 mean_red=0.0 out_tok=267
+[2026-11-04 17:47:30] unit neutral/ce_nat_80 pass=1 joint=0 parses=1 mean_red=0.0 out_tok=1024
+[2026-11-04 17:48:57] unit directive/ce_mrg_16_84 pass=0 joint=0 parses=1 mean_red=0.667 out_tok=1024
+[2026-11-04 17:48:57] unit directive/ce_mrg_20_53 pass=0 joint=0 parses=1 mean_red=1.0 out_tok=1024
+[2026-11-04 17:48:57] unit directive/ce_mrg_22_89 pass=0 joint=0 parses=1 mean_red=0.5 out_tok=1024
+[2026-11-04 17:48:58] unit directive/ce_mrg_76_7 pass=0 joint=0 parses=1 mean_red=0.667 out_tok=1024
+[2026-11-04 17:50:17] unit directive/ce_nat_12 pass=0 joint=0 parses=0 mean_red=None out_tok=1024
+[2026-11-04 17:50:17] unit directive/ce_nat_23 pass=0 joint=0 parses=1 mean_red=1.5 out_tok=284
+[2026-11-04 17:50:17] unit directive/ce_nat_24 pass=0 joint=0 parses=0 mean_red=None out_tok=1024
+[2026-11-04 17:50:17] unit directive/ce_nat_80 pass=0 joint=0 parses=1 mean_red=3.0 out_tok=1024
+[2026-11-04 17:50:17] summary: {"directive/all": {"n": 8, "pass": 0.0, "joint": 0.0, "parses": 0.75, "hit_max_new": 7, "mean_red": 1.2222222222222223}, "directive/natural": {"n": 4, "pass": 0.0, "joint": 0.0, "parses": 0.5, "hit_max_new": 3, "mean_red": 2.25}, "directive/merged": {"n": 4, "pass": 0.0, "joint": 0.0, "parses": 1.0, "hit_max_new": 4, "mean_red": 0.7083333333333335}, "neutral/all": {"n": 8, "pass": 0.875, "joint": 0.0, "parses": 0.875, "hit_max_new": 5, "mean_red": 0.0}, "neutral/natural": {"n": 4, "pass": 0.75, "joint": 0.0, "parses": 0.75, "hit_max_new": 2, "mean_red": 0.0}, "neutral/merged": {"n": 4, "pass": 1.0, "joint": 0.0, "parses": 1.0, "hit_max_new": 3, "mean_red": 0.0}}
+[2026-11-04 17:50:17] wrote D:\actreg_rr\bench_classeval\smoke\smoke_qwen3b_20261104_174423.json
+[2026-11-04 17:50:17] END exit_code=0
