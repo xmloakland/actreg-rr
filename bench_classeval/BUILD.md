@@ -154,3 +154,9 @@ uncommitted at that moment and are committed by the parent task.
   timing only: the values are not findings, are never pooled with the held-out split, and the
   HELD-OUT split was untouched until the design was committed and tagged
   (`classeval-confirm-design-v1`).
+
+## Correction (2026-11-05)
+
+Line 62 gives the v3 sources' median as 134 tokens. Re-measured with the Qwen2.5-Coder-3B-Instruct
+tokenizer over all 66 v3 sources, the median is 130 (the two middle values are 126 and 134); the max,
+261, is correct. The 36 test tasks have median 158, max 261. The cap of 640 is unaffected.
