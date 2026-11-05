@@ -1,0 +1,366 @@
+[2026-11-05 01:11:02] START command: C:\Users\yangx\miniconda3\envs\actreg2\python.exe -m actreg2.gap_rank --run --max-hours 3 --lock-wait 120
+[2026-11-05 01:11:03] commit: 04f6bed48ce97b2fd74bcc39f511191fafeff0ec (harness has uncommitted changes)
+[2026-11-05 01:11:10] env: {"python": "3.11.16", "platform": "Windows-10-10.0.26300-SP0", "torch": "2.6.0+cu124", "transformers": "5.5.4", "cuda": "12.4", "gpu": "NVIDIA GeForce RTX 3090", "bitsandbytes": "0.50.2"}
+[2026-11-05 01:11:10] output: D:\actreg_rr\runs_gap\rank adapters: E:\actreg_gap\rank shared (read only): D:\actreg_rr\runs_factors
+[2026-11-05 01:11:10] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 01:13:10] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 01:15:10] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 01:17:10] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 01:19:10] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 01:21:10] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 01:23:10] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 01:25:10] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 01:27:10] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 01:29:10] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 01:31:10] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 01:33:10] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 01:35:10] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 01:37:10] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 01:39:10] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 01:41:10] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 01:43:10] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 01:45:10] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 01:47:10] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 01:49:10] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 01:51:10] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 01:53:10] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 01:55:10] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 01:57:10] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 01:59:11] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 02:01:11] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 02:03:11] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 02:05:11] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 02:07:11] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 02:09:11] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 02:11:11] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 02:13:11] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 02:15:11] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 02:17:11] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 02:19:11] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 02:21:11] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 02:23:11] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 02:25:11] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 02:27:12] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 02:29:12] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 02:31:12] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 02:33:12] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 02:35:12] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 02:37:12] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 02:39:12] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 02:41:12] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 02:43:12] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 02:45:12] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 02:47:12] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 02:49:12] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 02:51:12] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 02:53:12] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 02:55:12] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 02:57:12] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 02:59:12] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 03:01:12] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 03:03:12] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 03:05:12] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 03:07:12] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 03:09:12] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 03:11:12] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 03:13:12] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 03:15:12] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 03:17:12] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 03:19:12] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 03:21:12] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 03:23:12] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 03:25:12] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 03:27:12] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 03:29:12] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 03:31:12] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 03:33:12] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 03:35:12] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 03:37:12] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 03:39:12] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 03:41:12] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 03:43:12] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 03:45:13] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 03:47:13] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 03:49:13] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 03:51:13] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 03:53:13] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 03:55:13] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 03:57:13] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 03:59:13] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 04:01:13] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 04:03:13] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 04:05:13] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 04:07:13] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 04:09:13] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 04:11:13] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 04:13:13] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 04:15:13] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 04:17:13] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 04:19:13] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 04:21:13] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 04:23:13] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 04:25:13] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 04:27:13] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 04:29:13] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 04:31:13] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 04:33:13] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 04:35:13] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 04:37:13] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 04:39:13] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 04:41:13] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 04:43:13] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 04:45:13] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 04:47:13] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 04:49:13] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 04:51:13] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 04:53:13] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 04:55:13] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 04:57:13] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 04:59:13] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 05:01:13] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 05:03:13] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 05:05:13] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 05:07:13] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 05:09:13] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 05:11:13] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 05:13:13] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 05:15:14] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 05:17:14] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 05:19:14] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 05:21:14] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 05:23:14] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 05:25:14] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 05:27:14] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 05:29:14] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 05:31:14] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 05:33:14] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 05:35:14] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 05:37:14] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 05:39:14] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 05:41:14] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 05:43:14] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 05:45:14] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 05:47:14] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 05:49:14] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 05:51:14] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 05:53:14] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 05:55:14] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 05:57:14] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 05:59:14] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 06:01:14] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 06:03:15] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 06:05:15] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 06:07:15] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 06:09:15] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 06:11:15] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 06:13:15] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 06:15:16] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 06:17:16] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 06:19:16] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 06:21:16] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 06:23:16] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 06:25:16] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 06:27:16] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 06:29:16] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 06:31:16] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 06:33:16] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 06:35:16] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 06:37:16] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 06:39:16] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 06:41:16] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 06:43:16] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 06:45:16] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 06:47:16] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 06:49:16] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 06:51:16] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 06:53:16] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 06:55:16] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 06:57:16] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 06:59:16] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 07:01:16] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 07:03:16] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 07:05:16] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 07:07:16] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 07:09:16] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 07:11:16] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 07:13:16] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 07:15:16] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 07:17:17] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 07:19:17] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 07:21:17] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 07:23:17] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 07:25:17] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 07:27:17] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 07:29:17] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 07:31:17] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 07:33:17] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 07:35:17] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 07:37:17] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 07:39:17] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 07:41:17] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 07:43:17] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 07:45:17] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 07:47:17] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 07:49:17] deferring: D:\actreg_rr\runs_gap\classeval\RUN_PENDING exists (higher-priority job queued); retry in 120 s
+[2026-11-05 07:51:17] GPU lock held (pid 37812 | G1 ClassEval confirm, split smoke, subset all | since 2026-11-05 07:51:02); retry in 120 s
+[2026-11-05 07:53:17] GPU lock held (pid 37812 | G1 ClassEval confirm, split smoke, subset all | since 2026-11-05 07:51:02); retry in 120 s
+[2026-11-05 07:55:17] GPU lock held (pid 37812 | G1 ClassEval confirm, split smoke, subset all | since 2026-11-05 07:51:02); retry in 120 s
+[2026-11-05 07:57:17] GPU lock held (pid 37812 | G1 ClassEval confirm, split smoke, subset all | since 2026-11-05 07:51:02); retry in 120 s
+[2026-11-05 07:59:17] GPU lock held (pid 37812 | G1 ClassEval confirm, split smoke, subset all | since 2026-11-05 07:51:02); retry in 120 s
+[2026-11-05 08:01:17] GPU lock acquired: E:\gpu_lock
+[08:01:20] loading Qwen/Qwen2.5-Coder-3B-Instruct @ 488639f1ff808d1d3d0ba301aef8c11461451ec5
+[08:03:37]   fxT__base-qwen3b__neutral: pass 0.611 joint 0.000 parse 1.000
+[2026-11-05 08:03:37] EVAL fxT__base-qwen3b__neutral sec 116.9 pass 0.611 joint 0.000 n 36
+[08:05:31]   fxT__base-qwen3b__directive: pass 0.306 joint 0.306 parse 0.944
+[2026-11-05 08:05:31] EVAL fxT__base-qwen3b__directive sec 114.1 pass 0.306 joint 0.306 n 36
+[2026-11-05 08:07:27] TRAIN fx__qwen3b__F2@all__bs1__st200__lr0.0001__s700 sec 115.4 vram 11.61 loss 0.1110->0.0000 n_params 14966784 edit_norm 4.387
+[08:10:52]   fxT__fx__qwen3b__F2@all__bs1__st200__lr0.0001__s700__neutral: pass 0.500 joint 0.139 parse 1.000
+[2026-11-05 08:10:52] EVAL fxT__fx__qwen3b__F2@all__bs1__st200__lr0.0001__s700__neutral sec 205.1 pass 0.500 joint 0.139 n 36
+[08:14:18]   fxT__fx__qwen3b__F2@all__bs1__st200__lr0.0001__s700__directive: pass 0.556 joint 0.556 parse 1.000
+[2026-11-05 08:14:18] EVAL fxT__fx__qwen3b__F2@all__bs1__st200__lr0.0001__s700__directive sec 204.9 pass 0.556 joint 0.556 n 36
+[08:14:18] loading bigcode/starcoder2-3b @ 733247c55e3f73af49ce8e9c7949bf14af205928
+[08:15:50]   fxT__base-sc2_3b__neutral: pass 0.778 joint 0.028 parse 1.000
+[2026-11-05 08:15:50] EVAL fxT__base-sc2_3b__neutral sec 75.9 pass 0.778 joint 0.028 n 36
+[08:17:05]   fxT__base-sc2_3b__directive: pass 0.750 joint 0.583 parse 1.000
+[2026-11-05 08:17:05] EVAL fxT__base-sc2_3b__directive sec 74.6 pass 0.750 joint 0.583 n 36
+[2026-11-05 08:18:20] TRAIN fx__sc2_3b__F2@all__bs1__st200__lr0.0003__s700 sec 74.1 vram 10.75 loss 0.0933->0.0000 n_params 11919360 edit_norm 6.715
+[08:20:34]   fxT__fx__sc2_3b__F2@all__bs1__st200__lr0.0003__s700__neutral: pass 0.417 joint 0.417 parse 1.000
+[2026-11-05 08:20:34] EVAL fxT__fx__sc2_3b__F2@all__bs1__st200__lr0.0003__s700__neutral sec 134.3 pass 0.417 joint 0.417 n 36
+[08:22:56]   fxT__fx__sc2_3b__F2@all__bs1__st200__lr0.0003__s700__directive: pass 0.472 joint 0.472 parse 1.000
+[2026-11-05 08:22:56] EVAL fxT__fx__sc2_3b__F2@all__bs1__st200__lr0.0003__s700__directive sec 141.3 pass 0.472 joint 0.472 n 36
+[2026-11-05 08:22:56] GATE written D:\actreg_rr\runs_gap\rank\repro\gate.json: passed False (r8 True, base False)
+[2026-11-05 08:22:56] GATE FAILED; K's r8 cells shared; K's base cells rerun in this tree (fail action)
+[2026-11-05 08:22:56] rank study seeds [700, 701, 702]: 103 jobs, 21 shared (read from runs_factors), 82 to run (26 train, 56 eval), about 3.1 GPU-h, budget left 2.64 h
+[08:22:57] loading Qwen/Qwen2.5-Coder-3B-Instruct @ 488639f1ff808d1d3d0ba301aef8c11461451ec5
+[08:26:27]   fxA__base-qwen3b__neutral: pass 0.591 joint 0.000 parse 1.000
+[2026-11-05 08:26:27] EVAL fxA__base-qwen3b__neutral sec 193.3 pass 0.591 joint 0.000 n 66
+[08:29:44]   fxA__base-qwen3b__directive: pass 0.439 joint 0.439 parse 0.939
+[2026-11-05 08:29:44] EVAL fxA__base-qwen3b__directive sec 197.2 pass 0.439 joint 0.439 n 66
+[2026-11-05 08:31:14] TRAIN fx__qwen3b__F2r4@all__bs1__st200__lr0.0001__s700 sec 89.6 vram 11.52 loss 0.1110->0.0000 n_params 7483392 edit_norm 3.655
+[2026-11-05 08:33:02] TRAIN fx__qwen3b__F2r16@all__bs1__st200__lr0.0001__s700 sec 107.8 vram 11.8 loss 0.1110->0.0000 n_params 29933568 edit_norm 4.724
+[2026-11-05 08:34:30] TRAIN fx__qwen3b__F2r32@all__bs1__st200__lr0.0001__s700 sec 86.8 vram 12.2 loss 0.1110->0.0000 n_params 59867136 edit_norm 5.939
+[2026-11-05 08:35:55] TRAIN fx__qwen3b__F2r32a32@all__bs1__st200__lr0.0001__s700 sec 85.1 vram 12.2 loss 0.1110->0.0000 n_params 59867136 edit_norm 3.454
+[08:38:34]   fxT__fx__qwen3b__F2r4@all__bs1__st200__lr0.0001__s700__neutral: pass 0.889 joint 0.889 parse 1.000
+[2026-11-05 08:38:34] EVAL fxT__fx__qwen3b__F2r4@all__bs1__st200__lr0.0001__s700__neutral sec 158.2 pass 0.889 joint 0.889 n 36
+[08:41:13]   fxT__fx__qwen3b__F2r4@all__bs1__st200__lr0.0001__s700__directive: pass 0.528 joint 0.500 parse 1.000
+[2026-11-05 08:41:13] EVAL fxT__fx__qwen3b__F2r4@all__bs1__st200__lr0.0001__s700__directive sec 158.4 pass 0.528 joint 0.500 n 36
+[08:43:53]   fxT__fx__qwen3b__F2r16@all__bs1__st200__lr0.0001__s700__neutral: pass 0.667 joint 0.667 parse 1.000
+[2026-11-05 08:43:53] EVAL fxT__fx__qwen3b__F2r16@all__bs1__st200__lr0.0001__s700__neutral sec 159.8 pass 0.667 joint 0.667 n 36
+[08:46:32]   fxT__fx__qwen3b__F2r16@all__bs1__st200__lr0.0001__s700__directive: pass 0.583 joint 0.583 parse 1.000
+[2026-11-05 08:46:32] EVAL fxT__fx__qwen3b__F2r16@all__bs1__st200__lr0.0001__s700__directive sec 158.4 pass 0.583 joint 0.583 n 36
+[08:49:09]   fxT__fx__qwen3b__F2r32@all__bs1__st200__lr0.0001__s700__neutral: pass 0.556 joint 0.556 parse 1.000
+[2026-11-05 08:49:09] EVAL fxT__fx__qwen3b__F2r32@all__bs1__st200__lr0.0001__s700__neutral sec 156.7 pass 0.556 joint 0.556 n 36
+[08:51:49]   fxT__fx__qwen3b__F2r32@all__bs1__st200__lr0.0001__s700__directive: pass 0.583 joint 0.583 parse 1.000
+[2026-11-05 08:51:49] EVAL fxT__fx__qwen3b__F2r32@all__bs1__st200__lr0.0001__s700__directive sec 159.4 pass 0.583 joint 0.583 n 36
+[08:54:34]   fxT__fx__qwen3b__F2r32a32@all__bs1__st200__lr0.0001__s700__neutral: pass 0.667 joint 0.639 parse 0.944
+[2026-11-05 08:54:34] EVAL fxT__fx__qwen3b__F2r32a32@all__bs1__st200__lr0.0001__s700__neutral sec 163.8 pass 0.667 joint 0.639 n 36
+[08:57:11]   fxT__fx__qwen3b__F2r32a32@all__bs1__st200__lr0.0001__s700__directive: pass 0.667 joint 0.667 parse 1.000
+[2026-11-05 08:57:11] EVAL fxT__fx__qwen3b__F2r32a32@all__bs1__st200__lr0.0001__s700__directive sec 156.9 pass 0.667 joint 0.667 n 36
+[2026-11-05 08:58:41] TRAIN fx__qwen3b__F2r4@all__bs1__st200__lr0.0001__s701 sec 89.4 vram 11.52 loss 0.1085->0.0000 n_params 7483392 edit_norm 3.687
+[2026-11-05 09:00:09] TRAIN fx__qwen3b__F2r16@all__bs1__st200__lr0.0001__s701 sec 87.7 vram 11.8 loss 0.1085->0.0000 n_params 29933568 edit_norm 5.262
+[2026-11-05 09:01:35] TRAIN fx__qwen3b__F2r32@all__bs1__st200__lr0.0001__s701 sec 85.2 vram 12.19 loss 0.1085->0.0000 n_params 59867136 edit_norm 8.123
+[2026-11-05 09:03:00] TRAIN fx__qwen3b__F2r32a32@all__bs1__st200__lr0.0001__s701 sec 84.5 vram 12.19 loss 0.1085->0.0000 n_params 59867136 edit_norm 3.526
+[09:05:35]   fxT__fx__qwen3b__F2r4@all__bs1__st200__lr0.0001__s701__neutral: pass 0.861 joint 0.861 parse 1.000
+[2026-11-05 09:05:35] EVAL fxT__fx__qwen3b__F2r4@all__bs1__st200__lr0.0001__s701__neutral sec 154.6 pass 0.861 joint 0.861 n 36
+[09:08:16]   fxT__fx__qwen3b__F2r4@all__bs1__st200__lr0.0001__s701__directive: pass 0.472 joint 0.417 parse 1.000
+[2026-11-05 09:08:16] EVAL fxT__fx__qwen3b__F2r4@all__bs1__st200__lr0.0001__s701__directive sec 160.7 pass 0.472 joint 0.417 n 36
+[09:10:29]   fxT__fx__qwen3b__F2r16@all__bs1__st200__lr0.0001__s701__neutral: pass 0.222 joint 0.028 parse 1.000
+[2026-11-05 09:10:29] EVAL fxT__fx__qwen3b__F2r16@all__bs1__st200__lr0.0001__s701__neutral sec 133.1 pass 0.222 joint 0.028 n 36
+[09:13:06]   fxT__fx__qwen3b__F2r16@all__bs1__st200__lr0.0001__s701__directive: pass 0.583 joint 0.583 parse 1.000
+[2026-11-05 09:13:07] EVAL fxT__fx__qwen3b__F2r16@all__bs1__st200__lr0.0001__s701__directive sec 156.9 pass 0.583 joint 0.583 n 36
+[09:15:48]   fxT__fx__qwen3b__F2r32@all__bs1__st200__lr0.0001__s701__neutral: pass 0.333 joint 0.333 parse 1.000
+[2026-11-05 09:15:48] EVAL fxT__fx__qwen3b__F2r32@all__bs1__st200__lr0.0001__s701__neutral sec 160.1 pass 0.333 joint 0.333 n 36
+[09:18:26]   fxT__fx__qwen3b__F2r32@all__bs1__st200__lr0.0001__s701__directive: pass 0.194 joint 0.194 parse 1.000
+[2026-11-05 09:18:26] EVAL fxT__fx__qwen3b__F2r32@all__bs1__st200__lr0.0001__s701__directive sec 157.7 pass 0.194 joint 0.194 n 36
+[09:21:05]   fxT__fx__qwen3b__F2r32a32@all__bs1__st200__lr0.0001__s701__neutral: pass 0.472 joint 0.472 parse 1.000
+[2026-11-05 09:21:05] EVAL fxT__fx__qwen3b__F2r32a32@all__bs1__st200__lr0.0001__s701__neutral sec 158.3 pass 0.472 joint 0.472 n 36
+[09:23:42]   fxT__fx__qwen3b__F2r32a32@all__bs1__st200__lr0.0001__s701__directive: pass 0.500 joint 0.500 parse 1.000
+[2026-11-05 09:23:43] EVAL fxT__fx__qwen3b__F2r32a32@all__bs1__st200__lr0.0001__s701__directive sec 156.9 pass 0.500 joint 0.500 n 36
+[2026-11-05 09:25:07] TRAIN fx__qwen3b__F2r4@all__bs1__st200__lr0.0001__s702 sec 84.1 vram 11.52 loss 0.1628->0.0000 n_params 7483392 edit_norm 3.578
+[2026-11-05 09:26:32] TRAIN fx__qwen3b__F2@all__bs1__st200__lr0.0001__s702 sec 84.9 vram 11.61 loss 0.1628->0.0000 n_params 14966784 edit_norm 4.078
+[2026-11-05 09:27:58] TRAIN fx__qwen3b__F2r16@all__bs1__st200__lr0.0001__s702 sec 85.4 vram 11.8 loss 0.1628->0.0000 n_params 29933568 edit_norm 4.717
+[2026-11-05 09:29:25] TRAIN fx__qwen3b__F2r32@all__bs1__st200__lr0.0001__s702 sec 86.4 vram 12.19 loss 0.1628->0.0000 n_params 59867136 edit_norm 5.533
+[2026-11-05 09:30:52] TRAIN fx__qwen3b__F2r32a32@all__bs1__st200__lr0.0001__s702 sec 86.1 vram 12.19 loss 0.1628->0.0000 n_params 59867136 edit_norm 3.447
+[09:33:29]   fxT__fx__qwen3b__F2r4@all__bs1__st200__lr0.0001__s702__neutral: pass 0.861 joint 0.833 parse 1.000
+[2026-11-05 09:33:29] EVAL fxT__fx__qwen3b__F2r4@all__bs1__st200__lr0.0001__s702__neutral sec 157.1 pass 0.861 joint 0.833 n 36
+[09:36:08]   fxT__fx__qwen3b__F2r4@all__bs1__st200__lr0.0001__s702__directive: pass 0.528 joint 0.500 parse 1.000
+[2026-11-05 09:36:08] EVAL fxT__fx__qwen3b__F2r4@all__bs1__st200__lr0.0001__s702__directive sec 158.5 pass 0.528 joint 0.500 n 36
+[09:38:47]   fxT__fx__qwen3b__F2@all__bs1__st200__lr0.0001__s702__neutral: pass 0.889 joint 0.889 parse 1.000
+[2026-11-05 09:38:47] EVAL fxT__fx__qwen3b__F2@all__bs1__st200__lr0.0001__s702__neutral sec 158.7 pass 0.889 joint 0.889 n 36
+[09:41:25]   fxT__fx__qwen3b__F2@all__bs1__st200__lr0.0001__s702__directive: pass 0.500 joint 0.500 parse 1.000
+[2026-11-05 09:41:25] EVAL fxT__fx__qwen3b__F2@all__bs1__st200__lr0.0001__s702__directive sec 157.2 pass 0.500 joint 0.500 n 36
+[09:44:07]   fxT__fx__qwen3b__F2r16@all__bs1__st200__lr0.0001__s702__neutral: pass 0.750 joint 0.750 parse 1.000
+[2026-11-05 09:44:07] EVAL fxT__fx__qwen3b__F2r16@all__bs1__st200__lr0.0001__s702__neutral sec 161.9 pass 0.750 joint 0.750 n 36
+[09:46:44]   fxT__fx__qwen3b__F2r16@all__bs1__st200__lr0.0001__s702__directive: pass 0.361 joint 0.361 parse 1.000
+[2026-11-05 09:46:44] EVAL fxT__fx__qwen3b__F2r16@all__bs1__st200__lr0.0001__s702__directive sec 156.2 pass 0.361 joint 0.361 n 36
+[09:49:20]   fxT__fx__qwen3b__F2r32@all__bs1__st200__lr0.0001__s702__neutral: pass 0.639 joint 0.639 parse 1.000
+[2026-11-05 09:49:20] EVAL fxT__fx__qwen3b__F2r32@all__bs1__st200__lr0.0001__s702__neutral sec 155.1 pass 0.639 joint 0.639 n 36
+[09:51:57]   fxT__fx__qwen3b__F2r32@all__bs1__st200__lr0.0001__s702__directive: pass 0.472 joint 0.472 parse 1.000
+[2026-11-05 09:51:57] EVAL fxT__fx__qwen3b__F2r32@all__bs1__st200__lr0.0001__s702__directive sec 157.0 pass 0.472 joint 0.472 n 36
+[09:54:33]   fxT__fx__qwen3b__F2r32a32@all__bs1__st200__lr0.0001__s702__neutral: pass 0.806 joint 0.806 parse 1.000
+[2026-11-05 09:54:33] EVAL fxT__fx__qwen3b__F2r32a32@all__bs1__st200__lr0.0001__s702__neutral sec 154.5 pass 0.806 joint 0.806 n 36
+[09:57:11]   fxT__fx__qwen3b__F2r32a32@all__bs1__st200__lr0.0001__s702__directive: pass 0.444 joint 0.444 parse 1.000
+[2026-11-05 09:57:11] EVAL fxT__fx__qwen3b__F2r32a32@all__bs1__st200__lr0.0001__s702__directive sec 157.9 pass 0.444 joint 0.444 n 36
+[09:57:11] loading bigcode/starcoder2-3b @ 733247c55e3f73af49ce8e9c7949bf14af205928
+[09:59:26]   fxA__base-sc2_3b__neutral: pass 0.758 joint 0.015 parse 1.000
+[2026-11-05 09:59:26] EVAL fxA__base-sc2_3b__neutral sec 119.6 pass 0.758 joint 0.015 n 66
+[10:01:23]   fxA__base-sc2_3b__directive: pass 0.742 joint 0.621 parse 1.000
+[2026-11-05 10:01:23] EVAL fxA__base-sc2_3b__directive sec 117.0 pass 0.742 joint 0.621 n 66
+[2026-11-05 10:02:25] TRAIN fx__sc2_3b__F2r4@all__bs1__st200__lr0.0003__s700 sec 61.5 vram 10.68 loss 0.0933->0.0000 n_params 5959680 edit_norm 6.157
+[2026-11-05 10:03:25] TRAIN fx__sc2_3b__F2r16@all__bs1__st200__lr0.0003__s700 sec 59.8 vram 10.9 loss 0.0933->0.0000 n_params 23838720 edit_norm 11.43
+[2026-11-05 10:04:25] TRAIN fx__sc2_3b__F2r32@all__bs1__st200__lr0.0003__s700 sec 59.4 vram 11.19 loss 0.0933->0.0000 n_params 47677440 edit_norm 16.2
+[10:06:16]   fxT__fx__sc2_3b__F2r4@all__bs1__st200__lr0.0003__s700__neutral: pass 0.500 joint 0.500 parse 1.000
+[2026-11-05 10:06:17] EVAL fxT__fx__sc2_3b__F2r4@all__bs1__st200__lr0.0003__s700__neutral sec 111.2 pass 0.500 joint 0.500 n 36
+[10:08:10]   fxT__fx__sc2_3b__F2r4@all__bs1__st200__lr0.0003__s700__directive: pass 0.556 joint 0.556 parse 1.000
+[2026-11-05 10:08:10] EVAL fxT__fx__sc2_3b__F2r4@all__bs1__st200__lr0.0003__s700__directive sec 113.2 pass 0.556 joint 0.556 n 36
+[10:10:01]   fxT__fx__sc2_3b__F2r16@all__bs1__st200__lr0.0003__s700__neutral: pass 0.472 joint 0.472 parse 1.000
+[2026-11-05 10:10:01] EVAL fxT__fx__sc2_3b__F2r16@all__bs1__st200__lr0.0003__s700__neutral sec 110.6 pass 0.472 joint 0.472 n 36
+[10:11:51]   fxT__fx__sc2_3b__F2r16@all__bs1__st200__lr0.0003__s700__directive: pass 0.500 joint 0.500 parse 1.000
+[2026-11-05 10:11:51] EVAL fxT__fx__sc2_3b__F2r16@all__bs1__st200__lr0.0003__s700__directive sec 109.1 pass 0.500 joint 0.500 n 36
+[10:13:47]   fxT__fx__sc2_3b__F2r32@all__bs1__st200__lr0.0003__s700__neutral: pass 0.500 joint 0.500 parse 1.000
+[2026-11-05 10:13:47] EVAL fxT__fx__sc2_3b__F2r32@all__bs1__st200__lr0.0003__s700__neutral sec 115.0 pass 0.500 joint 0.500 n 36
+[10:15:39]   fxT__fx__sc2_3b__F2r32@all__bs1__st200__lr0.0003__s700__directive: pass 0.528 joint 0.528 parse 1.000
+[2026-11-05 10:15:39] EVAL fxT__fx__sc2_3b__F2r32@all__bs1__st200__lr0.0003__s700__directive sec 112.3 pass 0.528 joint 0.528 n 36
+[2026-11-05 10:16:40] TRAIN fx__sc2_3b__F2r4@all__bs1__st200__lr0.0003__s701 sec 60.0 vram 10.68 loss 0.0907->0.0000 n_params 5959680 edit_norm 6.081
+[2026-11-05 10:17:39] TRAIN fx__sc2_3b__F2r16@all__bs1__st200__lr0.0003__s701 sec 59.0 vram 10.9 loss 0.0907->0.0000 n_params 23838720 edit_norm 8.733
+[2026-11-05 10:18:39] TRAIN fx__sc2_3b__F2r32@all__bs1__st200__lr0.0003__s701 sec 59.2 vram 11.2 loss 0.0907->0.0001 n_params 47677440 edit_norm 30.03
+[10:20:30]   fxT__fx__sc2_3b__F2r4@all__bs1__st200__lr0.0003__s701__neutral: pass 0.472 joint 0.472 parse 1.000
+[2026-11-05 10:20:30] EVAL fxT__fx__sc2_3b__F2r4@all__bs1__st200__lr0.0003__s701__neutral sec 110.5 pass 0.472 joint 0.472 n 36
+[10:22:20]   fxT__fx__sc2_3b__F2r4@all__bs1__st200__lr0.0003__s701__directive: pass 0.528 joint 0.528 parse 1.000
+[2026-11-05 10:22:20] EVAL fxT__fx__sc2_3b__F2r4@all__bs1__st200__lr0.0003__s701__directive sec 109.6 pass 0.528 joint 0.528 n 36
+[10:24:15]   fxT__fx__sc2_3b__F2r16@all__bs1__st200__lr0.0003__s701__neutral: pass 0.500 joint 0.500 parse 1.000
+[2026-11-05 10:24:15] EVAL fxT__fx__sc2_3b__F2r16@all__bs1__st200__lr0.0003__s701__neutral sec 114.6 pass 0.500 joint 0.500 n 36
+[10:26:07]   fxT__fx__sc2_3b__F2r16@all__bs1__st200__lr0.0003__s701__directive: pass 0.528 joint 0.528 parse 1.000
+[2026-11-05 10:26:07] EVAL fxT__fx__sc2_3b__F2r16@all__bs1__st200__lr0.0003__s701__directive sec 111.9 pass 0.528 joint 0.528 n 36
+[10:27:58]   fxT__fx__sc2_3b__F2r32@all__bs1__st200__lr0.0003__s701__neutral: pass 0.028 joint 0.028 parse 1.000
+[2026-11-05 10:27:58] EVAL fxT__fx__sc2_3b__F2r32@all__bs1__st200__lr0.0003__s701__neutral sec 110.8 pass 0.028 joint 0.028 n 36
+[10:29:59]   fxT__fx__sc2_3b__F2r32@all__bs1__st200__lr0.0003__s701__directive: pass 0.028 joint 0.028 parse 1.000
+[2026-11-05 10:29:59] EVAL fxT__fx__sc2_3b__F2r32@all__bs1__st200__lr0.0003__s701__directive sec 119.8 pass 0.028 joint 0.028 n 36
+[2026-11-05 10:31:00] TRAIN fx__sc2_3b__F2r4@all__bs1__st200__lr0.0003__s702 sec 61.1 vram 10.68 loss 0.1259->0.0000 n_params 5959680 edit_norm 5.343
+[2026-11-05 10:32:01] TRAIN fx__sc2_3b__F2r16@all__bs1__st200__lr0.0003__s702 sec 60.4 vram 10.9 loss 0.1259->0.0000 n_params 23838720 edit_norm 7.845
+[2026-11-05 10:33:02] TRAIN fx__sc2_3b__F2r32@all__bs1__st200__lr0.0003__s702 sec 60.6 vram 11.19 loss 0.1259->0.0704 n_params 47677440 edit_norm 30.28
+[10:34:55]   fxT__fx__sc2_3b__F2r4@all__bs1__st200__lr0.0003__s702__neutral: pass 0.472 joint 0.472 parse 1.000
+[2026-11-05 10:34:55] EVAL fxT__fx__sc2_3b__F2r4@all__bs1__st200__lr0.0003__s702__neutral sec 112.9 pass 0.472 joint 0.472 n 36
+[10:36:44]   fxT__fx__sc2_3b__F2r4@all__bs1__st200__lr0.0003__s702__directive: pass 0.444 joint 0.444 parse 1.000
+[2026-11-05 10:36:44] EVAL fxT__fx__sc2_3b__F2r4@all__bs1__st200__lr0.0003__s702__directive sec 108.6 pass 0.444 joint 0.444 n 36
+[10:38:38]   fxT__fx__sc2_3b__F2r16@all__bs1__st200__lr0.0003__s702__neutral: pass 0.472 joint 0.472 parse 1.000
+[2026-11-05 10:38:38] EVAL fxT__fx__sc2_3b__F2r16@all__bs1__st200__lr0.0003__s702__neutral sec 114.0 pass 0.472 joint 0.472 n 36
+[10:40:52]   fxT__fx__sc2_3b__F2r16@all__bs1__st200__lr0.0003__s702__directive: pass 0.417 joint 0.417 parse 1.000
+[2026-11-05 10:40:53] EVAL fxT__fx__sc2_3b__F2r16@all__bs1__st200__lr0.0003__s702__directive sec 133.9 pass 0.417 joint 0.417 n 36
+[10:43:08]   fxT__fx__sc2_3b__F2r32@all__bs1__st200__lr0.0003__s702__neutral: pass 0.056 joint 0.056 parse 1.000
+[2026-11-05 10:43:08] EVAL fxT__fx__sc2_3b__F2r32@all__bs1__st200__lr0.0003__s702__neutral sec 134.7 pass 0.056 joint 0.056 n 36
+[10:45:30]   fxT__fx__sc2_3b__F2r32@all__bs1__st200__lr0.0003__s702__directive: pass 0.056 joint 0.056 parse 1.000
+[2026-11-05 10:45:30] EVAL fxT__fx__sc2_3b__F2r32@all__bs1__st200__lr0.0003__s702__directive sec 141.7 pass 0.056 joint 0.056 n 36
+[10:45:31] loading Qwen/Qwen2.5-Coder-3B-Instruct @ 488639f1ff808d1d3d0ba301aef8c11461451ec5
+[2026-11-05 10:47:25] TRAIN fx__qwen3b__F2r4@all__bs1__st200__lr0.0003__s700 sec 105.9 vram 11.52 loss 0.1110->0.0000 n_params 7483392 edit_norm 7.007
+[2026-11-05 10:49:12] TRAIN fx__qwen3b__F2r32@all__bs1__st200__lr0.0003__s700 sec 105.7 vram 12.19 loss 0.1110->0.0000 n_params 59867136 edit_norm 26.15
+[10:51:57]   fxT__fx__qwen3b__F2r4@all__bs1__st200__lr0.0003__s700__neutral: pass 0.583 joint 0.583 parse 1.000
+[2026-11-05 10:51:57] EVAL fxT__fx__qwen3b__F2r4@all__bs1__st200__lr0.0003__s700__neutral sec 164.5 pass 0.583 joint 0.583 n 36
+[10:54:49]   fxT__fx__qwen3b__F2r4@all__bs1__st200__lr0.0003__s700__directive: pass 0.583 joint 0.583 parse 1.000
+[2026-11-05 10:54:50] EVAL fxT__fx__qwen3b__F2r4@all__bs1__st200__lr0.0003__s700__directive sec 172.7 pass 0.583 joint 0.583 n 36
+[10:57:36]   fxT__fx__qwen3b__F2r32@all__bs1__st200__lr0.0003__s700__neutral: pass 0.444 joint 0.444 parse 1.000
+[2026-11-05 10:57:36] EVAL fxT__fx__qwen3b__F2r32@all__bs1__st200__lr0.0003__s700__neutral sec 165.4 pass 0.444 joint 0.444 n 36
+[11:00:16]   fxT__fx__qwen3b__F2r32@all__bs1__st200__lr0.0003__s700__directive: pass 0.444 joint 0.444 parse 1.000
+[2026-11-05 11:00:16] EVAL fxT__fx__qwen3b__F2r32@all__bs1__st200__lr0.0003__s700__directive sec 159.9 pass 0.444 joint 0.444 n 36
+[2026-11-05 11:00:16] BUDGET 2.64 h reached; stopping cleanly before fx__qwen3b__F2r4@all__bs1__st200__lr0.0003__s701
+[2026-11-05 11:00:17] END exit=3 {"done": 76, "skipped": 0, "remaining": 6, "excluded": 0, "stopped_on_budget": true, "hours": 2.62, "shared": 21, "gate_passed": false, "hours_total": 2.98}

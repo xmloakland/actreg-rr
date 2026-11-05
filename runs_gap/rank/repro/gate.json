@@ -1,0 +1,125 @@
+{
+ "trainings": {
+  "fx__qwen3b__F2@all__bs1__st200__lr0.0001__s700": {
+   "order_head_identical": true,
+   "loss_max_rel_diff": 0.0,
+   "edit_norm": [
+    4.387190496883749,
+    4.387190496883749
+   ],
+   "edit_norm_rel_diff": 0.0,
+   "n_params": [
+    14966784,
+    14966784
+   ],
+   "passed": true
+  },
+  "fx__sc2_3b__F2@all__bs1__st200__lr0.0003__s700": {
+   "order_head_identical": true,
+   "loss_max_rel_diff": 0.0,
+   "edit_norm": [
+    6.714995928122326,
+    6.714995928122326
+   ],
+   "edit_norm_rel_diff": 0.0,
+   "n_params": [
+    11919360,
+    11919360
+   ],
+   "passed": true
+  }
+ },
+ "cells": {
+  "fxT__fx__qwen3b__F2@all__bs1__st200__lr0.0001__s700__neutral": {
+   "n": 36,
+   "pass_agree": 36,
+   "joint_agree": 36,
+   "gen_identical": 36,
+   "gated_field": "test_pass",
+   "passed": true
+  },
+  "fxT__fx__qwen3b__F2@all__bs1__st200__lr0.0001__s700__directive": {
+   "n": 36,
+   "pass_agree": 36,
+   "joint_agree": 36,
+   "gen_identical": 36,
+   "gated_field": "joint",
+   "passed": true
+  },
+  "fxT__fx__sc2_3b__F2@all__bs1__st200__lr0.0003__s700__neutral": {
+   "n": 36,
+   "pass_agree": 36,
+   "joint_agree": 36,
+   "gen_identical": 36,
+   "gated_field": "test_pass",
+   "passed": true
+  },
+  "fxT__fx__sc2_3b__F2@all__bs1__st200__lr0.0003__s700__directive": {
+   "n": 36,
+   "pass_agree": 36,
+   "joint_agree": 36,
+   "gen_identical": 36,
+   "gated_field": "joint",
+   "passed": true
+  }
+ },
+ "base": {
+  "fxT__base-qwen3b__neutral": {
+   "n": 36,
+   "pass_agree": 36,
+   "joint_agree": 36,
+   "gen_identical": 36,
+   "passed": true
+  },
+  "fxT__base-qwen3b__directive": {
+   "n": 36,
+   "pass_agree": 35,
+   "joint_agree": 35,
+   "gen_identical": 35,
+   "passed": false
+  },
+  "fxT__base-sc2_3b__neutral": {
+   "n": 36,
+   "pass_agree": 36,
+   "joint_agree": 36,
+   "gen_identical": 36,
+   "passed": true
+  },
+  "fxT__base-sc2_3b__directive": {
+   "n": 36,
+   "pass_agree": 36,
+   "joint_agree": 36,
+   "gen_identical": 36,
+   "passed": true
+  }
+ },
+ "r8_passed": true,
+ "base_passed": false,
+ "passed": false,
+ "criteria": {
+  "loss_rtol": 0.0001,
+  "edit_norm_rtol": 0.01,
+  "min_agree": 35,
+  "n_tasks": 36,
+  "base": "36/36 pass and joint, both prompts"
+ },
+ "code_diff": {
+  "ref": "f0fd789",
+  "tag": "rank-design-v1",
+  "stat": [
+   " 1 file changed, 59 insertions(+), 5 deletions(-)"
+  ],
+  "changed_files": [
+   "harness/actreg2/factors_jobs.py"
+  ],
+  "patch": "D:\\actreg_rr\\runs_gap\\rank\\repro\\code_diff.json"
+ },
+ "exec": {
+  "done": 10,
+  "skipped": 0,
+  "remaining": 0,
+  "excluded": 0,
+  "stopped_on_budget": false,
+  "hours": 0.36
+ }
+}
