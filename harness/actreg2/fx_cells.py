@@ -69,10 +69,15 @@ def vec(rs: list, field: str) -> np.ndarray:
     return np.array([indicator(r, field) for r in rs])
 
 
+def seeds_of(c, seeds) -> tuple:
+    """`seeds` as given, or the cell's own seeds when `seeds` is a callable (cell -> seeds)."""
+    return tuple(seeds(c)) if callable(seeds) else tuple(seeds)
+
+
 def seed_matrix(c, seeds, part: str, prompt: str, field: str, at: int | None = None) -> np.ndarray:
     """(len(seeds), n_tasks) per-task values; a row of NaN for a seed whose cell is absent."""
     rows, n = [], None
-    for s in seeds:
+    for s in seeds_of(c, seeds):
         rs = recs(c.model, eval_key(c, s, part, prompt, at))
         rows.append(None if rs is None else vec(rs, field))
         n = n or (None if rs is None else len(rs))
@@ -87,7 +92,7 @@ def task_vec(c, seeds, part: str, prompt: str, field: str, at: int | None = None
 
 
 def seeds_present(c, seeds, part: str = "T", prompt: str = "neutral", at: int | None = None) -> list:
-    return [s for s in seeds if recs(c.model, eval_key(c, s, part, prompt, at)) is not None]
+    return [s for s in seeds_of(c, seeds) if recs(c.model, eval_key(c, s, part, prompt, at)) is not None]
 
 
 def base_vec(model: str, part: str, prompt: str, field: str) -> np.ndarray:

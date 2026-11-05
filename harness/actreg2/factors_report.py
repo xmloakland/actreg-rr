@@ -51,14 +51,15 @@ def set_name(c) -> str:
 
 def table(study: str, seeds) -> dict:
     """{set: {lr: {measure: mean over the seeds present, 'n_seeds': k}}}; measures are
-    V/T x neutral/directive x pass/joint."""
+    V/T x neutral/directive x pass/joint. `seeds` is a tuple, or a callable cell -> seeds."""
     out: dict = defaultdict(dict)
     for c in J.cells(study):
         row, n = {}, 0
+        cs = seeds(c) if callable(seeds) else seeds      # a callable is a per-cell seed policy
         for part in ("V", "T"):
             for prompt in J.PROMPTS:
                 for field in ("pass", "joint"):
-                    vals = [v for s in seeds if (v := cell_rate(c, s, part, prompt, field)) is not None]
+                    vals = [v for s in cs if (v := cell_rate(c, s, part, prompt, field)) is not None]
                     row["%s_%s_%s" % (part, prompt, field)] = sum(vals) / len(vals) if vals else None
                     n = max(n, len(vals))
         row["n_seeds"] = n

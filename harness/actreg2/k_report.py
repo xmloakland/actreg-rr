@@ -5,8 +5,10 @@ to overwrite either.
 
     python -m actreg2.k_report --out ../runs_factors/k_report.json
 
-Seeds 700, 701 and 702 where a 702 cell exists (the third-seed rule's cells and trainings they
-share); diag has no third seed. Held / not held is decided on the point estimates, as the
+Seeds 700, 701, and 702 only for the trainings K's third-seed rule commissioned
+(runs_factors/third_seed/{s4,s5,fullft}_cells.json, and every cell sharing such a training):
+`k_seeds`. A seed-702 cell that exists for another reason (s6's third seed reuses s5 trainings
+by key, e.g. qwen3b F2@L25 = s5 F2@probe) is not part of K. diag has no third seed. Held / not held is decided on the point estimates, as the
 predictions are written; the design states no interval for the K's, so each quantity carries a
 95% percentile bootstrap over the 36 T tasks (B = 10000, seed 20261103), descriptive only.
 """
@@ -23,13 +25,37 @@ from . import factors_report as R
 from . import fx_cells as C
 from . import fx_stats as S
 
-SEEDS = (700, 701, 702)
+BASE_SEEDS, THIRD_SEED = (700, 701), 702
 DIAG_SEEDS = (700, 701)
+RULE_STUDIES = ("s4", "s5", "fullft")
 TOL = 0.10
 K1_RISE = (3e-5, 5e-4)
 K2_DIAGONAL = ((2e-3, 100), (1e-3, 200), (5e-4, 400), (2.5e-4, 800))
 K8_HIGH_LRS = (3e-5, 1e-4)
 EXCLUDED = ("fx__qwen1p5b__full@all__bs1__st200__lr0.0001__s702",)
+_RULE_TRAINS: dict = {}
+
+
+def third_seed_trains() -> frozenset:
+    """Seed-702 training keys of the cells K's third-seed rule selected (third_seed/*_cells.json)."""
+    root = R.out_dir()
+    if root not in _RULE_TRAINS:
+        keys = set()
+        for study in RULE_STUDIES:
+            with open(os.path.join(root, "third_seed", "%s_cells.json" % study), encoding="utf-8") as f:
+                names = set(json.load(f))
+            keys |= {J.FTrain(c.model, c.spec, THIRD_SEED).key for c in J.cells(study) if c.name in names}
+        _RULE_TRAINS[root] = frozenset(keys)
+    return _RULE_TRAINS[root]
+
+
+def k_seeds(c) -> tuple:
+    """The K design's seeds for one cell: 700, 701, plus 702 if the rule commissioned its training."""
+    third = J.FTrain(c.model, c.spec, THIRD_SEED).key in third_seed_trains()
+    return BASE_SEEDS + ((THIRD_SEED,) if third else ())
+
+
+SEEDS = k_seeds
 
 
 # =========================================================================== helpers
@@ -316,7 +342,8 @@ def evaluate() -> dict:
     res["held"] = {k: v["held"] for k, v in res.items()}
     res["secondary"] = secondary_table()
     res["missing_third_seed"] = missing_third_seed()
-    res["inputs"] = {"out_dir": R.out_dir(), "seeds": list(SEEDS), "diag_seeds": list(DIAG_SEEDS),
+    res["inputs"] = {"out_dir": R.out_dir(), "seeds": list(BASE_SEEDS + (THIRD_SEED,)),
+                     "diag_seeds": list(DIAG_SEEDS),
                      "bootstrap": {"b": S.B_DEFAULT, "seed": S.SEED_DEFAULT, "level": 0.95,
                                    "kind": "percentile, over the 36 T tasks, paired across cells"},
                      "classifiers": C.CLASSIFIERS}
