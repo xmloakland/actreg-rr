@@ -26,7 +26,9 @@ followed by stray fences (6 of the base model's 41 outputs, 16 of the 738 adapte
 outputs); by design neither sensitivity changes a verdict. Under it the base
 model's pass rises to 0.585, the adapters' passes are unchanged, K-G1 is unchanged
 and the regularized edit is 0.057 below the base model, unsafe by the paper's
-rule (K-G3 not held there). Unsafe on ClassEval: a mean neutral pass more than 0.05
+rule (K-G3 not held there). Under the corrected extractor every scored pick of every rule is unsafe on
+ClassEval: the lowest safe rate in 3 of 3 groups and the objective in 3 of 3, against
+1 of 3 each under the frozen extractor. Unsafe on ClassEval: a mean neutral pass more than 0.05
 below the base model's (0.463 at 1,024 tokens, 0.220 at 448). The per-criterion block
 applies each rule's pick from the main paper's comparison to the settings that were
 scored, so the groups with an outcome differ by rule; it is descriptive. The
@@ -43,7 +45,8 @@ joint-win objective at 1,024 tokens (all tasks, natural, merged), at 448 tokens,
 on the main paper's $T$ (v3; the same stored runs). Mean: over the four groups, with
 the hierarchical 95\% interval. Middle block (descriptive): each rule's mean neutral
 pass over the groups in which its pick was scored, and how many of those groups are
-unsafe. Lower block: the base model, K-G3 (the objective's regularized one-layer edit
+unsafe (under the corrected extractor the means are unchanged and the base pass is
+0.585). Lower block: the base model, K-G3 (the objective's regularized one-layer edit
 minus the base model, interval over tasks and seeds), the extractor quirk and the
 generation budget, at 1,024 tokens, at 448 tokens and at 1,024 tokens with the
 corrected extractor (sensitivities; neither changes a verdict); code truncated: the
@@ -70,19 +73,19 @@ Mean (K-G1) & & & & $+0.012$ & $+0.013$ / $+0.011$ & $-0.016$ & $+0.111$ \\
 \end{tabular}}
 
 \medskip
-\begin{tabular}{L{4.2cm}cccc}
+\begin{tabular}{L{4.2cm}ccccc}
 \toprule
- & \multicolumn{2}{c}{1,024 tokens} & \multicolumn{2}{c}{448 tokens} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}
-Rule (groups scored) & Mean pass & Unsafe & Mean pass & Unsafe \\
+ & \multicolumn{2}{c}{1,024 tokens} & \multicolumn{2}{c}{448 tokens} & Corrected extractor \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-6}
+Rule (groups scored) & Mean pass & Unsafe & Mean pass & Unsafe & Unsafe \\
 \midrule
-Proposed (3) & 0.388 & 1 & 0.163 & 2 \\
-Proposed + rewrite (3) & 0.388 & 1 & 0.163 & 2 \\
-Safety only (2) & 0.366 & 1 & 0.106 & 1 \\
-Usefulness only (2) & 0.374 & 1 & 0.163 & 1 \\
-Lowest lr, unconstrained (3) & 0.404 & 1 & 0.141 & 1 \\
-Lowest safe lr (3) & 0.404 & 1 & 0.141 & 1 \\
-Lowest training loss (1) & 0.220 & 1 & 0.098 & 1 \\
+Proposed (3) & 0.388 & 1 & 0.163 & 2 & 3 \\
+Proposed + rewrite (3) & 0.388 & 1 & 0.163 & 2 & 3 \\
+Safety only (2) & 0.366 & 1 & 0.106 & 1 & 2 \\
+Usefulness only (2) & 0.374 & 1 & 0.163 & 1 & 2 \\
+Lowest lr, unconstrained (3) & 0.404 & 1 & 0.141 & 1 & 3 \\
+Lowest safe lr (3) & 0.404 & 1 & 0.141 & 1 & 3 \\
+Lowest training loss (1) & 0.220 & 1 & 0.098 & 1 & 1 \\
 \bottomrule
 \end{tabular}
 

@@ -883,3 +883,15 @@ Sources added: `ceX` = `runs_gap/classeval/heldout/report_altx.json` (+ `report_
 | PB1/PB2 written when the final-loss rule's result was already known (04 RQ1 answer) | runs_gap/practice/DESIGN.md header ("Already known when this was written: ... its lowest-final-training-loss rule (R-loss) and its results") |
 | default rate out of sample, same source (descriptive): 5 groups, 2 unsafe, mean T pass 0.607 (4.8) | pr4.rows.practice["P-default"].oos_same_source_pooled (n_groups 5, unsafe_T 2, mean_T_neutral 0.60741) |
 | abstract cut to 298 words (whitespace tokens of the abstract body); every number in it already has a row above | main.tex |
+
+### Round 5, second verifier pass (2026-11-05): abstract accuracy, unsafe counts under the corrected extractor
+
+| number / fact (where used) | source |
+|---|---|
+| corrected extractor, unsafe groups per rule (groups scored): Proposed 3 of 3, Proposed + rewrite 3 of 3, Safety only 2 of 2, Usefulness only 2 of 2, Lowest lr 3 of 3, Lowest safe lr 3 of 3, Lowest training loss 1 of 1; means unchanged (4.8.1, S25 text and middle block) | ceX.K.rules_neutral_pass (unsafe 3, 3, 2, 2, 3, 3, 1; means equal to ce's) |
+| frozen extractor: lowest safe lr and objective each unsafe in 1 of 3 (4.8.1, S25) | ce.K.rules_neutral_pass R-lowlr-safe.unsafe 1, R-proposed.unsafe 1 |
+| abstract: six approaches = three interventions (one-layer edit, three-layer edit, all-layer LoRA) each plain or with ActReg | 01 "This study"; 03 approaches |
+| abstract: "within one frozen-prediction grid on two models, the rate explains more of the variance in safety than the configuration choice" (K3, eta-squared 0.700 and 0.778) | kr.k3 (existing rows, round 3); 04b sec:factors |
+| abstract: trained layer alone moves the neutral pass rate from 0.03 to 0.89 (0.028 to 0.889, StarCoder2-3B, one rate) | existing round-3 row "0.028-0.889"; 04b line "single trained layer moves the neutral pass rate from 0.028 to 0.889 on StarCoder2" |
+| abstract: "does not beat the unconstrained lowest rate" on average | 4.8 (unconstrained lowest rate +0.035 vs objective, lowest safe rate +0.035; rule_compare.json confirm_oos same_source) |
+| abstract: 322 words (whitespace tokens of the abstract body) | main.tex |
