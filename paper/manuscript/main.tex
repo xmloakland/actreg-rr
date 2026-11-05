@@ -68,8 +68,9 @@ $10^{-4}$ in 8 of 16, 12 of 16 and 5 of 5 groups and leaves 10 of 16, 11 of 16 a
 of 5 unsafe, against 6 of 16 for the lowest safe learning rate. A pre-specified
 objective, the best validation joint-win among safe settings, did not hold up: the
 lowest safe rate does as well or better (test pass 0.622 against 0.587; difference
-0.035, 95\% interval $[0.003, 0.079]$, after the fact); on 41 external ClassEval tasks, for one model,
-the difference is not resolved. Only the executable validation set reveals the 4
+0.035, 95\% interval $[0.003, 0.079]$, after the fact); on 41 external ClassEval tasks, over the same 16 groups, the
+difference points the same way, mostly through one group, and is not resolved ($+0.023$,
+$[-0.001, 0.047]$). Only the executable validation set reveals the 4
 groups where nothing searched is safe, though on average it does not beat the
 unconstrained lowest rate, and its easy tasks miss losses on hard tasks. Under the
 rule, the regularized one-layer edit is safe on all four models on the test tasks, on two because it
@@ -77,7 +78,7 @@ leaves 89\% and 97\% of outputs unchanged; plain LoRA is safe on two models, and
 regularizer helps LoRA on none. Within one frozen-prediction grid on two models, the rate
 explains more of the variance in safety than the configuration choice, although the
 trained layer alone can move the pass rate from 0.03 to 0.89. Results repeat over training runs,
-not over tasks, apart from a one-model check on ClassEval.
+not over tasks, apart from the check on ClassEval.
 \end{abstract}
 
 %% ACM CCS 2012 concepts, reused from the authors' previous paper.

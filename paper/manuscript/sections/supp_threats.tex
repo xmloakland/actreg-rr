@@ -43,7 +43,7 @@ seeds and the rest on two; the route test rests on two seeds, the top-$k$ study 
 two (three for its confirmatory arms) and the single-layer study on one. The factor study's reference for the third seed of
 full fine-tuning, the small edit, was chosen because the design named none. LoRA's
 rank was 8 in every study of the main paper; a supplementary study varied it from 4 to 32 on
-two models and decided none of its predictions (Table~\ref{tab:supp-rank}), the batch size was varied for the small edit
+two models: on Qwen2.5-Coder-3B safety fell with the size of the update (R5 held), and its other predictions are not resolved (Table~\ref{tab:supp-rank}); the batch size was varied for the small edit
 only and with the number of examples seen held fixed, and training length only
 through the checkpoints of the route test, for the small edit on two models. Several
 verdicts are decided on point estimates whose intervals cross the line: K8's
@@ -215,20 +215,24 @@ reused the exploratory tasks, so its results repeat over training runs, not over
 tasks; the validation tasks are all easy, and the rule did not detect the loss on the
 hard tasks (Sections~\ref{M-sec:rq3} and~\ref{sec:rules-hardv}). The one check on
 tasks from other authors, on ClassEval (Section~\ref{M-sec:rules-classeval}), is
-narrow: it covers one model, Qwen2.5-Coder-3B, four of the 16 groups of the rule
-comparison and the neutral prompt only; 22 of its 41 tasks are merged classes that
+narrow: it covers the two rules' picks in the 16 groups of the rule comparison on four
+models and the neutral prompt only, and its second part, on the three other models, was
+designed after the first part's results on Qwen2.5-Coder-3B were known; 22 of its 41 tasks are merged classes that
 we constructed by fusing two cohesive ClassEval classes, so their intended
 refactoring is known by construction rather than found in practice; and its
-generations often reached the budget of 1,024 new tokens (28 of the base model's 41
-outputs and 329 of the 738 adapter outputs; 36 and 658 at 448 tokens), so its pass
-rates depend in part on the budget, as the change of sign of the K-G1 estimate at
-448 tokens shows, although outputs that reached the budget with code that does not
-parse were at most 0.049 of any adapter setting's. Its safety verdict for the
-regularized edit (K-G3) also depends on the code extractor: 6 of the base model's
+generations often reached the budget of 1,024 new tokens (on Qwen2.5-Coder-3B 28 of the
+base model's 41 outputs and 329 of the 738 adapter outputs, and every StarCoder2-3B
+output), so its pass rates depend in part on the budget: at 448 tokens the 16-group
+estimate falls from $+0.023$ to $+0.005$ and Qwen2.5-Coder-3B's four-group estimate
+changes sign, although outputs that reached the budget with code that does not parse
+were at most 0.049 of any adapter setting's. Its safety verdict for the
+regularized edit (K-G3) also depends on the code extractor: on Qwen2.5-Coder-3B 6 of the base model's
 41 outputs and 16 of the 738 adapter outputs hold a class that the frozen extractor
 drops, and under the corrected extractor, a pre-registered sensitivity that by
-design changes no verdict, the edit is 0.057 below the base model, unsafe by the
-paper's rule. All
+design changes no verdict, the edit on Qwen2.5-Coder-3B is 0.057 below the base model,
+unsafe by the paper's rule, so K-G3 is not held there (3 of 4 models safe); and
+Qwen2.5-Coder-7B's base model passes only 0.098 of the tasks, so its K-G3 reading is
+uninformative. All
 adapters train on one corpus of 90 synthetic refactorings, and the benchmark consists
 of 66 self-contained Python classes without dependencies across files or a project
 history; whether the findings hold for data mined from real projects, or for

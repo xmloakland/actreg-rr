@@ -109,3 +109,73 @@ Code truncated, per adapter setting & 0.000 to 0.049 & 0.000 to 0.049 & -- \\
 \bottomrule
 \end{tabular}}
 \end{table}
+
+\paragraph{The extension to all four models.}
+%% Sources: runs_gap/classeval/heldout/report_full.json, report_full_altx.json,
+%% report_full_trunc448.json, run_full.log (END exit_code=0; commit c587595),
+%% RESULTS_full_notes.md; addendum ADDENDUM_full.md (tag classeval-full-design-v1, 0cae3af).
+A second part, under an addendum committed and tagged before its generations
+(\texttt{classeval-full-design-v1}) but written after the first part's results were known,
+scored the two rules' picks in the two other models whose groups differ between the
+rules, StarCoder2-3B (two groups) and Qwen2.5-Coder-7B (one group), and the joint-win
+objective's regularized one-layer edit on StarCoder2-3B, Granite-3B and Qwen2.5-Coder-7B,
+with each model's base model: 27 new cells, the 19 cells of the first part reused, the
+same tasks, prompt, decoding, budget and statistics; no task was excluded on any model.
+Its primary estimand is the mean difference over all 16 groups, with a difference of 0
+in the 10 groups where the two rules pick the same setting; the mean over the 6
+differing groups is reported beside it. Before the run, a simulation that took the first part's results as observed and the
+three new groups at their v3 effect gave the 16-group prediction a probability of being
+held of 0.005.
+Table~\ref{tab:classeval-full} gives the verdicts under the frozen extractor and both
+sensitivities, the per-group differences and the per-model safety readings. The only
+interval in the frozen report that excludes zero, StarCoder2-3B's per-model difference
+($+0.089$ $[+0.030, +0.148]$, descriptive; $[+0.030, +0.152]$ under the corrected
+extractor and $+0.037$ $[+0.008, +0.065]$ at 448 tokens), rests on the group in which the objective's pick at
+$3\times10^{-4}$ passes 4, 5 and 5 of the 41 tasks on its three runs, and every
+StarCoder2-3B output, base model and adapters, reached the 1,024-token budget; that
+group's difference falls from $+0.366$ to $+0.154$ at 448 tokens. Qwen2.5-Coder-7B's
+base model passes 4 of the 41 tasks, below the 0.30 that the design flags as weak, and
+the edit passes 4 tasks on every run (the same 4 on each run, 3 of them the base model's),
+so its safety reading carries no information. Among the K-G3 cells the corrected
+extractor changes only Qwen2.5-Coder-3B's base model (0.463 to 0.585), so K-G3 is then
+not held, 3 of 4 models safe; elsewhere it moves a few adapter cells slightly (K-G1
+$+0.022$ over 16 groups).
+
+\begin{table}[htb]
+\caption{The rule comparison on ClassEval over four models (extension; neutral prompt,
+1,024 new tokens unless stated). Upper block: K-G1, the lowest safe rate's pick minus the
+joint-win objective's pick in neutral pass, hierarchical 95\% interval with the groups
+fixed, under the frozen extractor, the corrected extractor and the 448-token cut, with
+this paper's test-task (v3) value of the same estimand. Middle block: the difference in
+each of the 6 groups where the picks differ (frozen extractor). Lower block: K-G3, the
+objective's regularized one-layer edit minus the base model, with the base model's
+neutral pass; weak: base pass below 0.30.}
+\label{tab:classeval-full}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
+\toprule
+K-G1 & frozen & corrected & 448 tokens & v3 $T$ \\
+\midrule
+16 groups (primary) & $+0.023$ $[-0.001, 0.047]$ & $+0.022$ $[-0.002, 0.048]$ & $+0.005$ $[-0.006, 0.016]$ & $+0.035$ \\
+6 differing groups & $+0.061$ $[-0.003, 0.126]$ & $+0.060$ $[-0.005, 0.127]$ & $+0.012$ $[-0.016, 0.042]$ & $+0.093$ \\
+verdict & not resolved & not resolved & not resolved & \\
+\midrule
+Group & \multicolumn{4}{l}{difference (lowest safe $-$ objective)} \\
+\midrule
+Qwen-3B, edit plain & \multicolumn{4}{l}{$+0.073$} \\
+Qwen-3B, edit + \actreg{} & \multicolumn{4}{l}{$-0.049$} \\
+Qwen-3B, LoRA + \actreg{} & \multicolumn{4}{l}{$+0.024$} \\
+StarCoder2-3B, edit + \actreg{} & \multicolumn{4}{l}{$-0.008$} \\
+StarCoder2-3B, LoRA + \actreg{} & \multicolumn{4}{l}{$+0.366$ ($+0.154$ at 448 tokens)} \\
+Qwen-7B, LoRA + \actreg{} & \multicolumn{4}{l}{$-0.041$} \\
+\midrule
+K-G3 & base pass & edit $-$ base & safe & \\
+\midrule
+Qwen-3B & 0.463 & $+0.065$ $[-0.130, 0.260]$ & yes (no, corrected) & \\
+StarCoder2-3B & 0.659 & $+0.016$ $[-0.073, 0.114]$ & yes & \\
+Granite-3B & 0.854 & $+0.024$ $[0.000, 0.073]$ & yes & \\
+Qwen-7B & 0.098 & $+0.000$ $[-0.073, 0.073]$ & yes (weak base) & \\
+\bottomrule
+\end{tabular}
+\end{table}

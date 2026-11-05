@@ -124,36 +124,39 @@ cannot report this. Each outcome rests on three training runs and the aggregates
 
 \subsubsection{On an external benchmark (ClassEval)}\label{sec:rules-classeval}
 
-%% Sources: runs_gap/classeval/heldout/report.json, report_trunc448.json and ledger.jsonl
-%% (commit 147e13c); design runs_gap/classeval/DESIGN.md (tag classeval-confirm-design-v1,
-%% commit 2080f0d). NUMBERS_K.md, round 5.
+%% Sources: runs_gap/classeval/heldout/report_full.json, report_full_altx.json,
+%% report_full_trunc448.json, run_full.log (commit c587595); design DESIGN.md (tag
+%% classeval-confirm-design-v1) and ADDENDUM_full.md (tag classeval-full-design-v1, commit
+%% 0cae3af); first part report.json (commit 147e13c). NUMBERS_K.md, rounds 5 and 7.
 
 As a check on tasks that played no part in developing either rule, we scored stored
 adapters, with no new training, on 41 held-out Extract Class tasks built from ClassEval
-\citep{du2023classeval}, hand-written Python classes with unit-test suites by other
-authors: 19 natural tasks, ClassEval classes whose own LCOM4 is at least 2, and 22
-merged tasks, each two cohesive ClassEval classes fused into one class that is tested
-by the union of their suites (frozen-prediction check: the design, its predictions and
-its analysis were committed and tagged before anything was generated on these tasks).
-The GPU budget limited the check to Qwen2.5-Coder-3B and the neutral prompt, with up to
-1,024 new tokens, since the ClassEval classes are longer than this paper's. In each of
-Qwen-3B's four groups the two rules' picks were scored from their three stored
-selection-stage runs, paired by seed (in plain LoRA both rules pick the same setting).
-The primary prediction, K-G1, was that the lowest safe rate's picks pass more
-ClassEval tasks, decided by a hierarchical bootstrap over tasks and paired seeds with
-the four groups fixed (10,000 draws).
+\citep{du2023classeval} (hand-written classes with unit tests by other authors; 19
+natural tasks and 22 that fuse two classes). The check ran in two frozen-prediction
+parts, each committed and tagged before its generations: Qwen2.5-Coder-3B's four
+groups, then, under an addendum written after those results were known, the
+differing groups of StarCoder2 and Qwen-7B and the safety prediction on all four
+models. Picks were scored from their three stored selection-stage runs, paired by seed,
+under the neutral prompt with up to 1,024 new tokens. The primary prediction, K-G1, was
+that the lowest safe rate's picks pass more tasks, decided by a hierarchical bootstrap
+over tasks and paired seeds with the groups fixed.
 
-In Qwen-3B's four groups, the settings each rule picked on v3 $V$, scored on 41
-ClassEval tasks, give a lowest-safe-lr minus joint-win difference in neutral pass of
-$+0.012$ $[-0.057, +0.083]$ (v3: $+0.111$); K-G1 not resolved.
-The lowest safe rate is better in two of the three groups where the picks differ and
-worse in one, and at v3's budget of 448 new tokens the point estimate turns negative
-($-0.016$ $[-0.053, +0.020]$), still not resolved. The secondary prediction K-G3, that
-the objective's regularized one-layer edit is safe on ClassEval, held under the frozen
-extractor ($+0.065$ $[-0.130, +0.260]$ against the base model's 0.463), but it depends
-on the extractor's stray-fence quirk (Section~\ref{sec:threats-construct}): under the
-corrected extractor, a pre-registered sensitivity that by design changes no verdict,
-the base model's pass rises to 0.585, the edit is 0.057 below it, unsafe by the
-paper's rule, and every scored pick of either rule is unsafe on ClassEval. This is a
-one-model external check of four of the 16 groups
-(Table~\ref{S-tab:classeval} of the supplementary material).
+Over all 16 groups (a difference of 0 in the 10 where the picks agree), the lowest-safe-lr
+minus joint-win difference in neutral pass is $+0.023$ $[-0.001, +0.047]$ (on this
+paper's test tasks, $+0.035$), and over the 6 differing groups $+0.061$
+$[-0.003, +0.126]$ ($+0.093$); K-G1 is not resolved. The estimate points the same way
+and is smaller, and it is not spread over the groups: the lowest safe rate is better in
+3 of the 6 and worse in 3 (on $T$, 5 and 1), and most of the difference comes from
+regularized LoRA on StarCoder2 ($+0.366$), where the objective's pick at
+$3\times10^{-4}$ passes 4 or 5 of the 41 tasks per run and every output reached the
+token budget; at 448 tokens the 16-group estimate is $+0.005$ $[-0.006, +0.016]$. The
+secondary prediction K-G3, that the objective's regularized one-layer edit is safe,
+held on all four models under the frozen extractor (edit minus base model $+0.065$,
+$+0.016$, $+0.024$ and $+0.000$ on Qwen-3B, StarCoder2, Granite and Qwen-7B), but
+Qwen-7B's base model passes only 0.098 of the tasks, so its reading is uninformative,
+and on Qwen-3B the verdict depends on the extractor's stray-fence quirk
+(Section~\ref{sec:threats-construct}): under the corrected extractor, a pre-registered
+sensitivity that by design changes no verdict, the edit is 0.057 below the base model,
+unsafe, so K-G3 is not held there, and every scored Qwen-3B pick of either rule is
+unsafe (Tables~\ref{S-tab:classeval} and~\ref{S-tab:classeval-full} of the supplementary
+material).

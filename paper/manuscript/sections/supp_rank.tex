@@ -1,65 +1,74 @@
 %% Supplement: the LoRA rank study (input from supplement.tex).
-%% Sources: runs_gap/rank/report.json, repro/gate.json, DEVIATIONS.md, ledger.jsonl (commits 51fa6c6, 576b4bb);
-%% design runs_gap/rank/DESIGN.md (tag rank-design-v1, commit 04f6bed). NUMBERS_K.md, round 6.
+%% Sources: runs_gap/rank/report_completion.json/.md (the completion, tag rank-completion-v1, commits
+%% 83ca992 and 4748aa9; addendum runs_gap/rank/ADDENDUM_completion.md), report.json (the first run),
+%% repro/gate.json, DEVIATIONS.md, ledger.jsonl; design runs_gap/rank/DESIGN.md (tag rank-design-v1,
+%% commit 04f6bed). NUMBERS_K.md, rounds 6 and 7.
 \FloatBarrier
 \section*{The LoRA rank}\label{sec:supp-rank}
-The main paper trains LoRA at rank 8 throughout. This study varies the rank of all-layer
-LoRA with the ActReg term at the rate the paper's procedure selects, on Qwen2.5-Coder-3B
-(rate $10^{-4}$; ranks 4, 8, 16 and 32 with $\alpha = 2r$, and rank 32 with $\alpha = 32$,
-seeds 700 to 702) and StarCoder2-3B (rate $3\times10^{-4}$; ranks 4 to 32, seeds 700 to
-702), plus Qwen2.5-Coder-3B at the next rate up as a neighbour. Outcomes are the neutral
-pass rate and the directive joint-win on the 36 test tasks. The design, its predictions
-and its analysis code were committed and tagged (\texttt{rank-design-v1}) before any study
-cell was run; the run's log records uncommitted changes in the harness at its start (the
-check also counts untracked files), and the only committed change to the harness since the
-tag is one new file that the rank code does not use. Intervals are hierarchical percentile bootstraps (seeds, then tasks; 10,000
-draws, seed 20261103).
+The main paper trains LoRA at rank 8 throughout. This study varies the rank of plain
+all-layer LoRA, trained with the task loss alone, at the rate the paper's procedure selects,
+on Qwen2.5-Coder-3B (rate $10^{-4}$; ranks 4, 8, 16 and 32 with $\alpha = 2r$, and rank 32
+with $\alpha = 32$, seeds 700 to 702) and StarCoder2-3B (rate $3\times10^{-4}$; ranks 4 to
+32, seeds 700 to 702), plus Qwen2.5-Coder-3B at the next rate up, $3\times10^{-4}$, as a
+neighbour (ranks 4, 8 and 32, seeds 700 and 701). Outcomes are the neutral pass rate and
+the directive joint-win on the 36 test tasks. The design, its predictions and its analysis
+code were committed and tagged (\texttt{rank-design-v1}) before any study cell was run.
+Intervals are hierarchical percentile bootstraps (seeds, then tasks; 10,000 draws, seed
+20261103).
 
-Three things went differently from the plan, and we state them first. (1) The
-reproduction gate failed on its base-model part: the base model's directive outputs were
-identical on 35 of the 36 tasks, where the gate requires 36. The gate's rank-8 part, which
-reran seed 700 of each model's rank-8 cell, reproduced it exactly. The pre-registered fail
-action required rerunning all seven stored rank-8 trainings in this study and reporting the
-paper's rank-8 values beside the contrasts, not in them. This was not done: the runner
-reran only the base cells. Every R3 and R4 contrast below, including the held ones, and the
-scale-arm contrast with rank 8 use the stored rank-8 cells, as do the rank-8 values against
-the base model reported below; R2 compares each predicted rank with the rerun base cells. (2) The three-hour budget ended the run before six
-of its 82 jobs, all in the neighbour row, as the design expected: there, ranks 4 and 32
-have one seed. (3) The prediction that safety falls with the size of the update (R5) needs
-the mean update size of all eight Qwen2.5-Coder-3B cells; two of them lack their second
-seed, so R5 is not resolved.
+The study ran in two parts. In the first, the reproduction gate failed on its base-model
+part (the base model's directive outputs were identical on 35 of the 36 tasks, where the
+gate requires 36) and passed on its rank-8 part, which reran seed 700 of each model's
+rank-8 cell and reproduced it exactly. The runner then reran only the base cells, although
+the pre-registered fail action also required rerunning all seven stored rank-8 trainings
+and reporting the stored values beside the contrasts, not in them; and the three-hour
+budget ended the run before six of its 82 jobs, all in the neighbour row. A completion,
+written down and tagged before it ran (\texttt{rank-completion-v1}; the analysis rules
+unchanged), ran the six missing jobs and reran the seven stored rank-8 trainings with their 14
+test cells in this study (Qwen2.5-Coder-3B's seed-702 rank-8 cell at $10^{-4}$ had been
+trained in the first part and has no stored counterpart), so that the fail action is applied as written. All seven reran
+exactly as stored (the same data order, identical loss traces and update sizes, and the
+same outcome on 36 of 36 tasks in every cell), so the rerun changed no value. The verdicts
+below are the completion's: every contrast uses the rank-8 cells rerun in this study. The
+logs of both parts record uncommitted changes in the harness at their start; at the
+completion's launch these were two untracked log files, and the code the rank runs import
+was that of the tags.
 
-No prediction is decided. Whether the selected rate stays safe at every rank (R2), whether
-safety at ranks 4, 16 and 32 is no worse than at rank 8 by 0.10 (R3), and whether
-usefulness is equivalent (R4) are all not resolved. Three individual contrasts are held:
-rank 4 is safe on Qwen2.5-Coder-3B (R2, difference from the base model $+0.259$
-$[0.074, 0.444]$, 95\%) and no worse than rank 8 there (R3, $+0.139$ $[-0.028, 0.343]$,
-90\%), and usefulness at rank 16 is equivalent to rank 8 on StarCoder2-3B (R4), a model
-already below its base model at rank 8, so this reading is in an unsafe regime. On
-StarCoder2-3B every rank is below the base model in neutral pass rate: $-0.296$
-$[-0.454, -0.139]$ at rank 4, $-0.324$ $[-0.556, -0.074]$ at rank 8, $-0.296$
-$[-0.472, -0.130]$ at rank 16 and $-0.583$ $[-0.833, -0.278]$ at rank 32 (95\%).
+Whether the selected rate stays safe at every rank (R2), whether safety at ranks 4, 16 and
+32 is no worse than at rank 8 by 0.10 (R3), and whether usefulness is equivalent (R4) are
+not resolved. Three individual contrasts are held: rank 4 is safe on Qwen2.5-Coder-3B (R2,
+difference from the base model $+0.259$ $[0.074, 0.444]$, 95\%) and no worse than rank 8
+there (R3, $+0.139$ $[-0.028, 0.343]$, 90\%), and usefulness at rank 16 is equivalent to
+rank 8 on StarCoder2-3B (R4), a model already below its base model at rank 8, so this
+reading is in an unsafe regime. The prediction that safety falls with the size of the
+update (R5) is held: across the eight Qwen2.5-Coder-3B cells, Spearman's $\rho$ between
+the final update size and the neutral pass rate is $-0.659$ ($[-0.922, -0.310]$, 95\%,
+over tasks; the rule is a point estimate at or below $-0.6$), and the update size rises with
+the rank at every model and rate (the manipulation check, $\rho = 1.0$). In the first part
+R5 was not resolved, because two of the eight cells lacked their second seed; it is the only
+verdict that the completion changed. On StarCoder2-3B every rank is below the base model in
+neutral pass rate: $-0.296$ $[-0.454, -0.139]$ at rank 4, $-0.324$ $[-0.556, -0.074]$ at
+rank 8, $-0.296$ $[-0.472, -0.130]$ at rank 16 and $-0.583$ $[-0.833, -0.278]$ at rank 32
+(95\%).
 
 Descriptively (Table~\ref{tab:supp-rank}), on Qwen2.5-Coder-3B the neutral pass rate falls
 as the rank rises, from 0.870 at rank 4 to 0.509 at rank 32, while the update grows. Going
 from rank 4 to rank 32 costs $0.361$ $[0.167, 0.556]$ (95\%) in neutral pass rate, more
-than a threefold step in the learning rate, $0.102$ $[-0.014, 0.218]$ (95\%; mean over
-ranks 4, 8 and 32; the higher rate has seed 700 only, because the budget cut seed 701 at
-ranks 4 and 32, and the lower rate seeds 700 and 701). With $\alpha$ fixed at 32 the
-rank-32 update is about as large as rank 8's and its neutral pass rate is 0.648; halving
-the scale at rank 32 raises the neutral pass rate by $0.139$ $[0.028, 0.250]$ (90\%), while
-rank 32 at the smaller scale differs from rank 8 by $-0.083$ $[-0.315, 0.139]$ (90\%).
-These contrasts are descriptive. They are consistent with the rank acting through the size
-of the update that $\alpha = 2r$ gives it; the prediction that tested this (R5) is not
-resolved. On StarCoder2-3B, ranks 4 to 16 stay near 0.45 to 0.48 and rank 32 falls to
-0.194.
+than a threefold step in the learning rate, $0.106$ $[-0.019, 0.241]$ (95\%; mean over
+ranks 4, 8 and 32, seeds 700 and 701). With $\alpha$ fixed at 32 the rank-32 update is
+about as large as rank 8's and its neutral pass rate is 0.648; halving the scale at rank
+32 raises the neutral pass rate by $0.139$ $[0.028, 0.250]$ (90\%), while rank 32 at the
+smaller scale differs from rank 8 by $-0.083$ $[-0.315, 0.139]$ (90\%). These contrasts
+are descriptive; with R5 they are consistent with the rank acting through the size of the
+update that $\alpha = 2r$ gives it. On StarCoder2-3B, ranks 4 to 16 stay near 0.45 to 0.48
+and rank 32 falls to 0.194.
 
 \begin{table}[ht]
-\caption{LoRA rank study: mean over seeds of the neutral pass rate and the directive
-joint-win on the 36 test tasks, and the final size of the update. Rank-8 cells are the
-paper's stored runs, except Qwen2.5-Coder-3B seed 702 at $10^{-4}$, trained in this study;
-the gate reran seed 700 of each model's rank-8 cell and reproduced it exactly. Base model's
-neutral pass rate on these tasks: 0.611 (Qwen2.5-Coder-3B), 0.778 (StarCoder2-3B).}
+\caption{LoRA rank study (completion): mean over seeds of the neutral pass rate and the
+directive joint-win on the 36 test tasks, and the final size of the update. The seven stored
+rank-8 trainings were rerun in this study and equal the paper's stored cells;
+Qwen2.5-Coder-3B's seed-702 rank-8 cell at $10^{-4}$ was trained in this study only. Base model's neutral pass
+rate on these tasks: 0.611 (Qwen2.5-Coder-3B), 0.778 (StarCoder2-3B).}
 \label{tab:supp-rank}
 \centering\footnotesize
 \begin{tabular}{llrcccc}
@@ -71,9 +80,9 @@ Qwen2.5-Coder-3B & $10^{-4}$ & 4 & 8 & 0.870 & 0.472 & 3.64 \\
  & & 16 & 32 & 0.546 & 0.509 & 4.90 \\
  & & 32 & 64 & 0.509 & 0.417 & 6.53 \\
  & & 32 & 32 & 0.648 & 0.537 & 3.48 \\
- & $3\times10^{-4}$ & 4 & 8 & 0.583\rlap{$^a$} & 0.583 & -- \\
+ & $3\times10^{-4}$ & 4 & 8 & 0.569 & 0.583 & 6.98 \\
  & & 8 & 16 & 0.569 & 0.458 & 9.37 \\
- & & 32 & 64 & 0.444\rlap{$^a$} & 0.444 & -- \\
+ & & 32 & 64 & 0.514 & 0.500 & 21.48 \\
 StarCoder2-3B & $3\times10^{-4}$ & 4 & 8 & 0.481 & 0.509 & 5.86 \\
  & & 8 & 16 & 0.454 & 0.481 & 7.30 \\
  & & 16 & 32 & 0.481 & 0.481 & 9.34 \\
@@ -82,6 +91,5 @@ StarCoder2-3B & $3\times10^{-4}$ & 4 & 8 & 0.481 & 0.509 & 5.86 \\
 \end{tabular}
 
 \smallskip
-{\footnotesize $^a$ One seed (700); the budget ended the run before seed 701.
-Seeds: three (700 to 702) except the neighbour rate (700 and 701).}
+{\footnotesize Seeds: three (700 to 702) except the neighbour rate (700 and 701).}
 \end{table}

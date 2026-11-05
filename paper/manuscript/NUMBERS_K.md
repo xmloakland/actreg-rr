@@ -914,3 +914,47 @@ Sources: `rk` = `runs_gap/rank/report.json` (commits 51fa6c6, 576b4bb; design ta
 | table cells (neutral pass, directive joint, update size) for all 12 cells | rk.cells / report.md cell table |
 | base neutral pass on T: 0.611 (qwen3b), 0.778 (sc2_3b) | rk.R2.per_model.*.base_t_neutral_pass |
 | sc2_3b r32 neutral pass 0.194; r4-r16 0.454-0.481 | report.md cell table |
+
+## Round 7 (2026-11-05): the 25-page cut; the LoRA rank study completed
+
+The main text was cut from 46 to 25 pages. The cut itself changed no number: every number in the condensed
+main text occurs in the round-6 text (checked by script), the passages that were moved are in
+supplement sections S1-S5 and the passages that were condensed are verbatim in S6
+(sections/supp_original.tex). Section and table numbers in the rows above refer to the
+round-6 layout; the labels are unchanged except where a moved copy carries the suffix -full.
+
+Rank study, completion (supplement "The LoRA rank", Table S-rank; 08 threats). Sources:
+`rc` = `runs_gap/rank/report_completion.json` (tag rank-completion-v1, commits 83ca992,
+4748aa9; logs gap_rank_20261105-125232.log and gap_rank_20261105-131106.log, both END exit=0).
+
+| value in the text | source |
+|---|---|
+| R2, R3, R4 not resolved; R5 held (was not resolved) | rc verdicts; only R5 changed |
+| R5(b) Spearman -0.659 [-0.922, -0.310] | rc R5(b), qwen3b's 8 cells |
+| R5(a) manipulation check rho = 1.0 | rc R5(a), all three (model, rate) groups |
+| rate step 3e-4 - 1e-4: -0.106 [-0.241, 0.019] (text gives 0.106 [-0.019, 0.241] as a cost) | rc R1 neutral_pass rate_step, seeds 700-701 |
+| rank step, scale arm, R2/R3/R4 contrasts: unchanged from round 6 | rc, identical to rk |
+| neighbour cells 0.569/0.583/6.98, 0.569/0.458/9.37, 0.514/0.500/21.48 | rc cell table, qwen3b lr 3e-4 |
+| seven r8 reruns equal the stored cells (36/36, identical loss traces) | rc "K's stored r8 values beside the rerun ones" |
+| plain all-layer LoRA, task loss only | runs_gap/rank/DESIGN.md line 28 (round 6 text said "with the ActReg term": corrected) |
+
+ClassEval check over four models (04a ClassEval subsubsection; abstract; intro; conclusion; 08 external;
+supplement Table S-classeval-full). Sources: `cf` = `runs_gap/classeval/heldout/report_full.json`,
+`cfa` = `report_full_altx.json`, `cft` = `report_full_trunc448.json`, `cn` = `RESULTS_full_notes.md`,
+`ad` = `runs_gap/classeval/ADDENDUM_full.md` (tag classeval-full-design-v1, 0cae3af; data commit c587595;
+log run_full.log END exit_code=0).
+
+| value in the text | source |
+|---|---|
+| K-G1 16 groups +0.023 [-0.001, +0.047], not resolved; v3 +0.035 | cf (ii); ad result sentence |
+| K-G1 6 groups +0.061 [-0.003, +0.126]; v3 +0.093 | cf (i); ad v3 table |
+| corrected extractor +0.022 [-0.002, 0.048], +0.060 [-0.005, 0.127] | cfa |
+| 448 tokens +0.005 [-0.006, 0.016], +0.012 [-0.016, 0.042] | cft |
+| per group +0.073, -0.049, +0.024, -0.008, +0.366, -0.041; better 3, worse 3 (v3 5 and 1) | cf per-group table; cn |
+| StarCoder2 LoRA+ActReg +0.154 at 448; objective pick 4, 5, 5 of 41; every StarCoder2 output at the budget | cn (run_full.log; hit max 1.000) |
+| StarCoder2 per-model +0.089 [+0.030, +0.148] (descriptive) | cf per-model |
+| K-G3 +0.065, +0.016, +0.024, +0.000; bases 0.463, 0.659, 0.854, 0.098; held 4 of 4 (3 of 4 corrected) | cf, cfa K-G3 tables |
+| simulation P(held) 0.005 for the 16-group prediction | ad simulation table (conditional) |
+| StarCoder2 per-model [+0.030, +0.152] corrected; +0.037 [+0.008, +0.065] at 448 | cfa, cft per-model tables |
+| Qwen-3B four-group K-G1 +0.012 -> -0.016 at 448 (sign change), supp_threats | report.json / report_trunc448.json (round 5), unchanged in cf |
+| Qwen-7B edit passes the same 4 tasks on every run, 3 of them the base model's | ad-hoc check of the per-task records on E:ctreg_gap\classeval\heldout\qwen7b (NC licence, not in git; checked by the round-7 verifier): base {mrg_35_91, nat_70, nat_72, nat_99}, edit {mrg_35_91, nat_29, nat_70, nat_72} |

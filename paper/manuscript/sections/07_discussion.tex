@@ -24,10 +24,8 @@ Section~\ref{S-sec:why-models} of the supplementary material.
 
 \subsection{Implications for practitioners}\label{sec:practice}
 
-A fine-tuned refactoring model can be configured so that a request to rewrite a
-class does not break it more often than the base model does; on two of the four
-models the directive prompt alone is as useful as the selected setting, at no
-training cost. The procedure:
+On two of the four models the directive prompt alone is as useful as the selected
+setting, at no training cost. The procedure:
 \begin{enumerate}
 \item \emph{Assemble a validation set of executable tasks from outside the training
 distribution,} with tasks of the difficulty the deployment cares about (the 30 here
@@ -36,9 +34,7 @@ the base model on it under a prompt that does not ask for the trained behavior; 
 pass rate $p_0$ is the reference.
 \item \emph{Train a small grid for every approach,} including the baselines: three
 learning rates, three regularization strengths and three seeds per setting, 72 runs
-per model in the replication, 5.8 to 10.7 GPU-hours on one RTX~3090. The learning rate
-is the first choice, but not the only one that matters: at one rate the trained layer
-moved the neutral pass rate from 0.028 to 0.889 on StarCoder2.
+per model in the replication, 5.8 to 10.7 GPU-hours on one RTX~3090.
 \item \emph{Keep the settings within 0.05 of $p_0$} and, where $p_0$ is low, require an
 absolute pass rate as well: with $p_0=0.20$ the relative threshold accepted a setting
 that only equaled the base model.
@@ -59,9 +55,8 @@ LoRA trained with the task loss, layers ranked by probe accuracy were not
 resolved from random ones.
 \item \emph{Before deploying, measure the gain over the prompt alone and the share of
 unchanged outputs on held-out tasks:} the selected edits on StarCoder2 and Granite
-left 89\% and 97\% of the neutral outputs unchanged. The safest approach is not always
-the most useful: on Qwen-3B plain LoRA is as useful as the regularized edit and less
-safe, so a baseline without the term is not excluded there.
+left 89\% and 97\% of the neutral outputs unchanged. On Qwen-3B plain LoRA is as useful as
+the regularized edit and less safe, so a baseline without the term is not excluded there.
 \end{enumerate}
 
 \subsection{Implications for researchers}\label{sec:research}

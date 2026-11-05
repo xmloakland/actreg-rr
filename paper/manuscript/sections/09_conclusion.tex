@@ -14,9 +14,9 @@ the lowest learning rate among the settings safe on 30 validation tasks. The
 pre-specified joint-win objective did not hold up: the lowest safe rate does as well
 or better (test pass 0.622 against 0.587; difference 0.035, $[0.003, 0.079]$; the
 alternatives were written after the fact), and
-neither is better on joint-win. On 41 external ClassEval tasks, in the four groups of
-Qwen2.5-Coder-3B only, the difference between the two rules is not resolved ($+0.012$,
-$[-0.057, 0.083]$). What the executable validation set provides is the report that
+neither is better on joint-win. On 41 external ClassEval tasks, over the same 16 groups, the
+difference points the same way, is smaller and is not resolved ($+0.023$,
+$[-0.001, 0.047]$; most of it from one group). What the executable validation set provides is the report that
 in 4 of the 16 groups nothing in the searched space is safe, so that none of their
 settings should be shipped and the approach itself must change. Easy validation tasks
 do not see the loss on hard tasks, near-ties leave the pick to chance, and the edited
@@ -32,7 +32,7 @@ non-inferior to the base model on all four models, on two of them because it lea
 the safe configuration on Qwen2.5-Coder-7B; plain LoRA is safe on the two Qwen models;
 and adding the regularizer to LoRA helps on no model. Every condition that rewrites
 fails almost all of the hard test tasks. The results repeat over training runs, not
-over new tasks, apart from the one-model check on ClassEval.
+over new tasks, apart from the check on ClassEval.
 
 \paragraph{Future work.}
 A prospective run of the lowest learning rate among the safe settings, written down

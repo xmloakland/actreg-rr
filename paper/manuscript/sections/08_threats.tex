@@ -15,7 +15,8 @@ shared single-layer cells) but written after every other result; they train with
 task loss alone, rest on one to three seeds, and decide several verdicts on point
 estimates whose intervals cross the line (K1, K2, K7, K8, S6-1, S7-1). LoRA's rank was 8
 in every study reported here; a supplementary study varied it from 4 to 32 on two
-models and decided none of its predictions (Table~\ref{S-tab:supp-rank}). The rule
+models: on Qwen2.5-Coder-3B safety fell with the size of the update (R5 held), and its
+other predictions are not resolved (Table~\ref{S-tab:supp-rank}). The rule
 comparison is a re-analysis: the alternatives were written after the replication's
 test stage, when the test outcomes of the joint-win picks were known, and 54 of the 96
 picks of the six alternatives are settings that stage had scored, so an alternative
@@ -61,10 +62,11 @@ and no result here says which layer the rule would have chosen.
 
 The study covers four open code models of 3 to 7 billion parameters, so no statement
 about model size is supported, and the replication reused the exploratory tasks. The
-one check on tasks by other authors, ClassEval, covers one model, four of the 16 groups
-and the neutral prompt; 22 of its 41 tasks are classes we merged; its pass rates
-depend in part on the 1,024-token budget, and its safety verdict for the regularized
-edit on the code extractor. All adapters train on one corpus of 90 synthetic
+one check on tasks by other authors, ClassEval, covers the neutral prompt only and the
+two rules' picks, with its second part designed after its first part's results; 22 of
+its 41 tasks are classes we merged; its pass rates depend in part on the 1,024-token
+budget (every StarCoder2 output reached it), and its safety verdict for the regularized
+edit on Qwen-3B on the code extractor. All adapters train on one corpus of 90 synthetic
 refactorings, and the benchmark has 66 self-contained Python classes; data from real
 projects, refactoring inside a repository, and parameter-efficient methods other than
 LoRA are open.

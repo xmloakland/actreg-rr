@@ -134,22 +134,15 @@ advance
 (Section~\ref{S-sec:confirm-res-layer-full}).
 
 \paragraph{Answer to RQ2.}
-By approach, under the same rule. \emph{Plain edit:} safe with one layer on
-Qwen-3B; unsafe on StarCoder2 and Granite, where it had no safe setting with one
-edit or three, was tested with three edits and breaks the code; unsafe on Qwen-7B
-with one edit; useful nowhere. \emph{One-layer edit,
-regularized:} non-inferior to the base model on all four models, useful over the
-prompt on Qwen-3B and Granite, at the prompt's level on StarCoder2 and Qwen-7B, and
-on StarCoder2 and Granite safe because it is nearly inert. \emph{Three edits:} the
-safe configuration on Qwen-7B, plain or regularized, at the prompt's level in
-usefulness. \emph{LoRA, plain:} safe on Qwen-3B and Qwen-7B, unsafe on StarCoder2 and
-Granite, and the most useful approach on Qwen-3B ($+0.23$ over the prompt). \emph{LoRA,
-regularized:} safe on Qwen-7B only; useful on Qwen-3B, where it is unsafe; adding the
-regularizer to LoRA helps on no model. By model: on Qwen-3B three approaches are safe
-and two useful; on Qwen-7B four are safe and none useful; on StarCoder2 and Granite
-one is safe, and useful only on Granite. The pre-registered contrasts of the
-regularized edit against the plain edit and LoRA favoured it on the three 3B models
-and are neutral at an equal number of edits on Qwen-7B
+Under the same rule, the regularized one-layer edit is non-inferior to the base model on
+all four models, useful over the prompt on Qwen-3B and Granite, and on StarCoder2 and
+Granite safe because it is nearly inert. The plain edit is safe with one layer on Qwen-3B
+and breaks the code on StarCoder2 and Granite; three edits, plain or regularized, are the
+safe configuration on Qwen-7B. Plain LoRA is safe on Qwen-3B and Qwen-7B and the most
+useful approach on Qwen-3B ($+0.23$ over the prompt); regularized LoRA is safe on Qwen-7B
+only, and adding the regularizer to LoRA helps on no model. The pre-registered contrasts
+of the regularized edit against the plain edit and LoRA favoured it on the three 3B
+models and are neutral at an equal number of edits on Qwen-7B
 (Section~\ref{sec:confirm-res-primary}). The results repeat over training runs, not
 over new tasks.
 

@@ -65,8 +65,9 @@ among the settings safe on $V$ matches or beats the pre-specified joint-win obje
 executable tasks (usefulness only, the lowest training loss, the development split)
 pick a rate above $10^{-4}$ in 8 of 16, 12 of 16 and 5 of 5 groups and leave most of
 them unsafe; and only the executable check reveals the quarter of the groups in which
-nothing in the searched space is safe. On 41 external ClassEval tasks, for the four
-groups of Qwen2.5-Coder-3B, the difference between the two rules is not resolved.
+nothing in the searched space is safe. On 41 external ClassEval tasks, over the same 16
+groups, the difference points the same way, mostly through one group, and is not
+resolved ($+0.023$, $[-0.001, 0.047]$).
 \emph{RQ1 (configuration studies, predictions frozen before their runs, task loss
 only):} a higher rate lowers the neutral pass rate on every model; within one grid of
 batch sizes, edited layers, LoRA placements and one-layer full fine-tuning on two
@@ -121,7 +122,8 @@ selection rules, in which every rule but the joint-win objective is defined afte
 fact, when the test-stage outcomes of the joint-win picks were known
 (Section~\ref{sec:threats-scope}). \emph{Frozen-prediction studies}: the
 configuration studies, whose designs and predictions were committed before their
-runs, and the ClassEval check, which scored stored adapters under a design and
-predictions committed before any generation; both are exploratory with respect to the
+runs, and the ClassEval check, which scored stored adapters under designs and
+predictions committed before their generations (the second part's after the first
+part's results); both are exploratory with respect to the
 replication. The supplementary material gives every section that is
 summarized here in full.
