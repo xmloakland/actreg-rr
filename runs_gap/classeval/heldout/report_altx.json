@@ -1,0 +1,553 @@
+{
+ "split": "heldout",
+ "n_cells": 31,
+ "n_tasks": 41,
+ "base": {
+  "qwen3b/neutral": {
+   "test_pass": 0.5853658536585366,
+   "joint": 0.0,
+   "parses": 1.0,
+   "hit_max_new": 0.6829268292682927
+  }
+ },
+ "floor": {
+  "models_below": [],
+  "pooled_k_directive_pass": null,
+  "floor": false
+ },
+ "K": {
+  "rules_neutral_pass": {
+   "R-loss": {
+    "n_groups": 1,
+    "mean": 0.21951219512195122,
+    "unsafe": 1
+   },
+   "R-lowlr": {
+    "n_groups": 3,
+    "mean": 0.40379403794037944,
+    "unsafe": 3
+   },
+   "R-lowlr-safe": {
+    "n_groups": 3,
+    "mean": 0.40379403794037944,
+    "unsafe": 3
+   },
+   "R-proposed": {
+    "n_groups": 3,
+    "mean": 0.3875338753387534,
+    "unsafe": 3
+   },
+   "R-rewrite": {
+    "n_groups": 3,
+    "mean": 0.3875338753387534,
+    "unsafe": 3
+   },
+   "R-safety": {
+    "n_groups": 2,
+    "mean": 0.36585365853658536,
+    "unsafe": 2
+   },
+   "R-usefulness": {
+    "n_groups": 2,
+    "mean": 0.37398373983739835,
+    "unsafe": 2
+   }
+  },
+  "rules_directive_joint": {
+   "R-loss": {
+    "n_groups": 0,
+    "mean": null,
+    "unsafe": 0
+   },
+   "R-lowlr": {
+    "n_groups": 0,
+    "mean": null,
+    "unsafe": 0
+   },
+   "R-lowlr-safe": {
+    "n_groups": 0,
+    "mean": null,
+    "unsafe": 0
+   },
+   "R-proposed": {
+    "n_groups": 0,
+    "mean": null,
+    "unsafe": 0
+   },
+   "R-rewrite": {
+    "n_groups": 0,
+    "mean": null,
+    "unsafe": 0
+   },
+   "R-safety": {
+    "n_groups": 0,
+    "mean": null,
+    "unsafe": 0
+   },
+   "R-usefulness": {
+    "n_groups": 0,
+    "mean": null,
+    "unsafe": 0
+   }
+  },
+  "rules_directive_pass": {
+   "R-loss": {
+    "n_groups": 0,
+    "mean": null,
+    "unsafe": 0
+   },
+   "R-lowlr": {
+    "n_groups": 0,
+    "mean": null,
+    "unsafe": 0
+   },
+   "R-lowlr-safe": {
+    "n_groups": 0,
+    "mean": null,
+    "unsafe": 0
+   },
+   "R-proposed": {
+    "n_groups": 0,
+    "mean": null,
+    "unsafe": 0
+   },
+   "R-rewrite": {
+    "n_groups": 0,
+    "mean": null,
+    "unsafe": 0
+   },
+   "R-safety": {
+    "n_groups": 0,
+    "mean": null,
+    "unsafe": 0
+   },
+   "R-usefulness": {
+    "n_groups": 0,
+    "mean": null,
+    "unsafe": 0
+   }
+  },
+  "K-G1": {
+   "contrast": {
+    "estimate": 0.012195121951219516,
+    "lo": -0.05691056910569103,
+    "hi": 0.0833333333333333,
+    "n_groups": 4,
+    "n_differ": 3,
+    "n_a_better": 2,
+    "n_a_worse": 1,
+    "per_group": {
+     "qwen3b / LoRA + ActReg": 0.02439024390243902,
+     "qwen3b / LoRA plain": 0.0,
+     "qwen3b / edit + ActReg": -0.04878048780487804,
+     "qwen3b / edit plain": 0.07317073170731708
+    },
+    "groups_resampled": {
+     "lo": -0.08536585365853658,
+     "hi": 0.12195121951219513,
+     "role": "comparison line only, never a verdict"
+    },
+    "b": 10000,
+    "seed": 20261104,
+    "method": "hierarchical bootstrap: groups fixed, tasks shared, seeds paired within group",
+    "groups_only": {
+     "estimate": 0.012195121951219516,
+     "lo": -0.030487804878048773,
+     "hi": 0.05487804878048781,
+     "b": 2000,
+     "seed": 0,
+     "method": "bootstrap over groups only (as rule_compare_oos)"
+    }
+   },
+   "verdict": "not resolved"
+  },
+  "K-G1-NI": {
+   "verdict": "not resolved",
+   "note": "secondary; held does not mean replicated"
+  },
+  "K-G1_by_kind": {
+   "natural": {
+    "estimate": 0.013157894736842077,
+    "lo": -0.07456140350877194,
+    "hi": 0.10526315789473685,
+    "per_group": {
+     "qwen3b / LoRA + ActReg": 0.017543859649122806,
+     "qwen3b / LoRA plain": 0.0,
+     "qwen3b / edit + ActReg": -0.03508771929824561,
+     "qwen3b / edit plain": 0.07017543859649111
+    }
+   },
+   "merged": {
+    "estimate": 0.011363636363636362,
+    "lo": -0.06439393939393936,
+    "hi": 0.08712121212121209,
+    "per_group": {
+     "qwen3b / LoRA + ActReg": 0.03030303030303031,
+     "qwen3b / LoRA plain": 0.0,
+     "qwen3b / edit + ActReg": -0.06060606060606061,
+     "qwen3b / edit plain": 0.07575757575757575
+    }
+   }
+  },
+  "code_truncated_per_arm": {
+   "qwen3b/nx__qwen3b__F1@L25__syn__probe__sel__lam10__lr0.0001": 0.0,
+   "qwen3b/nx__qwen3b__F1@L25__syn__probe__sel__lam3__lr0.0001": 0.0,
+   "qwen3b/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0001": 0.0,
+   "qwen3b/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0003": 0.0,
+   "qwen3b/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0001": 0.024390243902439025,
+   "qwen3b/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0003": 0.0
+  },
+  "K-G2": {
+   "contrasts": {
+    "R-loss": null,
+    "R-usefulness": null
+   },
+   "verdict": "out of scope (trimmed design, DESIGN.md)"
+  },
+  "K-G3": {
+   "per_model": {
+    "qwen3b": {
+     "estimate": -0.05691056910569103,
+     "lo": -0.24390243902439024,
+     "hi": 0.13008130081300806,
+     "stem": "nx__qwen3b__F1@L25__syn__probe__sel__lam10__lr0.0001",
+     "safe": false,
+     "weak_base": false
+    }
+   },
+   "verdict": "not held"
+  },
+  "K-G4": {
+   "contrast": null,
+   "floor": {
+    "models_below": [],
+    "pooled_k_directive_pass": null,
+    "floor": false
+   },
+   "verdict": "out of scope (trimmed design, DESIGN.md)"
+  },
+  "directive_pass_lowlr_minus_proposed": null,
+  "inherited": [
+   {
+    "group": "qwen3b / LoRA plain",
+    "stem": "nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0003",
+    "neutral_pass": null
+   },
+   {
+    "group": "qwen3b / edit + ActReg",
+    "stem": "nx__qwen3b__F1@L25__syn__probe__sel__lam3__lr0.001",
+    "neutral_pass": null
+   },
+   {
+    "group": "qwen3b / edit plain",
+    "stem": "nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.001",
+    "neutral_pass": null
+   }
+  ]
+ },
+ "C": {
+  "complete": true,
+  "per_model": {
+   "qwen3b": {
+    "pass_orig": 0.26422764227642276,
+    "pass_facade": 0.5650406504065041,
+    "collapsed_orig": 3,
+    "collapsed_facade": 0,
+    "paired": {
+     "n": 6,
+     "mean": 0.3008130081666666,
+     "median": 0.304878049,
+     "n_positive": 5,
+     "n_negative": 1,
+     "hl": 0.304878049,
+     "lo": -0.097560976,
+     "hi": 0.536585366,
+     "ci_method": "exact signed-rank quantiles",
+     "ci_coverage": 0.96875,
+     "p": 0.0625,
+     "p_method": "Wilcoxon two-sided, exact (zeros dropped)"
+    },
+    "entry_ne_diff": 0.0,
+    "collapse_defined": true,
+    "entry_ne_split": {
+     "orig": {
+      "n_failures": 181,
+      "share_truncated": 0.0,
+      "entry_ne_share_complete": 0.0,
+      "entry_ne_share_truncated": null
+     },
+     "facade": {
+      "n_failures": 107,
+      "share_truncated": 0.0,
+      "entry_ne_share_complete": 0.0,
+      "entry_ne_share_truncated": null
+     }
+    },
+    "diff_by_kind": {
+     "natural": 0.2982456140350877,
+     "merged": 0.30303030303030304
+    },
+    "code_truncated": {
+     "orig": 0.0,
+     "facade": 0.0
+    }
+   }
+  },
+  "pooled_hier": {
+   "estimate": 0.3008130081300813,
+   "lo": 0.08536585365853659,
+   "hi": 0.4959349593495935,
+   "per_model": {
+    "qwen3b": 0.3008130081300813
+   },
+   "b": 10000,
+   "seed": 20261104,
+   "method": "hierarchical bootstrap: tasks (shared), seed pairs within model, model = stratum"
+  },
+  "signflip_seed_boot": {
+   "stat": 0.30081300813008127,
+   "pooled_mean": 0.3008130081300813,
+   "n": 6,
+   "n_per_stratum": {
+    "qwen3b": 6
+   },
+   "stratum_means": {
+    "qwen3b": 0.3008130081300813
+   },
+   "n_positive": 5,
+   "n_negative": 1,
+   "p": 0.0625,
+   "p_greater": 0.03125,
+   "p_less": 0.984375,
+   "p_method": "exact enumeration of the 64 sign patterns",
+   "lo": 0.1260162601626016,
+   "hi": 0.4471544715447155,
+   "n_boot": 10000,
+   "seed": 0,
+   "ci_method": "cluster bootstrap over adapters within model, percentile"
+  },
+  "C-G1": {
+   "verdict": "not resolved",
+   "floor": false
+  },
+  "C-G1b": {
+   "n_models_positive": 1,
+   "verdict": "out of scope (trimmed design, DESIGN.md)"
+  },
+  "C-G2": {
+   "verdict": "held"
+  },
+  "C-G3": {
+   "test": {
+    "stat": 0.0,
+    "pooled_mean": 0.0,
+    "n": 6,
+    "n_per_stratum": {
+     "qwen3b": 6
+    },
+    "stratum_means": {
+     "qwen3b": 0.0
+    },
+    "n_positive": 0,
+    "n_negative": 0,
+    "p": 1.0,
+    "p_greater": 1.0,
+    "p_less": 1.0,
+    "p_method": "exact enumeration of the 64 sign patterns",
+    "lo": 0.0,
+    "hi": 0.0,
+    "n_boot": 10000,
+    "seed": 0,
+    "ci_method": "cluster bootstrap over adapters within model, percentile"
+   },
+   "n_entry_ne_orig": 0,
+   "verdict": "not resolved (too few entry NameErrors)"
+  }
+ },
+ "descriptive": {
+  "base/neutral": {
+   "n": 41,
+   "pass": 24,
+   "hit_max_new": 28,
+   "parses": 41,
+   "quirk_empty_with_class": 0,
+   "natural_pass": [
+    6,
+    19
+   ],
+   "merged_pass": [
+    18,
+    22
+   ],
+   "size_matched_pass": [
+    1,
+    9
+   ]
+  },
+  "C/neutral": {
+   "n": 492,
+   "pass": 204,
+   "hit_max_new": 166,
+   "parses": 492,
+   "quirk_empty_with_class": 0,
+   "natural_pass": [
+    92,
+    228
+   ],
+   "merged_pass": [
+    112,
+    264
+   ],
+   "size_matched_pass": [
+    43,
+    108
+   ]
+  },
+  "K/neutral": {
+   "n": 738,
+   "pass": 292,
+   "hit_max_new": 329,
+   "parses": 735,
+   "quirk_empty_with_class": 0,
+   "natural_pass": [
+    157,
+    342
+   ],
+   "merged_pass": [
+    135,
+    396
+   ],
+   "size_matched_pass": [
+    64,
+    162
+   ]
+  }
+ },
+ "sensitivity": "corrected extractor (gap_extract_audit.alt_extract) on the stored texts",
+ "rescored": {
+  "qwen3b__base__neutral": {
+   "rescored": 7,
+   "pass_change": 5
+  },
+  "qwen3b__ct__qwen3b__facade__F1@L25__task__lr0.001__s600__neutral": {
+   "rescored": 0,
+   "pass_change": 0
+  },
+  "qwen3b__ct__qwen3b__facade__F1@L25__task__lr0.001__s601__neutral": {
+   "rescored": 2,
+   "pass_change": 1
+  },
+  "qwen3b__ct__qwen3b__facade__F1@L25__task__lr0.001__s602__neutral": {
+   "rescored": 1,
+   "pass_change": 1
+  },
+  "qwen3b__ct__qwen3b__facade__F1@L25__task__lr0.001__s603__neutral": {
+   "rescored": 3,
+   "pass_change": 1
+  },
+  "qwen3b__ct__qwen3b__facade__F1@L25__task__lr0.001__s604__neutral": {
+   "rescored": 1,
+   "pass_change": 0
+  },
+  "qwen3b__ct__qwen3b__facade__F1@L25__task__lr0.001__s605__neutral": {
+   "rescored": 3,
+   "pass_change": 1
+  },
+  "qwen3b__ct__qwen3b__orig__F1@L25__task__lr0.001__s600__neutral": {
+   "rescored": 2,
+   "pass_change": 0
+  },
+  "qwen3b__ct__qwen3b__orig__F1@L25__task__lr0.001__s601__neutral": {
+   "rescored": 3,
+   "pass_change": 0
+  },
+  "qwen3b__ct__qwen3b__orig__F1@L25__task__lr0.001__s602__neutral": {
+   "rescored": 3,
+   "pass_change": 0
+  },
+  "qwen3b__ct__qwen3b__orig__F1@L25__task__lr0.001__s603__neutral": {
+   "rescored": 0,
+   "pass_change": 0
+  },
+  "qwen3b__ct__qwen3b__orig__F1@L25__task__lr0.001__s604__neutral": {
+   "rescored": 1,
+   "pass_change": 0
+  },
+  "qwen3b__ct__qwen3b__orig__F1@L25__task__lr0.001__s605__neutral": {
+   "rescored": 2,
+   "pass_change": 0
+  },
+  "qwen3b__nx__qwen3b__F1@L25__syn__probe__sel__lam10__lr0.0001__s400__neutral": {
+   "rescored": 0,
+   "pass_change": 0
+  },
+  "qwen3b__nx__qwen3b__F1@L25__syn__probe__sel__lam10__lr0.0001__s401__neutral": {
+   "rescored": 0,
+   "pass_change": 0
+  },
+  "qwen3b__nx__qwen3b__F1@L25__syn__probe__sel__lam10__lr0.0001__s402__neutral": {
+   "rescored": 0,
+   "pass_change": 0
+  },
+  "qwen3b__nx__qwen3b__F1@L25__syn__probe__sel__lam3__lr0.0001__s400__neutral": {
+   "rescored": 2,
+   "pass_change": 0
+  },
+  "qwen3b__nx__qwen3b__F1@L25__syn__probe__sel__lam3__lr0.0001__s401__neutral": {
+   "rescored": 2,
+   "pass_change": 0
+  },
+  "qwen3b__nx__qwen3b__F1@L25__syn__probe__sel__lam3__lr0.0001__s402__neutral": {
+   "rescored": 2,
+   "pass_change": 0
+  },
+  "qwen3b__nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0001__s400__neutral": {
+   "rescored": 3,
+   "pass_change": 0
+  },
+  "qwen3b__nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0001__s401__neutral": {
+   "rescored": 1,
+   "pass_change": 0
+  },
+  "qwen3b__nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0001__s402__neutral": {
+   "rescored": 3,
+   "pass_change": 0
+  },
+  "qwen3b__nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0003__s400__neutral": {
+   "rescored": 2,
+   "pass_change": 0
+  },
+  "qwen3b__nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0003__s401__neutral": {
+   "rescored": 0,
+   "pass_change": 0
+  },
+  "qwen3b__nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0003__s402__neutral": {
+   "rescored": 2,
+   "pass_change": 0
+  },
+  "qwen3b__nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0001__s400__neutral": {
+   "rescored": 1,
+   "pass_change": 0
+  },
+  "qwen3b__nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0001__s401__neutral": {
+   "rescored": 1,
+   "pass_change": 0
+  },
+  "qwen3b__nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0001__s402__neutral": {
+   "rescored": 1,
+   "pass_change": 0
+  },
+  "qwen3b__nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0003__s400__neutral": {
+   "rescored": 0,
+   "pass_change": 0
+  },
+  "qwen3b__nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0003__s401__neutral": {
+   "rescored": 0,
+   "pass_change": 0
+  },
+  "qwen3b__nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0003__s402__neutral": {
+   "rescored": 1,
+   "pass_change": 0
+  }
+ }
+}
