@@ -33,5 +33,6 @@ Added after the verifier pass (2026-11-05 11:08):
    beside, not in, the contrasts; every R3/R4 contrast (including the held ones) and the scale-arm
    contrast with r8 use them; R2 compares each rank with the rerun base cells (no r8 cell).
    On item 6: the dirty check (factors_run.py, git status --porcelain -- harness) also counts untracked
-   files; gap_classeval_altx.py was untracked until 2a816ef (08:10). Consistent with an
-   untracked-files-only flag; not proven.
+   files. gap_classeval_altx.py was created at 08:09:54 (after the run start), so it does not explain
+   the flag. Two untracked files in harness/ existed before the run: mailer_log.txt (created
+   2026-10-31) and temperature_log.txt (created 2026-11-02); either would set it. Not proven.
