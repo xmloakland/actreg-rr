@@ -10,7 +10,10 @@ base model under one prompt, over every task of the split) in phase order: 1 bas
 corpus-test adapters, 3 Paper K tier A (joint-win objective and lowest-safe-lr picks), 4 Paper K
 tier B (the other criteria's picks). The frozen run uses the TRIMMED scope (plan.scoped: Qwen-3B,
 neutral prompt, the K-headline picks of its differing groups, 31 cells); --scope full is the
-whole plan (296 cells) and is refused on the held-out split.
+whole plan (296 cells) and is refused on the held-out split. --scope kfull is the Paper K
+extension of ADDENDUM_full.md (gap_classeval_full: all four models, 46 cells of which 19 are the
+stored trimmed run's), allowed on the held-out split only under its own tag; its log and ledger
+are heldout/run_full.log and ledger_full.jsonl.
 Generation is the harness's: pinned greedy decoding of the frozen revision, harness batch size,
 the frozen v3 prompts, CB.GEN_CLASSEVAL new tokens; scoring is `scoring.score_generation`.
 Adapters are read only (sha256 against their sidecar, trained under the frozen design). Records
@@ -33,6 +36,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict
 
 from . import config as K
+from . import gap_classeval_full as FULL
 from .gap_classeval_plan import (FROZEN_FILES, GEN, GEN_BS, OUT_ROOT, REC_ROOT, Unit, check_heldout_allowed,
                                  check_write, git, load_tasks, open_adapter, plan, scoped, timing_subset)
 
@@ -97,6 +101,7 @@ class Runner:
         self.prompts = bench.load_prompts()
         self.model_key = self.tok = self.model = None
         self.pool = ThreadPoolExecutor(SCORE_WORKERS)
+        self.ledger_name = "ledger.jsonl"
 
     def use(self, m: str) -> None:
         if m == self.model_key:
@@ -174,7 +179,7 @@ class Runner:
             res = self.cell(u)
             write_json(path, res)
             summ = cell_summary(res)
-            append_jsonl(os.path.join(self.out_dir, "ledger.jsonl"), summ)
+            append_jsonl(os.path.join(self.out_dir, getattr(self, "ledger_name", "ledger.jsonl")), summ)
             n_done += 1
             self.log("unit %s phase %d pass %d/%d joint %d/%d parses %d/%d hit_max %d sec %.0f batches %s "
                      "(%d done, %d skipped)" % (u.key, u.phase, summ["n_pass"], summ["n"], summ["n_joint"],
@@ -327,8 +332,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--split", choices=("smoke", "heldout"), default="smoke")
     ap.add_argument("--plan", action="store_true", help="print the units and counts, no GPU")
     ap.add_argument("--subset", choices=("all", "timing"), default="all")
-    ap.add_argument("--scope", choices=("trimmed", "full"), default="trimmed",
-                    help="trimmed = the frozen scope of DESIGN.md; full = every pick (not run)")
+    ap.add_argument("--scope", choices=("trimmed", "full", "kfull"), default="trimmed",
+                    help="trimmed = the frozen scope of DESIGN.md; full = every pick (not run); "
+                         "kfull = the Paper K extension of ADDENDUM_full.md")
     ap.add_argument("--phases", default="1,2,3,4")
     ap.add_argument("--estimate-from", help="dry-run ledger: print the held-out GPU-hour estimate")
     ap.add_argument("--max-hours", type=float)
@@ -344,13 +350,16 @@ def main(argv: list[str] | None = None) -> int:
     run_name = a.run_name or a.split
     phases = {int(x) for x in a.phases.split(",")}
     units = [u for u in plan() if u.phase in phases]
-    units = timing_subset(units) if a.subset == "timing" else scoped(units, a.scope)
+    if a.scope == "kfull" and a.subset == "timing":
+        raise SystemExit("REFUSING: --scope kfull has no timing subset")
+    units = (timing_subset(units) if a.subset == "timing" else FULL.kfull(units) if a.scope == "kfull"
+             else scoped(units, a.scope))
     if a.models:
         if a.split == "heldout":
             raise SystemExit("REFUSING: the held-out run takes the frozen scope as a whole")
         units = [u for u in units if u.model in a.models.split(",")]
-    if a.split == "heldout" and a.scope != "trimmed":
-        raise SystemExit("REFUSING: the held-out split runs the frozen trimmed scope only")
+    if a.split == "heldout" and a.scope == "full":
+        raise SystemExit("REFUSING: the held-out split runs the frozen trimmed scope or kfull only")
     out_dir = check_write(os.path.join(OUT_ROOT, {"smoke": "dryrun_smoke"}.get(run_name, run_name)))
     if a.plan or a.estimate_from:
         cnt: dict = {}
@@ -363,23 +372,27 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(res, indent=1))
         return 0
     if a.split == "heldout":
-        check_heldout_allowed()
+        FULL.check_full_allowed() if a.scope == "kfull" else check_heldout_allowed()
+    frozen_files = FULL.FULL_FROZEN if a.scope == "kfull" else FROZEN_FILES
+    log_name = FULL.LOG_NAME if a.scope == "kfull" else "run.log"
     if a.detach:
         return detach(argv, out_dir)
-    log = Log(os.path.join(out_dir, "run.log"))
+    log = Log(os.path.join(out_dir, log_name))
     code, locked = 1, False
     try:
         log("command: %s" % " ".join([sys.executable, "-m", "actreg2.gap_classeval_confirm"] + argv))
         log("commit: %s; dirty frozen files: %s" % (git("rev-parse", "HEAD").stdout.strip(),
-                                                    git("status", "--short", "--", *FROZEN_FILES).stdout.split()))
+                                                    git("status", "--short", "--", *frozen_files).stdout.split()))
         log("env: %s" % environment())
         tasks = load_tasks(a.split)
         log("split %s: %d tasks %s; %d units; records %s" % (a.split, len(tasks), [t["id"] for t in tasks],
                                                             len(units), os.path.join(REC_ROOT, run_name)))
         if not a.no_lock:
-            acquire_lock(log, "G1 ClassEval confirm, split %s, subset %s" % (a.split, a.subset))
+            acquire_lock(log, "G1 ClassEval confirm, split %s, subset %s, scope %s" % (a.split, a.subset, a.scope))
             locked = True
         runner = Runner(a.split, tasks, log, out_dir, run_name)
+        if a.scope == "kfull":
+            runner.ledger_name = FULL.LEDGER_NAME
         if a.probe:
             if a.split != "smoke":
                 raise SystemExit("REFUSING: the timing probe runs on the smoke split only")

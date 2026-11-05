@@ -1,0 +1,58 @@
+{
+ "n_sim": 400,
+ "n_tasks": 41,
+ "seed": 20261106,
+ "n_v3_tasks": 36,
+ "share": {
+  "K-G1 (ii)": {
+   "v3 effect": {
+    "held": 0.84,
+    "not resolved": 0.16
+   },
+   "zero effect": {
+    "not resolved": 0.9975,
+    "held": 0.0025
+   }
+  },
+  "K-G1 (i)": {
+   "v3 effect": {
+    "held": 0.84,
+    "not resolved": 0.16
+   },
+   "zero effect": {
+    "not resolved": 0.9975,
+    "held": 0.0025
+   }
+  },
+  "K-G1-NI (i)": {
+   "v3 effect": {
+    "held": 1.0
+   },
+   "zero effect": {
+    "not resolved": 0.4625,
+    "held": 0.5375
+   }
+  },
+  "K-G1-NI (ii)": {
+   "v3 effect": {
+    "held": 1.0
+   },
+   "zero effect": {
+    "held": 1.0
+   }
+  }
+ },
+ "conditional_on_qwen3b": {
+  "n_sim": 400,
+  "seed": 20261107,
+  "K-G1 (ii)": {
+   "v3 effect": {
+    "not resolved": 0.995,
+    "held": 0.005
+   },
+   "zero effect": {
+    "not resolved": 1.0
+   }
+  }
+ }
+}

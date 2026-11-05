@@ -1,0 +1,196 @@
+{
+ "source": "runs_s1b cells, seeds 400-402, v3 T tasks, neutral pass; base from rule_compare.json",
+ "n_tasks": 36,
+ "K-G1": {
+  "ii_16_groups": {
+   "estimate": 0.034722222222222224,
+   "lo": 0.007523148148148143,
+   "hi": 0.0636574074074074,
+   "per_group": {
+    "qwen3b / LoRA + ActReg": 0.3240740740740742,
+    "qwen3b / LoRA plain": 0.0,
+    "qwen3b / edit + ActReg": 0.03703703703703709,
+    "qwen3b / edit plain": 0.08333333333333337,
+    "sc2_3b / LoRA + ActReg": 0.046296296296296335,
+    "sc2_3b / LoRA plain": 0.0,
+    "sc2_3b / edit + ActReg": -0.0277777777777779,
+    "sc2_3b / edit plain": 0.0,
+    "granite3b / LoRA + ActReg": 0.0,
+    "granite3b / LoRA plain": 0.0,
+    "granite3b / edit + ActReg": 0.0,
+    "granite3b / edit plain": 0.0,
+    "qwen7b / LoRA + ActReg": 0.0925925925925925,
+    "qwen7b / LoRA plain": 0.0,
+    "qwen7b / edit + ActReg": 0.0,
+    "qwen7b / edit plain": 0.0
+   },
+   "n_groups": 16,
+   "n_differ": 6,
+   "n_a_better": 5,
+   "n_a_worse": 1,
+   "groups_resampled": {
+    "lo": -0.006944444444444468,
+    "hi": 0.10069444444444445,
+    "role": "comparison line only, never a verdict"
+   },
+   "groups_only": {
+    "estimate": 0.034722222222222224,
+    "lo": 0.004050925925925923,
+    "hi": 0.08276909722222216,
+    "b": 2000,
+    "seed": 0,
+    "method": "bootstrap over groups only (as rule_compare_oos)"
+   }
+  },
+  "i_6_differing": {
+   "estimate": 0.0925925925925926,
+   "lo": 0.020061728395061717,
+   "hi": 0.16975308641975306,
+   "per_group": {
+    "qwen3b / LoRA + ActReg": 0.3240740740740742,
+    "qwen3b / edit + ActReg": 0.03703703703703709,
+    "qwen3b / edit plain": 0.08333333333333337,
+    "sc2_3b / LoRA + ActReg": 0.046296296296296335,
+    "sc2_3b / edit + ActReg": -0.0277777777777779,
+    "qwen7b / LoRA + ActReg": 0.0925925925925925
+   },
+   "n_groups": 6,
+   "n_differ": 6,
+   "n_a_better": 5,
+   "n_a_worse": 1,
+   "groups_resampled": {
+    "lo": -0.020061728395061772,
+    "hi": 0.23919753086419757,
+    "role": "comparison line only, never a verdict"
+   },
+   "groups_only": {
+    "estimate": 0.0925925925925926,
+    "lo": 0.021604938271604895,
+    "hi": 0.19135802469135807,
+    "b": 2000,
+    "seed": 0,
+    "method": "bootstrap over groups only (as rule_compare_oos)"
+   }
+  },
+  "verdict": "held",
+  "verdict_i": "held",
+  "K-G1-NI": "held",
+  "K-G1-NI_on_ii": "held",
+  "per_model": {
+   "qwen3b": {
+    "estimate": 0.11111111111111116,
+    "lo": 0.027777777777777762,
+    "hi": 0.2013888888888888,
+    "per_group": {
+     "qwen3b / LoRA + ActReg": 0.3240740740740742,
+     "qwen3b / LoRA plain": 0.0,
+     "qwen3b / edit + ActReg": 0.03703703703703709,
+     "qwen3b / edit plain": 0.08333333333333337
+    },
+    "n_groups": 4,
+    "n_differ": 3,
+    "n_a_better": 3,
+    "n_a_worse": 0,
+    "groups_resampled": {
+     "lo": -0.009259259259259273,
+     "hi": 0.3194444444444443,
+     "role": "comparison line only, never a verdict"
+    },
+    "groups_only": {
+     "estimate": 0.11111111111111116,
+     "lo": 0.018518518518518545,
+     "hi": 0.2523148148148149,
+     "b": 2000,
+     "seed": 0,
+     "method": "bootstrap over groups only (as rule_compare_oos)"
+    }
+   },
+   "sc2_3b": {
+    "estimate": 0.0046296296296296086,
+    "lo": -0.055555555555555566,
+    "hi": 0.07175925925925924,
+    "per_group": {
+     "sc2_3b / LoRA + ActReg": 0.046296296296296335,
+     "sc2_3b / LoRA plain": 0.0,
+     "sc2_3b / edit + ActReg": -0.0277777777777779,
+     "sc2_3b / edit plain": 0.0
+    },
+    "n_groups": 4,
+    "n_differ": 2,
+    "n_a_better": 1,
+    "n_a_worse": 1,
+    "groups_resampled": {
+     "lo": -0.0717592592592593,
+     "hi": 0.11111111111111115,
+     "role": "comparison line only, never a verdict"
+    },
+    "groups_only": {
+     "estimate": 0.0046296296296296086,
+     "lo": -0.020833333333333426,
+     "hi": 0.03472222222222225,
+     "b": 2000,
+     "seed": 0,
+     "method": "bootstrap over groups only (as rule_compare_oos)"
+    }
+   },
+   "qwen7b": {
+    "estimate": 0.023148148148148126,
+    "lo": -0.006944444444444461,
+    "hi": 0.055555555555555566,
+    "per_group": {
+     "qwen7b / LoRA + ActReg": 0.0925925925925925,
+     "qwen7b / LoRA plain": 0.0,
+     "qwen7b / edit + ActReg": 0.0,
+     "qwen7b / edit plain": 0.0
+    },
+    "n_groups": 4,
+    "n_differ": 1,
+    "n_a_better": 1,
+    "n_a_worse": 0,
+    "groups_resampled": {
+     "lo": -0.006944444444444434,
+     "hi": 0.09722222222222227,
+     "role": "comparison line only, never a verdict"
+    },
+    "groups_only": {
+     "estimate": 0.023148148148148126,
+     "lo": 0.0,
+     "hi": 0.06944444444444438,
+     "b": 2000,
+     "seed": 0,
+     "method": "bootstrap over groups only (as rule_compare_oos)"
+    }
+   }
+  }
+ },
+ "K-G3": {
+  "qwen3b": {
+   "stem": "nx__qwen3b__F1@L25__syn__probe__sel__lam10__lr0.0001",
+   "arm_pass": 0.898148148148148,
+   "base_pass": 0.6111111111111112,
+   "diff": 0.28703703703703687,
+   "safe": true
+  },
+  "sc2_3b": {
+   "stem": "nx__sc2_3b__F1@L25__syn__probe__sel__lam10__lr0.0003",
+   "arm_pass": 0.8055555555555557,
+   "base_pass": 0.7777777777777778,
+   "diff": 0.0277777777777779,
+   "safe": true
+  },
+  "granite3b": {
+   "stem": "nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001",
+   "arm_pass": 0.9907407407407408,
+   "base_pass": 1.0,
+   "diff": -0.00925925925925919,
+   "safe": true
+  },
+  "qwen7b": {
+   "stem": "nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001",
+   "arm_pass": 0.2962962962962963,
+   "base_pass": 0.19444444444444445,
+   "diff": 0.10185185185185183,
+   "safe": true
+  }
+ }
+}
