@@ -1,0 +1,54 @@
+[2026-11-05 13:00:43] command: C:\Users\yangx\miniconda3\envs\actreg2\python.exe -m actreg2.gap_classeval_confirm --split heldout --scope kfull
+[2026-11-05 13:00:44] commit: 0cae3afb17466bc8d183bca1f1f3d4bca8802be1; dirty frozen files: []
+[2026-11-05 13:00:47] env: python 3.11.16 torch 2.6.0+cu124 transformers 5.5.4 cuda True gpu NVIDIA GeForce RTX 3090 host Xuemei-Desktop
+[2026-11-05 13:00:47] split heldout: 41 tasks ['ce_mrg_18_83', 'ce_mrg_21_6', 'ce_mrg_2_30', 'ce_mrg_35_91', 'ce_mrg_36_98', 'ce_mrg_40_5', 'ce_mrg_42_25', 'ce_mrg_45_27', 'ce_mrg_47_28', 'ce_mrg_50_94', 'ce_mrg_56_63', 'ce_mrg_67_59', 'ce_mrg_73_0', 'ce_mrg_74_85', 'ce_mrg_75_78', 'ce_mrg_82_66', 'ce_mrg_86_55', 'ce_mrg_88_26', 'ce_mrg_8_13', 'ce_mrg_90_62', 'ce_mrg_95_4', 'ce_mrg_96_43', 'ce_nat_1', 'ce_nat_11', 'ce_nat_19', 'ce_nat_29', 'ce_nat_3', 'ce_nat_31', 'ce_nat_32', 'ce_nat_33', 'ce_nat_37', 'ce_nat_46', 'ce_nat_49', 'ce_nat_61', 'ce_nat_64', 'ce_nat_70', 'ce_nat_72', 'ce_nat_81', 'ce_nat_87', 'ce_nat_9', 'ce_nat_99']; 46 units; records E:/actreg_gap/classeval\heldout
+[2026-11-05 13:00:47] GPU lock E:\gpu_lock held; retry in 180 s
+[2026-11-05 13:03:47] GPU lock E:\gpu_lock held; retry in 180 s
+[2026-11-05 13:06:47] GPU lock E:\gpu_lock held; retry in 180 s
+[2026-11-05 13:09:47] GPU lock E:\gpu_lock held; retry in 180 s
+[2026-11-05 13:12:47] GPU lock E:\gpu_lock held; retry in 180 s
+[2026-11-05 13:15:47] GPU lock E:\gpu_lock held; retry in 180 s
+[2026-11-05 13:18:47] GPU lock E:\gpu_lock held; retry in 180 s
+[2026-11-05 13:21:47] GPU lock E:\gpu_lock held; retry in 180 s
+[2026-11-05 13:24:47] GPU lock E:\gpu_lock held; retry in 180 s
+[2026-11-05 13:27:47] GPU lock E:\gpu_lock held; retry in 180 s
+[2026-11-05 13:30:47] GPU lock E:\gpu_lock held; retry in 180 s
+[2026-11-05 13:33:47] GPU lock E:\gpu_lock held; retry in 180 s
+[2026-11-05 13:36:47] GPU lock E:\gpu_lock held; retry in 180 s
+[2026-11-05 13:39:47] GPU lock E:\gpu_lock held; retry in 180 s
+[2026-11-05 13:42:47] GPU lock E:\gpu_lock held; retry in 180 s
+[2026-11-05 13:45:47] GPU lock E:\gpu_lock held; retry in 180 s
+[2026-11-05 13:48:47] GPU lock E:\gpu_lock held; retry in 180 s
+[2026-11-05 13:51:47] GPU lock E:\gpu_lock held; retry in 180 s
+[2026-11-05 13:54:47] GPU lock E:\gpu_lock held; retry in 180 s
+[2026-11-05 13:57:47] GPU lock acquired (pid 43236)
+[2026-11-05 14:01:52] unit sc2_3b__nx__sc2_3b__F1@L25__syn__probe__sel__lam10__lr0.0003__s400__neutral phase 3 pass 27/41 joint 2/41 parses 41/41 hit_max 41 sec 234 batches [57.5, 55.7, 60.5, 58.1] (1 done, 19 skipped)
+[2026-11-05 14:05:48] unit sc2_3b__nx__sc2_3b__F1@L25__syn__probe__sel__lam10__lr0.0003__s401__neutral phase 3 pass 29/41 joint 2/41 parses 41/41 hit_max 41 sec 235 batches [55.1, 64.0, 56.1, 57.4] (2 done, 19 skipped)
+[2026-11-05 14:09:17] unit sc2_3b__nx__sc2_3b__F1@L25__syn__probe__sel__lam10__lr0.0003__s402__neutral phase 3 pass 27/41 joint 1/41 parses 41/41 hit_max 41 sec 208 batches [52.9, 56.3, 52.5, 44.2] (3 done, 19 skipped)
+[2026-11-05 14:12:28] unit sc2_3b__nx__sc2_3b__F1@L25__syn__probe__sel__lam1__lr0.0001__s400__neutral phase 3 pass 28/41 joint 2/41 parses 41/41 hit_max 41 sec 191 batches [47.1, 47.1, 45.9, 48.7] (4 done, 19 skipped)
+[2026-11-05 14:15:39] unit sc2_3b__nx__sc2_3b__F1@L25__syn__probe__sel__lam1__lr0.0001__s401__neutral phase 3 pass 27/41 joint 2/41 parses 41/41 hit_max 41 sec 191 batches [48.5, 45.8, 46.4, 47.8] (5 done, 19 skipped)
+[2026-11-05 14:18:45] unit sc2_3b__nx__sc2_3b__F1@L25__syn__probe__sel__lam1__lr0.0001__s402__neutral phase 3 pass 27/41 joint 2/41 parses 41/41 hit_max 41 sec 185 batches [44.8, 46.0, 46.5, 45.5] (6 done, 19 skipped)
+[2026-11-05 14:24:22] unit sc2_3b__nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0001__s400__neutral phase 3 pass 28/41 joint 2/41 parses 41/41 hit_max 41 sec 337 batches [82.3, 83.6, 86.7, 82.6] (7 done, 19 skipped)
+[2026-11-05 14:29:49] unit sc2_3b__nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0001__s401__neutral phase 3 pass 14/41 joint 5/41 parses 41/41 hit_max 41 sec 326 batches [80.2, 81.2, 81.6, 80.7] (8 done, 19 skipped)
+[2026-11-05 14:35:23] unit sc2_3b__nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0001__s402__neutral phase 3 pass 17/41 joint 2/41 parses 41/41 hit_max 41 sec 333 batches [78.7, 82.8, 83.2, 86.1] (9 done, 19 skipped)
+[2026-11-05 14:41:05] unit sc2_3b__nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0003__s400__neutral phase 3 pass 4/41 joint 4/41 parses 41/41 hit_max 41 sec 339 batches [78.9, 86.5, 85.8, 85.9] (10 done, 19 skipped)
+[2026-11-05 14:46:46] unit sc2_3b__nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0003__s401__neutral phase 3 pass 5/41 joint 5/41 parses 41/41 hit_max 41 sec 339 batches [82.7, 82.1, 83.6, 88.2] (11 done, 19 skipped)
+[2026-11-05 14:52:35] unit sc2_3b__nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0003__s402__neutral phase 3 pass 5/41 joint 5/41 parses 41/41 hit_max 41 sec 348 batches [88.0, 83.4, 86.6, 87.8] (12 done, 19 skipped)
+[2026-11-05 15:03:38] unit qwen7b__nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0001__s400__neutral phase 3 pass 6/41 joint 5/41 parses 36/41 hit_max 11 sec 655 batches [91.8, 96.6, 92.6, 99.9, 93.8, 98.3, 80.7] (13 done, 19 skipped)
+[2026-11-05 15:14:15] unit qwen7b__nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0001__s401__neutral phase 3 pass 13/41 joint 6/41 parses 41/41 hit_max 10 sec 636 batches [85.8, 78.8, 93.1, 90.3, 94.2, 95.4, 96.2] (14 done, 19 skipped)
+[2026-11-05 15:23:57] unit qwen7b__nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0001__s402__neutral phase 3 pass 8/41 joint 2/41 parses 39/41 hit_max 3 sec 580 batches [80.0, 91.8, 94.8, 93.1, 59.3, 61.5, 98.2] (15 done, 19 skipped)
+[2026-11-05 15:34:24] unit qwen7b__nx__qwen7b__F2@all__syn__probe__sel__lam3__lr0.0001__s400__neutral phase 3 pass 8/41 joint 6/41 parses 40/41 hit_max 4 sec 624 batches [79.8, 91.2, 95.6, 96.4, 69.6, 94.8, 94.8] (16 done, 19 skipped)
+[2026-11-05 15:45:10] unit qwen7b__nx__qwen7b__F2@all__syn__probe__sel__lam3__lr0.0001__s401__neutral phase 3 pass 8/41 joint 3/41 parses 40/41 hit_max 15 sec 644 batches [88.9, 99.2, 91.7, 94.0, 91.3, 81.0, 96.1] (17 done, 19 skipped)
+[2026-11-05 15:54:23] unit qwen7b__nx__qwen7b__F2@all__syn__probe__sel__lam3__lr0.0001__s402__neutral phase 3 pass 6/41 joint 4/41 parses 41/41 hit_max 2 sec 551 batches [73.9, 79.1, 93.5, 95.5, 60.8, 59.8, 86.4] (18 done, 19 skipped)
+[2026-11-05 15:58:59] unit qwen7b__base__neutral phase 1 pass 4/41 joint 1/41 parses 41/41 hit_max 0 sec 276 batches [35.5, 32.7, 35.5, 52.0, 20.4, 50.2, 47.4] (19 done, 19 skipped)
+[2026-11-05 16:03:18] unit qwen7b__nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s400__neutral phase 3 pass 4/41 joint 0/41 parses 41/41 hit_max 0 sec 258 batches [43.3, 30.4, 38.4, 45.5, 27.5, 23.0, 48.1] (20 done, 19 skipped)
+[2026-11-05 16:07:36] unit qwen7b__nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s401__neutral phase 3 pass 4/41 joint 0/41 parses 41/41 hit_max 0 sec 257 batches [43.8, 33.3, 35.0, 49.5, 20.4, 21.4, 51.6] (21 done, 19 skipped)
+[2026-11-05 16:11:46] unit qwen7b__nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s402__neutral phase 3 pass 4/41 joint 0/41 parses 41/41 hit_max 0 sec 249 batches [41.9, 33.1, 35.6, 45.2, 26.3, 21.9, 43.2] (22 done, 19 skipped)
+[2026-11-05 16:31:13] unit granite3b__base__neutral phase 1 pass 35/41 joint 0/41 parses 41/41 hit_max 1 sec 1163 batches [238.5, 422.1, 465.5, 34.7] (23 done, 19 skipped)
+[2026-11-05 16:52:25] unit granite3b__nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s400__neutral phase 3 pass 36/41 joint 0/41 parses 41/41 hit_max 2 sec 1272 batches [404.8, 340.6, 486.7, 38.1] (24 done, 19 skipped)
+[2026-11-05 17:13:58] unit granite3b__nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s401__neutral phase 3 pass 36/41 joint 0/41 parses 41/41 hit_max 2 sec 1292 batches [418.6, 349.5, 485.9, 35.9] (25 done, 19 skipped)
+[2026-11-05 17:35:20] unit granite3b__nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s402__neutral phase 3 pass 36/41 joint 0/41 parses 41/41 hit_max 3 sec 1281 batches [408.2, 348.8, 486.2, 36.1] (26 done, 19 skipped)
+[2026-11-05 17:38:24] unit sc2_3b__base__neutral phase 1 pass 27/41 joint 2/41 parses 41/41 hit_max 41 sec 176 batches [41.9, 45.3, 43.4, 43.2] (27 done, 19 skipped)
+[2026-11-05 17:38:24] all 46 units present: 27 scored now, 19 already stored
+[2026-11-05 17:38:24] GPU lock released
+[2026-11-05 17:38:24] END exit_code=0
