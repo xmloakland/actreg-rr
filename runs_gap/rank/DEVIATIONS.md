@@ -31,7 +31,8 @@ Added after the verifier pass (2026-11-05 11:08):
    not imported by gap_rank*), and gap_rank*.py at HEAD equal the tag.
 7. Consequence of item 1 stated in the paper: the fail action also required K's r8 values to be reported
    beside, not in, the contrasts; every R3/R4 contrast (including the held ones) and the scale-arm
-   contrast with r8 use them; R2 compares each rank with the rerun base cells (no r8 cell).
+   contrast with r8 use them; R2 compares each predicted rank (r4, r16, r32) with the rerun base cells; the reported, unpredicted
+   r8 rows against base use the stored r8 cells.
    On item 6: the dirty check (factors_run.py, git status --porcelain -- harness) also counts untracked
    files. gap_classeval_altx.py was created at 08:09:54 (after the run start), so it does not explain
    the flag. Two untracked files in harness/ existed before the run: mailer_log.txt (created
