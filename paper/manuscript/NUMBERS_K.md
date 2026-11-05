@@ -447,7 +447,7 @@ outside the writer's files); numbers untouched.
 | lowest-training-loss rule: unsafe on T 8 of 10; mean T pass 0.355 (text 0.36); T joint 0.421; unchanged 0.005; regret pass 0.176 [0.16, 0.22], regret joint 0.067 [0.05, 0.09]; hit oracle joint 0.45; share full pick 0.85 | rule_compare.md cross-model summary, row R-loss; gen/rule_compare_summary.tex row "Lowest training loss" |
 | R-loss picks lr 1e-3 in 9 of the 13 multi-candidate and escalated groups (4 at 3e-4) | rule_compare.md per-group rule tables, R-loss rows (groups with > 1 candidate: 10 group + 3 escalated) |
 | agreement: proposed vs loss 0.50 (5 of 10); loss vs inherited 0.80 (8 of 10); S14 R-loss row/column 0.80 / 0.50 / 0.50 / 0.50 / 0.70 / 0.40 / 1.00 / 0.50 / 0.50 | rule_compare.md "Pick agreement" table, row R-loss |
-| why no validation loss on V: the benchmark tasks carry no reference refactoring; R-loss = mean diag.loss_final (l_task + lambda * gate * l_align) over a setting's runs; no sidecar missing (0 of 344 / 98 / 88 / 98) | rule_compare.md DESIGN block |
+| why no validation loss on V: the benchmark tasks carry no reference refactoring; R-loss = mean diag.loss_final over a setting's runs (CORRECTED 2026-11-05: loss_final is the task loss l_task alone, not l_task + lambda * gate * l_align; see Round 4); no sidecar missing (0 of 344 / 98 / 88 / 98) | rule_compare.md DESIGN block; harness/actreg2/trainer.py |
 | out of sample: 24 candidates on Qwen-3B, 36 on each other model; 16 groups; 96 picks over six rules, 60 scored on T, 36 not; 44 of the 80 picks of the five alternatives; agreement with the proposed rule: rewrite 16 of 16, safety 10, usefulness 8, lowest lr 7, loss 3; 24 settings to score (20 test seeds each) | rule_compare.md "Out of sample: the confirmatory tree": per-model headers (candidates 24 / 36 / 36 / 36), the "= proposed" and "scored on T" columns counted per rule over the 16 approach x model groups (R-none excluded), closing lines "Picks scored on T: 60; not scored on T: 36" and "Settings to score for S1b (20 test seeds each): 24" |
 | 05 by-approach readout: non-inferiority to the base model, plain edit +0.08 / -0.51 / -0.56 / +0.51, regularized edit +0.29 / +0.03 / -0.00 / +0.13, plain LoRA +0.21 / -0.37 / -0.51 / +0.34, regularized LoRA -0.10 / -0.40 / -0.63 / +0.27; usefulness vs prompt, plain edit +0.01 / -0.30 / -0.25 / -0.04, plain LoRA +0.23 / -0.14 / -0.17 / -0.04, regularized LoRA +0.18 / -0.17 / -0.32 / -0.05 | gen/confirm_secondary.tex (Table S4), first two blocks, columns Qwen-3B / StarCoder2 / Granite / Qwen-7B |
 | 05: regularized LoRA T pass 0.51 (2 of 20 collapsed), 0.38, 0.37, 0.47; plain LoRA Qwen-7B 0.53; regularized edit Qwen-7B 0.32 | gen/confirm_test.tex (Table 6) |
@@ -726,3 +726,81 @@ to the run-time import on 1410 stored records of `runs_factors/*/cells` by `harn
 | seeds per cell: s5 53 of 70 on 3 seeds, fullft 6 of 10, s4 16 of 40, diag 2 seeds (08) | kr.secondary `seeds` lengths (counted by script); kr.inputs.diag_seeds |
 | AUC 0.976 (plain GroupKFold, paper 1's estimator) vs 0.972 (mean C0 over 5 repeats, the ranking and Table S23) at qwen3b layer 25 | pr.qwen3b.stage0_check["26"]; pr.qwen3b.per_layer["25"].c0_auc |
 | s6_third_seed.json supersedes s6_report's two-seed S6-2 (10) | s6t (seeds 700-702); s6.md "Verdicts" (seeds 700-701) |
+
+## Round 4 (2026-11-05): criteria from practice (K-B), task-loss wording, extractor sensitivity (K-A)
+
+Sources added: `pr4` = `runs_gap/practice/report.json` (+ `report.md`; design `runs_gap/practice/DESIGN.md`,
+tag `practice-design-v1`, report commit 08da0e9); `ex4` = `runs_gap/extract_audit/report.json` (+ `report.md`);
+`cmp4` = `runs_gap/extract_audit/compare.json`. ClassEval and LoRA-rank studies are not in this round.
+
+### Section map (round 4)
+
+| change | where |
+|---|---|
+| `sections/04_rq1_rule.tex` split verbatim (no wording change in the move): 4.6-4.7 -> `sections/04a_rq1_rules.tex`, 4.8-4.11 -> `sections/04a_rq1_rules_oos.tex`, both input from 04 before 04b; numbering unchanged | 04 |
+| R-loss definition corrected: the logged loss is the task loss alone (no alignment term), also for ActReg runs; the row "why no validation loss on V" (Advisor round 2, second pass) wrote `l_task + lambda * gate * l_align`, which is the trainer's objective, not the logged quantity | 04a sec:rules Design |
+| new paragraph "Two criteria from practice" | 04a_rq1_rules_oos, sec:rules-oos, after "What separates the rules" |
+| one sentence in the RQ1 answer | 04 "Answer to RQ1" |
+| loss-based-rule sentence of the rule-comparison threat rewritten (validation loss, early stopping, default rate) | 08 sec:threats-scope "The rule comparison" |
+| new paragraph on the extractor bound | 08 sec:threats-construct, last paragraph |
+| new supplement section and Table S24 (tab:extract), file `sections/supp_extract.tex`; intro "twenty-three" -> "twenty-four" | supplement |
+| new reference dettmers2023qlora (QLoRA, NeurIPS 2023, arXiv 2305.14314) for the 2e-4 default | refs.bib |
+
+### New rows: R-loss wording (04a, 08)
+
+| number / fact (where used) | source |
+|---|---|
+| R-loss reads `diag.loss_final`, the last step's task loss `l_task`; the trainer appends `l_task.item()` to `losses`, not `l_task + lam * gate * l_align` (04a, 08) | `harness/actreg2/trainer.py` lines 105-131 (`losses.append(float(l_task.item()))`), 161 (`"loss_final": losses[-1]`); `runs_gap/practice/DESIGN.md` "What is stored"; ex4.side_findings[2] |
+| no validation loss and no intermediate checkpoint stored; every outcome is the last checkpoint, step 200 (4.8, 08) | DESIGN.md "What is stored"; pr4 report.md "Definitions" (validation loss and early stopping: not computable) |
+
+### New rows: criteria from practice (4.8 sec:rules-oos, RQ1 answer, 08)
+
+| number (where used) | source |
+|---|---|
+| design and three predictions frozen before any pick was computed | DESIGN.md header ("Written 2026-11-04, before any pick of the new criteria below was computed"); tag practice-design-v1 |
+| late loss = per run mean of loss_trace_every20[5:] (steps 100-180) and loss_final (step 199), mean over the candidate's runs | pr4.definitions["P-loss-late"] |
+| default = grid rate nearest 2e-4 on a log scale (3e-4), smallest lambda stored there, one edit, no search; 2e-4 the common LoRA default (QLoRA) | pr4.definitions["P-default"]; DESIGN.md criteria table |
+| in-sample grid holds only 3e-4 and 1e-3 (default = the lower stored rate) | DESIGN.md "Grid fact" |
+| PB1 held: late loss picks a rate >= the objective's in 10 of 10 groups, strictly higher in 6; threshold >= 5 of 10 | pr4.PB1 (n_at_least_as_high 10, n_strictly_higher 6, n_groups 10, held true, threshold ">= 5 of 10") |
+| PB2 held: unsafe 8 vs 4; mean T pass 0.342 vs 0.492 (gap 0.150); threshold >= 2 more unsafe and >= 0.05 lower | pr4.PB2 (unsafe_late 8, unsafe_proposed 4, mean_T_pass_late 0.34199, mean_T_pass_proposed 0.49235, pass_gap 0.1504, held true) |
+| final-loss rule 8 groups and 0.355 (comparison in 4.8) | pr4.rows.reference["R-loss"].in_sample (unsafe_T 8, mean_T_neutral 0.35522); = rule_compare.md row R-loss (Advisor round 2, second pass) |
+| late loss out of sample, same source: outcome in 14 of 16 groups, 10 unsafe, mean T pass 0.468 [0.370, 0.566] | pr4.rows.practice["P-loss-late"].oos_same_source_pooled (n_groups 14, n_groups_total 16, unsafe_T 10, mean_T_neutral 0.46759, T_neutral_ci [0.36971, 0.56614]) |
+| PB3 not evaluable: default setting has a T outcome in 5 of 16 groups, design requires >= 8 (4.8, RQ1 answer, 08) | pr4.PB3 (n_groups 16, n_covered 5, threshold "covered >= 8 ..."); report.md PB3 row "not evaluable" |
+| default in sample (descriptive): 5 of 10 unsafe, mean T pass 0.497 | pr4.rows.practice["P-default"].in_sample (unsafe_T 5, mean_T_neutral 0.49737) |
+| RQ1 answer restatement: 10 of 10, 8 vs 4, 0.342 vs 0.492, "both frozen predictions held", default not evaluable (5 of 16), validation loss and early stopping not stored | rows above |
+| 08: "default learning rate not evaluable out of sample, 5 of the 16 groups" | pr4.PB3 n_covered 5 |
+| reference rows reproduce the stored rule_compare.json | pr4.reference_reproduces_stored.ok true |
+
+### New rows: extractor sensitivity (08 sec:threats-construct, Table S24)
+
+| number (where used) | source |
+|---|---|
+| quirk: unfenced code followed by stray fences -> the regex matches the empty text between two markers, "" parses, extract_code returns "" | `harness/actreg2/gap_extract_audit.py` module docstring; `harness/actreg2/codeutil.py` extract_code |
+| raw model text stored: 0 of 288,324 records | ex4 report.md section 1 ("records with raw text: 0 of 288324"); ex4.scan.per_study.<study>.raw_text all 0 |
+| 3,803 of 288,324 empty (1.32%) (08, S24) | ex4.scan.per_study (sum of n and empty); ex4.n_flipped 3803; report.md section 2 row "all" |
+| per study (S24): runs 85,800 / 985 / 1.15%; runs_next 51,216 / 1,372 / 2.68%; runs_confirm 63,768 / 221 / 0.35%; runs_confirm2 12,012 / 60 / 0.50%; runs_s1b 8,640 / 20 / 0.23%; runs_factors 66,888 / 1,145 / 1.71% | ex4.scan.per_study.<study>.n, .empty; report.md section 2 |
+| by model: Qwen-3B 3,453, Qwen-7B 343, StarCoder2 5, Qwen2.5-Coder-1.5B 2, Granite 0 (08, supplement text) | ex4.by_model_prompt, neutral[0] + directive[0] summed over studies per model (computed 2026-11-05 by a one-line script; totals 3,803) |
+| upper sandbox counts every empty extraction as test pass and joint-win; frozen sandbox reproduces RESULTS, CONFIRM, CONFIRM2, effectiveness, rule_compare (k_report not, see open items) | ex4.reproduction; report.md section 4 |
+| OOS same-source mean T pass: lowest safe lr 0.622 -> 0.625; objective 0.587 -> 0.594 (08, S24) | ex4.headline "OOS same-source mean T pass, R-lowlr-safe" (frozen 0.62211, upper 0.625) and "..., R-proposed" (0.58738, 0.59375) |
+| OOS paired lowest safe lr minus objective +0.035 -> +0.031 (S24) | ex4.headline "OOS objective - lowest safe lr, T pass" (frozen -0.03472, upper -0.03125), sign flipped to "lowest safe minus objective" |
+| OOS unsafe groups 6 / 7 / 11 -> 6 / 7 / 10 (S24) | ex4.headline "OOS same-source unsafe groups", R-lowlr-safe, R-proposed, R-loss |
+| in-sample objective mean T pass 0.492 -> 0.490, unsafe 4 -> 5; in-sample lowest training loss unsafe 8 -> 8 (S24) | ex4.headline "In-sample objective, mean T pass", "In-sample objective, unsafe groups", "In-sample lowest training loss, unsafe groups" |
+| every pre-registered test of the replication stays significant (08, supplement text) | ex4.headline "Replication <m>: primary tests all significant (edit)" True/True for 4 models; cmp4.CONFIRM.frozen_vs_upper lists every changed leaf of CONFIRM: no `significant` field changes, the only primary-test changes are p / p_holm of qwen3b edit (upper p_holm 7.7e-7) and qwen7b LoRA (upper p_holm 6.5e-7) |
+| no selection of the replication changes: 0 of 64 (08, supplement text) | ex4.decide_changed 0, ex4.decide_total 64 |
+| K1-K8 verdicts unchanged (08, supplement text) | ex4.headline "Configuration prediction K<i> held" frozen = upper for i = 1..8 |
+| replication ActReg - plain edit, T pass: qwen3b 0.217 -> 0.203; sc2_3b 0.533 -> 0.533; granite3b 0.557 -> 0.557; qwen7b -0.379 -> -0.344 (S24) | ex4.headline "Replication <m>: ActReg - plain edit, T neutral pass" |
+| second round Qwen-7B ActReg - plain edit +0.289 -> +0.285 (S24) | ex4.headline "Round 2 Qwen-7B: ActReg - plain edit, T neutral pass" |
+| main study positive control +0.348 -> +0.324 (S24) | ex4.headline "Positive control: ActReg - plain edit, neutral pass" |
+| H3 +0.169 -> 0.110; p 6.7e-10 -> 6.6e-6 (08, S24); "still supported": 6.6e-6 below its Holm level 0.01 | ex4.headline "H3: F2 task-only - prompt-only, directive joint-win" (0.16869, 0.11035) and "H3 p" (6.72e-10, 6.57e-06); Holm level 0.01 from gen/hypotheses.tex (Table S9) |
+| Qwen-7B inherited rule +0.02 (+0.024) -> -0.009 (could change sign) (08, S24); StarCoder2 +0.081, Granite +0.087 unchanged (S24) | ex4.headline "Inherited rule, ActReg - plain, <m>" |
+| RQ3 Qwen-3B selected edit minus prompt alone, joint-win +0.21 (0.210) -> 0.15 (0.154) (08, S24) | ex4.headline "Effectiveness qwen3b: edit+ActReg joint-win - prompt only" (0.20972, 0.15417) |
+
+### Open items noted in this round, not acted on in the manuscript
+
+- ex4.side_findings[0]: the stored `runs_factors/k_report.json` is not reproduced by the current code on the current
+  tree (27 numeric fields; e.g. K3 qwen3b 0.400 [0.278, 0.501] stored, cited above for 4.13, vs 0.363 [0.244, 0.464]
+  now), because 129 seed-702 cells were written after it; verdicts unchanged. RESOLVED 2026-11-05 (commit 89e0061): the stored
+  values are the ones the K design defines; S6 third-seed cells at qwen3b L25 (= probe layer) shared a training key with
+  s5.qwen3b.F2@probe and leaked in. The fixed selection reproduces all 2094 analytic values (runs_gap/k_repro/k_report.json).
+- `harness/analysis/rule_compare_rules.py` docstring still says R-loss includes the alignment term (code side; not
+  changed in this round).

@@ -1,0 +1,63 @@
+%% Supplement: sensitivity of the scores to the code extractor (input from supplement.tex).
+\FloatBarrier
+\section*{Sensitivity of the scores to the code extractor}\label{sec:supp-extract}
+Section~8.2 of the main paper. Every stored record was scored with the frozen scoring
+rule, whose code extractor returns an empty string when an answer gives unfenced code
+followed by stray code fences; the answer is then scored as a failure. The records
+keep the extracted code only, not the raw model text (0 of 288,324 records store
+it), so a record with an empty extraction may or may not have been affected, and the
+count of empty extractions is an upper bound on the records affected. The bound
+re-runs every analysis of this paper on a copy of the run trees in which each empty
+extraction counts as a test pass and a joint-win (3,803 records); the copy with the
+records unchanged reproduces the stored results of the main study, the replication,
+its second round, RQ3 and the rule comparison. A value under a better extractor lies
+between the stored value and the bound, or below the bound if the recovered code
+fails its test. Of the empty extractions, 3,453 are on Qwen-3B, 343 on Qwen-7B, 5 on
+StarCoder2, 2 on Qwen2.5-Coder-1.5B and none on Granite. No selection of the
+replication changes under the bound (0 of 64), every pre-registered test of the
+replication stays significant, and the verdicts of K1 to K8 are unchanged. The audit
+is in the replication package (\path{runs_gap/extract_audit/report.md}).
+
+\begin{table}[htb]
+\caption{Sensitivity of the scores to the code extractor (Section~8.2 of the main
+paper). Upper block: stored records and records with an empty extraction, per body of
+evidence. Lower block: selected numbers as stored and under the upper bound, in which
+every empty extraction counts as a test pass and a joint-win. OOS: the out-of-sample
+rule comparison, same source (Section~4.8); in-sample: the 10 multi-candidate groups
+(Section~4.6); unsafe: groups whose pick is more than 0.05 below the base model's $T$
+pass.}
+\label{tab:extract}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{L{6.4cm}rrr}
+\toprule
+Body of evidence & Records & Empty & Share \\
+\midrule
+Main study & 85,800 & 985 & 1.15\% \\
+Follow-up experiments & 51,216 & 1,372 & 2.68\% \\
+Replication & 63,768 & 221 & 0.35\% \\
+Replication, post hoc second round on Qwen-7B & 12,012 & 60 & 0.50\% \\
+Selection-stage adapters scored on $T$ & 8,640 & 20 & 0.23\% \\
+Configuration studies & 66,888 & 1,145 & 1.71\% \\
+All & 288,324 & 3,803 & 1.32\% \\
+\midrule
+Number & Stored & \multicolumn{2}{r}{Upper bound} \\
+\midrule
+OOS mean $T$ pass, lowest safe lr & 0.622 & \multicolumn{2}{r}{0.625} \\
+OOS mean $T$ pass, joint-win objective & 0.587 & \multicolumn{2}{r}{0.594} \\
+OOS lowest safe lr minus objective, $T$ pass & $+0.035$ & \multicolumn{2}{r}{$+0.031$} \\
+OOS unsafe groups: lowest safe lr / objective / lowest training loss & 6 / 7 / 11 & \multicolumn{2}{r}{6 / 7 / 10} \\
+In-sample objective: mean $T$ pass; unsafe groups & 0.492; 4 & \multicolumn{2}{r}{0.490; 5} \\
+In-sample lowest training loss: unsafe groups & 8 & \multicolumn{2}{r}{8} \\
+Replication, \actreg{} minus plain edit, $T$ pass: Qwen-3B & $+0.217$ & \multicolumn{2}{r}{$+0.203$} \\
+\quad StarCoder2 / Granite & $+0.533$ / $+0.557$ & \multicolumn{2}{r}{$+0.533$ / $+0.557$} \\
+\quad Qwen-7B & $-0.379$ & \multicolumn{2}{r}{$-0.344$} \\
+Second round on Qwen-7B, \actreg{} minus plain edit & $+0.289$ & \multicolumn{2}{r}{$+0.285$} \\
+Main study, Qwen-3B: \actreg{} minus plain edit, neutral pass & $+0.348$ & \multicolumn{2}{r}{$+0.324$} \\
+Main study, H3: plain LoRA minus prompt alone, joint-win ($p$) & $+0.169$ ($6.7{\times}10^{-10}$) & \multicolumn{2}{r}{$+0.110$ ($6.6{\times}10^{-6}$)} \\
+Main study, inherited rule, \actreg{} minus plain: Qwen-7B & $+0.024$ & \multicolumn{2}{r}{$-0.009$} \\
+\quad StarCoder2 / Granite & $+0.081$ / $+0.087$ & \multicolumn{2}{r}{$+0.081$ / $+0.087$} \\
+RQ3, Qwen-3B: selected edit minus prompt alone, joint-win & $+0.210$ & \multicolumn{2}{r}{$+0.154$} \\
+\bottomrule
+\end{tabular}
+\end{table}

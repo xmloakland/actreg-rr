@@ -100,9 +100,15 @@ is limited: the pre-stated strict test that every constrained rule does at least
 well as every unconstrained one fails, the unconstrained lowest rate ties the lowest
 safe rate on average, the rules the check beats differ from it mainly in the learning
 rates they choose, and the check's measured benefit as a filter is one group of three
-runs. The only
-loss-based rule possible is the lowest training loss, since no validation loss can be
-scored on tasks without a reference refactoring. The split sensitivity
+runs. The two
+loss-based rules compared, the lowest final and the lowest late training loss, read the
+logged task loss only. No validation loss can be scored on the benchmark tasks, which
+carry no reference refactoring, and a validation loss on held-out training pairs and
+early stopping on it were not compared, because the training runs stored neither a
+validation loss nor an intermediate checkpoint (every outcome is that of a run's last
+checkpoint, step 200); whether such a criterion would pick lower rates is open. The
+default learning rate was not evaluable out of sample, where its setting has a test
+outcome in 5 of the 16 groups. The split sensitivity
 (Section~\ref{sec:rules-hardv}) and the tie analysis (Section~\ref{sec:rules-ties})
 re-select the same stored candidates, with one seed for the hard-V draw and without
 intervals; they are descriptive.
@@ -122,7 +128,8 @@ preservation; a model that returns its input unchanged passes every test, so the
 neutral pass rate is read only as safety, with the directive joint-win and, in RQ3,
 the share of unchanged outputs. Empty, unparseable or classless outputs count as failures, and decoding
 stops after 448 new tokens, so the pass rate does not separate a rewrite that changes
-behavior from one that is cut off. The collapse threshold of 0.30 is absolute, so on
+behavior from one that is cut off.
+The collapse threshold of 0.30 is absolute, so on
 Qwen-7B, whose base model passes 0.20, a run can count as collapsed without
 fine-tuning having made it worse. Decoding uses the repetition penalty shipped with
 each checkpoint, 1.10 on Qwen-7B and 1.05 on Qwen-3B (Section~\ref{sec:data-bench}),
@@ -132,6 +139,22 @@ that model here is in part a property of this decoding setting, and the level
 difference between the two studies on the shared tasks (0.57 against 0.77 on Qwen-3B)
 is due to the prompt wording and the decoding together. The difficulty label is
 structural, not measured, and the 6 easy test tasks are few.
+
+The scores depend on the frozen scoring rule's code extractor, which returns an empty
+string when an answer gives unfenced code followed by stray code fences, so that the
+answer is scored as a failure. The stored records keep only the extracted code, not
+the raw text, so the 3,803 of 288,324 stored records (1.32\%) with an empty
+extraction, 3,453 of them on Qwen-3B and 343 on Qwen-7B, are an upper bound on the
+records affected. Counting every one of them as a test pass and a joint-win (the
+upper bound; Table~S24 of the supplementary material) moves the out-of-sample
+headline, the mean $T$ pass of the lowest safe rate and of the joint-win objective,
+from 0.622 and 0.587 to 0.625 and 0.594; every pre-registered test of the replication
+stays significant, no selection of the replication changes, and the verdicts of K1
+to K8 are unchanged. The most sensitive secondary numbers are the main study's H3
+(plain LoRA minus the prompt alone in directive joint-win, $+0.169$, which could fall to
+0.110 under the bound, $p=6.6\times10^{-6}$, still supported) and the Qwen-7B protection under the inherited rule
+($+0.02$, which could change sign, $-0.009$ under the bound); the gain of the selected
+edit over the prompt alone on Qwen-3B in RQ3 ($+0.21$) could fall to 0.15.
 
 \subsection{Internal validity}\label{sec:threats-internal}
 
