@@ -1,0 +1,65 @@
+{
+ "deltas": [
+  0.0,
+  0.05,
+  0.1
+ ],
+ "n_sim": 1000,
+ "b": 2000,
+ "seed": 20261105,
+ "seeds_per_arm": 3,
+ "rule": "non-inferiority, 90% hierarchical bootstrap, margin -0.10",
+ "per_model": {
+  "qwen3b": {
+   "k_r8_mean": 0.6527777777777778,
+   "k_seeds": [
+    700,
+    701
+   ],
+   "n_deterministic_tasks": 23,
+   "by_true_difference": {
+    "-0": {
+     "held": 0.494,
+     "not resolved": 0.506,
+     "not held": 0.0
+    },
+    "-0.05": {
+     "held": 0.102,
+     "not resolved": 0.898,
+     "not held": 0.0
+    },
+    "-0.1": {
+     "held": 0.005,
+     "not resolved": 0.985,
+     "not held": 0.01
+    }
+   }
+  },
+  "sc2_3b": {
+   "k_r8_mean": 0.45370370370370366,
+   "k_seeds": [
+    700,
+    701,
+    702
+   ],
+   "n_deterministic_tasks": 20,
+   "by_true_difference": {
+    "-0": {
+     "held": 0.442,
+     "not resolved": 0.558,
+     "not held": 0.0
+    },
+    "-0.05": {
+     "held": 0.105,
+     "not resolved": 0.894,
+     "not held": 0.001
+    },
+    "-0.1": {
+     "held": 0.013,
+     "not resolved": 0.978,
+     "not held": 0.009
+    }
+   }
+  }
+ }
+}
