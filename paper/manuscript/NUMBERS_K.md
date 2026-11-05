@@ -907,7 +907,9 @@ Sources: `rk` = `runs_gap/rank/report.json` (commits 51fa6c6, 576b4bb; design ta
 | R2, R3, R4, R5 combined not resolved; held contrasts: R2 qwen3b r4, R3 qwen3b r4, R4 sc2_3b r16 | rk.verdicts; rk.per_contrast |
 | R2 qwen3b r4 +0.259 [0.074, 0.444] (95%) | rk.R2.per_model.qwen3b.by_arm["qwen3b.r4"] (0.25926, 0.07407, 0.44444) |
 | R3 qwen3b r4 +0.139 [-0.028, 0.343] (90%) | rk.R3.per_model.qwen3b.by_rank.r4 (0.13889, -0.02778, 0.34259) |
-| rank step r32 - r4 at 1e-4: -0.361 [-0.556, -0.167]; rate step 3e-4 - 1e-4: -0.102 [-0.218, 0.014] (text gives costs as positive numbers) | rk.R1_descriptive.neutral_pass |
+| rank step r32 - r4 at 1e-4: -0.361 [-0.556, -0.167]; rate step 3e-4 - 1e-4: -0.102 [-0.218, 0.014] (text gives costs as positive numbers) | rk.R1_descriptive.neutral_pass; 95%; the 3e-4 side is seed 700 only (dev 4), recomputed by hand: 0.648/0.667 vs 0.556 |
+| StarCoder2 vs base (R2, no verdict), 95%: r4 -0.296 [-0.454, -0.139], r8 -0.324 [-0.556, -0.074], r16 -0.296 [-0.472, -0.130], r32 -0.583 [-0.833, -0.278] | rk.R2.per_model.sc2_3b.by_arm |
+| qwen3b r8 1e-4 s702 trained in this study; gate reran s700 of each r8 | log 09:26:32; gate.trainings; dev 5 |
 | scale arm: r32 scale 2 - scale 1 = -0.139 [-0.250, -0.028]; r32 scale 1 - r8 = -0.083 [-0.315, 0.139] (90%); edit norm 3.48 vs r8 4.25 | rk.scale_arm |
 | table cells (neutral pass, directive joint, update size) for all 12 cells | rk.cells / report.md cell table |
 | base neutral pass on T: 0.611 (qwen3b), 0.778 (sc2_3b) | rk.R2.per_model.*.base_t_neutral_pass |

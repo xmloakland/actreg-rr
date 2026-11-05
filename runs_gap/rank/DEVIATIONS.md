@@ -19,3 +19,15 @@ tag), report.json/.md.
    cells, as the design's rule says.
 3. Verdicts: R2, R3, R4, R5 not resolved (combined). Per contrast: R2 qwen3b r4 held, r16 and r32 not
    resolved; R3 qwen3b r4 held, others not resolved; R4 sc2_3b r16 held, others not resolved.
+
+Added after the verifier pass (2026-11-05 11:20):
+4. R1's rate step: the 3e-4 side has seed 700 only for every rank in the mean (r4 and r32 have no seed 701,
+   so the per-seed mean over ranks exists for 700 only); the 1e-4 side has seeds 700 and 701. report.json's
+   "seeds": [700, 701] records the plan, not the cells used.
+5. The qwen3b r8 1e-4 seed-702 cell was trained in this study (log 09:26:32); the other r8 cells are K's.
+   The gate reran seed 700 of each model's r8 cell only.
+6. The log's START line records "harness has uncommitted changes" at 01:11. The working tree then cannot
+   be reconstructed; the only committed harness change since the tag is gap_classeval_altx.py (new file,
+   not imported by gap_rank*), and gap_rank*.py at HEAD equal the tag.
+7. Consequence of item 1 stated in the paper: the fail action also required K's r8 values to be reported
+   beside, not in, the contrasts; every R2/R3/R4 contrast (including the held ones) uses them.
