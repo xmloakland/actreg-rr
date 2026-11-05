@@ -1,0 +1,427 @@
+{
+ "split": "heldout",
+ "n_cells": 31,
+ "n_tasks": 41,
+ "base": {
+  "qwen3b/neutral": {
+   "test_pass": 0.21951219512195122,
+   "joint": 0.0,
+   "parses": 0.9512195121951219,
+   "hit_max_new": 0.8780487804878049
+  }
+ },
+ "floor": {
+  "models_below": [],
+  "pooled_k_directive_pass": null,
+  "floor": false
+ },
+ "K": {
+  "rules_neutral_pass": {
+   "R-loss": {
+    "n_groups": 1,
+    "mean": 0.09756097560975611,
+    "unsafe": 1
+   },
+   "R-lowlr": {
+    "n_groups": 3,
+    "mean": 0.14092140921409216,
+    "unsafe": 1
+   },
+   "R-lowlr-safe": {
+    "n_groups": 3,
+    "mean": 0.14092140921409216,
+    "unsafe": 1
+   },
+   "R-proposed": {
+    "n_groups": 3,
+    "mean": 0.1626016260162602,
+    "unsafe": 2
+   },
+   "R-rewrite": {
+    "n_groups": 3,
+    "mean": 0.1626016260162602,
+    "unsafe": 2
+   },
+   "R-safety": {
+    "n_groups": 2,
+    "mean": 0.10569105691056911,
+    "unsafe": 1
+   },
+   "R-usefulness": {
+    "n_groups": 2,
+    "mean": 0.1626016260162602,
+    "unsafe": 1
+   }
+  },
+  "rules_directive_joint": {
+   "R-loss": {
+    "n_groups": 0,
+    "mean": null,
+    "unsafe": 0
+   },
+   "R-lowlr": {
+    "n_groups": 0,
+    "mean": null,
+    "unsafe": 0
+   },
+   "R-lowlr-safe": {
+    "n_groups": 0,
+    "mean": null,
+    "unsafe": 0
+   },
+   "R-proposed": {
+    "n_groups": 0,
+    "mean": null,
+    "unsafe": 0
+   },
+   "R-rewrite": {
+    "n_groups": 0,
+    "mean": null,
+    "unsafe": 0
+   },
+   "R-safety": {
+    "n_groups": 0,
+    "mean": null,
+    "unsafe": 0
+   },
+   "R-usefulness": {
+    "n_groups": 0,
+    "mean": null,
+    "unsafe": 0
+   }
+  },
+  "rules_directive_pass": {
+   "R-loss": {
+    "n_groups": 0,
+    "mean": null,
+    "unsafe": 0
+   },
+   "R-lowlr": {
+    "n_groups": 0,
+    "mean": null,
+    "unsafe": 0
+   },
+   "R-lowlr-safe": {
+    "n_groups": 0,
+    "mean": null,
+    "unsafe": 0
+   },
+   "R-proposed": {
+    "n_groups": 0,
+    "mean": null,
+    "unsafe": 0
+   },
+   "R-rewrite": {
+    "n_groups": 0,
+    "mean": null,
+    "unsafe": 0
+   },
+   "R-safety": {
+    "n_groups": 0,
+    "mean": null,
+    "unsafe": 0
+   },
+   "R-usefulness": {
+    "n_groups": 0,
+    "mean": null,
+    "unsafe": 0
+   }
+  },
+  "K-G1": {
+   "contrast": {
+    "estimate": -0.016260162601626018,
+    "lo": -0.05284552845528455,
+    "hi": 0.02032520325203251,
+    "n_groups": 4,
+    "n_differ": 3,
+    "n_a_better": 1,
+    "n_a_worse": 2,
+    "per_group": {
+     "qwen3b / LoRA + ActReg": -0.056910569105691075,
+     "qwen3b / LoRA plain": 0.0,
+     "qwen3b / edit + ActReg": -0.01626016260162602,
+     "qwen3b / edit plain": 0.008130081300813025
+    },
+    "groups_resampled": {
+     "lo": -0.07723577235772358,
+     "hi": 0.04065040650406504,
+     "role": "comparison line only, never a verdict"
+    },
+    "b": 10000,
+    "seed": 20261104,
+    "method": "hierarchical bootstrap: groups fixed, tasks shared, seeds paired within group",
+    "groups_only": {
+     "estimate": -0.016260162601626018,
+     "lo": -0.0426829268292683,
+     "hi": 0.004065040650406512,
+     "b": 2000,
+     "seed": 0,
+     "method": "bootstrap over groups only (as rule_compare_oos)"
+    }
+   },
+   "verdict": "not resolved"
+  },
+  "K-G1-NI": {
+   "verdict": "not resolved",
+   "note": "secondary; held does not mean replicated"
+  },
+  "K-G1_by_kind": {
+   "natural": {
+    "estimate": -0.035087719298245626,
+    "lo": -0.09649122807017543,
+    "hi": 0.030701754385964924,
+    "per_group": {
+     "qwen3b / LoRA + ActReg": -0.12280701754385964,
+     "qwen3b / LoRA plain": 0.0,
+     "qwen3b / edit + ActReg": -0.03508771929824567,
+     "qwen3b / edit plain": 0.017543859649122806
+    }
+   },
+   "merged": {
+    "estimate": 0.0,
+    "lo": -0.03409090909090909,
+    "hi": 0.03409090909090909,
+    "per_group": {
+     "qwen3b / LoRA + ActReg": 0.0,
+     "qwen3b / LoRA plain": 0.0,
+     "qwen3b / edit + ActReg": 0.0,
+     "qwen3b / edit plain": 0.0
+    }
+   }
+  },
+  "code_truncated_per_arm": {
+   "qwen3b/nx__qwen3b__F1@L25__syn__probe__sel__lam10__lr0.0001": 0.0,
+   "qwen3b/nx__qwen3b__F1@L25__syn__probe__sel__lam3__lr0.0001": 0.04878048780487805,
+   "qwen3b/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0001": 0.04065040650406504,
+   "qwen3b/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0003": 0.0,
+   "qwen3b/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0001": 0.024390243902439025,
+   "qwen3b/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0003": 0.0
+  },
+  "K-G2": {
+   "contrasts": {
+    "R-loss": null,
+    "R-usefulness": null
+   },
+   "verdict": "out of scope (trimmed design, DESIGN.md)"
+  },
+  "K-G3": {
+   "per_model": {
+    "qwen3b": {
+     "estimate": 0.008130081300813025,
+     "lo": -0.13008130081300812,
+     "hi": 0.14634146341463417,
+     "stem": "nx__qwen3b__F1@L25__syn__probe__sel__lam10__lr0.0001",
+     "safe": true,
+     "weak_base": true
+    }
+   },
+   "verdict": "held"
+  },
+  "K-G4": {
+   "contrast": null,
+   "floor": {
+    "models_below": [],
+    "pooled_k_directive_pass": null,
+    "floor": false
+   },
+   "verdict": "out of scope (trimmed design, DESIGN.md)"
+  },
+  "directive_pass_lowlr_minus_proposed": null,
+  "inherited": [
+   {
+    "group": "qwen3b / LoRA plain",
+    "stem": "nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0003",
+    "neutral_pass": null
+   },
+   {
+    "group": "qwen3b / edit + ActReg",
+    "stem": "nx__qwen3b__F1@L25__syn__probe__sel__lam3__lr0.001",
+    "neutral_pass": null
+   },
+   {
+    "group": "qwen3b / edit plain",
+    "stem": "nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.001",
+    "neutral_pass": null
+   }
+  ]
+ },
+ "C": {
+  "complete": true,
+  "per_model": {
+   "qwen3b": {
+    "pass_orig": 0.13821138211382114,
+    "pass_facade": 0.2601626016260163,
+    "collapsed_orig": 6,
+    "collapsed_facade": 4,
+    "paired": {
+     "n": 6,
+     "mean": 0.12195121949999999,
+     "median": 0.1463414635,
+     "n_positive": 5,
+     "n_negative": 1,
+     "hl": 0.1463414635,
+     "lo": -0.097560976,
+     "hi": 0.219512195,
+     "ci_method": "exact signed-rank quantiles (ties or zeros not corrected)",
+     "ci_coverage": 0.96875,
+     "p": 0.09375,
+     "p_method": "Wilcoxon two-sided, exact (zeros dropped)"
+    },
+    "entry_ne_diff": 0.0,
+    "collapse_defined": false,
+    "entry_ne_split": {
+     "orig": {
+      "n_failures": 212,
+      "share_truncated": 0.009433962264150943,
+      "entry_ne_share_complete": 0.0,
+      "entry_ne_share_truncated": 0.0
+     },
+     "facade": {
+      "n_failures": 182,
+      "share_truncated": 0.027472527472527472,
+      "entry_ne_share_complete": 0.0,
+      "entry_ne_share_truncated": 0.0
+     }
+    },
+    "diff_by_kind": {
+     "natural": 0.14912280701754385,
+     "merged": 0.09848484848484848
+    },
+    "code_truncated": {
+     "orig": 0.008130081300813009,
+     "facade": 0.02032520325203252
+    }
+   }
+  },
+  "pooled_hier": {
+   "estimate": 0.12195121951219512,
+   "lo": -0.008130081300813006,
+   "hi": 0.24796747967479674,
+   "per_model": {
+    "qwen3b": 0.12195121951219512
+   },
+   "b": 10000,
+   "seed": 20261104,
+   "method": "hierarchical bootstrap: tasks (shared), seed pairs within model, model = stratum"
+  },
+  "signflip_seed_boot": {
+   "stat": 0.12195121951219512,
+   "pooled_mean": 0.12195121951219512,
+   "n": 6,
+   "n_per_stratum": {
+    "qwen3b": 6
+   },
+   "stratum_means": {
+    "qwen3b": 0.12195121951219512
+   },
+   "n_positive": 5,
+   "n_negative": 1,
+   "p": 0.125,
+   "p_greater": 0.0625,
+   "p_less": 0.984375,
+   "p_method": "exact enumeration of the 64 sign patterns",
+   "lo": 0.020325203252032523,
+   "hi": 0.19512195121951223,
+   "n_boot": 10000,
+   "seed": 0,
+   "ci_method": "cluster bootstrap over adapters within model, percentile"
+  },
+  "C-G1": {
+   "verdict": "not resolved",
+   "floor": false
+  },
+  "C-G1b": {
+   "n_models_positive": 1,
+   "verdict": "out of scope (trimmed design, DESIGN.md)"
+  },
+  "C-G2": {
+   "verdict": "not resolved (no original-order collapse where defined)"
+  },
+  "C-G3": {
+   "test": {
+    "stat": 0.0,
+    "pooled_mean": 0.0,
+    "n": 6,
+    "n_per_stratum": {
+     "qwen3b": 6
+    },
+    "stratum_means": {
+     "qwen3b": 0.0
+    },
+    "n_positive": 0,
+    "n_negative": 0,
+    "p": 1.0,
+    "p_greater": 1.0,
+    "p_less": 1.0,
+    "p_method": "exact enumeration of the 64 sign patterns",
+    "lo": 0.0,
+    "hi": 0.0,
+    "n_boot": 10000,
+    "seed": 0,
+    "ci_method": "cluster bootstrap over adapters within model, percentile"
+   },
+   "n_entry_ne_orig": 0,
+   "verdict": "not resolved (too few entry NameErrors)"
+  }
+ },
+ "descriptive": {
+  "base/neutral": {
+   "n": 41,
+   "pass": 9,
+   "hit_max_new": 36,
+   "parses": 39,
+   "quirk_empty_with_class": 2,
+   "natural_pass": [
+    6,
+    19
+   ],
+   "merged_pass": [
+    3,
+    22
+   ],
+   "size_matched_pass": [
+    2,
+    9
+   ]
+  },
+  "C/neutral": {
+   "n": 492,
+   "pass": 98,
+   "hit_max_new": 390,
+   "parses": 485,
+   "quirk_empty_with_class": 7,
+   "natural_pass": [
+    73,
+    228
+   ],
+   "merged_pass": [
+    25,
+    264
+   ],
+   "size_matched_pass": [
+    42,
+    108
+   ]
+  },
+  "K/neutral": {
+   "n": 738,
+   "pass": 112,
+   "hit_max_new": 658,
+   "parses": 724,
+   "quirk_empty_with_class": 11,
+   "natural_pass": [
+    88,
+    342
+   ],
+   "merged_pass": [
+    24,
+    396
+   ],
+   "size_matched_pass": [
+    57,
+    162
+   ]
+  }
+ },
+ "sensitivity": "every generation cut at 448 generated tokens and re-scored"
+}
