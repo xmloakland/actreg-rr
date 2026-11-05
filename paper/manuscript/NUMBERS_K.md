@@ -895,3 +895,20 @@ Sources added: `ceX` = `runs_gap/classeval/heldout/report_altx.json` (+ `report_
 | abstract: trained layer alone moves the neutral pass rate from 0.03 to 0.89 (0.028 to 0.889, StarCoder2-3B, one rate) | existing round-3 row "0.028-0.889"; 04b line "single trained layer moves the neutral pass rate from 0.028 to 0.889 on StarCoder2" |
 | abstract: "does not beat the unconstrained lowest rate" on average | 4.8 (unconstrained lowest rate +0.035 vs objective, lowest safe rate +0.035; rule_compare.json confirm_oos same_source) |
 | abstract: 322 words (whitespace tokens of the abstract body) | main.tex |
+
+## Round 6 (2026-11-05): the LoRA rank study (supplement section "The LoRA rank", Table S-rank; 08 threats)
+
+Sources: `rk` = `runs_gap/rank/report.json` (commits 51fa6c6, 576b4bb; design tag rank-design-v1, 04f6bed); `gate` = `runs_gap/rank/repro/gate.json`; `dev` = `runs_gap/rank/DEVIATIONS.md`; log `runs_gap/rank/logs/gap_rank_20261105-011102.log`.
+
+| number / fact (where used) | source |
+|---|---|
+| gate failed on the base part: base qwen3b directive identical on 35 of 36; r8 part reproduced exactly | gate (passed False, r8 True, base False); log line 08:22:56; dev 1 |
+| 6 of 82 jobs not run, all in the neighbour row; r4 and r32 at 3e-4 one seed (700) | log END line (done 76, remaining 6, stopped_on_budget true); dev 2 |
+| R2, R3, R4, R5 combined not resolved; held contrasts: R2 qwen3b r4, R3 qwen3b r4, R4 sc2_3b r16 | rk.verdicts; rk.per_contrast |
+| R2 qwen3b r4 +0.259 [0.074, 0.444] (95%) | rk.R2.per_model.qwen3b.by_arm["qwen3b.r4"] (0.25926, 0.07407, 0.44444) |
+| R3 qwen3b r4 +0.139 [-0.028, 0.343] (90%) | rk.R3.per_model.qwen3b.by_rank.r4 (0.13889, -0.02778, 0.34259) |
+| rank step r32 - r4 at 1e-4: -0.361 [-0.556, -0.167]; rate step 3e-4 - 1e-4: -0.102 [-0.218, 0.014] (text gives costs as positive numbers) | rk.R1_descriptive.neutral_pass |
+| scale arm: r32 scale 2 - scale 1 = -0.139 [-0.250, -0.028]; r32 scale 1 - r8 = -0.083 [-0.315, 0.139] (90%); edit norm 3.48 vs r8 4.25 | rk.scale_arm |
+| table cells (neutral pass, directive joint, update size) for all 12 cells | rk.cells / report.md cell table |
+| base neutral pass on T: 0.611 (qwen3b), 0.778 (sc2_3b) | rk.R2.per_model.*.base_t_neutral_pass |
+| sc2_3b r32 neutral pass 0.194; r4-r16 0.454-0.481 | report.md cell table |

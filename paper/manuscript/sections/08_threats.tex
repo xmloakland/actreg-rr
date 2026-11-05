@@ -40,7 +40,9 @@ no selection. Where a rule added a third seed, 53 of the 70 cells of the factor 
 seeds and the rest on two; the route test rests on two seeds, the top-$k$ study on
 two (three for its confirmatory arms) and the single-layer study on one. The factor study's reference for the third seed of
 full fine-tuning, the small edit, was chosen because the design named none. LoRA's
-rank was not varied (rank 8 throughout), the batch size was varied for the small edit
+rank was 8 in every study of the main paper; one later study varied it from 4 to 32 on
+two models and decided none of its predictions (supplementary material, section ``The
+LoRA rank''), the batch size was varied for the small edit
 only and with the number of examples seen held fixed, and training length only
 through the checkpoints of the route test, for the small edit on two models. Several
 verdicts are decided on point estimates whose intervals cross the line: K8's
@@ -230,7 +232,7 @@ paper's rule. All
 adapters train on one corpus of 90 synthetic refactorings, and the benchmark consists
 of 66 self-contained Python classes without dependencies across files or a project
 history; whether the findings hold for data mined from real projects, or for
-refactoring inside a repository, is open. LoRA was run at rank 8 only, on all layers
+refactoring inside a repository, is open. LoRA was run at rank 8 (ranks 4 to 32 in the supplementary rank study only), on all layers
 and, in the configuration studies, on one layer and on ranked and random sets of
 layers; full fine-tuning was run on one layer of two 3B models and on every weight of
 one 1.5B model only, and other parameter-efficient methods were not run.

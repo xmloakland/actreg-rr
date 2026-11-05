@@ -76,7 +76,8 @@ second round on Qwen-7B, its design, selection and outcomes
 configuration studies (Tables~\ref{tab:factors-s4} to~\ref{tab:factors-s7},
 Sections~4.12 to~4.14), and the sensitivity of the scores to the code extractor
 (Table~\ref{tab:extract}, Section~8.2), and the rule comparison on an external
-benchmark, ClassEval (Table~\ref{tab:classeval}, Section~4.8.1). Table bodies are
+benchmark, ClassEval (Table~\ref{tab:classeval}, Section~4.8.1), and a study of the LoRA
+rank (Table~\ref{tab:supp-rank}; Section~8.2). Table bodies are
 written by the analysis scripts of the replication package \citep{actregrr}, those of
 Tables~\ref{tab:factors-s4} to~\ref{tab:factors-s7} by
 \path{paper/manuscript/gen_round3_tables.py} from the reports of the configuration
@@ -832,6 +833,7 @@ Layer & AUC & Neutral pass & Joint-win & AUC & Neutral pass & Joint-win \\
 
 \input{sections/supp_extract}
 \input{sections/supp_classeval}
+\input{sections/supp_rank}
 
 \FloatBarrier
 \bibliographystyle{ACM-Reference-Format}
