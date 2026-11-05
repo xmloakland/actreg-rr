@@ -1,0 +1,391 @@
+{
+ "files": [
+  "bench_classeval\\smoke\\smoke_qwen3b_20261104_174423.json"
+ ],
+ "records": [
+  {
+   "file": "bench_classeval\\smoke\\smoke_qwen3b_20261104_174423.json",
+   "model": "qwen3b",
+   "id": "ce_mrg_16_84",
+   "prompt": "neutral",
+   "flag_frozen": "ok",
+   "frozen": {
+    "parses": true,
+    "scoreable": true,
+    "test_pass": true,
+    "joint": false,
+    "mean_red": 0.0
+   },
+   "alt": {
+    "parses": true,
+    "scoreable": true,
+    "test_pass": true,
+    "joint": false,
+    "mean_red": 0.0
+   },
+   "stored_matches_frozen": true,
+   "changed": false,
+   "alt_gen_chars": 2846
+  },
+  {
+   "file": "bench_classeval\\smoke\\smoke_qwen3b_20261104_174423.json",
+   "model": "qwen3b",
+   "id": "ce_mrg_20_53",
+   "prompt": "neutral",
+   "flag_frozen": "ok",
+   "frozen": {
+    "parses": true,
+    "scoreable": true,
+    "test_pass": true,
+    "joint": false,
+    "mean_red": 0.0
+   },
+   "alt": {
+    "parses": true,
+    "scoreable": true,
+    "test_pass": true,
+    "joint": false,
+    "mean_red": 0.0
+   },
+   "stored_matches_frozen": true,
+   "changed": false,
+   "alt_gen_chars": 4321
+  },
+  {
+   "file": "bench_classeval\\smoke\\smoke_qwen3b_20261104_174423.json",
+   "model": "qwen3b",
+   "id": "ce_mrg_22_89",
+   "prompt": "neutral",
+   "flag_frozen": "ok",
+   "frozen": {
+    "parses": true,
+    "scoreable": true,
+    "test_pass": true,
+    "joint": false,
+    "mean_red": 0.0
+   },
+   "alt": {
+    "parses": true,
+    "scoreable": true,
+    "test_pass": true,
+    "joint": false,
+    "mean_red": 0.0
+   },
+   "stored_matches_frozen": true,
+   "changed": false,
+   "alt_gen_chars": 2668
+  },
+  {
+   "file": "bench_classeval\\smoke\\smoke_qwen3b_20261104_174423.json",
+   "model": "qwen3b",
+   "id": "ce_mrg_76_7",
+   "prompt": "neutral",
+   "flag_frozen": "ok",
+   "frozen": {
+    "parses": true,
+    "scoreable": true,
+    "test_pass": true,
+    "joint": false,
+    "mean_red": 0.0
+   },
+   "alt": {
+    "parses": true,
+    "scoreable": true,
+    "test_pass": true,
+    "joint": false,
+    "mean_red": 0.0
+   },
+   "stored_matches_frozen": true,
+   "changed": false,
+   "alt_gen_chars": 3452
+  },
+  {
+   "file": "bench_classeval\\smoke\\smoke_qwen3b_20261104_174423.json",
+   "model": "qwen3b",
+   "id": "ce_nat_12",
+   "prompt": "neutral",
+   "flag_frozen": "empty",
+   "frozen": {
+    "parses": false,
+    "scoreable": false,
+    "test_pass": false,
+    "joint": false,
+    "mean_red": null
+   },
+   "alt": {
+    "parses": true,
+    "scoreable": true,
+    "test_pass": false,
+    "joint": false,
+    "mean_red": 0.0
+   },
+   "stored_matches_frozen": true,
+   "changed": true,
+   "alt_gen_chars": 1412
+  },
+  {
+   "file": "bench_classeval\\smoke\\smoke_qwen3b_20261104_174423.json",
+   "model": "qwen3b",
+   "id": "ce_nat_23",
+   "prompt": "neutral",
+   "flag_frozen": "ok",
+   "frozen": {
+    "parses": true,
+    "scoreable": true,
+    "test_pass": true,
+    "joint": false,
+    "mean_red": 0.0
+   },
+   "alt": {
+    "parses": true,
+    "scoreable": true,
+    "test_pass": true,
+    "joint": false,
+    "mean_red": 0.0
+   },
+   "stored_matches_frozen": true,
+   "changed": false,
+   "alt_gen_chars": 1233
+  },
+  {
+   "file": "bench_classeval\\smoke\\smoke_qwen3b_20261104_174423.json",
+   "model": "qwen3b",
+   "id": "ce_nat_24",
+   "prompt": "neutral",
+   "flag_frozen": "ok",
+   "frozen": {
+    "parses": true,
+    "scoreable": true,
+    "test_pass": true,
+    "joint": false,
+    "mean_red": 0.0
+   },
+   "alt": {
+    "parses": true,
+    "scoreable": true,
+    "test_pass": true,
+    "joint": false,
+    "mean_red": 0.0
+   },
+   "stored_matches_frozen": true,
+   "changed": false,
+   "alt_gen_chars": 648
+  },
+  {
+   "file": "bench_classeval\\smoke\\smoke_qwen3b_20261104_174423.json",
+   "model": "qwen3b",
+   "id": "ce_nat_80",
+   "prompt": "neutral",
+   "flag_frozen": "ok",
+   "frozen": {
+    "parses": true,
+    "scoreable": true,
+    "test_pass": true,
+    "joint": false,
+    "mean_red": 0.0
+   },
+   "alt": {
+    "parses": true,
+    "scoreable": true,
+    "test_pass": true,
+    "joint": false,
+    "mean_red": 0.0
+   },
+   "stored_matches_frozen": true,
+   "changed": false,
+   "alt_gen_chars": 1066
+  },
+  {
+   "file": "bench_classeval\\smoke\\smoke_qwen3b_20261104_174423.json",
+   "model": "qwen3b",
+   "id": "ce_mrg_16_84",
+   "prompt": "directive",
+   "flag_frozen": "ok",
+   "frozen": {
+    "parses": true,
+    "scoreable": true,
+    "test_pass": false,
+    "joint": false,
+    "mean_red": 0.6666666666666667
+   },
+   "alt": {
+    "parses": true,
+    "scoreable": true,
+    "test_pass": false,
+    "joint": false,
+    "mean_red": 0.6666666666666667
+   },
+   "stored_matches_frozen": true,
+   "changed": false,
+   "alt_gen_chars": 3260
+  },
+  {
+   "file": "bench_classeval\\smoke\\smoke_qwen3b_20261104_174423.json",
+   "model": "qwen3b",
+   "id": "ce_mrg_20_53",
+   "prompt": "directive",
+   "flag_frozen": "ok",
+   "frozen": {
+    "parses": true,
+    "scoreable": true,
+    "test_pass": false,
+    "joint": false,
+    "mean_red": 1.0
+   },
+   "alt": {
+    "parses": true,
+    "scoreable": true,
+    "test_pass": false,
+    "joint": false,
+    "mean_red": 1.0
+   },
+   "stored_matches_frozen": true,
+   "changed": false,
+   "alt_gen_chars": 2236
+  },
+  {
+   "file": "bench_classeval\\smoke\\smoke_qwen3b_20261104_174423.json",
+   "model": "qwen3b",
+   "id": "ce_mrg_22_89",
+   "prompt": "directive",
+   "flag_frozen": "ok",
+   "frozen": {
+    "parses": true,
+    "scoreable": true,
+    "test_pass": false,
+    "joint": false,
+    "mean_red": 0.5
+   },
+   "alt": {
+    "parses": true,
+    "scoreable": true,
+    "test_pass": false,
+    "joint": false,
+    "mean_red": 0.5
+   },
+   "stored_matches_frozen": true,
+   "changed": false,
+   "alt_gen_chars": 4262
+  },
+  {
+   "file": "bench_classeval\\smoke\\smoke_qwen3b_20261104_174423.json",
+   "model": "qwen3b",
+   "id": "ce_mrg_76_7",
+   "prompt": "directive",
+   "flag_frozen": "ok",
+   "frozen": {
+    "parses": true,
+    "scoreable": true,
+    "test_pass": false,
+    "joint": false,
+    "mean_red": 0.6666666666666667
+   },
+   "alt": {
+    "parses": true,
+    "scoreable": true,
+    "test_pass": false,
+    "joint": false,
+    "mean_red": 0.6666666666666667
+   },
+   "stored_matches_frozen": true,
+   "changed": false,
+   "alt_gen_chars": 2681
+  },
+  {
+   "file": "bench_classeval\\smoke\\smoke_qwen3b_20261104_174423.json",
+   "model": "qwen3b",
+   "id": "ce_nat_12",
+   "prompt": "directive",
+   "flag_frozen": "empty",
+   "frozen": {
+    "parses": false,
+    "scoreable": false,
+    "test_pass": false,
+    "joint": false,
+    "mean_red": null
+   },
+   "alt": {
+    "parses": true,
+    "scoreable": true,
+    "test_pass": false,
+    "joint": false,
+    "mean_red": 1.0
+   },
+   "stored_matches_frozen": true,
+   "changed": true,
+   "alt_gen_chars": 1994
+  },
+  {
+   "file": "bench_classeval\\smoke\\smoke_qwen3b_20261104_174423.json",
+   "model": "qwen3b",
+   "id": "ce_nat_23",
+   "prompt": "directive",
+   "flag_frozen": "ok",
+   "frozen": {
+    "parses": true,
+    "scoreable": true,
+    "test_pass": false,
+    "joint": false,
+    "mean_red": 1.5
+   },
+   "alt": {
+    "parses": true,
+    "scoreable": true,
+    "test_pass": false,
+    "joint": false,
+    "mean_red": 1.5
+   },
+   "stored_matches_frozen": true,
+   "changed": false,
+   "alt_gen_chars": 715
+  },
+  {
+   "file": "bench_classeval\\smoke\\smoke_qwen3b_20261104_174423.json",
+   "model": "qwen3b",
+   "id": "ce_nat_24",
+   "prompt": "directive",
+   "flag_frozen": "empty",
+   "frozen": {
+    "parses": false,
+    "scoreable": false,
+    "test_pass": false,
+    "joint": false,
+    "mean_red": null
+   },
+   "alt": {
+    "parses": true,
+    "scoreable": true,
+    "test_pass": false,
+    "joint": false,
+    "mean_red": 2.0
+   },
+   "stored_matches_frozen": true,
+   "changed": true,
+   "alt_gen_chars": 780
+  },
+  {
+   "file": "bench_classeval\\smoke\\smoke_qwen3b_20261104_174423.json",
+   "model": "qwen3b",
+   "id": "ce_nat_80",
+   "prompt": "directive",
+   "flag_frozen": "ok",
+   "frozen": {
+    "parses": true,
+    "scoreable": true,
+    "test_pass": false,
+    "joint": false,
+    "mean_red": 3.0
+   },
+   "alt": {
+    "parses": true,
+    "scoreable": true,
+    "test_pass": false,
+    "joint": false,
+    "mean_red": 3.0
+   },
+   "stored_matches_frozen": true,
+   "changed": false,
+   "alt_gen_chars": 3406
+  }
+ ]
+}

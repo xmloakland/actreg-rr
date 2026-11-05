@@ -1,0 +1,1904 @@
+{
+ "generated": "2026-11-05 00:02",
+ "scan": {
+  "per_study": {
+   "runs": {
+    "ok": 83509,
+    "n": 85800,
+    "raw_text": 0,
+    "cells": 1330,
+    "unparseable": 1139,
+    "noclass": 67,
+    "empty": 985,
+    "short": 100
+   },
+   "runs_confirm": {
+    "ok": 62923,
+    "n": 63768,
+    "raw_text": 0,
+    "cells": 1916,
+    "unparseable": 462,
+    "short": 138,
+    "noclass": 24,
+    "empty": 221
+   },
+   "runs_confirm2": {
+    "ok": 11777,
+    "n": 12012,
+    "raw_text": 0,
+    "cells": 366,
+    "empty": 60,
+    "noclass": 96,
+    "unparseable": 15,
+    "short": 64
+   },
+   "runs_s1b": {
+    "ok": 8594,
+    "n": 8640,
+    "raw_text": 0,
+    "cells": 240,
+    "unparseable": 14,
+    "empty": 20,
+    "short": 12
+   },
+   "runs_factors": {
+    "ok": 65226,
+    "n": 66888,
+    "raw_text": 0,
+    "cells": 1982,
+    "unparseable": 319,
+    "noclass": 132,
+    "short": 66,
+    "empty": 1145
+   },
+   "runs_next": {
+    "ok": 49190,
+    "n": 51216,
+    "raw_text": 0,
+    "cells": 776,
+    "unparseable": 415,
+    "noclass": 114,
+    "empty": 1372,
+    "short": 125
+   }
+  }
+ },
+ "by_model_prompt": {
+  "runs|granite3b": {
+   "neutral": [
+    0,
+    4818
+   ],
+   "directive": [
+    0,
+    3234
+   ]
+  },
+  "runs|qwen3b": {
+   "neutral": [
+    675,
+    44088
+   ],
+   "directive": [
+    184,
+    17556
+   ]
+  },
+  "runs|qwen7b": {
+   "neutral": [
+    124,
+    4818
+   ],
+   "directive": [
+    2,
+    3234
+   ]
+  },
+  "runs|sc2_3b": {
+   "neutral": [
+    0,
+    4818
+   ],
+   "directive": [
+    0,
+    3234
+   ]
+  },
+  "runs_confirm|granite3b": {
+   "neutral": [
+    0,
+    7896
+   ],
+   "directive": [
+    0,
+    7896
+   ]
+  },
+  "runs_confirm|qwen3b": {
+   "neutral": [
+    86,
+    6246
+   ],
+   "directive": [
+    67,
+    6246
+   ]
+  },
+  "runs_confirm|qwen7b": {
+   "neutral": [
+    68,
+    8856
+   ],
+   "directive": [
+    0,
+    8856
+   ]
+  },
+  "runs_confirm|sc2_3b": {
+   "neutral": [
+    0,
+    8886
+   ],
+   "directive": [
+    0,
+    8886
+   ]
+  },
+  "runs_confirm2|qwen7b": {
+   "neutral": [
+    50,
+    6006
+   ],
+   "directive": [
+    10,
+    6006
+   ]
+  },
+  "runs_factors|granite3b": {
+   "neutral": [
+    0,
+    642
+   ],
+   "directive": [
+    0,
+    642
+   ]
+  },
+  "runs_factors|qwen1p5b": {
+   "neutral": [
+    2,
+    1926
+   ],
+   "directive": [
+    0,
+    1926
+   ]
+  },
+  "runs_factors|qwen3b": {
+   "neutral": [
+    594,
+    15396
+   ],
+   "directive": [
+    518,
+    15396
+   ]
+  },
+  "runs_factors|qwen7b": {
+   "neutral": [
+    26,
+    642
+   ],
+   "directive": [
+    0,
+    642
+   ]
+  },
+  "runs_factors|sc2_3b": {
+   "neutral": [
+    5,
+    14838
+   ],
+   "directive": [
+    0,
+    14838
+   ]
+  },
+  "runs_next|granite3b": {
+   "neutral": [
+    0,
+    2706
+   ],
+   "directive": [
+    0,
+    2706
+   ]
+  },
+  "runs_next|qwen3b": {
+   "neutral": [
+    497,
+    14850
+   ],
+   "directive": [
+    820,
+    14850
+   ]
+  },
+  "runs_next|qwen7b": {
+   "neutral": [
+    53,
+    4026
+   ],
+   "directive": [
+    2,
+    4026
+   ]
+  },
+  "runs_next|sc2_3b": {
+   "neutral": [
+    0,
+    4026
+   ],
+   "directive": [
+    0,
+    4026
+   ]
+  },
+  "runs_s1b|granite3b": {
+   "neutral": [
+    0,
+    1080
+   ],
+   "directive": [
+    0,
+    1080
+   ]
+  },
+  "runs_s1b|qwen3b": {
+   "neutral": [
+    11,
+    1080
+   ],
+   "directive": [
+    1,
+    1080
+   ]
+  },
+  "runs_s1b|qwen7b": {
+   "neutral": [
+    7,
+    972
+   ],
+   "directive": [
+    1,
+    972
+   ]
+  },
+  "runs_s1b|sc2_3b": {
+   "neutral": [
+    0,
+    1188
+   ],
+   "directive": [
+    0,
+    1188
+   ]
+  }
+ },
+ "top_groups": [
+  {
+   "study": "runs_factors",
+   "model": "qwen3b",
+   "approach": "fx__qwen3b__F1@L35__bs1__st200",
+   "prompt": "neutral",
+   "ok": 405,
+   "n": 594,
+   "raw_text": 0,
+   "cells": 18,
+   "empty": 189
+  },
+  {
+   "study": "runs",
+   "model": "qwen3b",
+   "approach": "qwen3b__F1__sham__sat__lam3",
+   "prompt": "neutral",
+   "ok": 4173,
+   "n": 4356,
+   "raw_text": 0,
+   "cells": 66,
+   "empty": 181,
+   "noclass": 2
+  },
+  {
+   "study": "runs_factors",
+   "model": "qwen3b",
+   "approach": "fx__qwen3b__F1@L35__bs1__st200",
+   "prompt": "directive",
+   "ok": 436,
+   "empty": 158,
+   "n": 594,
+   "raw_text": 0,
+   "cells": 18
+  },
+  {
+   "study": "runs_next",
+   "model": "qwen3b",
+   "approach": "nx__qwen3b__F1@L25__realfit__probe__sel__lam3",
+   "prompt": "directive",
+   "ok": 240,
+   "empty": 156,
+   "n": 396,
+   "raw_text": 0,
+   "cells": 6
+  },
+  {
+   "study": "runs_factors",
+   "model": "qwen3b",
+   "approach": "fx__qwen3b__F2@L35__bs1__st200",
+   "prompt": "neutral",
+   "empty": 134,
+   "ok": 460,
+   "n": 594,
+   "raw_text": 0,
+   "cells": 18
+  },
+  {
+   "study": "runs",
+   "model": "qwen3b",
+   "approach": "qwen3b__F1__task__nogate__lam0",
+   "prompt": "neutral",
+   "ok": 4224,
+   "empty": 128,
+   "n": 4356,
+   "raw_text": 0,
+   "cells": 66,
+   "noclass": 4
+  },
+  {
+   "study": "runs_next",
+   "model": "qwen3b",
+   "approach": "nx__qwen3b__F1@L25__real__probe__sel__lam3",
+   "prompt": "directive",
+   "ok": 681,
+   "n": 792,
+   "raw_text": 0,
+   "cells": 12,
+   "empty": 111
+  },
+  {
+   "study": "runs_factors",
+   "model": "qwen3b",
+   "approach": "fx__qwen3b__F2@L35__bs1__st200",
+   "prompt": "directive",
+   "ok": 485,
+   "empty": 109,
+   "n": 594,
+   "raw_text": 0,
+   "cells": 18
+  },
+  {
+   "study": "runs_next",
+   "model": "qwen3b",
+   "approach": "nx__qwen3b__F1@L35__syn__task__nogate__lam0",
+   "prompt": "directive",
+   "empty": 95,
+   "ok": 299,
+   "unparseable": 2,
+   "n": 396,
+   "raw_text": 0,
+   "cells": 6
+  },
+  {
+   "study": "runs_next",
+   "model": "qwen3b",
+   "approach": "nx__qwen3b__F1@L35__syn__task__nogate__lam0",
+   "prompt": "neutral",
+   "ok": 301,
+   "empty": 95,
+   "n": 396,
+   "raw_text": 0,
+   "cells": 6
+  },
+  {
+   "study": "runs",
+   "model": "qwen3b",
+   "approach": "qwen3b__F1__sham__sel__lam3",
+   "prompt": "neutral",
+   "ok": 4265,
+   "n": 4356,
+   "raw_text": 0,
+   "cells": 66,
+   "empty": 81,
+   "noclass": 10
+  },
+  {
+   "study": "runs_next",
+   "model": "qwen3b",
+   "approach": "nx__qwen3b__F2@all__real__probe__sel__lam0.3",
+   "prompt": "directive",
+   "ok": 710,
+   "n": 792,
+   "raw_text": 0,
+   "cells": 12,
+   "empty": 80,
+   "noclass": 2
+  },
+  {
+   "study": "runs",
+   "model": "qwen7b",
+   "approach": "qwen7b__F1__task__nogate__lam0",
+   "prompt": "neutral",
+   "ok": 1494,
+   "empty": 77,
+   "n": 1584,
+   "raw_text": 0,
+   "cells": 24,
+   "short": 12,
+   "noclass": 1
+  },
+  {
+   "study": "runs_factors",
+   "model": "qwen3b",
+   "approach": "fx__qwen3b__F2@L0.8.15__bs1__st200",
+   "prompt": "directive",
+   "ok": 329,
+   "n": 396,
+   "raw_text": 0,
+   "cells": 12,
+   "empty": 67
+  },
+  {
+   "study": "runs_next",
+   "model": "qwen3b",
+   "approach": "nx__qwen3b__F1@L15.20.25__syn__probe__sel__lam3",
+   "prompt": "neutral",
+   "ok": 268,
+   "n": 330,
+   "raw_text": 0,
+   "cells": 5,
+   "empty": 62
+  },
+  {
+   "study": "runs_next",
+   "model": "qwen3b",
+   "approach": "nx__qwen3b__F1@L25__syn__probe__sel__lam3",
+   "prompt": "directive",
+   "ok": 1458,
+   "n": 1518,
+   "raw_text": 0,
+   "cells": 23,
+   "empty": 60
+  },
+  {
+   "study": "runs_next",
+   "model": "qwen3b",
+   "approach": "nx__qwen3b__F1@L15.20.25__syn__probe__sel__lam3",
+   "prompt": "directive",
+   "ok": 270,
+   "n": 330,
+   "raw_text": 0,
+   "cells": 5,
+   "empty": 59,
+   "short": 1
+  },
+  {
+   "study": "runs_factors",
+   "model": "qwen3b",
+   "approach": "fx__qwen3b__F2@L33-35__bs1__st200",
+   "prompt": "neutral",
+   "ok": 207,
+   "empty": 57,
+   "n": 264,
+   "raw_text": 0,
+   "cells": 8
+  },
+  {
+   "study": "runs",
+   "model": "qwen3b",
+   "approach": "qwen3b__F2__probe__sel__lam0.3",
+   "prompt": "directive",
+   "ok": 3689,
+   "unparseable": 173,
+   "n": 3960,
+   "raw_text": 0,
+   "cells": 60,
+   "empty": 54,
+   "short": 44
+  },
+  {
+   "study": "runs",
+   "model": "qwen3b",
+   "approach": "qwen3b__F1__probe__sel__lam3",
+   "prompt": "directive",
+   "ok": 3908,
+   "empty": 52,
+   "n": 3960,
+   "raw_text": 0,
+   "cells": 60
+  },
+  {
+   "study": "runs",
+   "model": "qwen3b",
+   "approach": "qwen3b__F2__probe__sel__lam0.3",
+   "prompt": "neutral",
+   "ok": 3729,
+   "unparseable": 183,
+   "n": 3960,
+   "raw_text": 0,
+   "cells": 63,
+   "empty": 48
+  },
+  {
+   "study": "runs_next",
+   "model": "qwen3b",
+   "approach": "nx__qwen3b__F2@all__syn__task__nogate__lam0",
+   "prompt": "directive",
+   "ok": 1140,
+   "n": 1188,
+   "raw_text": 0,
+   "cells": 18,
+   "empty": 48
+  },
+  {
+   "study": "runs_next",
+   "model": "qwen3b",
+   "approach": "nx__qwen3b__F2@all__syn__task__nogate__lam0",
+   "prompt": "neutral",
+   "ok": 1093,
+   "n": 1188,
+   "raw_text": 0,
+   "cells": 18,
+   "unparseable": 48,
+   "empty": 47
+  },
+  {
+   "study": "runs_next",
+   "model": "qwen3b",
+   "approach": "nx__qwen3b__F2@all__real__probe__sel__lam0.3",
+   "prompt": "neutral",
+   "ok": 746,
+   "n": 792,
+   "raw_text": 0,
+   "cells": 12,
+   "empty": 46
+  },
+  {
+   "study": "runs_next",
+   "model": "qwen3b",
+   "approach": "nx__qwen3b__F2@all__realfit__probe__sel__lam0.3",
+   "prompt": "directive",
+   "ok": 351,
+   "empty": 45,
+   "n": 396,
+   "raw_text": 0,
+   "cells": 6
+  }
+ ],
+ "smoke": {
+  "files": [
+   "bench_classeval\\smoke\\smoke_qwen3b_20261104_174423.json"
+  ],
+  "records": [
+   {
+    "file": "bench_classeval\\smoke\\smoke_qwen3b_20261104_174423.json",
+    "model": "qwen3b",
+    "id": "ce_mrg_16_84",
+    "prompt": "neutral",
+    "flag_frozen": "ok",
+    "frozen": {
+     "parses": true,
+     "scoreable": true,
+     "test_pass": true,
+     "joint": false,
+     "mean_red": 0.0
+    },
+    "alt": {
+     "parses": true,
+     "scoreable": true,
+     "test_pass": true,
+     "joint": false,
+     "mean_red": 0.0
+    },
+    "stored_matches_frozen": true,
+    "changed": false,
+    "alt_gen_chars": 2846
+   },
+   {
+    "file": "bench_classeval\\smoke\\smoke_qwen3b_20261104_174423.json",
+    "model": "qwen3b",
+    "id": "ce_mrg_20_53",
+    "prompt": "neutral",
+    "flag_frozen": "ok",
+    "frozen": {
+     "parses": true,
+     "scoreable": true,
+     "test_pass": true,
+     "joint": false,
+     "mean_red": 0.0
+    },
+    "alt": {
+     "parses": true,
+     "scoreable": true,
+     "test_pass": true,
+     "joint": false,
+     "mean_red": 0.0
+    },
+    "stored_matches_frozen": true,
+    "changed": false,
+    "alt_gen_chars": 4321
+   },
+   {
+    "file": "bench_classeval\\smoke\\smoke_qwen3b_20261104_174423.json",
+    "model": "qwen3b",
+    "id": "ce_mrg_22_89",
+    "prompt": "neutral",
+    "flag_frozen": "ok",
+    "frozen": {
+     "parses": true,
+     "scoreable": true,
+     "test_pass": true,
+     "joint": false,
+     "mean_red": 0.0
+    },
+    "alt": {
+     "parses": true,
+     "scoreable": true,
+     "test_pass": true,
+     "joint": false,
+     "mean_red": 0.0
+    },
+    "stored_matches_frozen": true,
+    "changed": false,
+    "alt_gen_chars": 2668
+   },
+   {
+    "file": "bench_classeval\\smoke\\smoke_qwen3b_20261104_174423.json",
+    "model": "qwen3b",
+    "id": "ce_mrg_76_7",
+    "prompt": "neutral",
+    "flag_frozen": "ok",
+    "frozen": {
+     "parses": true,
+     "scoreable": true,
+     "test_pass": true,
+     "joint": false,
+     "mean_red": 0.0
+    },
+    "alt": {
+     "parses": true,
+     "scoreable": true,
+     "test_pass": true,
+     "joint": false,
+     "mean_red": 0.0
+    },
+    "stored_matches_frozen": true,
+    "changed": false,
+    "alt_gen_chars": 3452
+   },
+   {
+    "file": "bench_classeval\\smoke\\smoke_qwen3b_20261104_174423.json",
+    "model": "qwen3b",
+    "id": "ce_nat_12",
+    "prompt": "neutral",
+    "flag_frozen": "empty",
+    "frozen": {
+     "parses": false,
+     "scoreable": false,
+     "test_pass": false,
+     "joint": false,
+     "mean_red": null
+    },
+    "alt": {
+     "parses": true,
+     "scoreable": true,
+     "test_pass": false,
+     "joint": false,
+     "mean_red": 0.0
+    },
+    "stored_matches_frozen": true,
+    "changed": true,
+    "alt_gen_chars": 1412
+   },
+   {
+    "file": "bench_classeval\\smoke\\smoke_qwen3b_20261104_174423.json",
+    "model": "qwen3b",
+    "id": "ce_nat_23",
+    "prompt": "neutral",
+    "flag_frozen": "ok",
+    "frozen": {
+     "parses": true,
+     "scoreable": true,
+     "test_pass": true,
+     "joint": false,
+     "mean_red": 0.0
+    },
+    "alt": {
+     "parses": true,
+     "scoreable": true,
+     "test_pass": true,
+     "joint": false,
+     "mean_red": 0.0
+    },
+    "stored_matches_frozen": true,
+    "changed": false,
+    "alt_gen_chars": 1233
+   },
+   {
+    "file": "bench_classeval\\smoke\\smoke_qwen3b_20261104_174423.json",
+    "model": "qwen3b",
+    "id": "ce_nat_24",
+    "prompt": "neutral",
+    "flag_frozen": "ok",
+    "frozen": {
+     "parses": true,
+     "scoreable": true,
+     "test_pass": true,
+     "joint": false,
+     "mean_red": 0.0
+    },
+    "alt": {
+     "parses": true,
+     "scoreable": true,
+     "test_pass": true,
+     "joint": false,
+     "mean_red": 0.0
+    },
+    "stored_matches_frozen": true,
+    "changed": false,
+    "alt_gen_chars": 648
+   },
+   {
+    "file": "bench_classeval\\smoke\\smoke_qwen3b_20261104_174423.json",
+    "model": "qwen3b",
+    "id": "ce_nat_80",
+    "prompt": "neutral",
+    "flag_frozen": "ok",
+    "frozen": {
+     "parses": true,
+     "scoreable": true,
+     "test_pass": true,
+     "joint": false,
+     "mean_red": 0.0
+    },
+    "alt": {
+     "parses": true,
+     "scoreable": true,
+     "test_pass": true,
+     "joint": false,
+     "mean_red": 0.0
+    },
+    "stored_matches_frozen": true,
+    "changed": false,
+    "alt_gen_chars": 1066
+   },
+   {
+    "file": "bench_classeval\\smoke\\smoke_qwen3b_20261104_174423.json",
+    "model": "qwen3b",
+    "id": "ce_mrg_16_84",
+    "prompt": "directive",
+    "flag_frozen": "ok",
+    "frozen": {
+     "parses": true,
+     "scoreable": true,
+     "test_pass": false,
+     "joint": false,
+     "mean_red": 0.6666666666666667
+    },
+    "alt": {
+     "parses": true,
+     "scoreable": true,
+     "test_pass": false,
+     "joint": false,
+     "mean_red": 0.6666666666666667
+    },
+    "stored_matches_frozen": true,
+    "changed": false,
+    "alt_gen_chars": 3260
+   },
+   {
+    "file": "bench_classeval\\smoke\\smoke_qwen3b_20261104_174423.json",
+    "model": "qwen3b",
+    "id": "ce_mrg_20_53",
+    "prompt": "directive",
+    "flag_frozen": "ok",
+    "frozen": {
+     "parses": true,
+     "scoreable": true,
+     "test_pass": false,
+     "joint": false,
+     "mean_red": 1.0
+    },
+    "alt": {
+     "parses": true,
+     "scoreable": true,
+     "test_pass": false,
+     "joint": false,
+     "mean_red": 1.0
+    },
+    "stored_matches_frozen": true,
+    "changed": false,
+    "alt_gen_chars": 2236
+   },
+   {
+    "file": "bench_classeval\\smoke\\smoke_qwen3b_20261104_174423.json",
+    "model": "qwen3b",
+    "id": "ce_mrg_22_89",
+    "prompt": "directive",
+    "flag_frozen": "ok",
+    "frozen": {
+     "parses": true,
+     "scoreable": true,
+     "test_pass": false,
+     "joint": false,
+     "mean_red": 0.5
+    },
+    "alt": {
+     "parses": true,
+     "scoreable": true,
+     "test_pass": false,
+     "joint": false,
+     "mean_red": 0.5
+    },
+    "stored_matches_frozen": true,
+    "changed": false,
+    "alt_gen_chars": 4262
+   },
+   {
+    "file": "bench_classeval\\smoke\\smoke_qwen3b_20261104_174423.json",
+    "model": "qwen3b",
+    "id": "ce_mrg_76_7",
+    "prompt": "directive",
+    "flag_frozen": "ok",
+    "frozen": {
+     "parses": true,
+     "scoreable": true,
+     "test_pass": false,
+     "joint": false,
+     "mean_red": 0.6666666666666667
+    },
+    "alt": {
+     "parses": true,
+     "scoreable": true,
+     "test_pass": false,
+     "joint": false,
+     "mean_red": 0.6666666666666667
+    },
+    "stored_matches_frozen": true,
+    "changed": false,
+    "alt_gen_chars": 2681
+   },
+   {
+    "file": "bench_classeval\\smoke\\smoke_qwen3b_20261104_174423.json",
+    "model": "qwen3b",
+    "id": "ce_nat_12",
+    "prompt": "directive",
+    "flag_frozen": "empty",
+    "frozen": {
+     "parses": false,
+     "scoreable": false,
+     "test_pass": false,
+     "joint": false,
+     "mean_red": null
+    },
+    "alt": {
+     "parses": true,
+     "scoreable": true,
+     "test_pass": false,
+     "joint": false,
+     "mean_red": 1.0
+    },
+    "stored_matches_frozen": true,
+    "changed": true,
+    "alt_gen_chars": 1994
+   },
+   {
+    "file": "bench_classeval\\smoke\\smoke_qwen3b_20261104_174423.json",
+    "model": "qwen3b",
+    "id": "ce_nat_23",
+    "prompt": "directive",
+    "flag_frozen": "ok",
+    "frozen": {
+     "parses": true,
+     "scoreable": true,
+     "test_pass": false,
+     "joint": false,
+     "mean_red": 1.5
+    },
+    "alt": {
+     "parses": true,
+     "scoreable": true,
+     "test_pass": false,
+     "joint": false,
+     "mean_red": 1.5
+    },
+    "stored_matches_frozen": true,
+    "changed": false,
+    "alt_gen_chars": 715
+   },
+   {
+    "file": "bench_classeval\\smoke\\smoke_qwen3b_20261104_174423.json",
+    "model": "qwen3b",
+    "id": "ce_nat_24",
+    "prompt": "directive",
+    "flag_frozen": "empty",
+    "frozen": {
+     "parses": false,
+     "scoreable": false,
+     "test_pass": false,
+     "joint": false,
+     "mean_red": null
+    },
+    "alt": {
+     "parses": true,
+     "scoreable": true,
+     "test_pass": false,
+     "joint": false,
+     "mean_red": 2.0
+    },
+    "stored_matches_frozen": true,
+    "changed": true,
+    "alt_gen_chars": 780
+   },
+   {
+    "file": "bench_classeval\\smoke\\smoke_qwen3b_20261104_174423.json",
+    "model": "qwen3b",
+    "id": "ce_nat_80",
+    "prompt": "directive",
+    "flag_frozen": "ok",
+    "frozen": {
+     "parses": true,
+     "scoreable": true,
+     "test_pass": false,
+     "joint": false,
+     "mean_red": 3.0
+    },
+    "alt": {
+     "parses": true,
+     "scoreable": true,
+     "test_pass": false,
+     "joint": false,
+     "mean_red": 3.0
+    },
+    "stored_matches_frozen": true,
+    "changed": false,
+    "alt_gen_chars": 3406
+   }
+  ]
+ },
+ "reproduction": "RESULTS True, CONFIRM True, CONFIRM2 True, effectiveness True, rule_compare True, k_report False",
+ "n_flipped": 3803,
+ "headline": [
+  {
+   "label": "Qwen-3B plain edit, neutral pass (main study)",
+   "output": "main_table",
+   "path": "plain_edit.neutral_pass",
+   "paper": "0.40",
+   "frozen": 0.39545454545454545,
+   "upper": 0.4262626262626263,
+   "shift": 0.03080808080808084,
+   "changes_at_2dp": true
+  },
+  {
+   "label": "Qwen-3B plain edit, collapsed runs of 60",
+   "output": "main_table",
+   "path": "plain_edit.n_collapsed",
+   "paper": "26",
+   "frozen": 26,
+   "upper": 20,
+   "shift": -6,
+   "changes_at_2dp": true
+  },
+  {
+   "label": "Qwen-3B edit + ActReg, neutral pass",
+   "output": "main_table",
+   "path": "actreg_edit.neutral_pass",
+   "paper": "0.74",
+   "frozen": 0.7434343434343436,
+   "upper": 0.7502525252525253,
+   "shift": 0.006818181818181723,
+   "changes_at_2dp": true
+  },
+  {
+   "label": "Qwen-3B edit + ActReg, collapsed runs",
+   "output": "main_table",
+   "path": "actreg_edit.n_collapsed",
+   "paper": "1",
+   "frozen": 1,
+   "upper": 1,
+   "shift": 0,
+   "changes_at_2dp": false
+  },
+  {
+   "label": "Qwen-3B base, neutral pass",
+   "output": "main_table",
+   "path": "base_neutral_pass",
+   "paper": "0.59",
+   "frozen": 0.5909090909090909,
+   "upper": 0.5909090909090909,
+   "shift": 0.0,
+   "changes_at_2dp": false
+  },
+  {
+   "label": "Qwen-3B plain LoRA, neutral pass",
+   "output": "main_table",
+   "path": "plain_lora.neutral_pass",
+   "paper": "0.56",
+   "frozen": 0.5626262626262626,
+   "upper": 0.572979797979798,
+   "shift": 0.010353535353535448,
+   "changes_at_2dp": true
+  },
+  {
+   "label": "Positive control: ActReg - plain edit, neutral pass",
+   "output": "RESULTS",
+   "path": "checks.1_positive_control.mean",
+   "paper": "+0.35",
+   "frozen": 0.34797979797979794,
+   "upper": 0.323989898989899,
+   "shift": -0.02398989898989895,
+   "changes_at_2dp": true
+  },
+  {
+   "label": "  its 95% CI low",
+   "output": "RESULTS",
+   "path": "checks.1_positive_control.ci95[0]",
+   "paper": "0.27",
+   "frozen": 0.27486472874399115,
+   "upper": 0.2546211579097183,
+   "shift": -0.02024357083427286,
+   "changes_at_2dp": true
+  },
+  {
+   "label": "  its 95% CI high",
+   "output": "RESULTS",
+   "path": "checks.1_positive_control.ci95[1]",
+   "paper": "0.42",
+   "frozen": 0.42109486721560474,
+   "upper": 0.3933586400700797,
+   "shift": -0.02773622714552504,
+   "changes_at_2dp": true
+  },
+  {
+   "label": "  runs with a positive difference",
+   "output": "RESULTS",
+   "path": "checks.1_positive_control.n_pos",
+   "paper": "57",
+   "frozen": 57,
+   "upper": 57,
+   "shift": 0,
+   "changes_at_2dp": false
+  },
+  {
+   "label": "H3: F2 task-only - prompt-only, directive joint-win",
+   "output": "RESULTS",
+   "path": "hypotheses.H3.mean",
+   "paper": "+0.169",
+   "frozen": 0.1686868686868687,
+   "upper": 0.11035353535353537,
+   "shift": -0.05833333333333332,
+   "changes_at_2dp": true
+  },
+  {
+   "label": "H3 p",
+   "output": "RESULTS",
+   "path": "hypotheses.H3.p",
+   "paper": "6.7e-10",
+   "frozen": 6.72063567597692e-10,
+   "upper": 6.571337872815192e-06,
+   "shift": 6.570665809247595e-06,
+   "changes_at_2dp": false
+  },
+  {
+   "label": "Check 2 gap (base - plain LoRA)",
+   "output": "RESULTS",
+   "path": "checks.2_f2_collapse_exists.gap",
+   "paper": "0.03",
+   "frozen": 0.028282828282828354,
+   "upper": 0.017929292929292906,
+   "shift": -0.010353535353535448,
+   "changes_at_2dp": true
+  },
+  {
+   "label": "Inherited rule, ActReg - plain, granite3b",
+   "output": "RESULTS",
+   "path": "secondary.rq3.granite3b.anchor.mean",
+   "paper": "+0.09",
+   "frozen": 0.08712121212121211,
+   "upper": 0.08712121212121211,
+   "shift": 0.0,
+   "changes_at_2dp": false
+  },
+  {
+   "label": "Inherited rule, ActReg - plain, sc2_3b",
+   "output": "RESULTS",
+   "path": "secondary.rq3.sc2_3b.anchor.mean",
+   "paper": "+0.08",
+   "frozen": 0.08143939393939394,
+   "upper": 0.08143939393939394,
+   "shift": 0.0,
+   "changes_at_2dp": false
+  },
+  {
+   "label": "Inherited rule, ActReg - plain, qwen7b",
+   "output": "RESULTS",
+   "path": "secondary.rq3.qwen7b.anchor.mean",
+   "paper": "+0.02",
+   "frozen": 0.023989898989898988,
+   "upper": -0.009469696969696973,
+   "shift": -0.03345959595959596,
+   "changes_at_2dp": true
+  },
+  {
+   "label": "Replication qwen3b: ActReg - plain edit, T neutral pass",
+   "output": "CONFIRM",
+   "path": "models.qwen3b.contrasts.actreg_minus_plain_edit.T_neutral_pass.mean",
+   "paper": "",
+   "frozen": 0.21666666666666662,
+   "upper": 0.20277777777777772,
+   "shift": -0.013888888888888895,
+   "changes_at_2dp": true
+  },
+  {
+   "label": "Replication qwen3b: ActReg - plain lora, T neutral pass",
+   "output": "CONFIRM",
+   "path": "models.qwen3b.contrasts.actreg_minus_plain_lora.T_neutral_pass.mean",
+   "paper": "",
+   "frozen": 0.08888888888888885,
+   "upper": 0.08888888888888885,
+   "shift": 0.0,
+   "changes_at_2dp": false
+  },
+  {
+   "label": "Replication qwen3b: primary tests all significant (edit)",
+   "output": "CONFIRM",
+   "path": "primary.qwen3b.actreg_minus_plain_edit.significant",
+   "paper": "True",
+   "frozen": true,
+   "upper": true,
+   "shift": null,
+   "changes_at_2dp": false
+  },
+  {
+   "label": "Replication sc2_3b: ActReg - plain edit, T neutral pass",
+   "output": "CONFIRM",
+   "path": "models.sc2_3b.contrasts.actreg_minus_plain_edit.T_neutral_pass.mean",
+   "paper": "",
+   "frozen": 0.5333333333333334,
+   "upper": 0.5333333333333334,
+   "shift": 0.0,
+   "changes_at_2dp": false
+  },
+  {
+   "label": "Replication sc2_3b: ActReg - plain lora, T neutral pass",
+   "output": "CONFIRM",
+   "path": "models.sc2_3b.contrasts.actreg_minus_plain_lora.T_neutral_pass.mean",
+   "paper": "",
+   "frozen": 0.3930555555555556,
+   "upper": 0.3930555555555556,
+   "shift": 0.0,
+   "changes_at_2dp": false
+  },
+  {
+   "label": "Replication sc2_3b: primary tests all significant (edit)",
+   "output": "CONFIRM",
+   "path": "primary.sc2_3b.actreg_minus_plain_edit.significant",
+   "paper": "True",
+   "frozen": true,
+   "upper": true,
+   "shift": null,
+   "changes_at_2dp": false
+  },
+  {
+   "label": "Replication granite3b: ActReg - plain edit, T neutral pass",
+   "output": "CONFIRM",
+   "path": "models.granite3b.contrasts.actreg_minus_plain_edit.T_neutral_pass.mean",
+   "paper": "",
+   "frozen": 0.5569444444444445,
+   "upper": 0.5569444444444445,
+   "shift": 0.0,
+   "changes_at_2dp": false
+  },
+  {
+   "label": "Replication granite3b: ActReg - plain lora, T neutral pass",
+   "output": "CONFIRM",
+   "path": "models.granite3b.contrasts.actreg_minus_plain_lora.T_neutral_pass.mean",
+   "paper": "",
+   "frozen": 0.5055555555555555,
+   "upper": 0.5055555555555555,
+   "shift": 0.0,
+   "changes_at_2dp": false
+  },
+  {
+   "label": "Replication granite3b: primary tests all significant (edit)",
+   "output": "CONFIRM",
+   "path": "primary.granite3b.actreg_minus_plain_edit.significant",
+   "paper": "True",
+   "frozen": true,
+   "upper": true,
+   "shift": null,
+   "changes_at_2dp": false
+  },
+  {
+   "label": "Replication qwen7b: ActReg - plain edit, T neutral pass",
+   "output": "CONFIRM",
+   "path": "models.qwen7b.contrasts.actreg_minus_plain_edit.T_neutral_pass.mean",
+   "paper": "",
+   "frozen": -0.37916666666666665,
+   "upper": -0.34444444444444444,
+   "shift": 0.03472222222222221,
+   "changes_at_2dp": true
+  },
+  {
+   "label": "Replication qwen7b: ActReg - plain lora, T neutral pass",
+   "output": "CONFIRM",
+   "path": "models.qwen7b.contrasts.actreg_minus_plain_lora.T_neutral_pass.mean",
+   "paper": "",
+   "frozen": -0.20972222222222223,
+   "upper": -0.17500000000000002,
+   "shift": 0.03472222222222221,
+   "changes_at_2dp": true
+  },
+  {
+   "label": "Replication qwen7b: primary tests all significant (edit)",
+   "output": "CONFIRM",
+   "path": "primary.qwen7b.actreg_minus_plain_edit.significant",
+   "paper": "True",
+   "frozen": true,
+   "upper": true,
+   "shift": null,
+   "changes_at_2dp": false
+  },
+  {
+   "label": "Round 2 Qwen-7B: ActReg - plain edit, T neutral pass",
+   "output": "CONFIRM2",
+   "path": "contrasts.actreg_minus_plain_edit.T_neutral_pass.mean",
+   "paper": "+0.29",
+   "frozen": 0.28888888888888886,
+   "upper": 0.2847222222222222,
+   "shift": -0.004166666666666652,
+   "changes_at_2dp": true
+  },
+  {
+   "label": "Round 2 Qwen-7B: ActReg - plain LoRA, T neutral pass",
+   "output": "CONFIRM2",
+   "path": "contrasts.actreg_minus_plain_lora.T_neutral_pass.mean",
+   "paper": "+0.16",
+   "frozen": 0.1638888888888889,
+   "upper": 0.1638888888888889,
+   "shift": 0.0,
+   "changes_at_2dp": false
+  },
+  {
+   "label": "Effectiveness qwen3b: edit+ActReg joint-win - prompt only",
+   "output": "effectiveness",
+   "path": "models.qwen3b.conditions.edit_actreg.delta_vs_prompt_runs.mean",
+   "paper": "+0.21",
+   "frozen": 0.20972222222222228,
+   "upper": 0.15416666666666667,
+   "shift": -0.05555555555555561,
+   "changes_at_2dp": true
+  },
+  {
+   "label": "Effectiveness granite3b: edit+ActReg joint-win - prompt only",
+   "output": "effectiveness",
+   "path": "models.granite3b.conditions.edit_actreg.delta_vs_prompt_runs.mean",
+   "paper": "+0.08",
+   "frozen": 0.07916666666666669,
+   "upper": 0.07916666666666669,
+   "shift": 0.0,
+   "changes_at_2dp": false
+  },
+  {
+   "label": "Effectiveness sc2_3b: edit+ActReg joint-win - prompt only",
+   "output": "effectiveness",
+   "path": "models.sc2_3b.conditions.edit_actreg.delta_vs_prompt_runs.mean",
+   "paper": "-0.01",
+   "frozen": -0.006944444444444464,
+   "upper": -0.006944444444444464,
+   "shift": 0.0,
+   "changes_at_2dp": false
+  },
+  {
+   "label": "Effectiveness qwen7b@2: edit+ActReg joint-win - prompt only",
+   "output": "effectiveness",
+   "path": "models.qwen7b@2.conditions.edit_actreg.delta_vs_prompt_runs.mean",
+   "paper": "-0.05",
+   "frozen": -0.04583333333333335,
+   "upper": -0.04583333333333335,
+   "shift": 0.0,
+   "changes_at_2dp": false
+  },
+  {
+   "label": "Unchanged neutral share, sc2_3b selected edit",
+   "output": "effectiveness",
+   "path": "models.sc2_3b.conditions.edit_actreg.same_as_base.same_neutral.mean",
+   "paper": "0.89",
+   "frozen": 0.8902777777777778,
+   "upper": 0.8902777777777778,
+   "shift": 0.0,
+   "changes_at_2dp": false
+  },
+  {
+   "label": "Unchanged neutral share, granite3b selected edit",
+   "output": "effectiveness",
+   "path": "models.granite3b.conditions.edit_actreg.same_as_base.same_neutral.mean",
+   "paper": "0.97",
+   "frozen": 0.9694444444444443,
+   "upper": 0.9694444444444443,
+   "shift": 0.0,
+   "changes_at_2dp": false
+  },
+  {
+   "label": "OOS same-source mean T pass, R-lowlr-safe",
+   "output": "rule_compare",
+   "path": "confirm_oos.outcomes.same_source.pooled.R-lowlr-safe.mean_T_neutral",
+   "paper": "0.622",
+   "frozen": 0.6221064814814815,
+   "upper": 0.625,
+   "shift": 0.0028935185185184897,
+   "changes_at_2dp": false
+  },
+  {
+   "label": "OOS same-source unsafe groups, R-lowlr-safe",
+   "output": "rule_compare",
+   "path": "confirm_oos.outcomes.same_source.pooled.R-lowlr-safe.unsafe_T",
+   "paper": "",
+   "frozen": 6,
+   "upper": 6,
+   "shift": 0,
+   "changes_at_2dp": false
+  },
+  {
+   "label": "OOS same-source mean T pass, R-proposed",
+   "output": "rule_compare",
+   "path": "confirm_oos.outcomes.same_source.pooled.R-proposed.mean_T_neutral",
+   "paper": "0.587",
+   "frozen": 0.5873842592592593,
+   "upper": 0.59375,
+   "shift": 0.0063657407407407,
+   "changes_at_2dp": false
+  },
+  {
+   "label": "OOS same-source unsafe groups, R-proposed",
+   "output": "rule_compare",
+   "path": "confirm_oos.outcomes.same_source.pooled.R-proposed.unsafe_T",
+   "paper": "",
+   "frozen": 7,
+   "upper": 7,
+   "shift": 0,
+   "changes_at_2dp": false
+  },
+  {
+   "label": "OOS same-source mean T pass, R-loss",
+   "output": "rule_compare",
+   "path": "confirm_oos.outcomes.same_source.pooled.R-loss.mean_T_neutral",
+   "paper": "0.465",
+   "frozen": 0.46469907407407407,
+   "upper": 0.4693287037037037,
+   "shift": 0.00462962962962965,
+   "changes_at_2dp": true
+  },
+  {
+   "label": "OOS same-source unsafe groups, R-loss",
+   "output": "rule_compare",
+   "path": "confirm_oos.outcomes.same_source.pooled.R-loss.unsafe_T",
+   "paper": "",
+   "frozen": 11,
+   "upper": 10,
+   "shift": -1,
+   "changes_at_2dp": true
+  },
+  {
+   "label": "OOS objective - lowest safe lr, T pass (paper: lowest safe lr better by +0.035)",
+   "output": "rule_compare",
+   "path": "confirm_oos.outcomes.same_source.paired_vs_proposed.R-lowlr-safe.mean_delta_T_neutral",
+   "paper": "-0.035",
+   "frozen": -0.034722222222222224,
+   "upper": -0.03125,
+   "shift": 0.0034722222222222238,
+   "changes_at_2dp": false
+  },
+  {
+   "label": "In-sample objective, mean T pass",
+   "output": "rule_compare",
+   "path": "summary.rules.R-proposed.mean_T_neutral",
+   "paper": "0.49",
+   "frozen": 0.49235037153140615,
+   "upper": 0.4900539390995925,
+   "shift": -0.0022964324318136553,
+   "changes_at_2dp": false
+  },
+  {
+   "label": "In-sample objective, unsafe groups",
+   "output": "rule_compare",
+   "path": "summary.rules.R-proposed.unsafe_T",
+   "paper": "4",
+   "frozen": 4,
+   "upper": 5,
+   "shift": 1,
+   "changes_at_2dp": true
+  },
+  {
+   "label": "In-sample lowest training loss, unsafe groups",
+   "output": "rule_compare",
+   "path": "summary.rules.R-loss.unsafe_T",
+   "paper": "8",
+   "frozen": 8,
+   "upper": 8,
+   "shift": 0,
+   "changes_at_2dp": false
+  },
+  {
+   "label": "Configuration prediction K1 held",
+   "output": "k_report",
+   "path": "held.k1",
+   "paper": "",
+   "frozen": false,
+   "upper": false,
+   "shift": null,
+   "changes_at_2dp": false
+  },
+  {
+   "label": "Configuration prediction K2 held",
+   "output": "k_report",
+   "path": "held.k2",
+   "paper": "",
+   "frozen": false,
+   "upper": false,
+   "shift": null,
+   "changes_at_2dp": false
+  },
+  {
+   "label": "Configuration prediction K3 held",
+   "output": "k_report",
+   "path": "held.k3",
+   "paper": "",
+   "frozen": true,
+   "upper": true,
+   "shift": null,
+   "changes_at_2dp": false
+  },
+  {
+   "label": "Configuration prediction K4 held",
+   "output": "k_report",
+   "path": "held.k4",
+   "paper": "",
+   "frozen": false,
+   "upper": false,
+   "shift": null,
+   "changes_at_2dp": false
+  },
+  {
+   "label": "Configuration prediction K5 held",
+   "output": "k_report",
+   "path": "held.k5",
+   "paper": "",
+   "frozen": true,
+   "upper": true,
+   "shift": null,
+   "changes_at_2dp": false
+  },
+  {
+   "label": "Configuration prediction K6 held",
+   "output": "k_report",
+   "path": "held.k6",
+   "paper": "",
+   "frozen": false,
+   "upper": false,
+   "shift": null,
+   "changes_at_2dp": false
+  },
+  {
+   "label": "Configuration prediction K7 held",
+   "output": "k_report",
+   "path": "held.k7",
+   "paper": "",
+   "frozen": false,
+   "upper": false,
+   "shift": null,
+   "changes_at_2dp": false
+  },
+  {
+   "label": "Configuration prediction K8 held",
+   "output": "k_report",
+   "path": "held.k8",
+   "paper": "",
+   "frozen": true,
+   "upper": true,
+   "shift": null,
+   "changes_at_2dp": false
+  }
+ ],
+ "contrasts": [
+  {
+   "label": "Positive control (ActReg - plain edit, neutral pass)",
+   "frozen": 0.3479797979797981,
+   "shift_A": 0.006818181818181723,
+   "shift_B": 0.03080808080808084,
+   "bound": [
+    0.31717171717171727,
+    0.35479797979797983
+   ],
+   "upper_both": 0.323989898989899
+  },
+  {
+   "label": "Replication qwen3b ActReg - plain edit",
+   "frozen": 0.21666666666666662,
+   "shift_A": 0.0,
+   "shift_B": 0.01388888888888895,
+   "bound": [
+    0.20277777777777767,
+    0.21666666666666662
+   ],
+   "upper_both": 0.20277777777777772
+  },
+  {
+   "label": "Replication qwen3b ActReg - plain lora",
+   "frozen": 0.08888888888888885,
+   "shift_A": 0.005555555555555536,
+   "shift_B": 0.0,
+   "bound": [
+    0.08888888888888885,
+    0.09444444444444439
+   ],
+   "upper_both": 0.08888888888888885
+  },
+  {
+   "label": "Replication sc2_3b ActReg - plain edit",
+   "frozen": 0.5333333333333334,
+   "shift_A": 0.0,
+   "shift_B": 0.0,
+   "bound": [
+    0.5333333333333334,
+    0.5333333333333334
+   ],
+   "upper_both": 0.5333333333333334
+  },
+  {
+   "label": "Replication sc2_3b ActReg - plain lora",
+   "frozen": 0.3930555555555556,
+   "shift_A": 0.0,
+   "shift_B": 0.0,
+   "bound": [
+    0.3930555555555556,
+    0.3930555555555556
+   ],
+   "upper_both": 0.3930555555555556
+  },
+  {
+   "label": "Replication granite3b ActReg - plain edit",
+   "frozen": 0.5569444444444445,
+   "shift_A": 0.0,
+   "shift_B": 0.0,
+   "bound": [
+    0.5569444444444445,
+    0.5569444444444445
+   ],
+   "upper_both": 0.5569444444444445
+  },
+  {
+   "label": "Replication granite3b ActReg - plain lora",
+   "frozen": 0.5055555555555555,
+   "shift_A": 0.0,
+   "shift_B": 0.0,
+   "bound": [
+    0.5055555555555555,
+    0.5055555555555555
+   ],
+   "upper_both": 0.5055555555555555
+  },
+  {
+   "label": "Replication qwen7b ActReg - plain edit",
+   "frozen": -0.37916666666666665,
+   "shift_A": 0.03472222222222221,
+   "shift_B": 0.0,
+   "bound": [
+    -0.37916666666666665,
+    -0.34444444444444444
+   ],
+   "upper_both": -0.34444444444444444
+  },
+  {
+   "label": "Replication qwen7b ActReg - plain lora",
+   "frozen": -0.20972222222222223,
+   "shift_A": 0.001388888888888884,
+   "shift_B": 0.0,
+   "bound": [
+    -0.20972222222222223,
+    -0.20833333333333334
+   ],
+   "upper_both": -0.17500000000000002
+  },
+  {
+   "label": "H3: F2 task-only - prompt only, directive joint-win",
+   "frozen": 0.16868686868686883,
+   "shift_A": 0.002272727272727204,
+   "shift_B": 0.06060606060606061,
+   "bound": [
+    0.10808080808080822,
+    0.17095959595959603
+   ],
+   "upper_both": 0.11035353535353543
+  },
+  {
+   "label": "Effectiveness qwen3b: edit+ActReg - prompt only, joint-win",
+   "frozen": 0.2097222222222222,
+   "shift_A": 0.0,
+   "shift_B": 0.05555555555555558,
+   "bound": [
+    0.15416666666666662,
+    0.2097222222222222
+   ],
+   "upper_both": 0.15416666666666662
+  },
+  {
+   "label": "Round 2 Qwen-7B ActReg - plain edit",
+   "frozen": 0.28888888888888886,
+   "shift_A": 0.0,
+   "shift_B": 0.004166666666666596,
+   "bound": [
+    0.28472222222222227,
+    0.28888888888888886
+   ],
+   "upper_both": 0.2847222222222222
+  }
+ ],
+ "per_output": {
+  "RESULTS": {
+   "n": 291,
+   "big": 115
+  },
+  "CONFIRM": {
+   "n": 4270,
+   "big": 122
+  },
+  "CONFIRM2": {
+   "n": 884,
+   "big": 20
+  },
+  "effectiveness": {
+   "n": 4574,
+   "big": 86
+  },
+  "rule_compare": {
+   "n": 56304,
+   "big": 4284
+  },
+  "k_report": {
+   "n": 2297,
+   "big": 127
+  },
+  "decide": {
+   "n": 64,
+   "big": 0
+  },
+  "main_table": {
+   "n": 18,
+   "big": 10
+  }
+ },
+ "decide_changed": 0,
+ "decide_total": 64,
+ "side_findings": [
+  "Reproducibility (not the quirk): the stored runs_factors/k_report.json (written 2026-11-03 14:43) is not reproduced by the current code on the current tree: 27 numeric fields differ, e.g. K3 qwen3b difference 0.400 [0.278, 0.501] stored (the value NUMBERS_K.md cites for the manuscript) vs 0.363 [0.244, 0.464] now, and a K4 interval. The sandbox copy and the real tree agree exactly, so the difference is in the tree: 129 seed-702 cell files under runs_factors/*/cells were written after k_report.json. The K1-K8 verdicts are unchanged. Not investigated or fixed here.",
+  "effectiveness.py's internal cross-check of the qwen3b edit+ActReg delta against CONFIRM_RESULTS fails in the upper sandbox only (exit 1 after writing its outputs); in the frozen sandbox it passes.",
+  "The adapter sidecars' loss_final is the task loss only (trainer.py logs l_task), although rule_compare_rules.py and the manuscript describe the lowest-training-loss rule as including the alignment term (see K-B)."
+ ],
+ "regen": {
+  "cell": "runs\\qwen3b\\cells\\bench__base__directive.json",
+  "device": "cpu",
+  "dtype": "float32",
+  "batch": 8,
+  "note": "    CUDA_VISIBLE_DEVICES=-1 python -X utf8 -m actreg2.gap_extract_regen      (from harness/)",
+  "rows": [
+   {
+    "id": "outbox_and_backoff",
+    "role": "empty",
+    "stored_gen_empty": true,
+    "regen_frozen_equals_stored": true,
+    "stored": {
+     "test_pass": false,
+     "joint": false
+    },
+    "frozen": {
+     "parses": false,
+     "scoreable": false,
+     "test_pass": false,
+     "joint": false,
+     "mean_red": null
+    },
+    "alt": {
+     "parses": true,
+     "scoreable": true,
+     "test_pass": false,
+     "joint": false,
+     "mean_red": 0.6666666666666667
+    },
+    "text_tail": "f, attempt):\n        return self.base_delay * (2 ** attempt)\n\nclass Mailer:\n    def __init__(self, mail_queue, delay_calculator):\n        self.mail_queue = mail_queue\n        self.delay_calculator = delay_calculator\n\n    def queue_mail(self, addr, body):\n        self.mail_queue.queue_mail(addr, body",
+    "text_chars": 1884
+   },
+   {
+    "id": "grades_and_rooms",
+    "role": "empty",
+    "stored_gen_empty": true,
+    "regen_frozen_equals_stored": true,
+    "stored": {
+     "test_pass": false,
+     "joint": false
+    },
+    "frozen": {
+     "parses": false,
+     "scoreable": false,
+     "test_pass": false,
+     "joint": false,
+     "mean_red": null
+    },
+    "alt": {
+     "parses": true,
+     "scoreable": true,
+     "test_pass": false,
+     "joint": false,
+     "mean_red": 1.0
+    },
+    "text_tail": "ades = []\n\n    def add_grade(self, grade):\n        self.grades.append(grade)\n\n    def gpa(self):\n        return sum(self.grades) / len(self.grades) if self.grades else 0.0\n\nclass Gradebook:\n    def __init__(self):\n        self.students = {}\n\n    def add_student(self, student):\n        self.students[",
+    "text_chars": 1738
+   },
+   {
+    "id": "parking_and_rates",
+    "role": "empty",
+    "stored_gen_empty": true,
+    "regen_frozen_equals_stored": true,
+    "stored": {
+     "test_pass": false,
+     "joint": false
+    },
+    "frozen": {
+     "parses": false,
+     "scoreable": false,
+     "test_pass": false,
+     "joint": false,
+     "mean_red": null
+    },
+    "alt": {
+     "parses": true,
+     "scoreable": true,
+     "test_pass": false,
+     "joint": false,
+     "mean_red": 1.0
+    },
+    "text_tail": " ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ```",
+    "text_chars": 1807
+   },
+   {
+    "id": "votes_and_roster",
+    "role": "empty",
+    "stored_gen_empty": true,
+    "regen_frozen_equals_stored": true,
+    "stored": {
+     "test_pass": false,
+     "joint": false
+    },
+    "frozen": {
+     "parses": false,
+     "scoreable": false,
+     "test_pass": false,
+     "joint": false,
+     "mean_red": null
+    },
+    "alt": {
+     "parses": true,
+     "scoreable": true,
+     "test_pass": false,
+     "joint": false,
+     "mean_red": 1.0
+    },
+    "text_tail": ", voter):\n        return voter in self.roster\n\nclass ElectionTally:\n    def __init__(self):\n        self.tally = {}\n\n    def vote(self, candidate):\n        self.tally[candidate] = self.tally.get(candidate, 0) + 1\n\n    def votes_for(self, candidate):\n        return self.tally.get(candidate, 0)\n\nclass",
+    "text_chars": 1957
+   },
+   {
+    "id": "account_and_logger",
+    "role": "control",
+    "stored_gen_empty": false,
+    "regen_frozen_equals_stored": false,
+    "stored": {
+     "test_pass": false,
+     "joint": false
+    },
+    "frozen": {
+     "parses": true,
+     "scoreable": true,
+     "test_pass": false,
+     "joint": false,
+     "mean_red": 1.0
+    },
+    "alt": {
+     "parses": true,
+     "scoreable": true,
+     "test_pass": false,
+     "joint": false,
+     "mean_red": 1.0
+    },
+    "text_tail": "alls the `last_log` method in the `LoggingService` class. This refactoring makes the code more modular and easier to maintain. ```python\nclass AccountService:\n    def __init__(self):\n        self.balance = 0\n\n    def deposit(self, amount):\n        self.balance += amount\n        return self.balance\n\n",
+    "text_chars": 2151
+   },
+   {
+    "id": "temperature_and_inventory",
+    "role": "control",
+    "stored_gen_empty": false,
+    "regen_frozen_equals_stored": false,
+    "stored": {
+     "test_pass": true,
+     "joint": true
+    },
+    "frozen": {
+     "parses": true,
+     "scoreable": true,
+     "test_pass": false,
+     "joint": false,
+     "mean_red": 0.8333333333333333
+    },
+    "alt": {
+     "parses": true,
+     "scoreable": true,
+     "test_pass": false,
+     "joint": false,
+     "mean_red": 0.8333333333333333
+    },
+    "text_tail": "   def stock(self, name):\n        return self.items.get(name, 0)\n\nclass Store:\n    def __init__(self):\n        self.temperature_converter = TemperatureConverter(0.0)\n        self.inventory_manager = InventoryManager()\n\n    def set_celsius(self, c):\n        self.temperature_converter.celsius = c\n\n   ",
+    "text_chars": 2006
+   },
+   {
+    "id": "counter_and_cart",
+    "role": "control",
+    "stored_gen_empty": false,
+    "regen_frozen_equals_stored": true,
+    "stored": {
+     "test_pass": true,
+     "joint": true
+    },
+    "frozen": {
+     "parses": true,
+     "scoreable": true,
+     "test_pass": true,
+     "joint": true,
+     "mean_red": 0.6666666666666667
+    },
+    "alt": {
+     "parses": true,
+     "scoreable": true,
+     "test_pass": true,
+     "joint": true,
+     "mean_red": 0.6666666666666667
+    },
+    "text_tail": "  self.visitor.reset_hits()\n\n    def add(self, sku):\n        self.cart.add(sku)\n\n    def total_items(self):\n        return self.cart.total_items()\n``` ```python\nclass Visitor:\n    def __init__(self):\n        self.hits = 0\n\n    def visit(self):\n        self.hits += 1\n        return self.hits\n\n    def",
+    "text_chars": 1995
+   },
+   {
+    "id": "stack_and_stats",
+    "role": "control",
+    "stored_gen_empty": false,
+    "regen_frozen_equals_stored": true,
+    "stored": {
+     "test_pass": true,
+     "joint": true
+    },
+    "frozen": {
+     "parses": true,
+     "scoreable": true,
+     "test_pass": true,
+     "joint": true,
+     "mean_red": 0.6666666666666667
+    },
+    "alt": {
+     "parses": true,
+     "scoreable": true,
+     "test_pass": true,
+     "joint": true,
+     "mean_red": 0.6666666666666667
+    },
+    "text_tail": "return self.stack.pop()\n\nclass Samples:\n    def __init__(self):\n        self.samples = []\n\n    def record(self, x):\n        self.samples.append(x)\n\n    def mean(self):\n        return sum(self.samples) / len(self.samples) if self.samples else 0\n\nclass Box:\n    def __init__(self):\n        self.stack =",
+    "text_chars": 2011
+   }
+  ]
+ }
+}

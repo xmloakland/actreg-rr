@@ -1,0 +1,11 @@
+[2026-11-04 23:50:28] START D:\actreg_rr\harness\actreg2\gap_extract_regen.py; python 3.11.16; torch 2.6.0+cu124; AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD; cell runs\qwen3b\cells\bench__base__directive.json (commit b57ebe413ce2db22c6e54ceb3f109223ce394da4, revision 488639f1ff808d1d3d0ba301aef8c11461451ec5)
+[2026-11-05 00:02:16] generated 8 outputs in 692 s
+[2026-11-05 00:02:16] unit outbox_and_backoff role=empty reproduces=True frozen_pass=False alt_pass=False alt_joint=False
+[2026-11-05 00:02:16] unit grades_and_rooms role=empty reproduces=True frozen_pass=False alt_pass=False alt_joint=False
+[2026-11-05 00:02:16] unit parking_and_rates role=empty reproduces=True frozen_pass=False alt_pass=False alt_joint=False
+[2026-11-05 00:02:16] unit votes_and_roster role=empty reproduces=True frozen_pass=False alt_pass=False alt_joint=False
+[2026-11-05 00:02:16] unit account_and_logger role=control reproduces=False frozen_pass=False alt_pass=False alt_joint=False
+[2026-11-05 00:02:16] unit temperature_and_inventory role=control reproduces=False frozen_pass=False alt_pass=False alt_joint=False
+[2026-11-05 00:02:16] unit counter_and_cart role=control reproduces=True frozen_pass=True alt_pass=True alt_joint=True
+[2026-11-05 00:02:16] unit stack_and_stats role=control reproduces=True frozen_pass=True alt_pass=True alt_joint=True
+[2026-11-05 00:02:16] END exit 0

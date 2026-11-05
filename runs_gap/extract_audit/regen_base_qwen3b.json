@@ -1,0 +1,217 @@
+{
+ "cell": "runs\\qwen3b\\cells\\bench__base__directive.json",
+ "device": "cpu",
+ "dtype": "float32",
+ "batch": 8,
+ "note": "    CUDA_VISIBLE_DEVICES=-1 python -X utf8 -m actreg2.gap_extract_regen      (from harness/)",
+ "rows": [
+  {
+   "id": "outbox_and_backoff",
+   "role": "empty",
+   "stored_gen_empty": true,
+   "regen_frozen_equals_stored": true,
+   "stored": {
+    "test_pass": false,
+    "joint": false
+   },
+   "frozen": {
+    "parses": false,
+    "scoreable": false,
+    "test_pass": false,
+    "joint": false,
+    "mean_red": null
+   },
+   "alt": {
+    "parses": true,
+    "scoreable": true,
+    "test_pass": false,
+    "joint": false,
+    "mean_red": 0.6666666666666667
+   },
+   "text_tail": "f, attempt):\n        return self.base_delay * (2 ** attempt)\n\nclass Mailer:\n    def __init__(self, mail_queue, delay_calculator):\n        self.mail_queue = mail_queue\n        self.delay_calculator = delay_calculator\n\n    def queue_mail(self, addr, body):\n        self.mail_queue.queue_mail(addr, body",
+   "text_chars": 1884
+  },
+  {
+   "id": "grades_and_rooms",
+   "role": "empty",
+   "stored_gen_empty": true,
+   "regen_frozen_equals_stored": true,
+   "stored": {
+    "test_pass": false,
+    "joint": false
+   },
+   "frozen": {
+    "parses": false,
+    "scoreable": false,
+    "test_pass": false,
+    "joint": false,
+    "mean_red": null
+   },
+   "alt": {
+    "parses": true,
+    "scoreable": true,
+    "test_pass": false,
+    "joint": false,
+    "mean_red": 1.0
+   },
+   "text_tail": "ades = []\n\n    def add_grade(self, grade):\n        self.grades.append(grade)\n\n    def gpa(self):\n        return sum(self.grades) / len(self.grades) if self.grades else 0.0\n\nclass Gradebook:\n    def __init__(self):\n        self.students = {}\n\n    def add_student(self, student):\n        self.students[",
+   "text_chars": 1738
+  },
+  {
+   "id": "parking_and_rates",
+   "role": "empty",
+   "stored_gen_empty": true,
+   "regen_frozen_equals_stored": true,
+   "stored": {
+    "test_pass": false,
+    "joint": false
+   },
+   "frozen": {
+    "parses": false,
+    "scoreable": false,
+    "test_pass": false,
+    "joint": false,
+    "mean_red": null
+   },
+   "alt": {
+    "parses": true,
+    "scoreable": true,
+    "test_pass": false,
+    "joint": false,
+    "mean_red": 1.0
+   },
+   "text_tail": " ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ```",
+   "text_chars": 1807
+  },
+  {
+   "id": "votes_and_roster",
+   "role": "empty",
+   "stored_gen_empty": true,
+   "regen_frozen_equals_stored": true,
+   "stored": {
+    "test_pass": false,
+    "joint": false
+   },
+   "frozen": {
+    "parses": false,
+    "scoreable": false,
+    "test_pass": false,
+    "joint": false,
+    "mean_red": null
+   },
+   "alt": {
+    "parses": true,
+    "scoreable": true,
+    "test_pass": false,
+    "joint": false,
+    "mean_red": 1.0
+   },
+   "text_tail": ", voter):\n        return voter in self.roster\n\nclass ElectionTally:\n    def __init__(self):\n        self.tally = {}\n\n    def vote(self, candidate):\n        self.tally[candidate] = self.tally.get(candidate, 0) + 1\n\n    def votes_for(self, candidate):\n        return self.tally.get(candidate, 0)\n\nclass",
+   "text_chars": 1957
+  },
+  {
+   "id": "account_and_logger",
+   "role": "control",
+   "stored_gen_empty": false,
+   "regen_frozen_equals_stored": false,
+   "stored": {
+    "test_pass": false,
+    "joint": false
+   },
+   "frozen": {
+    "parses": true,
+    "scoreable": true,
+    "test_pass": false,
+    "joint": false,
+    "mean_red": 1.0
+   },
+   "alt": {
+    "parses": true,
+    "scoreable": true,
+    "test_pass": false,
+    "joint": false,
+    "mean_red": 1.0
+   },
+   "text_tail": "alls the `last_log` method in the `LoggingService` class. This refactoring makes the code more modular and easier to maintain. ```python\nclass AccountService:\n    def __init__(self):\n        self.balance = 0\n\n    def deposit(self, amount):\n        self.balance += amount\n        return self.balance\n\n",
+   "text_chars": 2151
+  },
+  {
+   "id": "temperature_and_inventory",
+   "role": "control",
+   "stored_gen_empty": false,
+   "regen_frozen_equals_stored": false,
+   "stored": {
+    "test_pass": true,
+    "joint": true
+   },
+   "frozen": {
+    "parses": true,
+    "scoreable": true,
+    "test_pass": false,
+    "joint": false,
+    "mean_red": 0.8333333333333333
+   },
+   "alt": {
+    "parses": true,
+    "scoreable": true,
+    "test_pass": false,
+    "joint": false,
+    "mean_red": 0.8333333333333333
+   },
+   "text_tail": "   def stock(self, name):\n        return self.items.get(name, 0)\n\nclass Store:\n    def __init__(self):\n        self.temperature_converter = TemperatureConverter(0.0)\n        self.inventory_manager = InventoryManager()\n\n    def set_celsius(self, c):\n        self.temperature_converter.celsius = c\n\n   ",
+   "text_chars": 2006
+  },
+  {
+   "id": "counter_and_cart",
+   "role": "control",
+   "stored_gen_empty": false,
+   "regen_frozen_equals_stored": true,
+   "stored": {
+    "test_pass": true,
+    "joint": true
+   },
+   "frozen": {
+    "parses": true,
+    "scoreable": true,
+    "test_pass": true,
+    "joint": true,
+    "mean_red": 0.6666666666666667
+   },
+   "alt": {
+    "parses": true,
+    "scoreable": true,
+    "test_pass": true,
+    "joint": true,
+    "mean_red": 0.6666666666666667
+   },
+   "text_tail": "  self.visitor.reset_hits()\n\n    def add(self, sku):\n        self.cart.add(sku)\n\n    def total_items(self):\n        return self.cart.total_items()\n``` ```python\nclass Visitor:\n    def __init__(self):\n        self.hits = 0\n\n    def visit(self):\n        self.hits += 1\n        return self.hits\n\n    def",
+   "text_chars": 1995
+  },
+  {
+   "id": "stack_and_stats",
+   "role": "control",
+   "stored_gen_empty": false,
+   "regen_frozen_equals_stored": true,
+   "stored": {
+    "test_pass": true,
+    "joint": true
+   },
+   "frozen": {
+    "parses": true,
+    "scoreable": true,
+    "test_pass": true,
+    "joint": true,
+    "mean_red": 0.6666666666666667
+   },
+   "alt": {
+    "parses": true,
+    "scoreable": true,
+    "test_pass": true,
+    "joint": true,
+    "mean_red": 0.6666666666666667
+   },
+   "text_tail": "return self.stack.pop()\n\nclass Samples:\n    def __init__(self):\n        self.samples = []\n\n    def record(self, x):\n        self.samples.append(x)\n\n    def mean(self):\n        return sum(self.samples) / len(self.samples) if self.samples else 0\n\nclass Box:\n    def __init__(self):\n        self.stack =",
+   "text_chars": 2011
+  }
+ ]
+}

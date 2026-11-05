@@ -1,0 +1,6 @@
+[23:44:23] START gap_practice; commit 08da0e918424eeea3343dc8a745e9612616075a2
+[23:45:27] reference run reproduces stored rule_compare.json: True
+[23:46:26] PB1 held: True
+[23:46:26] PB2 held: True
+[23:46:26] PB3 held: None
+[23:46:26] END exit 0

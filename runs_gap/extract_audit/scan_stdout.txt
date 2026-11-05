@@ -1,0 +1,7 @@
+runs           records   85800 empty   985 noclass   67 short  100 raw_text 0
+runs_confirm   records   63768 empty   221 noclass   24 short  138 raw_text 0
+runs_confirm2  records   12012 empty    60 noclass   96 short   64 raw_text 0
+runs_s1b       records    8640 empty    20 noclass    0 short   12 raw_text 0
+runs_factors   records   66888 empty  1145 noclass  132 short   66 raw_text 0
+runs_next      records   51216 empty  1372 noclass  114 short  125 raw_text 0
+smoke records re-scored: 16, changed by the alternative extractor: 3
