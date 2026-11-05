@@ -4,6 +4,7 @@ rank-design-v1).
     python -m actreg2.gap_rank --dry-run                    # cells new vs shared, GPU-hours (CPU)
     python -m actreg2.gap_rank --run --max-hours 3          # gate, then the study (GPU, resumable)
     python -m actreg2.gap_rank --status
+    python -m actreg2.gap_rank --run --rerun-r8              # completion addendum (ADDENDUM_completion.md)
 
 Cells, keys, the plan and costs: `actreg2.gap_rank_jobs`; the reproduction gate:
 `actreg2.gap_rank_repro`. Training, evaluation and the resumable executor are the factor studies'
@@ -23,6 +24,11 @@ then the directory), retrying every --lock-wait seconds. Inside the lock: the re
 (once; its record repro/gate.json), then the study under what is left of --max-hours. The log has
 the command, commit, environment, one line per finished unit, END with the exit code (0 all
 done, 3 stopped with work remaining).
+
+`--rerun-r8` (runs_gap/rank/ADDENDUM_completion.md, tag rank-completion-v1) applies the gate's fail
+action literally: K's r8 trainings and T cells are not shared whatever the gate record says, so the
+7 shared r8 trainings and their 14 T cells are trained and evaluated in this study's trees (same keys).
+Without it the runner behaves as at rank-design-v1.
 """
 from __future__ import annotations
 
@@ -232,15 +238,17 @@ def _names(path: str | None):
         return set(json.load(f))
 
 
-def run(seeds, frozen: dict, log, out: str, max_hours=None, names=None) -> dict:
-    """The reproduction gate (once), then the study jobs under the remaining budget."""
+def run(seeds, frozen: dict, log, out: str, max_hours=None, names=None, rerun_r8: bool = False) -> dict:
+    """The reproduction gate (once), then the study jobs under the remaining budget. `rerun_r8`:
+    K's r8 cells are never shared (the fail action applied in full; completion addendum)."""
     from . import gap_rank_repro as GP
     t0 = time.time()
     gate = GP.ensure_gate(frozen, log, out)
-    G.SHARE, G.SHARE_BASE = bool(gate["r8_passed"]), bool(gate["base_passed"])
+    G.SHARE, G.SHARE_BASE = bool(gate["r8_passed"]) and not rerun_r8, bool(gate["base_passed"])
     log.line("GATE %s; K's r8 cells %s; K's base cells %s"
              % ("passed" if gate["passed"] else "FAILED",
-                "shared" if G.SHARE else "rerun in this tree (fail action)",
+                "shared" if G.SHARE else ("rerun in this tree (fail action applied in full, --rerun-r8)"
+                                          if rerun_r8 else "rerun in this tree (fail action)"),
                 "shared" if G.SHARE_BASE else "rerun in this tree (fail action)"))
     left = None if max_hours is None else max_hours - (time.time() - t0) / 3600
     js = G.jobs(seeds, names=names)
@@ -273,6 +281,8 @@ def _parse(argv):
     ap.add_argument("--cells-from", help="JSON list of cell names to run")
     ap.add_argument("--no-lock", action="store_true", help="CPU tests only: skip the GPU lock")
     ap.add_argument("--lock-wait", type=float, default=180.0)
+    ap.add_argument("--rerun-r8", action="store_true",
+                    help="never share K's r8 cells: rerun them in this tree (ADDENDUM_completion.md)")
     return ap, ap.parse_args(argv)
 
 
@@ -282,6 +292,8 @@ def main(argv=None):
     out = resolve_out()
     seeds = J.parse_seeds(a.seeds) if a.seeds else G.SEEDS_ALL
     if a.dry_run or a.status:
+        if a.rerun_r8:
+            G.SHARE = False
         res = summary(seeds, out)
         if a.status:
             res = {k: res[k] for k in ("seeds", "jobs", "shared", "new", "remaining")}
@@ -294,11 +306,12 @@ def main(argv=None):
     code, extra, res = 1, "", None
     try:
         lock = (contextlib.nullcontext() if a.no_lock else
-                gpu_lock("actreg_rr gap_rank G3 LoRA rank study (tag rank-design-v1)", a.lock_wait,
+                gpu_lock("actreg_rr gap_rank G3 LoRA rank study (%s)"
+                         % ("completion, tag rank-completion-v1" if a.rerun_r8 or a.cells_from else "tag rank-design-v1"), a.lock_wait,
                          log, defer_to=PENDING))
         with lock:
             log.line("GPU lock %s" % ("skipped (--no-lock)" if a.no_lock else "acquired: " + LOCK_DIR))
-            res = run(seeds, frozen, log, out, a.max_hours, _names(a.cells_from))
+            res = run(seeds, frozen, log, out, a.max_hours, _names(a.cells_from), a.rerun_r8)
         code = 3 if res["remaining"] else 0
         extra = json.dumps(res)[:2000]
     except SystemExit as e:

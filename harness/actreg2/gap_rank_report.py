@@ -33,10 +33,12 @@ def out_dir() -> str:
 
 
 def _load(model: str, key: str) -> dict | None:
-    roots = [out_dir()]
+    """A cell K's tree holds is read from there while it is shared (as the runner never reran it);
+    otherwise, and for every cell K does not hold, from the new tree. Once the completion addendum
+    has put K-keyed r8 cells into the new tree, the default (shared) reading still reads K's."""
     is_base = "__base-" in key
-    if (G.SHARE_BASE if is_base else G.SHARE):
-        roots.append(G.SHARED_OUT)
+    shared = G.SHARE_BASE if is_base else G.SHARE
+    roots = [G.SHARED_OUT, out_dir()] if shared else [out_dir()]
     for root in roots:
         p = os.path.join(root, model, "cells", key + ".json")
         if os.path.isfile(p):
@@ -54,10 +56,11 @@ def gate_record() -> dict:
 
 
 @contextlib.contextmanager
-def reading(gate: dict):
-    """factors_report / fx_cells read the new tree first, then K's tree where the gate allows."""
+def reading(gate: dict, rerun_r8: bool = False):
+    """factors_report / fx_cells read K's tree where the gate allows, else the new tree.
+    `rerun_r8` (completion addendum): K's r8 cells are never read, the rerun ones are."""
     saved, share = R._load, (G.SHARE, G.SHARE_BASE)
-    G.SHARE, G.SHARE_BASE = bool(gate["r8_passed"]), bool(gate["base_passed"])
+    G.SHARE, G.SHARE_BASE = bool(gate["r8_passed"]) and not rerun_r8, bool(gate["base_passed"])
     R._load = _load
     C._CACHE.clear()
     try:
@@ -183,7 +186,8 @@ def r2() -> dict:
         for c in [x for x in G.cells((m,)) if x.lr == G.SELECTED[m]]:
             d = hier_diff(arr(c, "neutral", "pass"), base, 0.95)
             role = "verdict" if (m == "qwen3b" and c.rank in OTHER_RANKS and c.scale == 2.0) else \
-                ("known (K's r8)" if c.rank == 8 else EXPLORATORY)
+                (("known (K's r8)" if G.SHARE else "known (r8, rerun in this tree)") if c.rank == 8
+                 else EXPLORATORY)
             rows[c.level] = {**d, "role": role, "verdict": S.three_way(d["lo"], d["hi"], -SAFETY_MARGIN)}
         v = [r["verdict"] for r in rows.values() if r["role"] == "verdict"]
         per[m] = {"rate": G.SELECTED[m], "base_t_neutral_pass": float(base.mean()), "by_arm": rows,
@@ -278,8 +282,9 @@ def means() -> dict:
 
 
 def k_r8_beside(gate: dict) -> dict | None:
-    """After a failed gate: K's stored r8 values, beside (not in) the contrasts."""
-    if gate["r8_passed"]:
+    """When K's r8 cells are not shared (failed r8 gate, or --rerun-r8): K's stored r8 values,
+    beside (not in) the contrasts."""
+    if gate["r8_passed"] and G.SHARE:
         return None
     out = {}
     for c in [x for x in G.cells() if x.rank == 8]:
