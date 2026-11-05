@@ -176,6 +176,52 @@ filter where a safe candidate exists is one group. A validation set of easy task
 cannot reveal unsafe settings for hard tasks (Section~\ref{sec:rules-hardv}). Each
 outcome here rests on three training runs and the aggregates on 16 groups.
 
+\subsubsection{On an external benchmark (ClassEval)}\label{sec:rules-classeval}
+
+%% Sources: runs_gap/classeval/heldout/report.json, report_trunc448.json and ledger.jsonl
+%% (commit 147e13c); design runs_gap/classeval/DESIGN.md (tag classeval-confirm-design-v1,
+%% commit 2080f0d). NUMBERS_K.md, round 5.
+
+The comparison above repeats over training runs on the tasks of this paper's
+benchmark (called v3 below). As a check on tasks that played no part in developing
+either rule, we scored stored adapters, with no new training, on 41 held-out Extract
+Class tasks built from ClassEval \citep{du2023classeval}, hand-written Python classes
+with unit-test suites by other authors: 19 natural tasks, ClassEval classes whose own
+LCOM4 is at least 2, and 22 merged tasks, each two cohesive ClassEval classes fused
+into one class that is tested by the union of their suites (frozen-prediction check:
+the design, its predictions and its analysis were committed and tagged before
+anything was generated on these tasks). The GPU budget limited the check to
+Qwen2.5-Coder-3B, the neutral prompt and 1,024 new tokens, since the ClassEval classes
+are longer than v3's. In each of Qwen-3B's four groups, the setting the lowest safe
+rate picked on $V$ and the joint-win objective's pick were scored from their three
+stored selection-stage runs (seeds 400 to 402), paired by seed; in plain LoRA both
+rules pick the same setting, so its difference is 0 by construction. The primary
+prediction, K-G1, was that the lowest safe rate's picks pass more ClassEval tasks;
+the interval that decides it is a hierarchical bootstrap over tasks and paired seeds
+with the four groups fixed (10,000 draws).
+
+In Qwen-3B's four groups, the settings each rule picked on v3 $V$, scored on 41
+ClassEval tasks, give a lowest-safe-lr minus joint-win difference in neutral pass of
+$+0.012$ $[-0.057, +0.083]$ (v3: $+0.111$); K-G1 not resolved.
+The lowest safe rate is better in two of the three groups where the picks differ
+(the plain edit, $+0.073$; regularized LoRA, $+0.024$) and worse in one (the
+regularized edit, $-0.049$), and the secondary non-inferiority reading, a lower end
+above $-0.05$, is not resolved either. At the pre-registered budget of 448 new
+tokens, v3's budget, the point estimate turns negative, $-0.016$ $[-0.053, +0.020]$,
+still not resolved; the design reports such a change of direction as a dependence of
+the result on the budget. The check does not re-estimate the 16-group comparison
+above ($+0.035$, $[0.003, 0.079]$): it covers one model and four of the 16 groups,
+and its reference is those four groups' v3 difference, $+0.111$. The secondary
+prediction K-G3, that the joint-win objective's regularized one-layer edit on Qwen-3B
+($\lambda=10$, $\lr=10^{-4}$) is safe on ClassEval, held on the point estimate,
+the paper's rule: its neutral pass is $+0.065$ $[-0.130, +0.260]$ against the base
+model's 0.463 (safe: at most 0.05 below), and it also holds at 448 tokens
+($+0.008$ $[-0.130, +0.146]$, against a base pass of 0.220).
+The directive prompt, and with it every directive contrast, was outside the check's
+trimmed scope, as were the other criteria's contrasts and the other three models.
+Table~S25 of the supplementary material gives the per-group differences, the
+per-criterion means, which are descriptive, and the 448-token sensitivity.
+
 \subsection{Sensitivity to the difficulty of the validation tasks}\label{sec:rules-hardv}
 
 %% Table body: harness/analysis/rule_compare.py, section "Sensitivity to the validation/test split (K4c)".

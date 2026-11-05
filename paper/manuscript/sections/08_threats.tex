@@ -208,7 +208,17 @@ with a weak base model, so no statement about model size is supported, and the
 associations of Section~\ref{sec:repl-changes} are over four models. The replication
 reused the exploratory tasks, so its results repeat over training runs, not over
 tasks; the validation tasks are all easy, and the rule did not detect the loss on the
-hard tasks (Sections~\ref{sec:rq3} and~\ref{sec:rules-hardv}). All
+hard tasks (Sections~\ref{sec:rq3} and~\ref{sec:rules-hardv}). The one check on
+tasks from other authors, on ClassEval (Section~\ref{sec:rules-classeval}), is
+narrow: it covers one model, Qwen2.5-Coder-3B, four of the 16 groups of the rule
+comparison and the neutral prompt only; 22 of its 41 tasks are merged classes that
+we constructed by fusing two cohesive ClassEval classes, so their intended
+refactoring is known by construction rather than found in practice; and its
+generations often reached the budget of 1,024 new tokens (28 of the base model's 41
+outputs and 329 of the 738 adapter outputs; 36 and 658 at 448 tokens), so its pass
+rates depend in part on the budget, as the change of sign of the K-G1 estimate at
+448 tokens shows, although outputs that reached the budget with code that does not
+parse were at most 0.049 of any adapter setting's. All
 adapters train on one corpus of 90 synthetic refactorings, and the benchmark consists
 of 66 self-contained Python classes without dependencies across files or a project
 history; whether the findings hold for data mined from real projects, or for
@@ -226,7 +236,8 @@ Granite the base model passes every task, and on Qwen-7B it passes 0.20 of the
 validation tasks, so a paired comparison with the base model sits at a ceiling on one
 model and near a floor on the other, and the relative safety threshold accepts almost
 any setting on Qwen-7B. Intervals describe variation
-over training seeds for a fixed set of tasks, not over a new sample of tasks; RQ3
+over training seeds for a fixed set of tasks, not over a new sample of tasks (the
+ClassEval check's interval also resamples its tasks); RQ3
 gives the over-task intervals for the contrast with the prompt alone, and three of the
 four (Granite, StarCoder2 at the transferred setting, Qwen-7B) include zero. The
 secondary contrasts, the layer check, the added comparisons, the sensitivity

@@ -63,7 +63,10 @@ learning rate among the settings safe on $V$ matches or beats the pre-specified
 joint-win objective (test pass 0.622 against 0.587), the usefulness-only and
 lowest-loss rules pick a rate above $10^{-4}$ in half or more of the groups and leave
 most of them unsafe, and only the executable check reveals the quarter of the groups
-in which nothing in the searched space is safe.
+in which nothing in the searched space is safe; on 41 external ClassEval tasks, for
+the four groups of Qwen2.5-Coder-3B and with predictions frozen before the run, the
+difference between the two rules is not resolved ($+0.012$, $[-0.057, 0.083]$;
+Section~\ref{sec:rules-classeval}).
 \emph{RQ1 (configuration studies; predictions frozen before their runs; task loss
 only):} a higher rate lowers the neutral pass rate on every model, while the
 joint-win, which follows whether the refactored outputs still pass, has no common
@@ -154,7 +157,9 @@ were produced after every rule was fixed (Section~\ref{sec:threats-scope}).
 (Sections~\ref{sec:lr-route} to~\ref{sec:layers-probe}), new runs whose designs and
 predictions were committed before any of their cells ran
 (Section~\ref{sec:factors-design}); they are exploratory with respect to the
-replication. Each result paragraph carries its label.
+replication. The check of the rule comparison on ClassEval
+(Section~\ref{sec:rules-classeval}) has the same label: stored adapters scored under a
+design and predictions committed before any generation on its tasks. Each result paragraph carries its label.
 Sections~\ref{sec:background} and~\ref{sec:method} give the background and the
 setting, Sections~\ref{sec:rq1}--\ref{sec:rq3} answer the three questions, and
 Sections~\ref{sec:discussion}--\ref{sec:conclusion} discuss, qualify and conclude.

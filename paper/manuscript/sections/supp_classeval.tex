@@ -1,0 +1,95 @@
+%% Supplement: the rule comparison on ClassEval (input from supplement.tex).
+%% Sources: runs_gap/classeval/heldout/report.json, report_trunc448.json and ledger.jsonl
+%% (commit 147e13c); design runs_gap/classeval/DESIGN.md (tag classeval-confirm-design-v1,
+%% commit 2080f0d). NUMBERS_K.md, round 5.
+\FloatBarrier
+\section*{The rule comparison on an external benchmark (ClassEval)}\label{sec:supp-classeval}
+Section~4.8.1 of the main paper. The design, its predictions and its analysis were
+committed and tagged (\texttt{classeval-confirm-design-v1}) before anything was
+generated on the 41 held-out tasks built from ClassEval \citep{du2023classeval}; the
+check scores stored adapters and trains nothing. Model Qwen2.5-Coder-3B, neutral
+prompt, the frozen greedy decoding, 1,024 new tokens, batches of 12 in one task order
+for every arm. A group's difference is the lowest safe rate's pick minus the joint-win
+objective's pick in neutral pass, each the mean over three paired seeds (400 to 402)
+of the mean over the 41 tasks; in plain LoRA both rules pick the same setting, whose
+difference is 0 by construction and which was not scored. The primary interval is a
+hierarchical bootstrap: tasks resampled once per draw for every arm, seeds resampled
+in pairs within each group, groups fixed (10,000 draws, seed 20261104, percentile
+95\%). Two comparison lines decide nothing: the same draws with the groups also
+resampled, $[-0.085, 0.122]$, and a bootstrap over the four groups only (2,000
+draws), $[-0.030, 0.055]$. The pre-registered sensitivity cuts every stored generation
+at its first 448 generated tokens, v3's budget, and re-scores it; there K-G1's point
+estimate turns negative. Unsafe on ClassEval: a mean neutral pass more than 0.05
+below the base model's (0.463 at 1,024 tokens, 0.220 at 448). The per-criterion block
+applies each rule's pick from the main paper's comparison to the settings that were
+scored, so the groups with an outcome differ by rule; it is descriptive. The
+directive prompt, the other criteria's contrasts and the other three models were
+outside the check's trimmed scope.
+
+\begin{table}[htb]
+\caption{The rule comparison on 41 held-out ClassEval tasks (19 natural, 22 merged),
+Qwen2.5-Coder-3B, neutral prompt (Section~4.8.1 of the main paper; frozen-prediction
+check). Upper block: per group, the setting each rule picked on $V$ (learning rate,
+and $\lambda$ for the regularized approaches), the mean neutral pass of the two picks
+at 1,024 new tokens (lowest safe rate / objective), and the lowest safe rate minus the
+joint-win objective at 1,024 tokens (all tasks, natural, merged), at 448 tokens, and
+on the main paper's $T$ (v3; the same stored runs). Mean: over the four groups, with
+the hierarchical 95\% interval. Middle block (descriptive): each rule's mean neutral
+pass over the groups in which its pick was scored, and how many of those groups are
+unsafe. Lower block: the base model, K-G3 (the objective's regularized one-layer edit
+minus the base model, interval over tasks and seeds) and the generation budget; code
+truncated: the output reached the budget and its code does not parse.}
+\label{tab:classeval}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{L{2.4cm}llccccc}
+\toprule
+ & & & \multicolumn{3}{c}{1,024 tokens} & 448 tokens & v3 $T$ \\
+\cmidrule(lr){4-6}
+Group & Lowest safe lr & Joint-win objective & Pass & Difference & Natural / merged & Difference & Difference \\
+\midrule
+Edit, plain & $10^{-4}$ & $3\times10^{-4}$ & 0.488 / 0.415 & $+0.073$ & $+0.070$ / $+0.076$ & $+0.008$ & $+0.083$ \\
+Edit + \actreg{} & $\lambda=3$, $10^{-4}$ & $\lambda=10$, $10^{-4}$ & 0.480 / 0.528 & $-0.049$ & $-0.035$ / $-0.061$ & $-0.016$ & $+0.037$ \\
+LoRA + \actreg{} & $\lambda=1$, $10^{-4}$ & $\lambda=1$, $3\times10^{-4}$ & 0.244 / 0.220 & $+0.024$ & $+0.018$ / $+0.030$ & $-0.057$ & $+0.324$ \\
+LoRA, plain & $10^{-4}$ & same pick & -- & 0 & 0 / 0 & 0 & 0 \\
+\midrule
+Mean (K-G1) & & & & $+0.012$ & $+0.013$ / $+0.011$ & $-0.016$ & $+0.111$ \\
+\quad 95\% interval & & & & $[-0.057, +0.083]$ & $[-0.075, +0.105]$ / $[-0.064, +0.087]$ & $[-0.053, +0.020]$ & \\
+\quad K-G1; K-G1-NI & & & & not resolved; not resolved & (no verdict) & not resolved; not resolved & \\
+\bottomrule
+\end{tabular}}
+
+\medskip
+\begin{tabular}{L{4.2cm}cccc}
+\toprule
+ & \multicolumn{2}{c}{1,024 tokens} & \multicolumn{2}{c}{448 tokens} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Rule (groups scored) & Mean pass & Unsafe & Mean pass & Unsafe \\
+\midrule
+Proposed (3) & 0.388 & 1 & 0.163 & 2 \\
+Proposed + rewrite (3) & 0.388 & 1 & 0.163 & 2 \\
+Safety only (2) & 0.366 & 1 & 0.106 & 1 \\
+Usefulness only (2) & 0.374 & 1 & 0.163 & 1 \\
+Lowest lr, unconstrained (3) & 0.404 & 1 & 0.141 & 1 \\
+Lowest safe lr (3) & 0.404 & 1 & 0.141 & 1 \\
+Lowest training loss (1) & 0.220 & 1 & 0.098 & 1 \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{L{6.0cm}cc}
+\toprule
+ & 1,024 tokens & 448 tokens \\
+\midrule
+Base model, neutral pass & 0.463 & 0.220 \\
+K-G3: edit + \actreg{} ($\lambda=10$, $10^{-4}$) minus base & $+0.065$ $[-0.130, +0.260]$ & $+0.008$ $[-0.130, +0.146]$ \\
+\quad verdict & held & held (base below 0.30) \\
+Outputs reaching the budget: base model & 28 of 41 & 36 of 41 \\
+\quad adapters (18 cells) & 329 of 738 & 658 of 738 \\
+Outputs whose code parses: base model & 35 of 41 & 39 of 41 \\
+\quad adapters & 719 of 738 & 724 of 738 \\
+Code truncated, per adapter setting & 0.000 to 0.049 & 0.000 to 0.049 \\
+\bottomrule
+\end{tabular}
+\end{table}

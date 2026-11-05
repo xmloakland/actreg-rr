@@ -52,7 +52,7 @@ Code-Model Fine-Tuning Need? Learning Rate, Executable Validation and Selection 
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\thefigure}{S\arabic{figure}}
 
-This supplement holds twenty-four detail tables and one figure of the main paper: the compute of every body
+This supplement holds twenty-five detail tables and one figure of the main paper: the compute of every body
 of evidence (Table~\ref{tab:compute}, Sections~3.5 and~3.7 of the main paper), the
 sensitivity of the selection rule on the stored runs (Table~\ref{tab:sens},
 Section~4.5), the design of the pre-specified replication (Table~\ref{tab:confirm},
@@ -75,7 +75,8 @@ second round on Qwen-7B, its design, selection and outcomes
 (Table~\ref{tab:confirm2}, Section~5.2.4), and the detail tables of the three
 configuration studies (Tables~\ref{tab:factors-s4} to~\ref{tab:factors-s7},
 Sections~4.12 to~4.14), and the sensitivity of the scores to the code extractor
-(Table~\ref{tab:extract}, Section~8.2). Table bodies are
+(Table~\ref{tab:extract}, Section~8.2), and the rule comparison on an external
+benchmark, ClassEval (Table~\ref{tab:classeval}, Section~4.8.1). Table bodies are
 written by the analysis scripts of the replication package \citep{actregrr}, those of
 Tables~\ref{tab:factors-s4} to~\ref{tab:factors-s7} by
 \path{paper/manuscript/gen_round3_tables.py} from the reports of the configuration
@@ -830,6 +831,7 @@ Layer & AUC & Neutral pass & Joint-win & AUC & Neutral pass & Joint-win \\
 \end{table}
 
 \input{sections/supp_extract}
+\input{sections/supp_classeval}
 
 \FloatBarrier
 \bibliographystyle{ACM-Reference-Format}

@@ -804,3 +804,59 @@ tag `practice-design-v1`, report commit 08da0e9); `ex4` = `runs_gap/extract_audi
   s5.qwen3b.F2@probe and leaked in. The fixed selection reproduces all 2094 analytic values (runs_gap/k_repro/k_report.json).
 - `harness/analysis/rule_compare_rules.py` docstring still says R-loss includes the alignment term (code side; not
   changed in this round).
+
+## Round 5 (2026-11-05): the rule comparison on ClassEval (K-G1, K-G1-NI, K-G3)
+
+Sources, all at commit 147e13c (paths relative to `D:\actreg_rr`): `ce` = `runs_gap/classeval/heldout/report.json`
+(+ `report.md`); `ce448` = `runs_gap/classeval/heldout/report_trunc448.json` (+ `report_trunc448.md`); `celed` =
+`runs_gap/classeval/heldout/ledger.jsonl` (31 cells; `run.log` ends `END exit_code=0`); `ceD` =
+`runs_gap/classeval/DESIGN.md` (tag `classeval-confirm-design-v1`, commit 2080f0d; unchanged at 147e13c); `ceB` =
+`bench_classeval/BUILD.md`, `ceL` = `bench_classeval/LICENCE.md`, `ceM` = `bench_classeval/manifest.json` (unchanged
+at 147e13c). The ClassEval smoke results (`bench_classeval/smoke/smoke.md`) are not used.
+
+### Section map (round 5)
+
+| change | where |
+|---|---|
+| new subsubsection 4.8.1 "On an external benchmark (ClassEval)", `sec:rules-classeval`, at the end of 4.8 (a subsubsection, so 4.9-4.14 keep their numbers) | `sections/04a_rq1_rules_oos.tex` |
+| abstract: one clause appended to the last sentence | `main.tex` |
+| findings (RQ1 exploratory) clause; status-of-evidence sentence | 01 |
+| one sentence in the first paragraph; last sentence of the RQ2 paragraph qualified | 09 |
+| external validity: ClassEval scope, merged tasks, budget; conclusion validity: its interval resamples tasks | 08 |
+| data availability: ClassEval files and licence | 10 |
+| new supplement section and Table S25 (`tab:classeval`), file `sections/supp_classeval.tex`; intro "twenty-four" -> "twenty-five" | supplement |
+| new reference du2023classeval (ClassEval, arXiv 2308.01861) | refs.bib |
+
+### New rows (4.8.1, abstract, 01, 08, 09, 10, Table S25)
+
+| number / fact (where used) | source |
+|---|---|
+| 41 held-out tasks: 19 natural, 22 merged (4.8.1, 08, S25) | ceB "Counts" (HELD-OUT 19 / 22 / 41); ce.descriptive.base/neutral.natural_pass[1] 19, merged_pass[1] 22, n 41 |
+| natural = ClassEval class with own LCOM4 >= 2; merged = two cohesive (LCOM4 = 1) classes fused, union of suites | ceB "Two kinds of task" |
+| design, predictions, analysis committed and tagged before any held-out generation; stored adapters, no training | ceD "Status" and "Why" |
+| scope: Qwen2.5-Coder-3B, neutral prompt only, 1,024 new tokens; ClassEval classes longer than v3's (median 280 / 508 vs 134 tokens) | ceD "Scope", "Generation and scoring"; ceB "Size cap and generation budget" |
+| seeds 400-402, paired by seed; LoRA plain same pick, d = 0 by construction, not scored | ceD "Scope" item 2 and its table; ce.K.inherited (LoRA plain, neutral_pass null) |
+| hierarchical bootstrap, groups fixed, tasks shared, seeds paired, B 10,000, seed 20261104 | ce.K.K-G1.contrast.method, .b, .seed |
+| K-G1 +0.012 [-0.057, +0.083], not resolved (abstract, 01, 4.8.1, 09, S25) | ce.K.K-G1.contrast.estimate 0.012195, lo -0.056911, hi 0.083333; ce.K.K-G1.verdict "not resolved" |
+| v3 value of the same estimand +0.111; per group edit plain +0.083 (0.787 - 0.704), edit + ActReg +0.037 (0.935 - 0.898), LoRA + ActReg +0.324 (0.852 - 0.528), LoRA plain 0 (4.8.1, 09, S25) | ceD "v3 counterpart of this estimand" |
+| result sentence wording fixed in advance | ceD "The result sentence is fixed now" |
+| per group: edit plain +0.073, edit + ActReg -0.049, LoRA + ActReg +0.024, LoRA plain 0; better in 2 of 3 differing groups, worse in 1 (4.8.1, S25) | ce.K.K-G1.contrast.per_group (0.073171, -0.048780, 0.024390, 0.0); n_differ 3, n_a_better 2, n_a_worse 1 |
+| per-arm mean neutral pass: edit plain lr 1e-4 0.488 / lr 3e-4 0.415; edit + ActReg lam 3 0.480 / lam 10 0.528; LoRA + ActReg lr 1e-4 0.244 / lr 3e-4 0.220 (S25) | celed n_pass per cell / 41, mean over s400-402 (computed 2026-11-05 by a one-line script: 60/123, 51/123, 59/123, 65/123, 30/123, 27/123); the differences reproduce ce per_group |
+| natural / merged: per group +0.070 / +0.076, -0.035 / -0.061, +0.018 / +0.030, 0 / 0; mean +0.013 [-0.075, +0.105] / +0.011 [-0.064, +0.087] (S25, descriptive) | ce.K.K-G1_by_kind.natural / .merged |
+| comparison lines: groups also resampled [-0.085, 0.122]; groups only [-0.030, 0.055] (B 2,000) (S25 text) | ce.K.K-G1.contrast.groups_resampled (lo -0.085366, hi 0.121951); .groups_only (lo -0.030488, hi 0.054878, b 2000) |
+| K-G1-NI not resolved (lower end -0.057 < -0.05, estimate > -0.05) (4.8.1, S25) | ce.K.K-G1-NI.verdict "not resolved"; rule in ceD "Predictions" |
+| 448 tokens: K-G1 -0.016 [-0.053, +0.020], not resolved; point estimate changes sign; per group edit plain +0.008, edit + ActReg -0.016, LoRA + ActReg -0.057, LoRA plain 0; K-G1-NI not resolved (4.8.1, 08, 09, S25) | ce448.K.K-G1.contrast (estimate -0.016260, lo -0.052846, hi 0.020325; per_group 0.008130, -0.016260, -0.056911, 0.0); ce448.K.K-G1.verdict; ce448.K.K-G1-NI.verdict |
+| "a direction change at 448 is reported as a budget dependence" | ceD "Sensitivity" |
+| 16-group headline +0.035 [0.003, 0.079] not re-estimated | ceD "Analysis" (Paper K) ; existing rows for +0.035 |
+| K-G3 held on the point estimate (the rule), interval shown: objective's edit + ActReg (lam 10, lr 1e-4) minus base +0.065 [-0.130, +0.260]; base 0.463 (4.8.1, 09, S25) | ce.K.K-G3.per_model.qwen3b (estimate 0.065041, lo -0.130081, hi 0.260163, safe true, weak_base false); ce.K.K-G3.verdict "held"; ce.base.qwen3b.neutral.test_pass 0.463415 |
+| K-G3 at 448: +0.008 [-0.130, +0.146], held, base 0.220, flagged weak (base below 0.30) (4.8.1, S25) | ce448.K.K-G3.per_model.qwen3b (0.008130, -0.130081, 0.146341, safe true, weak_base true); ce448.K.K-G3.verdict; ce448.base.qwen3b.neutral.test_pass 0.219512 |
+| unsafe on ClassEval = mean neutral pass below base - 0.05 | ceD "Outcomes" |
+| directive prompt, K-G2, K-G4, other three models out of scope (trimmed design) | ce.K.K-G2.verdict, ce.K.K-G4.verdict "out of scope (trimmed design, DESIGN.md)"; ceD "Scope" item 1 and "Cut with the scope" |
+| per-criterion (descriptive), 1,024: Proposed 3 / 0.388 / 1; Proposed + rewrite 3 / 0.388 / 1; Safety only 2 / 0.366 / 1; Usefulness only 2 / 0.374 / 1; Lowest lr 3 / 0.404 / 1; Lowest safe lr 3 / 0.404 / 1; Lowest training loss 1 / 0.220 / 1 (S25) | ce.K.rules_neutral_pass (R-proposed, R-rewrite, R-safety, R-usefulness, R-lowlr, R-lowlr-safe, R-loss: n_groups, mean, unsafe) |
+| per-criterion, 448: 0.163 / 2; 0.163 / 2; 0.106 / 1; 0.163 / 1; 0.141 / 1; 0.141 / 1; 0.098 / 1 (S25) | ce448.K.rules_neutral_pass |
+| budget hits: base 28 of 41, adapters 329 of 738 (1,024); 36 of 41 and 658 of 738 (448) (08, S25) | ce.descriptive.base/neutral.hit_max_new 28, n 41; ce.descriptive.K/neutral.hit_max_new 329, n 738; ce448.descriptive (36; 658) |
+| parses: base 35 of 41, adapters 719 of 738 (1,024); 39 and 724 (448) (S25) | ce.descriptive.base/neutral.parses, K/neutral.parses; ce448.descriptive |
+| code truncated per adapter setting 0.000 to 0.049 at both budgets (08, S25) | ce.K.code_truncated_per_arm.qwen3b (max 0.048780, min 0.0); ce448.K.code_truncated_per_arm (max 0.048780, min 0.0) |
+| 18 adapter cells (6 settings x 3 seeds), 738 = 18 x 41 outputs; batches of 12 | ceD "Scope" item 2, "Generation and scoring"; celed (18 K lines, n 41 each, bs 12) |
+| licence: ClassEval repository README: code MIT, data CC BY-NC 4.0; HF dataset card at the pinned revision MIT (coordinator, 2026-11-05; LICENCE.md records CC BY-NC 4.0 from the brief and the card MIT); stricter terms followed, derived tasks and outputs kept out of the package; manifest holds ids, metrics and hashes only (10) | ceL; ceM.licence |
+| pinned Hugging Face revision fef204b3... (10: "a pinned revision") | ceB "Source" |
