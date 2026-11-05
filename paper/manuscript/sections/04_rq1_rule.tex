@@ -1,10 +1,13 @@
 \section{RQ1: How Can the Configuration Be Chosen per Model, and How Does the Rule Compare with Alternatives?}\label{sec:rq1}
 
 Table~\ref{tab:transfer} comes from the main study, whose contrasts on the three other
-models lie outside its five hypotheses and are read descriptively; Sections~\ref{sec:inherited}
-to~\ref{sec:sensitivity} are exploratory and Sections~\ref{sec:rules}
-to~\ref{sec:rules-ties} are a new re-analysis. Values are on the 66-task benchmark unless a task set is named, and the
-outcome is the neutral pass rate unless stated.
+models lie outside its five hypotheses and are read descriptively;
+Section~\ref{sec:permodel} is exploratory, Sections~\ref{sec:rules-summary}
+to~\ref{sec:limits} are a new re-analysis, and Section~\ref{sec:config-studies}
+reports the configuration studies. Values are on the 66-task benchmark unless a task
+set is named, and the outcome is the neutral pass rate unless stated.
+Section~\ref{S-sec:supp-rq1} of the supplementary material gives every part of this
+section in full.
 
 \subsection{The development-split criterion on the other models}\label{sec:inherited}
 
@@ -38,205 +41,125 @@ Qwen-7B & 0.20 & 1 & 0.04 & 24/24 & 0.06 & $+0.02$ $[0.00, 0.04]$ &
 \end{tabular}
 \end{table}
 
-Two properties of the criterion go with the small protection; in short, the
-development-split criterion does not see the collapse on the other models, as the
-study that proposed it anticipated. The split is drawn from the same generator as the training data,
-and the collapse is not reliably visible on it: on StarCoder2 the setting with
-the highest development joint-win (0.88, $\lambda=0.3$) has a benchmark neutral pass
-rate of 0.23, and on Qwen-7B the development joint-win is zero at every $\lambda$.
-And neutral-prompt joint-win is highest when the model rewrites unasked: on
-StarCoder2 the development joint-win falls from 0.88 at $\lambda=0.3$ to 0.29 at
-$\lambda=10$, so the criterion selects the weakest term. Both properties are
-conditions on the data a criterion sees, not on the method it configures.
+Two properties of the criterion go with the small protection: the development-split
+criterion does not see the collapse on the other models, as the study that proposed it
+anticipated. The split is drawn from the same generator as the training data, and the
+collapse is not reliably visible on it: on StarCoder2 the setting with the highest
+development joint-win (0.88, $\lambda=0.3$) has a benchmark neutral pass rate of
+0.23, and on Qwen-7B the development joint-win is zero at every $\lambda$. And
+neutral-prompt joint-win is highest when the model rewrites unasked, so on StarCoder2
+the criterion selects the weakest term (development joint-win 0.88 at $\lambda=0.3$
+against 0.29 at $\lambda=10$). Both are conditions on the data a criterion sees, not
+on the method it configures.
 
-\subsection{Regularization strength and learning rate, per model}\label{sec:grid}
+\subsection{What each model needs: learning rate, strength and layers}\label{sec:permodel}
 
-On Qwen-3B (exploratory) the rule's candidates are the stored settings of the small
-edit and of LoRA at $10^{-3}$ and $3\times10^{-4}$. Both approaches collapse at
-$10^{-3}$ and mostly do not at $3\times10^{-4}$: at $10^{-3}$ plain LoRA's neutral
-pass rate is 0.21 with 9 of 12 runs collapsed, against 0.56 (7 of 60 collapsed;
-directive joint-win 0.61) at $3\times10^{-4}$ ($-0.35$, $[-0.51, -0.19]$); the plain
-small edit reaches 0.64 (1 of 12 collapsed) at $3\times10^{-4}$ against 0.38 (7 of
-12) at $10^{-3}$ (paired $+0.26$, $[0.04, 0.47]$). The term still helps the small edit
-at the lower rate: 0.82 with no collapsed run, against 0.64 (paired $+0.19$,
-$[0.06, 0.31]$), with a higher directive joint-win (0.56 against 0.48; $+0.08$,
-$[0.05, 0.12]$); at $10^{-3}$ it reaches 0.74 with 1 of 60 runs collapsed. Adding the
-term to LoRA at $10^{-3}$ changes the pass rate by $-0.06$ ($[-0.25, 0.13]$) at
-$\lambda=0.3$ and by $-0.03$ ($[-0.27, 0.20]$) at $\lambda=3$. On Qwen-3B, then, a
-safe setting exists for every approach.
+The follow-up experiments (exploratory) show that the safe configuration differs by
+model in all three quantities. On Qwen-3B both the small edit and LoRA collapse at
+$10^{-3}$ and mostly do not at $3\times10^{-4}$ (plain LoRA 0.21 with 9 of 12 runs
+collapsed against 0.56; the plain edit 0.38 against 0.64), and the term still helps
+the edit at the lower rate (0.82 against 0.64; paired $+0.19$, $[0.06, 0.31]$). On
+the three other models lowering the rate alone does not make the plain edit safe
+(Table~\ref{S-tab:grid}). On StarCoder2 and Granite the protection grows with
+$\lambda$ and is larger at the lower rate: on StarCoder2 at $\lambda=10$ and
+$3\times10^{-4}$ the edit passes 0.82 against 0.26 plain ($+0.56$, $[0.48, 0.65]$),
+above the base model's 0.76, and on Granite it reaches 1.00 at $\lambda=10$, where the
+model has returned to leaving the code unchanged; the weak transfer of
+Table~\ref{tab:transfer} is therefore a matter of the settings. On Qwen-7B no
+one-edit cell reaches the base model's 0.20, and three edits raise the plain edit from
+0.02 to 0.51 ($+0.49$, $[0.18, 0.81]$). The layer matters as well: on Qwen-3B the term
+helps only at the probe layer ($+0.18$ at layer 25 against $-0.09$ and $-0.32$ at
+layers 5 and 15), and on the two 3B models three regularized edits are worse than one
+(0.37 against 0.75 on Qwen-3B, 0.36 against 0.55 on StarCoder2), so the number of
+edited layers is a per-model choice, which the rule treats as an escalation step.
+Applied to the stored runs (Table~\ref{S-tab:select}), the rule selects one edit at
+the lower learning rate on the three 3B models, $\lambda=10$ on StarCoder2 and
+Granite, and three edits on Qwen-7B. Its choice is the same at each margin $\delta$ of 0, 0.025,
+0.05 and 0.1 and with directive pass in place of directive joint-win, and it varies
+with the size of $V$ where two safe candidates are within 0.01 or none is safe
+(Table~\ref{S-tab:sens}).
 
-Table~\ref{tab:grid} varies both quantities on the three other models (exploratory).
-Lowering the learning rate alone does not make the plain edit safe on any of them. On
-StarCoder2 and Granite the protection grows with $\lambda$ at both learning rates and
-is larger at the lower rate: on StarCoder2 at $\lambda=10$ and $\lr=3\times10^{-4}$
-the neutral pass rate is 0.82 against 0.26 for the plain edit (paired $+0.56$,
-$[0.48, 0.65]$), above the base model's 0.76; on Granite it rises from 0.25 to 0.90 at
-$\lambda=3$ ($+0.64$, $[0.52, 0.76]$) and to 1.00 at $\lambda=10$, where the neutral
-joint-win is 0.02, so the model has returned to leaving the code unchanged, as its
-base model does. The weak transfer in Table~\ref{tab:transfer} is therefore a matter
-of the settings. Qwen-7B is the exception: no cell reaches the base model's 0.20, and
-every run is below 0.30.
+\subsection{Selection rules on the stored candidates}\label{sec:rules-summary}
 
-\begin{table}[htb]
-\caption{Small edit at the probe layer: regularization strength $\times$ learning rate
-(66 tasks, 5 runs per cell, exploratory). Each cell gives neutral pass / directive
-joint-win; the number of collapsed runs is in parentheses when it is not zero.}
-\label{tab:grid}
-\centering\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{L{3.3cm}ccccc}
-\toprule
-Model (base) & $\lr$ & Plain & $\lambda=1$ & $\lambda=3$ & $\lambda=10$ \\
-\midrule
-StarCoder2-3B & $3\times10^{-4}$ & 0.26 / 0.45 (4) & 0.73 / 0.51 & 0.81 / 0.57 & 0.82 / 0.64 \\
-(0.76 / 0.62) & $10^{-3}$ & 0.21 / 0.51 (3) & 0.40 / 0.44 (1) & 0.55 / 0.49 & 0.68 / 0.46 \\
-\midrule
-Granite-3B & $3\times10^{-4}$ & 0.25 / 0.51 (4) & 0.68 / 0.40 & 0.90 / 0.43 & 1.00 / 0.60 \\
-(1.00 / 0.56) & $10^{-3}$ & 0.25 / 0.52 (2) & 0.40 / 0.46 & 0.51 / 0.38 & 0.71 / 0.44 \\
-\midrule
-Qwen-7B & $3\times10^{-4}$ & 0.09 / 0.70 (5) & 0.19 / 0.60 (5) & 0.15 / 0.60 (5) &
-  0.16 / 0.55 (5) \\
-(0.20 / 0.59) & $10^{-3}$ & 0.02 / 0.70 (5) & 0.07 / 0.71 (5) & 0.16 / 0.68 (5) &
-  0.17 / 0.68 (5) \\
-\bottomrule
-\end{tabular}
-\end{table}
+The joint-win objective, the rule of Section~\ref{sec:rule}, which the replication
+fixed in advance, is compared with alternatives, all defined after the fact, given the
+same candidates, validation data and held-out tasks: \emph{safety only} (highest $V$
+neutral pass); \emph{usefulness only} (highest $V$ directive joint-win); \emph{lowest
+lr, unconstrained} (the lowest learning rate, with no correctness filter);
+\emph{lowest safe lr} (the objective's safe set, then its lowest learning rate: the
+simplest rule with the constraint); \emph{lowest training loss} (the final task loss
+in the training logs, which read no executable test; the tasks carry no reference
+refactoring, so no validation loss can be scored on them); \emph{joint-win + rewrite};
+\emph{no selection}; and the \emph{inherited} development-split criterion as a
+reference. A group is one approach on one model, and a pick is \emph{unsafe on $T$}
+when its $T$ pass is more than 0.05 below the base model's.
 
-\subsection{Which layer, and how many}\label{sec:layer}
+On the stored grid (10 groups with more than one candidate), where the objective is
+in-sample, the objective, safety only, the lowest safe rate and the unconstrained
+lowest rate leave the same 4 groups unsafe on $T$, exactly those in which no candidate
+is safe on $T$, against 8, 8, 8 and 9 for usefulness only, the lowest training loss,
+no selection and the inherited reference; their mean $T$ pass is 0.49, 0.49, 0.49 and
+0.51 against 0.38, 0.36, 0.40 and 0.32. The lowest safe rate and the objective cannot
+be told apart there (mean pass regret 0.042 against 0.039), and the training loss
+selects for the highest rate ($10^{-3}$ in 9 of the 13 multi-candidate and escalated
+groups). Regret on both axes, hit rates, pick agreement, stability, budget curves and
+the rewrite-constrained rule are in Sections~\ref{S-sec:rules}
+and~\ref{S-sec:rules-lowlr} of the supplementary material
+(Tables~\ref{S-tab:rules} and~\ref{S-tab:rules-lowlr}, and
+Tables~\ref{S-tab:rules-qwen3b} to~\ref{S-tab:rules-agree}).
 
-On Qwen-3B (exploratory) the alignment term helps only when the edit is at the probe
-layer: in the layer experiment (6 runs, the term always read at layer 25) the
-protection is $+0.18$ ($[0.04, 0.31]$) at layer 25, $-0.09$ ($[-0.25, 0.08]$) at layer
-5 and $-0.32$ ($[-0.55, -0.09]$) at layer 15, where half of the runs collapse, whereas
-for the plain edit the layer makes no clear difference in neutral pass (0.68, 0.62,
-0.57 and 0.51 at layers 5, 15, 25 and 35, with overlapping intervals), and the plain
-edit at layer 5 did not collapse and had the highest directive joint-win (0.61).
-Qwen-7B needs more than one edited layer: with three edits at layers 13, 19 and 25
-($\lr=10^{-3}$, $\lambda=3$, 5 runs) its neutral pass rate rises from 0.02 to 0.51
-(paired $+0.49$, $[0.18, 0.81]$), above the base model's 0.20, with a directive
-joint-win of 0.72 against 0.59, and the term adds nothing on top (0.48 with it;
-$-0.03$, $[-0.21, 0.16]$). On the two 3B models three edits with \actreg{} at the same
-$\lambda=3$ and $\lr=10^{-3}$ are worse than one edit with \actreg{} at that setting:
-0.37 against 0.75 on Qwen-3B (layers 15, 20, 25) and 0.36 against 0.55 on StarCoder2
-(layers 15, 21, 25). The number of edited layers is therefore a per-model choice,
-which is why the rule treats it as an escalation step.
-
-\subsection{What the rule selects}\label{sec:selected}
-
-Table~S16 of the supplementary material applies the rule of Section~\ref{sec:rule}
-on $V$ to the stored runs (exploratory); the candidate sets are those that happened
-to be stored, with 5 to 83 runs behind a setting, and the escalation step was applied
-in a reduced form, because only one three-edit setting ($\lambda=3$, $\lr=10^{-3}$)
-had been run.
-
-
-On the three 3B models the rule selects one edit at the lower learning rate; on
-StarCoder2 and Granite it selects $\lambda=10$, the strongest term in the grid; on
-Qwen-7B none of the six one-edit settings with \actreg{} is safe, and the rule
-escalates to three edits. The replication (Section~\ref{sec:confirm-res-select})
-applies the same rule to new runs on a common grid with a third learning rate; it
-selects the same setting on StarCoder2, $\lambda=10$ at $10^{-4}$ on Qwen-3B and
-$\lambda=3$ at $10^{-4}$ on Granite, in both cases the lowest rate in place of
-$3\times10^{-4}$. The selected settings are safe on $T$ in both analyses, but the
-choice between neighboring safe settings is not stable (Section~\ref{sec:rules-ties}).
-
-\subsection{Sensitivity of the selection}\label{sec:sensitivity}
-
-Table~S2 of the supplementary material varies the safety margin $\delta$, the
-objective and the size of $V$ (50 random subsets of 10 to 25 tasks) on the stored runs
-of this section (the candidate sets of Table~S16 of the supplementary material; 64
-settings and 1,194 training runs), exploratory and descriptive. With $\delta$ at 0, 0.025, 0.05 or 0.1,
-the rule selects the same setting for every approach on every model, and so does the
-objective ``directive pass rate'' in place of directive joint-win. The size of $V$
-matters in three places. On StarCoder2 and Granite the paper's setting of the small
-edit with \actreg{} is selected on 74\% to 100\% of the subsets of 10 to 25 tasks,
-with the same outcome on $T$ (0.81 and 1.00). On Qwen-3B it is selected on 46\% to
-64\% of the subsets, because the two safe candidates differ by 0.01 in validation
-joint-win; the alternative, the setting at $10^{-3}$, passes 0.73 of the test tasks
-against 0.86, both above the base model's 0.61. Where no setting is safe and the
-fallback takes the highest validation pass rate, the choice also varies: the one-edit
-\actreg{} fallback on Qwen-7B is selected on 20\% to 56\% of the subsets (the
-three-edit setting, which the rule reports for this model, on every subset), and the
-plain edit's fallback on Granite on 48\% to 62\%, between two unsafe settings whose
-test pass rates are 0.18 and 0.22.
-
-\input{sections/04a_rq1_rules}
 \input{sections/04a_rq1_rules_oos}
+
+\subsection{Limits of selecting on the validation tasks}\label{sec:limits}
+
+\paragraph{Easy validation tasks.}
+$V$ is the 30 easy tasks and $T$ 6 easy, 15 medium and 15 hard
+(Section~\ref{sec:data-bench}). Re-selecting from two other splits ($V$ and $T$
+swapped; 15 medium and 18 easy tasks as the validation set) changes 3 and 4 of the
+objective's 10 picks, each to a neighboring setting, but no split of easy and medium
+tasks shows the loss on the hard tasks: on Qwen-3B both LoRA approaches pass the
+safety check on $V$ (0.689 and 0.611 against a base of 0.567) and collapse on the hard
+tasks of $T$ (0.071 and 0.108 against the base model's 0.667), and every $V$-only rule
+picks them, since they are the only safe candidates
+(Section~\ref{S-sec:rules-hardv}). The validation set must contain tasks of the
+difficulty the deployment cares about.
+
+\paragraph{Near-ties.}
+The objective compares means to six decimals, and 4 of the 13 stored multi-candidate
+and escalated groups have a margin at or under 0.03 between the best and second-best
+candidate. A tie rule that takes the lowest learning rate within 0.03 of the best
+changes no stored pick and 4 of the replication's 16, all to $10^{-4}$; scored from the
+same source in three of them, it is better on $T$ in one and worse in two, so it is a
+remedy for instability, not a gain (Section~\ref{S-sec:rules-ties}).
+
+\paragraph{Cost.}
+In the replication the selection stage took 6.4, 5.8, 10.7 and 9.7 GPU-hours on
+Qwen-3B, StarCoder2, Granite and Qwen-7B on one RTX~3090; evaluation dominates (73.5
+of the replication's 86.6 GPU-hours; Section~\ref{S-sec:selcost}).
 
 \input{sections/04b_rq1_config}
 
 \paragraph{Answer to RQ1.}
-Which learning rate a rule picks largely decides whether its pick is safe, and an
-executable validation set is what shows where no setting is. Out of sample, on the replication's 16
-groups with every pick scored from the same stored selection-stage runs, the rules
-that select for usefulness or for training loss, and the inherited development-split
-setting, leave 10, 11 and 5 of 5 groups unsafe on $T$, against 6 for the lowest
-learning rate among the settings safe on $V$, mostly because of the rates they pick
-(above $10^{-4}$ in 8, 12 and 5 of their groups, against 3). A criterion from
-practice, the lowest late training loss, behaves as the final-loss rule: on the stored
-grid it picks a rate at least as high as the joint-win objective's in 10 of 10 groups
-and leaves 8 groups unsafe against 4, with a mean $T$ pass of 0.342 against 0.492
-(both frozen predictions held, written when the final-loss rule's result was
-already known); the default learning rate could not be evaluated out
-of sample (an outcome in 5 of 16 groups), and a validation loss and early stopping
-were not stored. The pre-specified
-joint-win objective was a hypothesis and did not hold: the lowest safe rate is better
+Which learning rate a criterion picks largely decides whether its pick is safe, and an
+executable validation set is what shows where no setting is. Out of sample, on the
+replication's 16 groups with every pick scored from the same stored selection-stage
+runs, selecting for usefulness or for the lowest training loss, or keeping the
+inherited development-split setting, leaves 10, 11 and 5 of 5 groups unsafe on $T$,
+against 6 for the lowest learning rate among the settings safe on $V$, mostly because
+of the rates they pick (above $10^{-4}$ in 8, 12 and 5 of their groups, against 3).
+The pre-specified joint-win objective did not hold up: the lowest safe rate is better
 on $T$ pass by $+0.035$ $[0.003, 0.079]$ and not measurably worse on joint-win
-($-0.013$, $[-0.043, 0.013]$). The constraint is not shown to do the work in the
-pre-stated strict sense, since the objective, which includes it, leaves 7 groups
-unsafe against 6 for the unconstrained lowest rate, and the unconstrained rate does as
-well on average (0.623 against 0.622); the check's measured benefit as a filter is one
-group (0.056 in $T$ pass, three runs), against $+0.065$ for the unconstrained rate in
-the two groups with no safe candidate. What the check provides that no other rule
-does is the report that in 4 of the 16 groups nothing in the searched space is safe
-(two already escalated to three edits, two with all-layer LoRA), so that none of their
-settings should be shipped. On the stored candidates, where the objective is
-in-sample, the rules that constrain or favor the neutral pass rate on $V$ were unsafe
-on $T$ only in the 4 groups with nothing safe stored, the others in 8 or 9 of 10, and
-the lowest safe rate and the objective could not be told apart (regret 0.042 against
-0.039). The objective's choice is insensitive to the margin, sensitive to the size of
-$V$ where two safe candidates are within 0.01 or none is safe, and unstable between
-neighboring safe settings (4 of 13 margins at or under 0.03). Selection on $V$ is
-selection on easy tasks: no $V$-only rule sees that LoRA on Qwen-3B, safe on $V$,
-collapses on the hard tasks (pass 0.071 and 0.108 against 0.667). The edited layer
-was fixed per model in advance, and the replication's layer check
-(Section~\ref{sec:confirm-res-layer}) shows that it also needs selecting: on Qwen-7B
-a single regularized edit reaches 0.62 at a quarter of the depth against 0.20 at the
-fixed layer. Selection costs 5.8 to 10.7 GPU-hours per model; scoring every rule's
-pick out of sample cost 240 evaluation cells (an estimated 6.9 and 5.0 GPU-hours).
-The safety check is not a guarantee on $T$: plain LoRA passed it on $V$ and fell below
-the base model on $T$ on Qwen-3B (0.46 against 0.61, Table~S15 of the supplementary
-material) and, in the replication, on StarCoder2 (0.41 against 0.78,
-Table~\ref{tab:confirm-test}). This answer is exploratory, and the rule comparison is
-a re-analysis, in-sample on the stored candidates and out of sample on the
-replication's, where the alternatives were written after the fact.
-
-The configuration studies (Sections~\ref{sec:lr-route} to~\ref{sec:layers-probe};
-task loss only, predictions frozen before their runs) add how the rate acts and what
-else the configuration must choose. Raising the rate above $10^{-4}$ lowers the
-neutral pass rate on all four models, while the directive joint-win has no common
-peak (K1 not held). A post hoc decomposition of the directive outputs, not K1, shows
-that 0.639 to 1.000 of them reduce \lcomm{} in every cell of the dense grid, so the
-joint-win there follows whether the refactored output still passes, not how often the
-model refactors. The total update is part of the route on each model and all of it on
-neither (K2 not held): on Qwen-3B equal products of rate and steps do not equalize the
-neutral pass rate (range ratio 0.973), and on StarCoder2 they do on the point estimate
-(0.292, $[0.081, 0.818]$) while the pass rate follows the edit norm only weakly
-($\rho=-0.478$). Within the factor study the rate explains more of the variance
-of the neutral pass rate than the factor level (K3 held; eta-squared 0.700 against
-0.300 and 0.778 against 0.222), which does not make the other choices ignorable: at
-one rate the single trained layer moves the neutral pass rate from 0.028 to 0.889 on
-StarCoder2, one-layer LoRA there is safer than all-layer LoRA by 0.380 and 0.417 (K7
-not held), larger batches are neither shown better nor shown equivalent (K6 not
-held), and full fine-tuning of a 1.5B model is not shown to be more useful than the
-small edit (K8 held, its first part on the point estimate, $+0.009$,
-$[-0.111, 0.130]$) and breaks the code from $3\times10^{-5}$. In these studies, for
-the plain edit trained with the task loss, the probe layer was not special (K5 held),
-layers ranked by probe AUC are not resolved from random layers (S6-2 not resolved,
-pooled gap $-0.057$, $[-0.133, 0.020]$), and a layer's probe AUC showed no
-association with how useful it was to train in the single-layer sweep
-($|\rho|\le0.16$, one seed; S7-1 held);
-StarCoder2's fragile band of layers 19 to 21 is unexplained. Within a level, the
-lowest safe rate is within 0.10 of the level's best neutral pass rate in 14 of the 16
-levels that have a safe rate, but 6 of 22 levels have none (K4 not held). LoRA's rank
-was not varied, and the batch size was varied for the small edit only.
+($-0.013$, $[-0.043, 0.013]$). The check is not shown to do the work in the
+pre-stated strict sense, since the unconstrained lowest rate does as well on average
+(0.623 against 0.622); what it provides that no other rule does is the report that in
+4 of the 16 groups nothing in the searched space is safe, so that none of their
+settings should be shipped. Selection on $V$ is selection on easy tasks, is unstable
+between near-tied settings, and leaves out the edited layer, which also needs
+selecting (Section~\ref{sec:confirm-res-layer}). The safety check is not a guarantee on
+$T$: plain LoRA passed it on $V$ and fell below the base model on $T$. Within the factor
+study's grid on two models the rate explains more of the variance in safety than the
+factor level, yet the other choices are not ignorable (one trained layer moves the pass
+rate from 0.028 to 0.889), and for LoRA trained with the task loss, layers
+ranked by probe accuracy are not resolved from random layers. This answer is
+exploratory, and the rule comparison is a re-analysis in which every alternative was
+written after the fact.

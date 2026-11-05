@@ -1,259 +1,80 @@
 \section{Threats to Validity}\label{sec:threats}
 
+Each threat is stated briefly here and in full, with every number behind it, in
+Section~\ref{S-sec:supp-threats} of the supplementary material.
+
 \subsection{What this paper does and does not claim}\label{sec:threats-scope}
 
-\paragraph{Scope.}
-This paper asks how the fine-tuning is configured per model and what the configured
-model is worth, and uses the main study and the follow-up experiments only as the
-source of the stored runs on which the rule is developed. It does not ask what causes
-the collapse: why a lower learning rate helps the plain edit on Qwen-3B and not on
-StarCoder2 and Granite, and whether the failure sits in particular layers or
-activations, are outside its scope; where it touches them
-(Section~\ref{sec:repl-changes}), it reports associations over four models and
-labels them as such. The configuration studies map which single layers are fragile to
-train and test two explanations of that fragility, neither of which holds
-(Section~\ref{sec:layers-probe}); they establish no cause, and StarCoder2's fragile
-band of layers 19 to 21 is unexplained. The rule is empirical and its settings differ
-by model; an
-account that would predict the setting from the model before any run is not claimed.
-
-\paragraph{Isolation of the regularizer's contribution.}
-The term is isolated where the design allows it: against the same edit without it at
-the setting the rule chose for each, against a sham direction at the same setting on
-every model, and against LoRA with and without it. Two limits remain: the number of
-edited layers differed between the two edits in the first round on StarCoder2,
-Granite and Qwen-7B, where the plain edit entered the test stage with three edits,
-and only on Qwen-7B did this reverse the sign of the test; and a random direction is
-as safe as the probe direction on StarCoder2 and Granite, so there the safety margin
-over the baselines is not attributed to the learned direction.
-
-\paragraph{The configuration studies.}
-Their designs and predictions were frozen before their cells ran, except for 11
-single-layer cells shared from the other studies (Section~\ref{sec:factors-design}),
-but they were written after every other result of this paper had been seen, and they are
-exploratory with respect to the replication. They train with the task loss alone, so
-they say nothing about the regularized approaches. The factor and layer studies cover
-Qwen-3B and StarCoder2 only, full fine-tuning of every weight one smaller model,
-Qwen2.5-Coder-1.5B, and the dense grid has no validation stage, so its curves involve
-no selection. Where a rule added a third seed, 53 of the 70 cells of the factor study,
-6 of the 10 of full fine-tuning and 16 of the 40 of the dense grid rest on three
-seeds and the rest on two; the route test rests on two seeds, the top-$k$ study on
-two (three for its confirmatory arms) and the single-layer study on one. The factor study's reference for the third seed of
-full fine-tuning, the small edit, was chosen because the design named none. LoRA's
-rank was 8 in every study of the main paper; a supplementary study varied it from 4 to 32 on
-two models and decided none of its predictions (supplementary material, section ``The
-LoRA rank''), the batch size was varied for the small edit
-only and with the number of examples seen held fixed, and training length only
-through the checkpoints of the route test, for the small edit on two models. Several
-verdicts are decided on point estimates whose intervals cross the line: K8's
-difference between full fine-tuning and the small edit is $+0.009$ with an upper end
-of 0.130 against the line of 0.10, StarCoder2's contrasts in S6-1 have lower ends of
-0.000 and $-0.028$ against 0.10, the one rise of the refactor rate in K1 has the
-interval $[-0.139, 0.148]$, StarCoder2's diagonal ratio in K2 is 0.292 with an upper
-end of 0.818 against 0.5, K7's first part on Qwen-3B rests on differences of $-0.014$
-with intervals of about $\pm0.18$, and S7-1 is decided on correlations of $-0.04$ and
-$-0.16$ from one seed, for which the report gives permutation $p$-values and no
-interval. The confirmatory contrast S6-2 is not resolved: its
-interval, $[-0.133, 0.020]$, includes zero, and gaps smaller than about 0.15 were
-below the design's resolution. The eta-squared of K3 is a share of variance within
-the factor study's grid of rates, not a measure of the importance of the rate in
-general. On Qwen-3B the ranking by probe accuracy follows depth, so its comparison with
-random layers is one of depth, and on both models the top-1 and top-3 sets are
-arbitrary sets from near-tied layers.
-
-\paragraph{Effectiveness.}
-Preserving the pass rate shows that a setting does no harm, not that the model
-refactors better; RQ3 separates the two, and the claim is that the selected edit is
-safe on every model and useful on some, and never on the hard tasks.
-
-\paragraph{The rule comparison.}
-Section~\ref{sec:rules} is a re-analysis of stored runs: the joint-win objective was written
-after those runs had been seen, so it is in-sample, and every alternative rule was
-defined afterwards; the candidate sets are what happened to be stored, 2 to 7
-settings per group with 5 runs behind most of them, and the aggregates run over 10
-groups. On the stored runs no test is run between rules; the numbers describe the
-picks on one grid. Out of sample (Section~\ref{sec:rules-oos}), on the replication's
-own candidates, the joint-win objective was prospective and the alternatives were applied
-after the fact. They were written after the replication's test stage, when the test
-outcomes of the joint-win picks were known (the out-of-sample comparison was first
-reported on 25 October 2026 and the lowest-safe-lr rule committed later that day),
-and 70 of the 112 picks of the seven rules, 54 of the 96 picks of the six
-alternatives, are settings that stage had already scored. Only the selection-stage
-outcomes used for the comparison were produced after every rule had been fixed. This
-is a selection effect: an alternative could have been shaped, knowingly or not, by
-the test-stage outcomes of the settings it shares with the objective, and the lowest
-safe rate in particular was coded after the in-sample comparison and after the
-out-of-sample counts of the test stage were known.
-The comparison that decides scores every pick on the three selection-stage runs
-whose $V$ outcome the rules read, so each outcome rests on three runs and carries the
-same selection effect for every rule; the levels are therefore optimistic (over the
-scored settings, $T$ pass falls short of the setting's own $V$ pass by 0.090 on these
-runs and by 0.134 on the test stage's new runs). The paired differences no longer
-mix sources, although a rule that maximizes a validation score, as the joint-win
-objective maximizes joint-win, can still carry more of that seed luck into the same
-score on $T$ than a rule that does not, which would favor the objective on joint-win.
-The first, mixed-source pass gave the same
-ordering of the lowest safe rate and the joint-win objective. The intervals are over 16
-groups, and the paired difference in $T$ pass between the two rules (lowest safe rate
-minus objective, $+0.035$) has a lower end of $0.003$, so the advantage of the lowest
-safe rate is small and its interval close to zero; the joint-win difference is not
-resolved in either direction. The credit the comparison gives the correctness check
-is limited: the pre-stated strict test that every constrained rule does at least as
-well as every unconstrained one fails, the unconstrained lowest rate ties the lowest
-safe rate on average, the rules the check beats differ from it mainly in the learning
-rates they choose, and the check's measured benefit as a filter is one group of three
-runs. The two
-loss-based rules compared, the lowest final and the lowest late training loss, read the
-logged task loss only. No validation loss can be scored on the benchmark tasks, which
-carry no reference refactoring, and a validation loss on held-out training pairs and
-early stopping on it were not compared, because the training runs stored neither a
-validation loss nor an intermediate checkpoint (every outcome is that of a run's last
-checkpoint, step 200); whether such a criterion would pick lower rates is open. The
-default learning rate was not evaluable out of sample, where its setting has a test
-outcome in 5 of the 16 groups. The split sensitivity
-(Section~\ref{sec:rules-hardv}) and the tie analysis (Section~\ref{sec:rules-ties})
-re-select the same stored candidates, with one seed for the hard-V draw and without
-intervals; they are descriptive.
+The paper asks how fine-tuning is configured per model, not what causes the collapse
+or the fragile layers the configuration studies map. The regularizer's contribution is
+isolated against the plain edit, a sham direction and LoRA, with two limits: in the
+first round the plain edit had three edits where the regularized edit had one on three
+models, and a random direction is as safe as the probe direction on StarCoder2 and
+Granite. The configuration studies were frozen before their cells ran (except 11
+shared single-layer cells) but written after every other result; they train with the
+task loss alone, rest on one to three seeds, and decide several verdicts on point
+estimates whose intervals cross the line (K1, K2, K7, K8, S6-1, S7-1). LoRA's rank was 8
+in every study reported here; a supplementary study varied it from 4 to 32 on two
+models and decided none of its predictions (Table~\ref{S-tab:supp-rank}). The rule
+comparison is a re-analysis: the alternatives were written after the replication's
+test stage, when the test outcomes of the joint-win picks were known, and 54 of the 96
+picks of the six alternatives are settings that stage had scored, so an alternative
+could have been shaped, knowingly or not, by those outcomes; the lowest safe rate in
+particular was coded after the in-sample comparison and after the out-of-sample counts
+of the test stage were known. Every pick is scored on
+the three selection-stage runs whose $V$ outcome the rules read, so the levels are
+optimistic. The advantage of the lowest safe rate is small (lower end 0.003), the
+strict test of the constraint fails, and a validation loss and early stopping were not
+compared, because neither was stored.
 
 \subsection{Construct validity}\label{sec:threats-construct}
 
-The study measures one quality facet, LCOM4 class cohesion, on one kind of refactoring,
-Extract Class. In the configuration studies (task loss only), where the stored
-generations were also classified post hoc, the copy-excluded refactor rate under the
-directive prompt is 0.639 to 1.000 per cell of the dense grid, whereas a stricter
-reading that also requires the class the test uses to lose cohesion and to keep the
-interface the test calls holds for 0.031 of the directive outputs on average over
-their cells (Section~\ref{sec:lr-route}).
-A refactoring that passes the test of a task can still change behavior
-that the test does not exercise, so the pass rate is an upper bound on behavior
-preservation; a model that returns its input unchanged passes every test, so the
-neutral pass rate is read only as safety, with the directive joint-win and, in RQ3,
-the share of unchanged outputs. Empty, unparseable or classless outputs count as failures, and decoding
-stops after 448 new tokens, so the pass rate does not separate a rewrite that changes
-behavior from one that is cut off.
-The collapse threshold of 0.30 is absolute, so on
-Qwen-7B, whose base model passes 0.20, a run can count as collapsed without
-fine-tuning having made it worse. Decoding uses the repetition penalty shipped with
-each checkpoint, 1.10 on Qwen-7B and 1.05 on Qwen-3B (Section~\ref{sec:data-bench}),
-whereas the inherited harness pinned it at 1.0; its audit records that the shipped
-penalty lowers Qwen-7B's base neutral pass rate substantially, so every result on
-that model here is in part a property of this decoding setting, and the level
-difference between the two studies on the shared tasks (0.57 against 0.77 on Qwen-3B)
-is due to the prompt wording and the decoding together. The difficulty label is
-structural, not measured, and the 6 easy test tasks are few.
-
-The scores depend on the frozen scoring rule's code extractor, which returns an empty
-string when an answer gives unfenced code followed by stray code fences, so that the
-answer is scored as a failure. The stored records keep only the extracted code, not
-the raw text, so the 3,803 of 288,324 stored records (1.32\%) with an empty
-extraction, 3,453 of them on Qwen-3B and 343 on Qwen-7B, are an upper bound on the
-records affected. Counting every one of them as a test pass and a joint-win (the
-upper bound; Table~S24 of the supplementary material) moves the out-of-sample
-headline, the mean $T$ pass of the lowest safe rate and of the joint-win objective,
-from 0.622 and 0.587 to 0.625 and 0.594; every pre-registered test of the replication
-stays significant, no selection of the replication changes, and the verdicts of K1
-to K8 are unchanged. The most sensitive secondary numbers are the main study's H3
-(plain LoRA minus the prompt alone in directive joint-win, $+0.169$, whose two-arm
-bound is $[0.108, 0.171]$; with every empty extraction counted it is 0.110,
-$p=6.6\times10^{-6}$, still supported) and the Qwen-7B protection under the inherited rule
-($+0.02$, which could change sign, $-0.009$ under the bound); the main study's plain
-edit on Qwen-3B could have 20 rather than 26 of its 60 runs collapsed and a neutral
-pass of 0.426 rather than 0.395; the gain of the selected
-edit over the prompt alone on Qwen-3B in RQ3 ($+0.21$) could fall to 0.15.
+The study measures one quality facet, LCOM4 class cohesion, on one refactoring, Extract
+Class. A passing test bounds behavior preservation from above, and a model that
+changes nothing passes every test, so the neutral pass rate is read only as safety.
+Decoding stops after 448 new tokens, the collapse threshold of 0.30 is absolute (on
+Qwen-7B the base model passes 0.20), and the shipped repetition penalty lowers
+Qwen-7B's base pass rate. The frozen code extractor scores an answer with stray code
+fences as empty, which affects at most 3,803 of 288,324 stored records (1.32\%);
+counting every one of them as a pass and a joint-win moves the out-of-sample headline
+from 0.622 and 0.587 to 0.625 and 0.594 and changes no pre-registered test, no
+selection and no verdict of K1 to K8; only the Qwen-7B protection under the inherited
+rule could change sign ($+0.02$, $-0.009$ under the bound); under the bound the main
+study's plain edit could have 20 rather than 26 of 60 runs collapsed, and the gain of
+the selected edit over the prompt on Qwen-3B could fall from 0.21 to 0.15
+(Table~\ref{S-tab:extract}).
 
 \subsection{Internal validity}\label{sec:threats-internal}
 
-The stored runs use two learning rates and, for the small edit, three values of
-$\lambda$ (four for LoRA on Qwen-3B), the replication three and three; a best learning
-rate has not been located for any approach, and the claim is only that the selected
-settings are safe among those tried. The dense grid of the configuration studies,
-with the task loss alone, finds the joint-win of the small edit highest at an end of
-its seven rates on three of four models (Section~\ref{sec:lr-route}). The validation/test split is a confound: $V$ is
-the 30 inherited easy tasks and $T$ the 36 AI-drafted medium and hard tasks, so a
-difference between $V$ and $T$ mixes held-out status with task difficulty and
-provenance; plain LoRA passed the safety check on $V$ and fell below the base model
-on $T$, and the trained models fail the hard tasks that $V$ does not contain;
-Section~\ref{sec:rules-hardv} quantifies this: no $V$-only rule detects that LoRA on
-Qwen-3B, safe on $V$, passes 0.071 and 0.108 of the hard tasks against the base
-model's 0.667, and 3 of the joint-win objective's 13 picks are safe on $V$ and unsafe on
-the hard tasks. What
-the rule would have seen had $V$ matched $T$ is visible in Table~S6 of the
-supplementary material: restricted to the 6 easy test tasks, the conditions that
-rewrite score 0.35 to 1.00 in directive joint-win, against 0.00 to 0.09 on the 15
-hard ones, so a validation set with the composition of the test set would be a
-better instrument. The 36 tasks of $T$ were drafted with an AI
-coding assistant and may carry the regularities of model-written code. On the stored
-runs the rule, its margin and the split were defined after the benchmark-level
-results had been seen, and the training seeds are shared between selection and
-evaluation; the replication fixes the rule before its runs and separates the seeds,
-but its rule, margin and grid were written after the outcomes on $T$ had been seen,
-so it tests whether the result repeats over training runs, not whether it generalizes
-to new tasks. The rule's relative safety threshold accepted, on Qwen-7B, a setting
-whose validation pass rate only equals the base model's, so that the two primary
-tests there compare approaches with different numbers of edits; the post hoc second
-round's revision was made after the first round's results, dropped the learning rate
-$10^{-3}$ and did not re-run LoRA with \actreg{} or the transferred setting. The
-replication's design is dated by the run ledger, not by a code hash: the module
-entered version control after the runs, so ``written before any run'' rests on the
-ledger's order of selection and test lines. The edited layer was not selected by
-the rule: one layer per model, chosen in the earlier study, was fixed before any run,
-and the three-edit escalation is the only choice of layers the rule makes; the
-replication's layer check (Section~\ref{sec:confirm-res-layer}) finds that layer
-best on one model of four, and on Qwen-7B a quarter of the depth reaches 0.62
-against 0.20 at the fixed layer, so the layer is a selected quantity the rule left
-out, and no result here says which layer the rule would have chosen. Nor is a ranking
-by probe accuracy shown to choose better layers than chance, for training with the
-task loss alone (Section~\ref{sec:layers-probe}).
+A best learning rate has not been located for any approach; the selected settings are
+safe among those tried. $V$ is the 30 inherited easy tasks and $T$ the 36 AI-drafted
+medium and hard tasks, so a difference between them mixes held-out status with
+difficulty and provenance. On the stored runs the rule and the split were defined after
+the results had been seen; the replication fixes the rule before its runs and
+separates the seeds, but its rule, margin and grid were written after the outcomes on
+$T$ had been seen, and its design is dated by the run ledger, not by a code hash. The
+post hoc round on Qwen-7B was revised after the first round's results. The edited
+layer was fixed per model in advance, so it is a selected quantity the rule left out,
+and no result here says which layer the rule would have chosen.
 
 \subsection{External validity}\label{sec:threats-external}
 
-Generalization is not established: the study covers four open code models of 3 to 7
-billion parameters; three have about 3 billion, and the larger one is also the one
-with a weak base model, so no statement about model size is supported, and the
-associations of Section~\ref{sec:repl-changes} are over four models. The replication
-reused the exploratory tasks, so its results repeat over training runs, not over
-tasks; the validation tasks are all easy, and the rule did not detect the loss on the
-hard tasks (Sections~\ref{sec:rq3} and~\ref{sec:rules-hardv}). The one check on
-tasks from other authors, on ClassEval (Section~\ref{sec:rules-classeval}), is
-narrow: it covers one model, Qwen2.5-Coder-3B, four of the 16 groups of the rule
-comparison and the neutral prompt only; 22 of its 41 tasks are merged classes that
-we constructed by fusing two cohesive ClassEval classes, so their intended
-refactoring is known by construction rather than found in practice; and its
-generations often reached the budget of 1,024 new tokens (28 of the base model's 41
-outputs and 329 of the 738 adapter outputs; 36 and 658 at 448 tokens), so its pass
-rates depend in part on the budget, as the change of sign of the K-G1 estimate at
-448 tokens shows, although outputs that reached the budget with code that does not
-parse were at most 0.049 of any adapter setting's. Its safety verdict for the
-regularized edit (K-G3) also depends on the code extractor: 6 of the base model's
-41 outputs and 16 of the 738 adapter outputs hold a class that the frozen extractor
-drops, and under the corrected extractor, a pre-registered sensitivity that by
-design changes no verdict, the edit is 0.057 below the base model, unsafe by the
-paper's rule. All
-adapters train on one corpus of 90 synthetic refactorings, and the benchmark consists
-of 66 self-contained Python classes without dependencies across files or a project
-history; whether the findings hold for data mined from real projects, or for
-refactoring inside a repository, is open. LoRA was run at rank 8 (ranks 4 to 32 in the supplementary rank study only), on all layers
-and, in the configuration studies, on one layer and on ranked and random sets of
-layers; full fine-tuning was run on one layer of two 3B models and on every weight of
-one 1.5B model only, and other parameter-efficient methods were not run.
+The study covers four open code models of 3 to 7 billion parameters, so no statement
+about model size is supported, and the replication reused the exploratory tasks. The
+one check on tasks by other authors, ClassEval, covers one model, four of the 16 groups
+and the neutral prompt; 22 of its 41 tasks are classes we merged; its pass rates
+depend in part on the 1,024-token budget, and its safety verdict for the regularized
+edit on the code extractor. All adapters train on one corpus of 90 synthetic
+refactorings, and the benchmark has 66 self-contained Python classes; data from real
+projects, refactoring inside a repository, and parameter-efficient methods other than
+LoRA are open.
 
 \subsection{Conclusion validity}\label{sec:threats-conclusion}
 
-The follow-up cells have 5 to 12 runs, their intervals are not corrected for
-multiplicity, and several are wide, so the choice between neighboring settings is
-not reliable (Section~\ref{sec:selected}). On
-Granite the base model passes every task, and on Qwen-7B it passes 0.20 of the
-validation tasks, so a paired comparison with the base model sits at a ceiling on one
-model and near a floor on the other, and the relative safety threshold accepts almost
-any setting on Qwen-7B. Intervals describe variation
-over training seeds for a fixed set of tasks, not over a new sample of tasks (the
-ClassEval check's interval also resamples its tasks); RQ3
-gives the over-task intervals for the contrast with the prompt alone, and three of the
-four (Granite, StarCoder2 at the transferred setting, Qwen-7B) include zero. The
-secondary contrasts, the layer check, the added comparisons, the sensitivity
-analysis, the rule comparison and the whole of RQ3 are descriptive and not corrected
-for multiplicity, and the added comparisons and the rule of the post hoc second
-round were chosen with the first results in view. The seventeen predictions of the
-configuration studies are each decided as written, with no correction for
-multiplicity; their intervals are over the 36 test tasks (and, in the top-$k$ study,
-seeds and random draws) and are descriptive except for S6-2 and S6-3.
+The follow-up cells have 5 to 12 runs and wide uncorrected intervals. The base model
+passes every task on Granite and 0.20 of $V$ on Qwen-7B, so comparisons with it sit at
+a ceiling on one model and near a floor on the other. Intervals describe variation
+over training seeds for a fixed set of tasks, and over tasks three of the four gains
+over the prompt alone include zero. The secondary contrasts, the rule comparison, the
+layer check, RQ3 and the seventeen predictions of the configuration studies are not
+corrected for multiplicity.

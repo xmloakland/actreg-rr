@@ -8,6 +8,8 @@
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{placeins}
+%% round 7: references into the separately built main paper (prefix M-)
+\usepackage{xr-hyper}
 
 \newcommand{\actreg}{\textsc{ActReg}}
 \newcommand{\lcomm}{mean-LCOM4}
@@ -24,6 +26,8 @@
 
 %% expandable \input for generated table bodies (a body may start with \multicolumn)
 \makeatletter\newcommand{\rawinput}[1]{\@@input #1 }\makeatother
+%% round 7: after the macros, since the other document's aux uses them
+\externaldocument[M-]{main}
 
 \begin{document}
 
@@ -52,32 +56,38 @@ Code-Model Fine-Tuning Need? Learning Rate, Executable Validation and Selection 
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\thefigure}{S\arabic{figure}}
 
-This supplement holds twenty-five detail tables and one figure of the main paper: the compute of every body
-of evidence (Table~\ref{tab:compute}, Sections~3.5 and~3.7 of the main paper), the
+Sections~\ref{sec:supp-evidence} to~\ref{sec:supp-original} at the end of this supplement hold, unchanged, the parts of the
+main paper that it summarizes: the bodies of evidence, RQ1 in full (the per-model configuration, the rule
+comparison on the stored candidates, the out-of-sample details, the limits of selection on $V$ and the
+configuration studies), RQ2 and RQ3 in full, the threats to validity in full, the replication package in
+full, and every passage that the main paper condensed, in its original wording. Section, table and
+equation numbers without the prefix S refer to the main paper.
+The first part of this supplement holds twenty-five detail tables and one figure of the main paper: the compute of every body
+of evidence (Table~\ref{tab:compute}, Sections~\ref{M-sec:evidence} and~\ref{M-sec:compute} of the main paper), the
 sensitivity of the selection rule on the stored runs (Table~\ref{tab:sens},
-Section~4.5), the design of the pre-specified replication (Table~\ref{tab:confirm},
-Section~5.2.1), its secondary contrasts (Table~\ref{tab:confirm-secondary},
-Section~5.2.3), the tests of the post hoc second round on Qwen-7B
-(Table~\ref{tab:confirm2-tests}, Section~5.2.4), the directive joint-win by task
-difficulty (Table~\ref{tab:eff-diff}, Section~6), the replication's layer check
-(Table~\ref{tab:layer}, Section~5.2.5), the two comparisons added to the replication
-(Table~\ref{tab:added}, Section~5.2.4), the five pre-registered hypotheses of the
-main study (Table~\ref{tab:hyp}, Section~3.5), the per-group picks of the comparison
+Section~\ref{sec:sensitivity}), the design of the pre-specified replication (Table~\ref{tab:confirm},
+Section~\ref{M-sec:confirm-design}), its secondary contrasts (Table~\ref{tab:confirm-secondary},
+Section~\ref{M-sec:confirm-res-test}), the tests of the post hoc second round on Qwen-7B
+(Table~\ref{tab:confirm2-tests}, Section~\ref{M-sec:confirm-res-primary}), the directive joint-win by task
+difficulty (Table~\ref{tab:eff-diff}, Section~\ref{M-sec:rq3}), the replication's layer check
+(Table~\ref{tab:layer}, Section~\ref{M-sec:confirm-res-layer}), the two comparisons added to the replication
+(Table~\ref{tab:added}, Section~\ref{M-sec:confirm-res-primary}), the five pre-registered hypotheses of the
+main study (Table~\ref{tab:hyp}, Section~\ref{M-sec:evidence}), the per-group picks of the comparison
 of selection rules on each model (Tables~\ref{tab:rules-qwen3b}
-to~\ref{tab:rules-qwen7b}, Section~4.6) and the pick-agreement matrix of that
-comparison (Table~\ref{tab:rules-agree}, Section~4.6),
+to~\ref{tab:rules-qwen7b}, Section~\ref{sec:rules}) and the pick-agreement matrix of that
+comparison (Table~\ref{tab:rules-agree}, Section~\ref{sec:rules}),
 the exploratory evaluation on the test tasks (Table~\ref{tab:test},
-Section~5.1), the settings the rule selects on the stored runs
-(Table~\ref{tab:select}, Section~4.4), and the per-run plot of the replication's test
-outcomes (Figure~\ref{fig:confirm-test}, Section~5.2.3), the replication's eight
-pre-registered tests (Table~\ref{tab:confirm-primary}, Section~5.2.4) and the post hoc
+Section~\ref{sec:explore}), the settings the rule selects on the stored runs
+(Table~\ref{tab:select}, Section~\ref{sec:selected}), and the per-run plot of the replication's test
+outcomes (Figure~\ref{fig:confirm-test}, Section~\ref{M-sec:confirm-res-test}), the replication's eight
+pre-registered tests (Table~\ref{tab:confirm-primary}, Section~\ref{M-sec:confirm-res-primary}) and the post hoc
 second round on Qwen-7B, its design, selection and outcomes
-(Table~\ref{tab:confirm2}, Section~5.2.4), and the detail tables of the three
+(Table~\ref{tab:confirm2}, Section~\ref{M-sec:confirm-res-primary}), and the detail tables of the three
 configuration studies (Tables~\ref{tab:factors-s4} to~\ref{tab:factors-s7},
-Sections~4.12 to~4.14), and the sensitivity of the scores to the code extractor
-(Table~\ref{tab:extract}, Section~8.2), and the rule comparison on an external
-benchmark, ClassEval (Table~\ref{tab:classeval}, Section~4.8.1), and a study of the LoRA
-rank (Table~\ref{tab:supp-rank}; Sections~8.1 and~8.4). Table bodies are
+Sections~\ref{sec:lr-route} to~\ref{sec:layers-probe}), and the sensitivity of the scores to the code extractor
+(Table~\ref{tab:extract}, Section~\ref{M-sec:threats-construct}), and the rule comparison on an external
+benchmark, ClassEval (Table~\ref{tab:classeval}, Section~\ref{M-sec:rules-classeval}), and a study of the LoRA
+rank (Table~\ref{tab:supp-rank}; Sections~\ref{M-sec:threats-scope} and~\ref{M-sec:threats-external}). Table bodies are
 written by the analysis scripts of the replication package \citep{actregrr}, those of
 Tables~\ref{tab:factors-s4} to~\ref{tab:factors-s7} by
 \path{paper/manuscript/gen_round3_tables.py} from the reports of the configuration
@@ -85,7 +95,7 @@ studies;
 abbreviations and settings are those of the main paper.
 
 \section*{The pre-registered contrasts of the regularized edit}\label{sec:supp-contrasts}
-Moved from Section~5.2.4 of the main paper, which keeps a summary.
+Moved from Section~\ref{M-sec:confirm-res-primary} of the main paper, which keeps a summary.
 The replication's eight pre-registered tests, its sham arm, the two comparisons added
 after the first results and the post hoc second round on Qwen-7B all concern one
 approach, the regularized small edit; they are the replication's pre-specified tests
@@ -112,7 +122,7 @@ regularized edit's protection exceeds zero at $\lr=10^{-3}$, passed; the check t
 collapse exists in LoRA failed, so the two hypotheses on protecting LoRA were not
 applicable; the directive gain of plain LoRA over the prompt alone was supported; and
 the gate contrast and the equivalence of the two plain approaches were not
-(Section~3.5 of the main paper).
+(Section~\ref{M-sec:evidence} of the main paper).
 
 
 \begin{table}[htb]
@@ -167,7 +177,7 @@ Selection stage & Small edit (rank 8 at the probe layer) and LoRA (rank 8, all l
   each plain and with \actreg{}. $\lr\in\{10^{-4},3\times10^{-4},10^{-3}\}$;
   $\lambda\in\{1,3,10\}$; 24 settings per model. Three new seeds (400--402) per setting,
   scored on the 30 validation tasks $V$ only, under both prompts. \\
-Rule & That of Section~3.6 of the main paper (three seeds per setting; a setting needs
+Rule & That of Section~\ref{M-sec:rule} of the main paper (three seeds per setting; a setting needs
   two completed runs to be eligible). The selection file of each model is
   written once, when the rule is applied, and precedes that model's test runs in the
   ledger (replication package \citep{actregrr}). \\
@@ -236,7 +246,7 @@ Contrast & Neutral pass on $T$ & $p$ & Directive joint-win on $T$ \\
 \begin{table}[htb]
 \caption{Directive joint-win on the test tasks by difficulty label (6 easy, 15 medium
 and 15 hard tasks; mean (SD) over the 20 runs), at the selected settings of
-Table~12 of the main paper.}
+Table~\ref{tab:eff}.}
 \label{tab:eff-diff}
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -249,7 +259,7 @@ Model & Condition & Easy & Medium & Hard \\
 \end{table}
 
 \begin{table}[htb]
-\caption{Pre-specified replication, layer check (Section~5.2.5 of the main paper): one
+\caption{Pre-specified replication, layer check (Section~\ref{M-sec:confirm-res-layer} of the main paper): one
 small edit at the probe layer and at 25\%, 50\% and 75\% of the depth, at the $\lambda$
 and learning rate selected for the edit with \actreg{} on that model; three seeds,
 validation tasks $V$, descriptive. Each cell gives neutral pass / directive joint-win.
@@ -289,9 +299,9 @@ model (Table~\ref{tab:confirm-primary}) reflect the number of edits.
 
 \begin{table}[htb]
 \caption{The two comparisons added to the replication after its first results
-(Section~5.2.4 of the main paper): test tasks $T$, 20 runs per condition, mean (SD).
+(Section~\ref{M-sec:confirm-res-primary} of the main paper): test tasks $T$, 20 runs per condition, mean (SD).
 $^{*}$: condition added; the other rows repeat conditions of the first round
-(Table~11 of the main paper) for comparison.}
+(Table~\ref{M-tab:confirm-test} of the main paper) for comparison.}
 \label{tab:added}
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -305,7 +315,7 @@ Model & Condition & $\lambda$, $\lr$ & Runs & Neutral pass (SD) & Directive join
 \end{table}
 
 \begin{table}[htb]
-\caption{The five pre-registered hypotheses of the main study (Section~3.5 of the main
+\caption{The five pre-registered hypotheses of the main study (Section~\ref{M-sec:evidence} of the main
 paper), as computed by the main study's frozen analysis module and recorded in its
 results file. Small edit and LoRA on Qwen-3B, 60 runs per condition; one-sided paired $t$-tests for
 H1--H3 and equivalence tests (TOST) for H4 and H5, whose $p$ is the larger of the two
@@ -329,7 +339,7 @@ H & Statement & Estimate [95\% CI] & $p$ & Holm level & Status \\
 \end{table}
 
 \begin{table}[htb]
-\caption{Comparison of selection rules (Section~4.6 of the main paper; new
+\caption{Comparison of selection rules (Section~\ref{sec:rules}; new
 re-analysis): per-group picks on Qwen-3B. Every rule sees $V$ only, except the
 training-loss rule, which reads the training logs; the pick is scored
 on $T$ (36 tasks): neutral pass, share of collapsed runs, directive joint-win, share of
@@ -404,7 +414,7 @@ Approach & Rule & $\lr$ & $\lambda$ & Layers & $n$ & pass & Collapsed & joint-wi
 \end{table}
 
 \begin{table}[htb]
-\caption{Pick agreement between selection rules (Section~4.6 of the main paper): the
+\caption{Pick agreement between selection rules (Section~\ref{sec:rules}): the
 share of the 10 multi-candidate groups in which two rules pick the same cell.
 ``Proposed + rewrite'' picks the same cell as ``Proposed'' in every group, so its row
 and column equal those of ``Proposed''. Values from
@@ -432,10 +442,10 @@ Oracle, joint-win ($T$) & 0.30 & 0.90 & 0.80 & 0.60 & 0.70 & 0.80 & 0.50 & 0.60 
 \end{table}
 
 \begin{table}[htb]
-\caption{Exploratory evaluation on the test tasks (Section~5.1 of the main paper): $T$
+\caption{Exploratory evaluation on the test tasks (Section~\ref{sec:explore}): $T$
 (36 tasks), each approach at the setting selected on $V$, mean over training runs.
 $\dagger$: no safe setting on $V$; the rule's fallback. ``Inherited'': \actreg{} at the
-setting of Table~2 of the main paper. Bold: highest value per model and column.}
+setting of Table~\ref{M-tab:transfer} of the main paper. Bold: highest value per model and column.}
 \label{tab:test}
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -472,7 +482,7 @@ Qwen-7B & Base model / prompt alone & -- & 0.19 & 0.58 \\
 
 \begin{table}[htb]
 \caption{Settings selected on the validation tasks $V$ on the stored runs (30 tasks;
-exploratory; Section~4.4 of the main paper).
+exploratory; Section~\ref{sec:selected}).
 ``Safe/tried'': settings that pass the safety check among those available. On Qwen-3B
 the main study's setting ($\lambda=3$, $\lr=10^{-3}$) is also safe; the rule prefers
 $3\times10^{-4}$ on validation joint-win (0.69 against 0.68).}
@@ -481,7 +491,7 @@ $3\times10^{-4}$ on validation joint-win (0.69 against 0.68).}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{lL{3.3cm}cL{4.5cm}c}
 \toprule
-Model & Inherited rule & $p_0$ on $V$ & Selected by the rule of Section~3.6 of the main paper &
+Model & Inherited rule & $p_0$ on $V$ & Selected by the rule of Section~\ref{M-sec:rule} of the main paper &
   Safe/tried \\
 \midrule
 Qwen-3B & one edit, $\lambda=3$, $10^{-3}$ & 0.57 & one edit, $\lambda=3$,
@@ -499,8 +509,8 @@ Qwen-7B & one edit, $\lambda=1$, $10^{-3}$ & 0.20 & three edits, $\lambda=3$, $\
 \begin{figure}[htb]
 \centering
 \includegraphics[width=\linewidth]{figs/fig_confirm_test.pdf}
-\caption{Pre-specified replication (Section~5.2.3 of the main paper): outcomes on the
-test tasks $T$ at the settings of Table~10 of the main paper. Small points: the 20 training runs of a condition;
+\caption{Pre-specified replication (Section~\ref{M-sec:confirm-res-test} of the main paper): outcomes on the
+test tasks $T$ at the settings of Table~\ref{M-tab:confirm-select} of the main paper. Small points: the 20 training runs of a condition;
 large markers: their means; dashed line: the base model (top row) or the directive
 prompt alone (bottom row). The plain small edit has three edits on StarCoder2-3B,
 Granite-3B and Qwen-7B.}
@@ -526,7 +536,7 @@ Model & Test & Pairs & Difference & 95\% CI & $p$ & Holm-adjusted $p$ \\
 \end{tabular}
 \end{table}
 
-\paragraph{The post hoc second round on Qwen-7B (Section~5.2.4 of the main paper).}
+\paragraph{The post hoc second round on Qwen-7B (Section~\ref{M-sec:confirm-res-primary} of the main paper).}
 A post hoc second round on this model only, with a rule revised after the first
 round's results, asks which configuration is safe for each edit when the rule gives
 both the same choice of where to edit; the first round's tests stand as reported, and
@@ -594,14 +604,13 @@ Condition & Edit at & $\lambda$ & $\lr$ & pass / joint-win & pass (SD) & Collaps
 
 \FloatBarrier
 \section*{The configuration studies}\label{sec:supp-factors}
-Detail tables of the three configuration studies (Sections~4.12 to~4.14 of the main
-paper), written by \path{paper/manuscript/gen_round3_tables.py} from the reports
+Detail tables of the three configuration studies (Sections~\ref{sec:lr-route} to~\ref{sec:layers-probe}), written by \path{paper/manuscript/gen_round3_tables.py} from the reports
 \path{runs_factors/k_report.json}, \path{s6_report.json} and \path{s7_report.json} of
 the replication package. Task loss only; outcomes on the 36 test tasks $T$; cell means
 over the seeds present.
 
 \begin{table}[htb]
-\caption{Dense learning-rate grid (Section~4.12 of the main paper): the plain small
+\caption{Dense learning-rate grid (Section~\ref{sec:lr-route}): the plain small
 edit at the probe layer on four models and plain LoRA on two, 200 steps, test tasks.
 Neutral pass; directive joint-win; directive outputs that pass without reducing
 \lcomm{}; refactor rate under the directive prompt with outputs identical to the input
@@ -657,7 +666,7 @@ StarCoder2-3B, LoRA & neutral pass & 0.403 & 0.472 & 0.278 & 0.454 & 0.296 & 0.0
 \end{table}
 
 \begin{table}[htb]
-\caption{Route test (Section~4.12 of the main paper): the small edit at the probe layer
+\caption{Route test (Section~\ref{sec:lr-route}): the small edit at the probe layer
 trained for 800 steps and evaluated after 100, 200, 400 and 800 steps (two seeds).
 Each cell: test neutral pass (final norm of the edit). The equal-product diagonal is
 $2\times10^{-3}$ at 100 steps, $10^{-3}$ at 200, $5\times10^{-4}$ at 400 and
@@ -683,7 +692,7 @@ StarCoder2-3B & $2.5\times10^{-4}$ & 0.611 (1.98) & 0.500 (2.24) & 0.431 (2.34) 
 \end{table}
 
 \begin{table}[htb]
-\caption{Factor study and full fine-tuning (Section~4.13 of the main paper): each
+\caption{Factor study and full fine-tuning (Section~\ref{sec:factors}): each
 level at the rate selected on $V$ (the joint-win objective among the rates within 0.05
 of the base model's $V$ neutral pass; a level with no safe rate, ``no'', enters at its
 lowest rate). Batch levels are keyed by the batch-size-1 rate they were scaled from.
@@ -737,7 +746,7 @@ Qwen-1.5B & base model & -- & -- & -- & 0.611 & -- & -- & -- & -- & -- & -- \\
 \end{table}
 
 \begin{table}[htb]
-\caption{Top-$k$ study (Section~4.14 of the main paper): LoRA on the top $k$ layers of
+\caption{Top-$k$ study (Section~\ref{sec:layers-probe}): LoRA on the top $k$ layers of
 the ranking by probe AUC, on the $k$ deepest layers and on random $k$ layers (mean over
 three draws), at the rate selected on $V$ (seeds 700 and 701; the third seed of the
 confirmatory contrast is in the main text). Top-1 and top-3 on both models, and top-5
@@ -774,7 +783,7 @@ all & 0.569 &  &  & 0.542 &  &  \\
 \end{table}
 
 \begin{table}[htb]
-\caption{Single-layer study (Section~4.14 of the main paper): LoRA on one decoder layer
+\caption{Single-layer study (Section~\ref{sec:layers-probe}): LoRA on one decoder layer
 at a time, $\lr=3\times10^{-4}$, seed 700, test tasks. AUC: mean cross-validated AUC
 of the linear cohesion probe at that layer (mean over five group-shuffled repeats).
 Eleven cells (Qwen-3B layers 13, 25, 27, 32, 35; StarCoder2 layers 6, 12, 13, 20, 25,
@@ -834,6 +843,15 @@ Layer & AUC & Neutral pass & Joint-win & AUC & Neutral pass & Joint-win \\
 \input{sections/supp_extract}
 \input{sections/supp_classeval}
 \input{sections/supp_rank}
+
+%% round 7 (2026-11-05): sections moved verbatim from the main paper, numbered S1--S4
+\renewcommand{\thesection}{S\arabic{section}}
+\input{sections/supp_setting}
+\input{sections/supp_rq1}
+\input{sections/supp_rq23}
+\input{sections/supp_threats}
+\input{sections/supp_package}
+\input{sections/supp_original}
 
 \FloatBarrier
 \bibliographystyle{ACM-Reference-Format}

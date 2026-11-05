@@ -3,87 +3,41 @@
 Functional correctness on executable tasks belongs in the selection of a fine-tuning
 configuration, as a check: the criteria that ignore it pick high rates and ship
 broken code, and only an executable check reveals where nothing is safe, although
-the check does not beat the unconstrained lowest learning rate on average. The
-evidence on six approaches and four code models is that the learning rate a
-criterion picks largely decides whether it ships broken code: out of sample, on the
-16 candidate groups of the replication with every pick scored on the 36 held-out test
-tasks from the same stored training runs, selecting for usefulness or for the lowest
-training loss, or keeping the development-split setting, picks a rate above
-$10^{-4}$ in 8 of 16, 12 of 16 and 5 of 5 groups and leaves 10 of 16, 11 of 16 and 5
-of 5 unsafe, against 6 of 16 for the lowest learning rate among the settings safe on
-30 validation tasks. The pre-specified joint-win objective did not hold up: the
-lowest safe rate does as well or better (test pass 0.622 against 0.587; difference
-0.035, $[0.003, 0.079]$), and neither is better on joint-win (difference $-0.013$,
-$[-0.043, 0.013]$). On 41 external ClassEval tasks, in the four groups of
+the check does not beat the unconstrained lowest learning rate on average and its
+pre-stated strict test fails. On six
+approaches and four code models, out of sample, on the 16 candidate groups of the
+replication with every pick scored on the 36 held-out test tasks from the same stored
+training runs, selecting for usefulness or for the lowest training loss, or keeping
+the development-split setting, picks a rate above $10^{-4}$ in 8 of 16, 12 of 16 and
+5 of 5 groups and leaves 10 of 16, 11 of 16 and 5 of 5 unsafe, against 6 of 16 for
+the lowest learning rate among the settings safe on 30 validation tasks. The
+pre-specified joint-win objective did not hold up: the lowest safe rate does as well
+or better (test pass 0.622 against 0.587; difference 0.035, $[0.003, 0.079]$; the
+alternatives were written after the fact), and
+neither is better on joint-win. On 41 external ClassEval tasks, in the four groups of
 Qwen2.5-Coder-3B only, the difference between the two rules is not resolved ($+0.012$,
-$[-0.057, 0.083]$, against $+0.111$ for the same groups on the test tasks here) and
-is negative on the point estimate at the 448-token budget ($-0.016$); that check does
-not re-estimate the 16-group comparison, and, in this one-model check, the objective's
-regularized one-layer edit is safe on the point estimate under the frozen extractor
-($+0.065$, $[-0.130, 0.260]$), not under the corrected one ($-0.057$). The constraint is not shown to do more than the lowest rate
-alone on average, and its pre-stated strict test fails; what the executable
-validation set provides is the report that in 4 of the 16 groups nothing in the
-searched space is safe, two of them already with three edited layers and two with
-all-layer LoRA, so that none of their settings should be shipped and the approach
-itself must change. On the stored candidates, where the objective is
-in-sample, the same rule families separated in the same way. Selection from
-validation tasks has three further limits: easy validation tasks do not see the loss
-on hard tasks (LoRA on Qwen2.5-Coder-3B passes the check and collapses on the hard
-tasks); near-ties leave the pick to chance (4 of 13 stored picks rest on a margin of
-0.03 or less); and the edited layer, fixed per model in advance, also needs
-selecting, since in the replication's layer check a single regularized edit on
-Qwen2.5-Coder-7B reaches 0.62 at a quarter of the depth against 0.20 at the fixed
-layer.
+$[-0.057, 0.083]$). What the executable validation set provides is the report that
+in 4 of the 16 groups nothing in the searched space is safe, so that none of their
+settings should be shipped and the approach itself must change. Easy validation tasks
+do not see the loss on hard tasks, near-ties leave the pick to chance, and the edited
+layer also needs selecting.
 
-Three configuration studies, with the task loss alone and 17 predictions frozen
-before their runs, show how the learning rate acts and what else must be chosen.
-Raising the rate above $10^{-4}$ lowers the neutral pass rate on all four models,
-while the directive joint-win has no common peak; in a post hoc decomposition 0.639
-to 1.000 of the directive outputs reduce \lcomm{} in every cell of the dense grid, so
-the joint-win there follows whether the refactored output still passes. The total
-update is part of the route on each model and all of it on neither: equal products of
-rate and steps do not equalize the neutral pass rate on Qwen2.5-Coder-3B (range ratio
-0.973), and on StarCoder2-3B they do on the point estimate (0.292,
-$[0.081, 0.818]$) while the pass rate follows the edit norm only weakly
-($\rho=-0.478$). Within a
-grid of batch sizes, edited layers, LoRA placements and one-layer full fine-tuning on
-two models, the rate explains more of the variance in safety than the choice itself
-(eta-squared 0.700 and 0.778), yet at one rate the single trained layer moves the
-neutral pass rate from 0.028 to 0.889 on StarCoder2-3B, where LoRA on one layer is
-safer than LoRA on all layers by 0.380 and 0.417; full fine-tuning of every weight of
-a 1.5B model is not shown to be more useful than the small edit ($+0.009$,
-$[-0.111, 0.130]$, in joint-win; the criterion holds on the point estimate) and lowers
-the neutral pass rate by 0.60 or more from $3\times10^{-5}$. In these studies, for the
-plain edit trained with the task loss, the probe layer was not special; layers ranked
-by probe accuracy are not resolved from random layers (pooled gap $-0.057$,
-$[-0.133, 0.020]$); a layer's probe accuracy showed no association with how useful it
-was to train in the single-layer sweep ($|\rho|\le0.16$, one seed); and
-StarCoder2-3B's fragile band of layers 19 to 21 is unexplained.
-
-Under the rule, in a replication whose rule, seeds and tests were written before its
-runs, by approach: the plain edit is safe with one layer on Qwen2.5-Coder-3B and
-breaks the code on StarCoder2-3B and Granite-3B, where it had no safe setting with
-one edit or three and was tested with three, and is useful nowhere; the regularized one-layer edit is non-inferior to the base model on all four
-models, more useful than the prompt alone on Qwen2.5-Coder-3B ($+0.21$) and
-Granite-3B ($+0.08$), and on StarCoder2-3B and Granite-3B safe because it leaves 89\%
-and 97\% of the neutral outputs unchanged; three edits, plain or regularized, are
-the safe configuration on Qwen2.5-Coder-7B, where at an equal number of edits the
-regularizer adds nothing; plain LoRA is safe on the two Qwen models and the most
-useful approach on Qwen2.5-Coder-3B; regularized LoRA is safe on Qwen2.5-Coder-7B
-only, and adding the regularizer to LoRA helps on no model. The pre-registered
-contrasts of the regularized edit against the plain edit and LoRA favoured it on the
-three 3B models and are neutral at an equal number of edits on the fourth. Every
-condition that rewrites fails almost all of the hard test tasks (directive joint-win
-0.00 to 0.09), and a rewrite constraint changes no pick, because no candidate that
-rewrites passes the safety check on the validation tasks. The results repeat over
-training runs, not over new tasks, apart from the one-model check on ClassEval.
+In the configuration studies, raising the rate above $10^{-4}$ lowers the neutral pass
+rate on all four models, and, within one factor study's grid on two models, the rate explains
+more of the variance in safety than the factor level, although at one rate the single trained layer moves
+the neutral pass rate from 0.028 to 0.889. Under the rule, in a replication whose rule,
+seeds and tests were written before its runs, the regularized one-layer edit is
+non-inferior to the base model on all four models, on two of them because it leaves
+89\% and 97\% of the neutral outputs unchanged; three edits, plain or regularized, are
+the safe configuration on Qwen2.5-Coder-7B; plain LoRA is safe on the two Qwen models;
+and adding the regularizer to LoRA helps on no model. Every condition that rewrites
+fails almost all of the hard test tasks. The results repeat over training runs, not
+over new tasks, apart from the one-model check on ClassEval.
 
 \paragraph{Future work.}
 A prospective run of the lowest learning rate among the safe settings, written down
-before its runs and scored on new training runs and new tasks, which no analysis here
-provides, with the edited layer selected on the validation tasks like the other
-quantities and the same layer options for every approach; with it a repaired rule
-(an absolute pass rate, the tie rule, a rewrite constraint with candidates that can satisfy it, a validation set with
-tasks of the deployment's difficulty), more models and methods, and data mined from
-real projects. The configuration studies leave LoRA's rank, the batch size of LoRA, the
-regularized approaches and the cause of fragile layers untested.
+before its runs and scored on new training runs and new tasks, with the edited layer
+selected on the validation tasks and the same layer options for every approach; a
+repaired rule (an absolute pass rate, the tie rule, a rewrite constraint with
+candidates that can satisfy it, a validation set with tasks of the deployment's
+difficulty); more models and methods; and data mined from real projects.

@@ -4,7 +4,7 @@
 %% commit 2080f0d). NUMBERS_K.md, round 5.
 \FloatBarrier
 \section*{The rule comparison on an external benchmark (ClassEval)}\label{sec:supp-classeval}
-Section~4.8.1 of the main paper. The design, its predictions and its analysis were
+Section~\ref{M-sec:rules-classeval} of the main paper. The design, its predictions and its analysis were
 committed and tagged (\texttt{classeval-confirm-design-v1}) before anything was
 generated on the 41 held-out tasks built from ClassEval \citep{du2023classeval}; the
 check scores stored adapters and trains nothing. Model Qwen2.5-Coder-3B, neutral
@@ -37,7 +37,7 @@ outside the check's trimmed scope.
 
 \begin{table}[htb]
 \caption{The rule comparison on 41 held-out ClassEval tasks (19 natural, 22 merged),
-Qwen2.5-Coder-3B, neutral prompt (Section~4.8.1 of the main paper; frozen-prediction
+Qwen2.5-Coder-3B, neutral prompt (Section~\ref{M-sec:rules-classeval} of the main paper; frozen-prediction
 check). Upper block: per group, the setting each rule picked on $V$ (learning rate,
 and $\lambda$ for the regularized approaches), the mean neutral pass of the two picks
 at 1,024 new tokens (lowest safe rate / objective), and the lowest safe rate minus the

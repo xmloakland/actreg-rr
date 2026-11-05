@@ -101,9 +101,7 @@ inherited intervention ($3.3\times10^{4}$); \emph{three edits},
 the same edit at three layers, the last being the probe layer ($9.8\times10^{4}$);
 and \emph{LoRA} \citep{hu2022lora}, rank 8, $\alpha=16$, on the q, k, v, o, gate, up
 and down projections of all layers ($\approx1.5\times10^{7}$), which differs from the
-small edit in three ways at once, since it changes the weights and not the residual
-stream, acts on all layers, and has several hundred times as many trainable
-parameters. The \emph{prompt only}, the base model with the directive prompt, trains
+small edit in where it acts, on how many layers and in size. The \emph{prompt only}, the base model with the directive prompt, trains
 nothing and is the reference for usefulness. In the main study and the replication
 the small edit is also run with the \emph{sham}. In every regularized approach the
 alignment term is computed on the residual output of the probe layer with the frozen
@@ -121,98 +119,61 @@ correction is applied; the intervals are descriptive.
 
 \subsection{Bodies of evidence}\label{sec:evidence}
 
-The rule is developed (RQ1) and first evaluated (RQ2) on the stored runs of the main
-study and of four exploratory follow-up experiments, every run evaluated on the 66
-benchmark tasks with no seeds shared between blocks; the replication is specified in
-Section~\ref{sec:confirm}, and three configuration studies added to RQ1 are described
-at the end of this section; Table~S1 of the supplementary material counts the runs of
-the main study, the follow-up experiments and the replication.
+The rule is developed on the stored runs of the main study and of four exploratory
+follow-up experiments, every run evaluated on the 66 benchmark tasks with no seeds shared
+between blocks; the replication is specified in Section~\ref{sec:confirm}, and
+Table~\ref{S-tab:compute} of the supplementary material counts the runs.
 
 \paragraph{Main study (pre-specified).}\label{sec:study1}
 The main study compares the small edit and LoRA on Qwen-3B, each plain, with \actreg{}
 and with the sham, with 60 training runs per condition (seeds 100--159). The small edit
-keeps the inherited values ($\lambda=3$, $\lr=10^{-3}$). LoRA's values
+keeps the inherited values ($\lambda=3$, $\lr=10^{-3}$); LoRA's values
 ($\lambda=0.3$, $\lr=3\times10^{-4}$) were chosen by the \emph{inherited rule}, the
-highest joint-win on the development split under the neutral prompt, over
-$\lambda\in\{0.3,1,3,10\}$ and $\lr\in\{10^{-4},3\times10^{-4},10^{-3}\}$, before any
-benchmark generation (five settings tied, and the tie-break gave the weakest term). A
-secondary block runs the small edit on the three other models (24 runs per
-condition, seeds 100--123, $\lr=10^{-3}$), with $\lambda$ chosen per model by the
+highest joint-win on the development split under the neutral prompt, before any
+benchmark generation. A secondary block runs the small edit on the three other models
+(24 runs per condition, $\lr=10^{-3}$), with $\lambda$ chosen per model by the
 inherited rule. Five hypotheses, four outcome-neutral checks, the sample size and the
-analysis were committed to the replication repository before data collection
-(commit \texttt{9d7439e}, tag \texttt{design-freeze-2026-09-30}; the repository's
-history was rewritten on 17 October 2026 to correct the author identity, so the hash
-recorded inside the frozen design file, \texttt{07e9609}, names the commit that was
-current when the design was frozen, the parent of the freeze commit, in the
-pre-rewrite history)
-\citep{chambers2013registered,lakens2017equivalence,holm1979simple}. The five
-hypotheses were one-sided $t$-tests (paired where both arms vary; two of them
-equivalence tests) with Holm
-correction at 0.05; Table~S9 of the supplementary material gives every outcome. Two
-of its results are used here: its positive control, that the protection of the small
-edit exceeds zero (one-sided paired $t$-test), passed with $p<10^{-13}$
-(Section~\ref{sec:intro}); its check that a collapse exists in LoRA failed (plain LoRA
-0.56 against the base model's 0.59, not 0.15 below it), so by a rule stated in advance
-the two hypotheses on protecting LoRA were not applicable. Of the other three, the
-directive gain of plain LoRA over the prompt alone was supported, and the gate
-contrast and the equivalence of the two plain approaches in directive joint-win were
-not (Table~S9). Six pilot runs (seeds 50--55) are pooled with the stored condition of
-the same setting in the validation/test analysis.
+analysis were committed to the replication repository before data collection (tag
+\texttt{design-freeze-2026-09-30}; Section~\ref{S-sec:supp-evidence} gives the
+commit history) \citep{chambers2013registered,lakens2017equivalence,holm1979simple}.
+Two of its results are used here: its positive control, that the protection of the
+small edit exceeds zero, passed with $p<10^{-13}$; its check that a collapse exists in
+LoRA failed (plain LoRA 0.56 against the base model's 0.59), so by a rule stated in
+advance the two hypotheses on protecting LoRA were not applicable
+(Table~\ref{S-tab:hyp} gives every outcome).
 
 \paragraph{Follow-up experiments (exploratory).}
-Four experiments were designed after the main study, none pre-specified, each changing
-one factor, all with new seeds (200--211 and 300--304): a learning-rate swap on Qwen-3B
-(LoRA at $10^{-3}$, the small edit at $3\times10^{-4}$ and $10^{-3}$, plain and with
-\actreg{}; 12 runs per condition), the small edit at layers 5, 15, 25 and 35 on
-Qwen-3B with the term always read at layer 25 (6 runs), a per-model grid on the three
+Four experiments were designed after the main study, each changing one factor, all
+with new seeds: a learning-rate swap on Qwen-3B (12 runs per condition), the small
+edit at layers 5, 15, 25 and 35 on Qwen-3B (6 runs), a per-model grid on the three
 other models ($\lambda\in\{0,1,3,10\}$, $\lr\in\{3\times10^{-4},10^{-3}\}$; 5 runs per
-cell), and one edit at the relative depth of Qwen-3B's probe layer (layers 21 and 19 on
-StarCoder2 and Qwen-7B) and three edits on Qwen-3B, StarCoder2 and Qwen-7B (5 runs).
+cell), and one and three edits at other layers (5 runs).
 
 \paragraph{Validation/test analysis (exploratory).}\label{sec:split}
-The 66 tasks are split by provenance: the 30 inherited tasks
-form the validation set $V$, and the 36 new tasks the test set $T$. The stored per-task
-records of every run are re-scored on $V$ and on $T$; selection rules see $V$ only,
-and the comparison of selection rules in Section~\ref{sec:rules} is a new
-re-analysis of the same stored records. Two
-limits apply (Section~\ref{sec:threats}): the split and the rule were defined after the
+The 66 tasks are split by provenance: the 30 inherited tasks form the validation set
+$V$, and the 36 new tasks the test set $T$. The stored per-task records of every run
+are re-scored on $V$ and on $T$; selection rules see $V$ only. Two limits apply
+(Section~\ref{sec:threats}): the split and the rule were defined after the
 benchmark-level results had been seen, and a setting is evaluated on $T$ with the
 training runs that were scored on $V$, so the test tasks are held out but the training
 seeds are not. The replication removes the second limit and reduces the first.
 
 \paragraph{Configuration studies (predictions frozen before their runs).}\label{sec:factors-design}
-Three frozen designs, written after the comparison of selection rules, ask how the
-learning rate acts and which other configuration choices matter
-(Sections~\ref{sec:lr-route} to~\ref{sec:layers-probe}); we call their runs the
-configuration studies. The first covers a dense learning-rate grid with a route test
-and a factor study with full fine-tuning on one smaller model, the second a top-$k$
-layer study and the third a single-layer study. Each design and its predictions were
-committed to the replication repository before its cells ran (tags
-\texttt{factors-design-v1}, \texttt{s6-design-v2} and \texttt{s7-design-v1}), with
-one exception: 11 of the 66 single-layer cells (LoRA at $3\times10^{-4}$, seed 700;
-Qwen-3B layers 13, 25, 27, 32 and 35, StarCoder2 layers 6, 12, 13, 20, 25 and 29) had
-already run in the factor and top-$k$ studies before the single-layer design was
-tagged, and are shared with it by key (S7-4 rests on one of them, S7-2 partly). Each
-prediction is reported as held, not held or not
-resolved, as its design defines; the studies are new runs, exploratory with respect to
-the replication. All train with the task loss alone ($\lambda=0$, no regularizer) on
-the inherited corpus, with Adam at a constant learning rate, a batch size of one and
-200 steps unless stated, and seeds 700 and 701 (700 alone in the single-layer
-study), and are scored on $T$ under both prompts with the decoding of
-Section~\ref{sec:data-bench}, and on $V$ where a rate is selected (the factor study,
-full fine-tuning and the top-$k$ study). There a setting is chosen on $V$ by the
-joint-win objective among the rates within 0.05 of the base model's $V$ neutral pass
-rate; results are on $T$, and a cell is the mean over its seeds. A third
-seed, 702, was added by rules fixed in the designs: in the factor study for every
-level whose selected test joint-win was within 0.15 of the reference's after two
-seeds (for full fine-tuning, where the design names no reference, the small edit was
-used as the reference), in the dense grid at the two rates bracketing each model's
-largest drop in neutral pass, and in the layer study for its confirmatory contrast;
-so some cells rest on three seeds and others on two. One such run, full fine-tuning
-at $10^{-4}$ with seed 702, stopped at a non-finite gradient and is reported missing,
-not imputed. Intervals are 95\% percentile bootstrap intervals over the 36 test tasks
-(10,000 draws, paired across the cells compared; the layer study also resamples seeds
-and random draws), descriptive except where a prediction is decided on one.
+Three designs, written after the comparison of selection rules, ask how the learning
+rate acts and which other configuration choices matter
+(Section~\ref{sec:config-studies}): a dense learning-rate grid with a route test and a
+factor study with full fine-tuning on one smaller model; a top-$k$ layer study; and a
+single-layer study. Each design and its predictions were committed before its cells
+ran (tags \texttt{factors-design-v1}, \texttt{s6-design-v2} and
+\texttt{s7-design-v1}), except 11 of the 66 single-layer cells, which had already run
+in the other studies and are shared by key. All train with the task loss alone
+($\lambda=0$), with Adam at a constant rate, batch size one and 200 steps unless
+stated, on seeds 700 and 701 (700 alone in the single-layer study; a third seed, 702,
+where the designs' rules add it), are scored on $T$ under both prompts, and choose a
+setting on $V$, where they choose one, by the joint-win objective among the rates
+within 0.05 of the base model's $V$ neutral pass. Intervals are 95\% percentile
+bootstrap intervals over the 36 test tasks, descriptive except where a prediction is
+decided on one (Section~\ref{S-sec:factors-design-full}).
 
 \subsection{Protocol: configuring each approach without the test tasks}\label{sec:rule}
 
@@ -253,23 +214,23 @@ The neutral pass rate is a constraint and the directive joint-win the objective.
 flagged setting is still run in the test stage, so that the comparison is reported,
 and the flag is carried with it. The rule was written after the stored runs, so on
 them it may be fitted to them (exploratory; in-sample in the comparison of
-Section~\ref{sec:rules}); the replication wrote it down before any of its runs
+Section~\ref{S-sec:rules}); the replication wrote it down before any of its runs
 (Section~\ref{sec:confirm-design}).
 
 \subsection{Compute and environment}\label{sec:compute}
 
 All runs used one NVIDIA RTX~3090 (24\,GB), with the software stack pinned to that of
 the inherited stack (PyTorch~2.6.0, \texttt{transformers}~5.5.4, \texttt{peft}~0.19.1).
-Table~S1 of the supplementary material gives the cost of every body of evidence per
+Table~\ref{S-tab:compute} of the supplementary material gives the cost of every body of evidence per
 model from the run ledgers; the four ledgers total 267.6 GPU-hours
-(Section~\ref{sec:selcost} for the selection cost). The configuration studies have a
+(Section~\ref{sec:limits} for the selection cost). The configuration studies have a
 ledger of their own and are not included in this total.
 
 \paragraph{Use of AI tools in the conduct of this research.}
 Generative AI assistants (Anthropic's Claude, through the Claude Code command-line
 interface) were used under author direction: to propose design options for the
 experiments, from which the authors selected; to draft, debug and run the
-experimental harness and the rule-comparison script of Section~\ref{sec:rules}; to
+experimental harness and the rule-comparison script of Section~\ref{S-sec:rules}; to
 compute the statistics reported from the per-task records it emitted; to write the
 plotting code; to draft the 36 new benchmark tasks and their tests
 (Section~\ref{sec:data-bench}); and to draft and revise the prose. The authors specified every analysis, reviewed all generated code

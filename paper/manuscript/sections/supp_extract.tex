@@ -1,7 +1,7 @@
 %% Supplement: sensitivity of the scores to the code extractor (input from supplement.tex).
 \FloatBarrier
 \section*{Sensitivity of the scores to the code extractor}\label{sec:supp-extract}
-Section~8.2 of the main paper. Every stored record was scored with the frozen scoring
+Section~\ref{M-sec:threats-construct} of the main paper. Every stored record was scored with the frozen scoring
 rule, whose code extractor returns an empty string when an answer gives unfenced code
 followed by stray code fences; the answer is then scored as a failure. The records
 keep the extracted code only, not the raw model text (0 of 288,324 records store
@@ -24,12 +24,12 @@ replication stays significant, and the verdicts of K1 to K8 are unchanged. The a
 is in the replication package (\path{runs_gap/extract_audit/report.md}).
 
 \begin{table}[htb]
-\caption{Sensitivity of the scores to the code extractor (Section~8.2 of the main
+\caption{Sensitivity of the scores to the code extractor (Section~\ref{M-sec:threats-construct} of the main
 paper). Upper block: stored records and records with an empty extraction, per body of
 evidence. Lower block: selected numbers as stored and under the upper bound, in which
 every empty extraction counts as a test pass and a joint-win. OOS: the out-of-sample
-rule comparison, same source (Section~4.8); in-sample: the 10 multi-candidate groups
-(Section~4.6); unsafe: groups whose pick is more than 0.05 below the base model's $T$
+rule comparison, same source (Section~\ref{M-sec:rules-oos}); in-sample: the 10 multi-candidate groups
+(Section~\ref{sec:rules}); unsafe: groups whose pick is more than 0.05 below the base model's $T$
 pass.}
 \label{tab:extract}
 \centering\footnotesize

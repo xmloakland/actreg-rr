@@ -16,9 +16,9 @@ Qwen2.5-Coder-3B-Instruct a rank-8 edit of the residual stream at one layer, tra
 plain at a learning rate of $10^{-3}$, passes the tests on 0.40 of 66 tasks under a
 neutral prompt, below the base model's 0.59, with 26 of its 60 training runs collapsed;
 at $3\times10^{-4}$ the same edit passes 0.64, with 1 of 12 runs collapsed
-(Section~\ref{sec:grid}). On StarCoder2-3B and Granite-3B the same lower rate leaves
+(Section~\ref{sec:permodel}). On StarCoder2-3B and Granite-3B the same lower rate leaves
 the plain edit unsafe (0.26 and 0.25), and on Qwen2.5-Coder-7B no one-layer setting
-in the grid reaches the base model's 0.20 (Table~\ref{tab:grid}). The usual
+in the grid reaches the base model's 0.20 (Section~\ref{sec:permodel}). The usual
 development criterion, the best score on a split held out from the training data,
 does not expose the collapse, because that split comes from the generator that
 produced the training data and not from tasks with tests
@@ -58,24 +58,21 @@ are safe because they leave the code unchanged?
 \end{description}
 
 \paragraph{Findings.}
-\emph{RQ1 (exploratory; out-of-sample re-analysis):} out of sample, the lowest
-learning rate among the settings safe on $V$ matches or beats the pre-specified
-joint-win objective (test pass 0.622 against 0.587), the usefulness-only and
-lowest-loss rules pick a rate above $10^{-4}$ in half or more of the groups and leave
-most of them unsafe, and only the executable check reveals the quarter of the groups
-in which nothing in the searched space is safe; on 41 external ClassEval tasks, for
-the four groups of Qwen2.5-Coder-3B and with predictions frozen before the run, the
-difference between the two rules is not resolved ($+0.012$, $[-0.057, 0.083]$;
-Section~\ref{sec:rules-classeval}).
-\emph{RQ1 (configuration studies; predictions frozen before their runs; task loss
-only):} a higher rate lowers the neutral pass rate on every model, while the
-joint-win, which follows whether the refactored outputs still pass, has no common
-peak; within a grid of batch sizes, edited layers, LoRA placements and one-layer full
-fine-tuning the rate explains more of the variance in safety than the choice itself,
-although at one rate the single trained layer moves the neutral pass rate from 0.03
-to 0.89; full fine-tuning of a 1.5B model is not shown to be more useful than the
-small edit (the criterion holds on the point estimate); and
-layers ranked by probe accuracy are not resolved from random layers.
+\emph{RQ1 (exploratory; out-of-sample re-analysis):} the learning rate a selection criterion picks
+largely decides whether the fine-tuned model breaks the code. The lowest learning rate
+among the settings safe on $V$ matches or beats the pre-specified joint-win objective
+(test pass 0.622 against 0.587); the criteria that do not check correctness on
+executable tasks (usefulness only, the lowest training loss, the development split)
+pick a rate above $10^{-4}$ in 8 of 16, 12 of 16 and 5 of 5 groups and leave most of
+them unsafe; and only the executable check reveals the quarter of the groups in which
+nothing in the searched space is safe. On 41 external ClassEval tasks, for the four
+groups of Qwen2.5-Coder-3B, the difference between the two rules is not resolved.
+\emph{RQ1 (configuration studies, predictions frozen before their runs, task loss
+only):} a higher rate lowers the neutral pass rate on every model; within one grid of
+batch sizes, edited layers, LoRA placements and one-layer full fine-tuning on two
+models the rate explains more of the variance in safety than the choice itself, although at one rate the single trained layer moves the neutral pass
+rate from 0.03 to 0.89; and layers ranked by probe accuracy are not resolved from
+random layers.
 \emph{RQ2 (pre-specified; one post hoc round):} under the rule, the regularized
 one-layer edit is safe on all four models, the plain edit on Qwen-3B with one layer
 and on Qwen-7B with three, and plain LoRA on two models, while adding the regularizer
@@ -86,80 +83,45 @@ condition that rewrites fails the hard tasks almost entirely.
 
 \paragraph{What is new, if the answer is a low learning rate.}
 That a small learning rate makes fine-tuning more stable is known
-\citep{mosbach2021stability}, and the rule this study ends with is close to it; what
-the study adds is the evidence a configuration of code-model fine-tuning needs, and
-what goes wrong without it. The criteria in common use often pick high rates and
-then ship broken code: on Qwen2.5-Coder-3B's plain edit, the development-split criterion, the
-lowest training loss and the usefulness-only rule all pick a learning rate of
-$10^{-3}$, whose fine-tuned model passes 0.46 of the held-out tasks against the base
-model's 0.61, whereas the lowest rate among the settings safe on the validation tasks,
-$10^{-4}$, passes 0.79 (out of sample, scored on the same stored training runs;
-Section~\ref{sec:rules-oos}). And the smallest rate alone is not a procedure: where no
-setting in the searched space is safe, which happens for a quarter of the approach
-and model pairs here, two of them already with three edited layers and two with
-all-layer LoRA, only an executable validation set says so, and the practitioner
-learns not to ship any of their settings or to change the approach; a validation set
-of easy tasks cannot say it for hard ones. The principle the study supports is that
-functional correctness on executable tasks belongs in the selection of a
-configuration, as a check: the criteria that ignore it (usefulness only, the lowest
-training loss, the development split) pick a rate above $10^{-4}$ in 8 of 16, 12 of
-16 and 5 of 5 groups and leave most of them unsafe, and only
-an executable check reveals the groups where nothing is safe. The check is not shown
+\citep{mosbach2021stability}, and the rule this study ends with is close to it; what the study adds is the evidence a configuration of
+code-model fine-tuning needs, and what goes wrong without it. The criteria in common
+use often pick high rates and then ship broken code: on Qwen2.5-Coder-3B's plain edit,
+the development-split criterion, the lowest training loss and the usefulness-only rule
+all pick a learning rate of $10^{-3}$, whose fine-tuned model passes 0.46 of the
+held-out tasks against the base model's 0.61, whereas the lowest rate among the
+settings safe on the validation tasks, $10^{-4}$, passes 0.79
+(Section~\ref{sec:rules-oos}). And the smallest rate alone is not a procedure: where
+no setting in the searched space is safe, only an executable validation set says so,
+and a validation set of easy tasks cannot say it for hard ones. The check is not shown
 to beat the lowest rate taken without it on average, and the strict test that every
-rule with the constraint does at least as well as every rule without it fails
-(Section~\ref{sec:rules-oos}).
+rule with the constraint does at least as well as every rule without it fails.
 
 \paragraph{Contributions.}
-(1)~An empirical study of what evidence the configuration of code-model fine-tuning
-needs, on six approaches and four code models: which learning rate a selection
-criterion picks largely decides whether the fine-tuned model breaks the code, the
-criteria that do not check correctness on executable tasks (usefulness only, the
-lowest training loss, the development split) pick a rate above $10^{-4}$ in half or
-more of the groups, against 3 of 16 for the lowest safe rate, and an executable
-validation set is what reveals that an approach has no safe setting in the searched
-space, so that none of its settings should be shipped (RQ1). (2)~A pre-specified
-selection objective, the highest validation joint-win among the safe settings,
-tested against eight alternative selection procedures in-sample and seven out of
+(1)~An empirical study, on six approaches and four code models, of what evidence the
+configuration of code-model fine-tuning needs: the learning rate a criterion picks,
+an executable validation set, and its limits (RQ1). (2)~A pre-specified selection
+objective tested against eight alternative procedures in-sample and seven out of
 sample, on the same candidates, validation data and held-out tasks, with every
-out-of-sample pick scored from the same stored selection-stage runs (240 evaluation
-cells): the objective fails out of sample, and the lowest learning rate among the
-safe settings does as well or better. The comparison reports regret on both axes,
-hit rates against two oracles, a pick-agreement matrix and a budget curve, and it
-sets out the limits that easy validation tasks, near-ties and a fixed edited layer
-impose (RQ1). (3)~A pre-specified evaluation of six
-approaches under the rule on four models, including the pre-registered hypotheses of
-the main study and a replication written before its runs, with one post hoc round
-reported as such (RQ2). (4)~An analysis that separates a model that refactors safely
-from one that has stopped refactoring, and a rewrite constraint that makes the
-trade-off explicit (RQ3). (5)~Three configuration studies whose 17 predictions were
-frozen before their runs (5 held, 10 not held, 2 not resolved): how the learning rate
-acts on safety and on the joint-win, whether batch size, training length, the edited
-layer, LoRA on one layer or all, and full fine-tuning of one layer or of every weight
-matter once the rate is chosen, and whether layers ranked by probe accuracy, or any
-single layer, are better places to train (RQ1).
+out-of-sample pick scored from the same stored runs: the objective fails out of
+sample, and the lowest safe learning rate does as well or better (RQ1). (3)~Three
+configuration studies whose 17 predictions were frozen before their runs (5 held, 10
+not held, 2 not resolved) on how the learning rate acts and which other choices
+matter (RQ1). (4)~A pre-specified evaluation of six approaches under the rule on four
+models, with one post hoc round reported as such (RQ2), and an analysis that
+separates a model that refactors safely from one that has stopped refactoring (RQ3).
 
 \paragraph{Status of the evidence.}\label{sec:status}
-Five labels are used throughout. \emph{Pre-specified}: the five hypotheses of the
-main study on Qwen-3B, committed before data collection (tag
-\texttt{design-freeze-2026-09-30}; Section~\ref{sec:study1}), and the design of the
-replication, dated by the order of its run ledger (Section~\ref{sec:confirm-design}).
-\emph{Exploratory}: the follow-up experiments, the validation/test split, the rule
-itself and its sensitivity, all written after the stored runs had been seen
-(Section~\ref{sec:split}). \emph{Post hoc}: the second round on Qwen-7B, designed
-after the first round's results, and the effectiveness analysis of RQ3.
-\emph{New re-analysis}: the comparison of selection rules on the stored grid and on
-the replication's candidates (Sections~\ref{sec:rules} to~\ref{sec:rules-ties}), in which the joint-win objective is
-in-sample on the grid and prospective on the replication, and every other rule is
-defined after the fact, when the test-stage outcomes of the joint-win picks were
-known; only the selection-stage outcomes that decide the out-of-sample comparison
-were produced after every rule was fixed (Section~\ref{sec:threats-scope}).
-\emph{Frozen-prediction studies}: the three configuration studies
-(Sections~\ref{sec:lr-route} to~\ref{sec:layers-probe}), new runs whose designs and
-predictions were committed before any of their cells ran
-(Section~\ref{sec:factors-design}); they are exploratory with respect to the
-replication. The check of the rule comparison on ClassEval
-(Section~\ref{sec:rules-classeval}) has the same label: stored adapters scored under a
-design and predictions committed before any generation on its tasks. Each result paragraph carries its label.
-Sections~\ref{sec:background} and~\ref{sec:method} give the background and the
-setting, Sections~\ref{sec:rq1}--\ref{sec:rq3} answer the three questions, and
-Sections~\ref{sec:discussion}--\ref{sec:conclusion} discuss, qualify and conclude.
+Each result carries one of five labels. \emph{Pre-specified}: the main study's five
+hypotheses (Section~\ref{sec:study1}) and the replication's design
+(Section~\ref{sec:confirm-design}). \emph{Exploratory}: the follow-up experiments, the
+validation/test split and the rule itself, all written after the stored runs had been
+seen (Section~\ref{sec:split}). \emph{Post hoc}:
+the second round on Qwen-7B and RQ3. \emph{New re-analysis}: the comparison of
+selection rules, in which every rule but the joint-win objective is defined after the
+fact, when the test-stage outcomes of the joint-win picks were known
+(Section~\ref{sec:threats-scope}). \emph{Frozen-prediction studies}: the
+configuration studies, whose designs and predictions were committed before their
+runs, and the ClassEval check, which scored stored adapters under a design and
+predictions committed before any generation; both are exploratory with respect to the
+replication. The supplementary material gives every section that is
+summarized here in full.
