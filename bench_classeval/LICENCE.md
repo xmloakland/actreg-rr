@@ -22,3 +22,8 @@ follow the stricter one (non-commercial, attribution):
 `d32357cf319e50e9c8d8dab5ea876c72b0fd321b`): Apache-2.0 per its dataset card. The data
 stays in `E:\bench_data\evalplus\`; only our smoke results (which include model
 completions, not the test data) are stored under `evalplus_smoke/`.
+
+**Source check, 2026-11-05.** The README of github.com/FudanSELab/ClassEval states: "This
+repository is under MIT license." and "But the data is distributes through CC BY-NC 4.0
+license." (quoted verbatim, typo included). The stricter terms above therefore stand: CC BY-NC
+4.0 for the data, so derived tasks and model outputs stay out of git.
