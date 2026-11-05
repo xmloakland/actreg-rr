@@ -10,9 +10,9 @@ seeds 700 to 702) and StarCoder2-3B (rate $3\times10^{-4}$; ranks 4 to 32, seeds
 702), plus Qwen2.5-Coder-3B at the next rate up as a neighbour. Outcomes are the neutral
 pass rate and the directive joint-win on the 36 test tasks. The design, its predictions
 and its analysis code were committed and tagged (\texttt{rank-design-v1}) before any study
-cell was run; the run's log records uncommitted changes in the harness at its start, and
-the only committed change to the harness since the tag is one new file that the rank code
-does not use. Intervals are hierarchical percentile bootstraps (seeds, then tasks; 10,000
+cell was run; the run's log records uncommitted changes in the harness at its start (the
+check also counts untracked files), and the only committed change to the harness since the
+tag is one new file, untracked until later that morning, that the rank code does not use. Intervals are hierarchical percentile bootstraps (seeds, then tasks; 10,000
 draws, seed 20261103).
 
 Three things went differently from the plan, and we state them first. (1) The
@@ -21,8 +21,9 @@ identical on 35 of the 36 tasks, where the gate requires 36. The gate's rank-8 p
 reran seed 700 of each model's rank-8 cell, reproduced it exactly. The pre-registered fail
 action required rerunning all seven stored rank-8 trainings in this study and reporting the
 paper's rank-8 values beside the contrasts, not in them. This was not done: the runner
-reran only the base cells, and every R2, R3 and R4 contrast below, including the ones that
-are held, uses the stored rank-8 cells. (2) The three-hour budget ended the run before six
+reran only the base cells. Every R3 and R4 contrast below, including the held ones, and the
+scale-arm contrast with rank 8 use the stored rank-8 cells; R2 compares each rank with the
+rerun base cells. (2) The three-hour budget ended the run before six
 of its 82 jobs, all in the neighbour row, as the design expected: there, ranks 4 and 32
 have one seed. (3) The prediction that safety falls with the size of the update (R5) needs
 the mean update size of all eight Qwen2.5-Coder-3B cells; two of them lack their second

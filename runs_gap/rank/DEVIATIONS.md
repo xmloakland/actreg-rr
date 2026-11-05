@@ -20,7 +20,7 @@ tag), report.json/.md.
 3. Verdicts: R2, R3, R4, R5 not resolved (combined). Per contrast: R2 qwen3b r4 held, r16 and r32 not
    resolved; R3 qwen3b r4 held, others not resolved; R4 sc2_3b r16 held, others not resolved.
 
-Added after the verifier pass (2026-11-05 11:20):
+Added after the verifier pass (2026-11-05 11:08):
 4. R1's rate step: the 3e-4 side has seed 700 only for every rank in the mean (r4 and r32 have no seed 701,
    so the per-seed mean over ranks exists for 700 only); the 1e-4 side has seeds 700 and 701. report.json's
    "seeds": [700, 701] records the plan, not the cells used.
@@ -30,4 +30,8 @@ Added after the verifier pass (2026-11-05 11:20):
    be reconstructed; the only committed harness change since the tag is gap_classeval_altx.py (new file,
    not imported by gap_rank*), and gap_rank*.py at HEAD equal the tag.
 7. Consequence of item 1 stated in the paper: the fail action also required K's r8 values to be reported
-   beside, not in, the contrasts; every R2/R3/R4 contrast (including the held ones) uses them.
+   beside, not in, the contrasts; every R3/R4 contrast (including the held ones) and the scale-arm
+   contrast with r8 use them; R2 compares each rank with the rerun base cells (no r8 cell).
+   On item 6: the dirty check (factors_run.py, git status --porcelain -- harness) also counts untracked
+   files; gap_classeval_altx.py was untracked until 2a816ef (08:10). Consistent with an
+   untracked-files-only flag; not proven.
