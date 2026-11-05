@@ -1,0 +1,4 @@
+{"kind": "probe", "split": "smoke", "model": "qwen3b", "family": "base", "batch_n": 12, "sec": 99.6, "peak_gb": 6.59, "max_out_tokens": 1024}
+{"kind": "probe", "split": "smoke", "model": "qwen3b", "family": "base", "batch_n": 41, "sec": 96.2, "peak_gb": 8.61, "max_out_tokens": 1024}
+{"kind": "probe", "split": "smoke", "model": "qwen3b", "family": "F2", "batch_n": 12, "sec": 158.6, "peak_gb": 7.29, "max_out_tokens": 1024}
+{"kind": "probe", "split": "smoke", "model": "qwen3b", "family": "F2", "batch_n": 41, "sec": 150.8, "peak_gb": 10.85, "max_out_tokens": 1024}
