@@ -1,0 +1,84 @@
+LAUNCH 2026-11-05 12:52:29 commit 83ca9920bfa8668bcf494a75f80c1cc278435adb tag rank-completion-v1
+git status --porcelain -- harness (explains the START line's dirty flag):
+?? harness/mailer_log.txt
+?? harness/temperature_log.txt
+== (A) budget-cut jobs
+[2026-11-05 12:52:32] START command: C:\Users\yangx\miniconda3\envs\actreg2\python.exe -m actreg2.gap_rank --run --cells-from ../runs_gap/rank/completion_cells_A.json --max-hours 1.5
+[2026-11-05 12:52:32] commit: 83ca9920bfa8668bcf494a75f80c1cc278435adb (harness has uncommitted changes)
+[2026-11-05 12:52:38] env: {"python": "3.11.16", "platform": "Windows-10-10.0.26300-SP0", "torch": "2.6.0+cu124", "transformers": "5.5.4", "cuda": "12.4", "gpu": "NVIDIA GeForce RTX 3090", "bitsandbytes": "0.50.2"}
+[2026-11-05 12:52:38] output: D:\actreg_rr\runs_gap\rank adapters: E:\actreg_gap\rank shared (read only): D:\actreg_rr\runs_factors
+[2026-11-05 12:52:38] GPU lock acquired: E:\gpu_lock
+[2026-11-05 12:52:38] GATE record exists (D:\actreg_rr\runs_gap\rank\repro\gate.json): passed False
+[2026-11-05 12:52:38] GATE FAILED; K's r8 cells shared; K's base cells rerun in this tree (fail action)
+[2026-11-05 12:52:38] rank study seeds [700, 701, 702]: 14 jobs, 0 shared (read from runs_factors), 6 to run (2 train, 4 eval), about 0.3 GPU-h, budget left 1.50 h
+[12:52:42] loading Qwen/Qwen2.5-Coder-3B-Instruct @ 488639f1ff808d1d3d0ba301aef8c11461451ec5
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:   0%|          | 1/434 [00:00<00:48,  8.97it/s]Loading weights:  12%|█▏        | 51/434 [00:00<00:01, 276.74it/s]Loading weights:  23%|██▎       | 99/434 [00:00<00:00, 359.18it/s]Loading weights:  34%|███▍      | 147/434 [00:00<00:00, 395.29it/s]Loading weights:  44%|████▍     | 193/434 [00:00<00:00, 412.17it/s]Loading weights:  54%|█████▍    | 235/434 [00:00<00:00, 409.60it/s]Loading weights:  64%|██████▍   | 279/434 [00:00<00:00, 408.64it/s]Loading weights:  75%|███████▌  | 327/434 [00:00<00:00, 415.73it/s]Loading weights:  86%|████████▋ | 375/434 [00:00<00:00, 416.62it/s]Loading weights:  97%|█████████▋| 423/434 [00:01<00:00, 422.80it/s]Loading weights: 100%|██████████| 434/434 [00:01<00:00, 398.15it/s]
+[2026-11-05 12:54:56] TRAIN fx__qwen3b__F2r4@all__bs1__st200__lr0.0003__s701 sec 123.7 vram 11.54 loss 0.1085->0.0000 n_params 7483392 edit_norm 6.953
+[2026-11-05 12:56:52] TRAIN fx__qwen3b__F2r32@all__bs1__st200__lr0.0003__s701 sec 115.2 vram 12.19 loss 0.1085->0.0000 n_params 59867136 edit_norm 16.82
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Passing `generation_config` together with generation-related arguments=({'max_new_tokens'}) is deprecated and will be removed in future versions. Please pass either a `generation_config` object OR all generation parameters explicitly, but not both.
+[13:00:34]   fxT__fx__qwen3b__F2r4@all__bs1__st200__lr0.0003__s701__neutral: pass 0.556 joint 0.556 parse 1.000
+[2026-11-05 13:00:34] EVAL fxT__fx__qwen3b__F2r4@all__bs1__st200__lr0.0003__s701__neutral sec 221.1 pass 0.556 joint 0.556 n 36
+[13:04:09]   fxT__fx__qwen3b__F2r4@all__bs1__st200__lr0.0003__s701__directive: pass 0.583 joint 0.583 parse 1.000
+[2026-11-05 13:04:09] EVAL fxT__fx__qwen3b__F2r4@all__bs1__st200__lr0.0003__s701__directive sec 214.8 pass 0.583 joint 0.583 n 36
+[13:07:38]   fxT__fx__qwen3b__F2r32@all__bs1__st200__lr0.0003__s701__neutral: pass 0.583 joint 0.583 parse 1.000
+[2026-11-05 13:07:38] EVAL fxT__fx__qwen3b__F2r32@all__bs1__st200__lr0.0003__s701__neutral sec 208.4 pass 0.583 joint 0.583 n 36
+[13:11:02]   fxT__fx__qwen3b__F2r32@all__bs1__st200__lr0.0003__s701__directive: pass 0.556 joint 0.556 parse 1.000
+[2026-11-05 13:11:02] EVAL fxT__fx__qwen3b__F2r32@all__bs1__st200__lr0.0003__s701__directive sec 203.3 pass 0.556 joint 0.556 n 36
+[2026-11-05 13:11:03] END exit=0 {"done": 6, "skipped": 8, "remaining": 0, "excluded": 0, "stopped_on_budget": false, "hours": 0.31, "shared": 0, "gate_passed": false, "hours_total": 0.31}
+(A) exit 0 2026-11-05 13:11:04
+== (B) r8 rerun
+[2026-11-05 13:11:06] START command: C:\Users\yangx\miniconda3\envs\actreg2\python.exe -m actreg2.gap_rank --run --rerun-r8 --max-hours 1.5
+[2026-11-05 13:11:06] commit: 0cae3afb17466bc8d183bca1f1f3d4bca8802be1 (harness has uncommitted changes)
+[2026-11-05 13:11:12] env: {"python": "3.11.16", "platform": "Windows-10-10.0.26300-SP0", "torch": "2.6.0+cu124", "transformers": "5.5.4", "cuda": "12.4", "gpu": "NVIDIA GeForce RTX 3090", "bitsandbytes": "0.50.2"}
+[2026-11-05 13:11:12] output: D:\actreg_rr\runs_gap\rank adapters: E:\actreg_gap\rank shared (read only): D:\actreg_rr\runs_factors
+[2026-11-05 13:11:12] GPU lock acquired: E:\gpu_lock
+[2026-11-05 13:11:12] GATE record exists (D:\actreg_rr\runs_gap\rank\repro\gate.json): passed False
+[2026-11-05 13:11:12] GATE FAILED; K's r8 cells rerun in this tree (fail action applied in full, --rerun-r8); K's base cells rerun in this tree (fail action)
+[2026-11-05 13:11:12] rank study seeds [700, 701, 702]: 103 jobs, 0 shared (read from runs_factors), 21 to run (7 train, 14 eval), about 0.7 GPU-h, budget left 1.50 h
+[13:11:15] loading Qwen/Qwen2.5-Coder-3B-Instruct @ 488639f1ff808d1d3d0ba301aef8c11461451ec5
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:   0%|          | 1/434 [00:00<00:57,  7.52it/s]Loading weights:  12%|█▏        | 51/434 [00:00<00:01, 259.64it/s]Loading weights:  21%|██        | 89/434 [00:00<00:01, 309.47it/s]Loading weights:  30%|███       | 131/434 [00:00<00:00, 347.32it/s]Loading weights:  39%|███▉      | 171/434 [00:00<00:00, 353.32it/s]Loading weights:  50%|████▉     | 215/434 [00:00<00:00, 376.61it/s]Loading weights:  59%|█████▉    | 255/434 [00:00<00:00, 377.59it/s]Loading weights:  68%|██████▊   | 294/434 [00:00<00:00, 379.86it/s]Loading weights:  78%|███████▊  | 339/434 [00:00<00:00, 392.61it/s]Loading weights:  88%|████████▊ | 383/434 [00:01<00:00, 394.77it/s]Loading weights:  97%|█████████▋| 423/434 [00:01<00:00, 392.87it/s]Loading weights: 100%|██████████| 434/434 [00:01<00:00, 365.57it/s]
+[2026-11-05 13:13:14] TRAIN fx__qwen3b__F2@all__bs1__st200__lr0.0001__s700 sec 107.8 vram 11.61 loss 0.1110->0.0000 n_params 14966784 edit_norm 4.387
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Passing `generation_config` together with generation-related arguments=({'max_new_tokens'}) is deprecated and will be removed in future versions. Please pass either a `generation_config` object OR all generation parameters explicitly, but not both.
+[13:16:42]   fxT__fx__qwen3b__F2@all__bs1__st200__lr0.0001__s700__neutral: pass 0.500 joint 0.139 parse 1.000
+[2026-11-05 13:16:42] EVAL fxT__fx__qwen3b__F2@all__bs1__st200__lr0.0001__s700__neutral sec 207.5 pass 0.500 joint 0.139 n 36
+[13:19:56]   fxT__fx__qwen3b__F2@all__bs1__st200__lr0.0001__s700__directive: pass 0.556 joint 0.556 parse 1.000
+[2026-11-05 13:19:56] EVAL fxT__fx__qwen3b__F2@all__bs1__st200__lr0.0001__s700__directive sec 193.1 pass 0.556 joint 0.556 n 36
+[2026-11-05 13:21:26] TRAIN fx__qwen3b__F2@all__bs1__st200__lr0.0001__s701 sec 90.5 vram 11.61 loss 0.1085->0.0000 n_params 14966784 edit_norm 4.292
+[13:24:11]   fxT__fx__qwen3b__F2@all__bs1__st200__lr0.0001__s701__neutral: pass 0.806 joint 0.111 parse 1.000
+[2026-11-05 13:24:11] EVAL fxT__fx__qwen3b__F2@all__bs1__st200__lr0.0001__s701__neutral sec 164.2 pass 0.806 joint 0.111 n 36
+[13:26:54]   fxT__fx__qwen3b__F2@all__bs1__st200__lr0.0001__s701__directive: pass 0.611 joint 0.611 parse 1.000
+[2026-11-05 13:26:54] EVAL fxT__fx__qwen3b__F2@all__bs1__st200__lr0.0001__s701__directive sec 162.1 pass 0.611 joint 0.611 n 36
+[13:26:54] loading bigcode/starcoder2-3b @ 733247c55e3f73af49ce8e9c7949bf14af205928
+Loading weights:   0%|          | 0/483 [00:00<?, ?it/s]Loading weights:   5%|▍         | 24/483 [00:00<00:01, 239.52it/s]Loading weights:  14%|█▍        | 69/483 [00:00<00:01, 294.30it/s]Loading weights:  24%|██▍       | 117/483 [00:00<00:01, 316.81it/s]Loading weights:  33%|███▎      | 159/483 [00:00<00:00, 350.37it/s]Loading weights:  41%|████      | 197/483 [00:00<00:00, 326.90it/s]Loading weights:  49%|████▉     | 239/483 [00:00<00:00, 354.13it/s]Loading weights:  57%|█████▋    | 277/483 [00:00<00:00, 321.95it/s]Loading weights:  66%|██████▌   | 318/483 [00:00<00:00, 345.56it/s]Loading weights:  74%|███████▍  | 357/483 [00:01<00:00, 320.54it/s]Loading weights:  84%|████████▍ | 405/483 [00:01<00:00, 338.63it/s]Loading weights:  91%|█████████ | 440/483 [00:01<00:00, 317.85it/s]Loading weights:  98%|█████████▊| 473/483 [00:01<00:00, 273.03it/s]Loading weights: 100%|██████████| 483/483 [00:01<00:00, 316.19it/s]
+[2026-11-05 13:28:09] TRAIN fx__sc2_3b__F2@all__bs1__st200__lr0.0003__s700 sec 64.2 vram 10.75 loss 0.0933->0.0000 n_params 11919360 edit_norm 6.715
+[13:29:59]   fxT__fx__sc2_3b__F2@all__bs1__st200__lr0.0003__s700__neutral: pass 0.417 joint 0.417 parse 1.000
+[2026-11-05 13:29:59] EVAL fxT__fx__sc2_3b__F2@all__bs1__st200__lr0.0003__s700__neutral sec 109.7 pass 0.417 joint 0.417 n 36
+[13:31:55]   fxT__fx__sc2_3b__F2@all__bs1__st200__lr0.0003__s700__directive: pass 0.472 joint 0.472 parse 1.000
+[2026-11-05 13:31:55] EVAL fxT__fx__sc2_3b__F2@all__bs1__st200__lr0.0003__s700__directive sec 116.1 pass 0.472 joint 0.472 n 36
+[2026-11-05 13:33:03] TRAIN fx__sc2_3b__F2@all__bs1__st200__lr0.0003__s701 sec 67.1 vram 10.75 loss 0.0907->0.0000 n_params 11919360 edit_norm 7.053
+[13:34:56]   fxT__fx__sc2_3b__F2@all__bs1__st200__lr0.0003__s701__neutral: pass 0.667 joint 0.667 parse 1.000
+[2026-11-05 13:34:56] EVAL fxT__fx__sc2_3b__F2@all__bs1__st200__lr0.0003__s701__neutral sec 113.6 pass 0.667 joint 0.667 n 36
+[13:36:50]   fxT__fx__sc2_3b__F2@all__bs1__st200__lr0.0003__s701__directive: pass 0.583 joint 0.556 parse 1.000
+[2026-11-05 13:36:50] EVAL fxT__fx__sc2_3b__F2@all__bs1__st200__lr0.0003__s701__directive sec 113.6 pass 0.583 joint 0.556 n 36
+[2026-11-05 13:37:53] TRAIN fx__sc2_3b__F2@all__bs1__st200__lr0.0003__s702 sec 62.6 vram 10.75 loss 0.1259->0.0000 n_params 11919360 edit_norm 8.142
+[13:39:51]   fxT__fx__sc2_3b__F2@all__bs1__st200__lr0.0003__s702__neutral: pass 0.278 joint 0.278 parse 1.000
+[2026-11-05 13:39:51] EVAL fxT__fx__sc2_3b__F2@all__bs1__st200__lr0.0003__s702__neutral sec 117.7 pass 0.278 joint 0.278 n 36
+[13:41:45]   fxT__fx__sc2_3b__F2@all__bs1__st200__lr0.0003__s702__directive: pass 0.417 joint 0.417 parse 1.000
+[2026-11-05 13:41:45] EVAL fxT__fx__sc2_3b__F2@all__bs1__st200__lr0.0003__s702__directive sec 114.0 pass 0.417 joint 0.417 n 36
+[13:41:46] loading Qwen/Qwen2.5-Coder-3B-Instruct @ 488639f1ff808d1d3d0ba301aef8c11461451ec5
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:   4%|▍         | 17/434 [00:00<00:02, 165.81it/s]Loading weights:  15%|█▍        | 63/434 [00:00<00:01, 301.65it/s]Loading weights:  23%|██▎       | 99/434 [00:00<00:01, 321.82it/s]Loading weights:  33%|███▎      | 145/434 [00:00<00:00, 372.43it/s]Loading weights:  42%|████▏     | 183/434 [00:00<00:00, 363.88it/s]Loading weights:  51%|█████     | 221/434 [00:00<00:00, 367.27it/s]Loading weights:  61%|██████    | 265/434 [00:00<00:00, 383.55it/s]Loading weights:  70%|███████   | 304/434 [00:00<00:00, 384.77it/s]Loading weights:  81%|████████  | 351/434 [00:00<00:00, 399.17it/s]Loading weights:  92%|█████████▏| 399/434 [00:01<00:00, 402.48it/s]Loading weights: 100%|██████████| 434/434 [00:01<00:00, 383.25it/s]
+[2026-11-05 13:43:38] TRAIN fx__qwen3b__F2@all__bs1__st200__lr0.0003__s700 sec 101.8 vram 11.61 loss 0.1110->0.0000 n_params 14966784 edit_norm 9.913
+[13:46:16]   fxT__fx__qwen3b__F2@all__bs1__st200__lr0.0003__s700__neutral: pass 0.639 joint 0.639 parse 1.000
+[2026-11-05 13:46:16] EVAL fxT__fx__qwen3b__F2@all__bs1__st200__lr0.0003__s700__neutral sec 157.9 pass 0.639 joint 0.639 n 36
+[13:48:51]   fxT__fx__qwen3b__F2@all__bs1__st200__lr0.0003__s700__directive: pass 0.611 joint 0.611 parse 1.000
+[2026-11-05 13:48:51] EVAL fxT__fx__qwen3b__F2@all__bs1__st200__lr0.0003__s700__directive sec 154.8 pass 0.611 joint 0.611 n 36
+[2026-11-05 13:50:16] TRAIN fx__qwen3b__F2@all__bs1__st200__lr0.0003__s701 sec 84.5 vram 11.61 loss 0.1085->0.0000 n_params 14966784 edit_norm 8.822
+[13:53:02]   fxT__fx__qwen3b__F2@all__bs1__st200__lr0.0003__s701__neutral: pass 0.500 joint 0.500 parse 0.972
+[2026-11-05 13:53:02] EVAL fxT__fx__qwen3b__F2@all__bs1__st200__lr0.0003__s701__neutral sec 166.0 pass 0.500 joint 0.500 n 36
+[13:55:41]   fxT__fx__qwen3b__F2@all__bs1__st200__lr0.0003__s701__directive: pass 0.306 joint 0.306 parse 0.694
+[2026-11-05 13:55:41] EVAL fxT__fx__qwen3b__F2@all__bs1__st200__lr0.0003__s701__directive sec 158.1 pass 0.306 joint 0.306 n 36
+[2026-11-05 13:55:41] END exit=0 {"done": 21, "skipped": 82, "remaining": 0, "excluded": 0, "stopped_on_budget": false, "hours": 0.74, "shared": 0, "gate_passed": false, "hours_total": 0.74}
+(B) exit 0 2026-11-05 13:55:42
+CHAIN END A=0 B=0
