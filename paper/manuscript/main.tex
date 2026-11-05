@@ -52,43 +52,28 @@ Selection Rules}
   \country{USA}}
 
 \begin{abstract}
-Fine-tuning a code model to refactor can break the code: asked only to rewrite a
-class, the fine-tuned model returns one that fails tests the original passed. Whether
-it does depends on the learning rate, the edited layers and any method-specific
-regularization strength, and the safe configuration differs by model. We study what
-evidence choosing that configuration needs, for six approaches (one-layer and
-three-layer residual edits and all-layer LoRA, each plain or with a probe-guided
-activation regularizer from earlier work \citep{actreg}) on four code models, with 30
-validation tasks with executable tests and 36 held-out test tasks. Out of sample, on
-the 16 candidate groups of a replication with every pick scored from the same stored
-training runs, the learning rate a criterion picks largely decides whether it ships
-broken code: selecting for usefulness or for the lowest training loss, or keeping the
-development-split setting, picks a rate above $10^{-4}$ in 8 of 16, 12 of 16 and 5 of
-5 groups and leaves 10 of 16, 11 of 16 and 5 of 5 unsafe on the test tasks, against 6
-of 16 for the lowest learning rate among the safe settings. A pre-specified objective, the highest
-validation joint-win among the settings safe on the validation tasks, did not hold
-up: the lowest learning rate among those safe settings does as well or better (test
-pass 0.622 against 0.587; difference 0.035, 95\% interval $[0.003, 0.079]$; joint-win
-difference $-0.013$, $[-0.043, 0.013]$), in an after-the-fact comparison of 16 groups
-with three training runs per outcome. The executable validation set is what reveals
-the 4 groups in which nothing in the searched space is safe, already escalated to
-three edits or all-layer LoRA, so that none of their settings should be shipped,
-although on average the check does not beat taking the lowest rate without it; its
-tasks, all easy, cannot see a loss on hard tasks. Under the rule, the regularized one-layer edit is safe on all four models, on
-two of them because it leaves 89\% and 97\% of outputs unchanged; three edits are the
-safe configuration on Qwen2.5-Coder-7B; plain LoRA is safe on two models, and adding
-the regularizer to LoRA helps on none. Three further studies, with the task loss alone and
-predictions frozen before their runs, find that a higher rate lowers the neutral pass
-rate on every model while the joint-win, which follows whether the refactored outputs
-still pass, has no common peak; that within a grid of batch sizes, edited layers, LoRA
-placements and one-layer full fine-tuning the rate explains more of the variance in
-safety than the choice itself, although at one rate the single trained layer moves
-the neutral pass rate from 0.03 to 0.89; that full fine-tuning of a 1.5B model is not
-shown to be more useful than the small edit (the criterion holds on the point
-estimate); and that layers ranked by probe accuracy are not
-resolved from random layers (gap $-0.057$, $[-0.133, 0.020]$). Results repeat over
-training runs, not over tasks; on 41 external ClassEval tasks, for one model, the
-difference between the lowest safe rate and the objective is not resolved.
+Fine-tuning a code model to refactor can break the code, returning classes that fail
+tests the original passed, and the safe configuration (learning rate, edited layers,
+regularization strength) differs by model. We study what evidence choosing that
+configuration needs, for six approaches, one with an activation regularizer from
+earlier work \citep{actreg}, on four code models, with 30 executable validation tasks
+and 36 held-out test tasks. Out of sample, on a replication's 16 candidate groups,
+the learning rate a criterion picks largely decides whether it ships broken code: selecting for usefulness or for
+the lowest training loss, or keeping the development-split setting, picks a rate
+above $10^{-4}$ in 8 of 16, 12 of 16 and 5 of 5 groups and leaves 10 of 16, 11 of 16
+and 5 of 5 unsafe on the test tasks, against 6 of 16 for the lowest safe learning
+rate. A pre-specified objective, the best validation joint-win among safe settings,
+did not hold up: the lowest safe rate does as well or better (test pass 0.622 against
+0.587; difference 0.035, 95\% interval $[0.003, 0.079]$, after the fact); on 41
+external ClassEval tasks, for one model, the difference is not resolved. Only the
+executable validation set reveals the 4 groups in which nothing searched is safe,
+though on average it does not beat the lowest rate, and its easy tasks miss
+losses on hard tasks. Under the rule, the regularized one-layer edit is safe on all
+four models, on two because it leaves 89\% and 97\% of outputs unchanged; three edits
+are safe on Qwen2.5-Coder-7B; plain LoRA is safe on two models, and the regularizer
+helps LoRA on none. In three frozen-prediction studies, the rate explains more of the
+variance in safety than the choice itself. Results repeat over training runs, not
+over tasks.
 \end{abstract}
 
 %% ACM CCS 2012 concepts, reused from the authors' previous paper.

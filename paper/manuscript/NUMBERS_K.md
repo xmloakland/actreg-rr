@@ -860,3 +860,26 @@ at 147e13c). The ClassEval smoke results (`bench_classeval/smoke/smoke.md`) are 
 | 18 adapter cells (6 settings x 3 seeds), 738 = 18 x 41 outputs; batches of 12 | ceD "Scope" item 2, "Generation and scoring"; celed (18 K lines, n 41 each, bs 12) |
 | licence: ClassEval repository README: code MIT, data CC BY-NC 4.0; HF dataset card at the pinned revision MIT (coordinator, 2026-11-05; LICENCE.md records CC BY-NC 4.0 from the brief and the card MIT); stricter terms followed, derived tasks and outputs kept out of the package; manifest holds ids, metrics and hashes only (10) | ceL; ceM.licence |
 | pinned Hugging Face revision fef204b3... (10: "a pinned revision") | ceB "Source" |
+
+### Round 5, verifier pass (2026-11-05): extractor sensitivity of the ClassEval check, two-arm bounds, abstract
+
+Sources added: `ceX` = `runs_gap/classeval/heldout/report_altx.json` (+ `report_altx.md`; module
+`harness/actreg2/gap_classeval_altx.py`), commit 2a816ef, the design's second pre-registered sensitivity
+(ceD "Sensitivity", "Extraction (K-A)"); `ex4` as in round 4 (`runs_gap/extract_audit/report.md`, commit bb7ee44);
+`pr4` and the practice DESIGN.md as in round 4.
+
+| number / fact (where used) | source |
+|---|---|
+| stray-fence quirk at 1,024 tokens: 6 of 41 base outputs, 16 of 738 adapter outputs (4.8.1, 08, S25) | ce.descriptive.base/neutral.quirk_empty_with_class 6; ce.descriptive.K/neutral.quirk_empty_with_class 16 |
+| at 448 tokens: 2 of 41, 11 of 738 (S25) | ce448.descriptive base/neutral and K/neutral quirk_empty_with_class |
+| corrected extractor: base neutral pass 0.585; quirk 0 / 0; base parses 41 of 41, adapters 735 of 738; budget hits unchanged 28 / 329 (4.8.1, S25) | ceX.base.qwen3b/neutral.test_pass 0.585366; ceX.descriptive base/neutral (pass 24, parses 41, hit_max_new 28, quirk 0), K/neutral (pass 292, parses 735, hit_max_new 329, quirk 0) |
+| adapters' passes unchanged under it (4.8.1, S25) | ceX.descriptive.K/neutral.pass 292 = ce.descriptive.K/neutral.pass 292; ceX.K.rules_neutral_pass means = ce's; ceX.K.K-G1.contrast.per_group = ce's |
+| K-G3 under it: -0.057 [-0.244, +0.130], not held (unsafe, below -0.05) (4.8.1, 08, 09, S25) | ceX.K.K-G3.per_model.qwen3b (estimate -0.056911, lo -0.243902, hi 0.130081, safe false); ceX.K.K-G3.verdict "not held" |
+| K-G1 under it unchanged +0.012 [-0.057, +0.083], not resolved (4.8.1, S25) | ceX.K.K-G1.contrast; ceX.K.K-G1.verdict |
+| a sensitivity never changes a verdict | ceD "Sensitivity (pre-registered, CPU, after the run; never changes a verdict)" |
+| 448: base below 0.30 is flagged weak (4.8.1, S25) | ce448.K.K-G3.per_model.qwen3b.weak_base true; ceD "Floor" (pass below 0.30 flagged "weak") |
+| two-arm bounds: positive control +0.348 in [0.317, 0.355]; H3 +0.169 in [0.108, 0.171] (S24 text, 08) | ex4 report.md section 4, "Two-arm contrasts, full bound" rows "Positive control" and "H3" |
+| main study Qwen-3B plain edit: neutral pass 0.395 -> 0.426, collapsed runs 26 -> 20 of 60 under the bound (08, S24 row) | ex4 report.md section 4 rows "Qwen-3B plain edit, neutral pass (main study)" and "..., collapsed runs of 60" |
+| PB1/PB2 written when the final-loss rule's result was already known (04 RQ1 answer) | runs_gap/practice/DESIGN.md header ("Already known when this was written: ... its lowest-final-training-loss rule (R-loss) and its results") |
+| default rate out of sample, same source (descriptive): 5 groups, 2 unsafe, mean T pass 0.607 (4.8) | pr4.rows.practice["P-default"].oos_same_source_pooled (n_groups 5, unsafe_T 2, mean_T_neutral 0.60741) |
+| abstract cut to 298 words (whitespace tokens of the abstract body); every number in it already has a row above | main.tex |

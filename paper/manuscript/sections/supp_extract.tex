@@ -10,9 +10,14 @@ count of empty extractions is an upper bound on the records affected. The bound
 re-runs every analysis of this paper on a copy of the run trees in which each empty
 extraction counts as a test pass and a joint-win (3,803 records); the copy with the
 records unchanged reproduces the stored results of the main study, the replication,
-its second round, RQ3 and the rule comparison. A value under a better extractor lies
-between the stored value and the bound, or below the bound if the recovered code
-fails its test. Of the empty extractions, 3,453 are on Qwen-3B, 343 on Qwen-7B, 5 on
+its second round, RQ3 and the rule comparison. For a single rate, a value under a better
+extractor lies between the stored value and the bound, or below the bound if the
+recovered code fails its test. A difference between two arms can move either way,
+from the stored value minus the shift of the subtracted arm to the stored value plus
+the shift of the other: the main study's positive control (\actreg{} minus the plain
+edit, neutral pass, $+0.348$) lies in $[0.317, 0.355]$ and H3 ($+0.169$) in
+$[0.108, 0.171]$; the upper-bound column of Table~\ref{tab:extract} counts both arms'
+empty extractions at once. Of the empty extractions, 3,453 are on Qwen-3B, 343 on Qwen-7B, 5 on
 StarCoder2, 2 on Qwen2.5-Coder-1.5B and none on Granite. No selection of the
 replication changes under the bound (0 of 64), every pre-registered test of the
 replication stays significant, and the verdicts of K1 to K8 are unchanged. The audit
@@ -54,6 +59,7 @@ Replication, \actreg{} minus plain edit, $T$ pass: Qwen-3B & $+0.217$ & \multico
 \quad Qwen-7B & $-0.379$ & \multicolumn{2}{r}{$-0.344$} \\
 Second round on Qwen-7B, \actreg{} minus plain edit & $+0.289$ & \multicolumn{2}{r}{$+0.285$} \\
 Main study, Qwen-3B: \actreg{} minus plain edit, neutral pass & $+0.348$ & \multicolumn{2}{r}{$+0.324$} \\
+Main study, Qwen-3B plain edit: neutral pass; collapsed runs of 60 & 0.395; 26 & \multicolumn{2}{r}{0.426; 20} \\
 Main study, H3: plain LoRA minus prompt alone, joint-win ($p$) & $+0.169$ ($6.7{\times}10^{-10}$) & \multicolumn{2}{r}{$+0.110$ ($6.6{\times}10^{-6}$)} \\
 Main study, inherited rule, \actreg{} minus plain: Qwen-7B & $+0.024$ & \multicolumn{2}{r}{$-0.009$} \\
 \quad StarCoder2 / Granite & $+0.081$ / $+0.087$ & \multicolumn{2}{r}{$+0.081$ / $+0.087$} \\

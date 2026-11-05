@@ -151,9 +151,12 @@ headline, the mean $T$ pass of the lowest safe rate and of the joint-win objecti
 from 0.622 and 0.587 to 0.625 and 0.594; every pre-registered test of the replication
 stays significant, no selection of the replication changes, and the verdicts of K1
 to K8 are unchanged. The most sensitive secondary numbers are the main study's H3
-(plain LoRA minus the prompt alone in directive joint-win, $+0.169$, which could fall to
-0.110 under the bound, $p=6.6\times10^{-6}$, still supported) and the Qwen-7B protection under the inherited rule
-($+0.02$, which could change sign, $-0.009$ under the bound); the gain of the selected
+(plain LoRA minus the prompt alone in directive joint-win, $+0.169$, whose two-arm
+bound is $[0.108, 0.171]$; with every empty extraction counted it is 0.110,
+$p=6.6\times10^{-6}$, still supported) and the Qwen-7B protection under the inherited rule
+($+0.02$, which could change sign, $-0.009$ under the bound); the main study's plain
+edit on Qwen-3B could have 20 rather than 26 of its 60 runs collapsed and a neutral
+pass of 0.426 rather than 0.395; the gain of the selected
 edit over the prompt alone on Qwen-3B in RQ3 ($+0.21$) could fall to 0.15.
 
 \subsection{Internal validity}\label{sec:threats-internal}
@@ -218,7 +221,12 @@ generations often reached the budget of 1,024 new tokens (28 of the base model's
 outputs and 329 of the 738 adapter outputs; 36 and 658 at 448 tokens), so its pass
 rates depend in part on the budget, as the change of sign of the K-G1 estimate at
 448 tokens shows, although outputs that reached the budget with code that does not
-parse were at most 0.049 of any adapter setting's. All
+parse were at most 0.049 of any adapter setting's. Its safety verdict for the
+regularized edit (K-G3) also depends on the code extractor: 6 of the base model's
+41 outputs and 16 of the 738 adapter outputs hold a class that the frozen extractor
+drops, and under the corrected extractor, a pre-registered sensitivity that by
+design changes no verdict, the edit is 0.057 below the base model, unsafe by the
+paper's rule. All
 adapters train on one corpus of 90 synthetic refactorings, and the benchmark consists
 of 66 self-contained Python classes without dependencies across files or a project
 history; whether the findings hold for data mined from real projects, or for

@@ -19,7 +19,14 @@ in pairs within each group, groups fixed (10,000 draws, seed 20261104, percentil
 resampled, $[-0.085, 0.122]$, and a bootstrap over the four groups only (2,000
 draws), $[-0.030, 0.055]$. The pre-registered sensitivity cuts every stored generation
 at its first 448 generated tokens, v3's budget, and re-scores it; there K-G1's point
-estimate turns negative. Unsafe on ClassEval: a mean neutral pass more than 0.05
+estimate turns negative. The second pre-registered sensitivity re-scores the
+stored texts with the corrected extractor of the extractor audit, which recovers
+the code that the frozen extractor drops when an answer gives unfenced code
+followed by stray fences (6 of the base model's 41 outputs, 16 of the 738 adapter
+outputs); by design neither sensitivity changes a verdict. Under it the base
+model's pass rises to 0.585, the adapters' passes are unchanged, K-G1 is unchanged
+and the regularized edit is 0.057 below the base model, unsafe by the paper's
+rule (K-G3 not held there). Unsafe on ClassEval: a mean neutral pass more than 0.05
 below the base model's (0.463 at 1,024 tokens, 0.220 at 448). The per-criterion block
 applies each rule's pick from the main paper's comparison to the settings that were
 scored, so the groups with an outcome differ by rule; it is descriptive. The
@@ -37,8 +44,10 @@ on the main paper's $T$ (v3; the same stored runs). Mean: over the four groups, 
 the hierarchical 95\% interval. Middle block (descriptive): each rule's mean neutral
 pass over the groups in which its pick was scored, and how many of those groups are
 unsafe. Lower block: the base model, K-G3 (the objective's regularized one-layer edit
-minus the base model, interval over tasks and seeds) and the generation budget; code
-truncated: the output reached the budget and its code does not parse.}
+minus the base model, interval over tasks and seeds), the extractor quirk and the
+generation budget, at 1,024 tokens, at 448 tokens and at 1,024 tokens with the
+corrected extractor (sensitivities; neither changes a verdict); code truncated: the
+output reached the budget and its code does not parse.}
 \label{tab:classeval}
 \centering\footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -78,18 +87,22 @@ Lowest training loss (1) & 0.220 & 1 & 0.098 & 1 \\
 \end{tabular}
 
 \medskip
-\begin{tabular}{L{6.0cm}cc}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{L{6.0cm}ccc}
 \toprule
- & 1,024 tokens & 448 tokens \\
+ & 1,024 tokens & 448 tokens & Corrected extractor \\
 \midrule
-Base model, neutral pass & 0.463 & 0.220 \\
-K-G3: edit + \actreg{} ($\lambda=10$, $10^{-4}$) minus base & $+0.065$ $[-0.130, +0.260]$ & $+0.008$ $[-0.130, +0.146]$ \\
-\quad verdict & held & held (base below 0.30) \\
-Outputs reaching the budget: base model & 28 of 41 & 36 of 41 \\
-\quad adapters (18 cells) & 329 of 738 & 658 of 738 \\
-Outputs whose code parses: base model & 35 of 41 & 39 of 41 \\
-\quad adapters & 719 of 738 & 724 of 738 \\
-Code truncated, per adapter setting & 0.000 to 0.049 & 0.000 to 0.049 \\
+Base model, neutral pass & 0.463 & 0.220 & 0.585 \\
+K-G1 (lowest safe lr minus objective) & $+0.012$ & $-0.016$ & $+0.012$ \\
+K-G3: edit + \actreg{} ($\lambda=10$, $10^{-4}$) minus base & $+0.065$ $[-0.130, +0.260]$ & $+0.008$ $[-0.130, +0.146]$ & $-0.057$ $[-0.244, +0.130]$ \\
+\quad verdict & held (point estimate) & held (point estimate; base below 0.30, weak) & not held (sensitivity) \\
+Stray-fence quirk (class present, extraction empty): base & 6 of 41 & 2 of 41 & 0 of 41 \\
+\quad adapters & 16 of 738 & 11 of 738 & 0 of 738 \\
+Outputs reaching the budget: base model & 28 of 41 & 36 of 41 & 28 of 41 \\
+\quad adapters (18 cells) & 329 of 738 & 658 of 738 & 329 of 738 \\
+Outputs whose code parses: base model & 35 of 41 & 39 of 41 & 41 of 41 \\
+\quad adapters & 719 of 738 & 724 of 738 & 735 of 738 \\
+Code truncated, per adapter setting & 0.000 to 0.049 & 0.000 to 0.049 & -- \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}

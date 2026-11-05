@@ -131,7 +131,7 @@ from the same source, it has an outcome in 14 of the 16 groups, of which it leav
 unsafe, with a mean $T$ pass of 0.468 $[0.370, 0.566]$. The prediction for the default
 rate on the replication's grid (PB3, against the lowest safe rate) is not evaluable:
 the default setting has a test outcome in 5 of the 16 groups, below the 8 the design
-required. On the stored grid, which holds only $3\times10^{-4}$ and $10^{-3}$, the
+required (descriptive, same source: 2 of those 5 unsafe, mean $T$ pass 0.607). On the stored grid, which holds only $3\times10^{-4}$ and $10^{-3}$, the
 default is the lower stored rate and leaves 5 of the 10 groups unsafe (mean $T$ pass
 0.497; descriptive). A validation loss and early stopping could not be compared,
 because neither a validation loss nor an intermediate checkpoint was stored
@@ -191,8 +191,8 @@ LCOM4 is at least 2, and 22 merged tasks, each two cohesive ClassEval classes fu
 into one class that is tested by the union of their suites (frozen-prediction check:
 the design, its predictions and its analysis were committed and tagged before
 anything was generated on these tasks). The GPU budget limited the check to
-Qwen2.5-Coder-3B, the neutral prompt and 1,024 new tokens, since the ClassEval classes
-are longer than v3's. In each of Qwen-3B's four groups, the setting the lowest safe
+Qwen2.5-Coder-3B and the neutral prompt. Generation used up to 1,024 new tokens,
+since the ClassEval classes are longer than v3's. In each of Qwen-3B's four groups, the setting the lowest safe
 rate picked on $V$ and the joint-win objective's pick were scored from their three
 stored selection-stage runs (seeds 400 to 402), paired by seed; in plain LoRA both
 rules pick the same setting, so its difference is 0 by construction. The primary
@@ -211,16 +211,27 @@ tokens, v3's budget, the point estimate turns negative, $-0.016$ $[-0.053, +0.02
 still not resolved; the design reports such a change of direction as a dependence of
 the result on the budget. The check does not re-estimate the 16-group comparison
 above ($+0.035$, $[0.003, 0.079]$): it covers one model and four of the 16 groups,
-and its reference is those four groups' v3 difference, $+0.111$. The secondary
-prediction K-G3, that the joint-win objective's regularized one-layer edit on Qwen-3B
-($\lambda=10$, $\lr=10^{-4}$) is safe on ClassEval, held on the point estimate,
-the paper's rule: its neutral pass is $+0.065$ $[-0.130, +0.260]$ against the base
-model's 0.463 (safe: at most 0.05 below), and it also holds at 448 tokens
-($+0.008$ $[-0.130, +0.146]$, against a base pass of 0.220).
+and its reference is those four groups' v3 difference, $+0.111$.
+
+The secondary prediction K-G3 was that the joint-win objective's regularized
+one-layer edit on Qwen-3B ($\lambda=10$, $\lr=10^{-4}$) is safe on ClassEval, that is,
+at most 0.05 below the base model's neutral pass on the point estimate, the paper's
+rule. It held: the edit's neutral pass is $+0.065$ $[-0.130, +0.260]$ against the
+base model's 0.463, and it also holds at 448 tokens ($+0.008$ $[-0.130, +0.146]$,
+against a base pass of 0.220, which is below 0.30 and so flagged weak by the design).
+This verdict depends on the frozen extractor's stray-fence quirk
+(Section~\ref{sec:threats-construct}): 6 of the base model's 41 outputs and 16 of the
+738 adapter outputs contain a class but are extracted as empty code and scored as
+failures. Under the corrected extractor, the design's second pre-registered
+sensitivity, which by design changes no verdict, the base model's neutral pass rises
+to 0.585 while the adapters' passes are unchanged, so the regularized edit is 0.057
+below the base model ($-0.057$ $[-0.244, +0.130]$), unsafe by the paper's rule;
+K-G1 is unchanged ($+0.012$ $[-0.057, +0.083]$). This is a one-model external check
+of one setting.
 The directive prompt, and with it every directive contrast, was outside the check's
 trimmed scope, as were the other criteria's contrasts and the other three models.
 Table~S25 of the supplementary material gives the per-group differences, the
-per-criterion means, which are descriptive, and the 448-token sensitivity.
+per-criterion means, which are descriptive, and both sensitivities.
 
 \subsection{Sensitivity to the difficulty of the validation tasks}\label{sec:rules-hardv}
 

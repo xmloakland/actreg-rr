@@ -176,7 +176,8 @@ learning rate among the settings safe on $V$, mostly because of the rates they p
 practice, the lowest late training loss, behaves as the final-loss rule: on the stored
 grid it picks a rate at least as high as the joint-win objective's in 10 of 10 groups
 and leaves 8 groups unsafe against 4, with a mean $T$ pass of 0.342 against 0.492
-(both frozen predictions held); the default learning rate could not be evaluated out
+(both frozen predictions held, written when the final-loss rule's result was
+already known); the default learning rate could not be evaluated out
 of sample (an outcome in 5 of 16 groups), and a validation loss and early stopping
 were not stored. The pre-specified
 joint-win objective was a hypothesis and did not hold: the lowest safe rate is better

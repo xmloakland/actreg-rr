@@ -18,9 +18,9 @@ $[-0.043, 0.013]$). On 41 external ClassEval tasks, in the four groups of
 Qwen2.5-Coder-3B only, the difference between the two rules is not resolved ($+0.012$,
 $[-0.057, 0.083]$, against $+0.111$ for the same groups on the test tasks here) and
 is negative on the point estimate at the 448-token budget ($-0.016$); that check does
-not re-estimate the 16-group comparison, and the objective's regularized one-layer
-edit is safe there ($+0.065$ over the base model on the point estimate,
-$[-0.130, 0.260]$). The constraint is not shown to do more than the lowest rate
+not re-estimate the 16-group comparison, and, in this one-model check, the objective's
+regularized one-layer edit is safe on the point estimate under the frozen extractor
+($+0.065$, $[-0.130, 0.260]$), not under the corrected one ($-0.057$). The constraint is not shown to do more than the lowest rate
 alone on average, and its pre-stated strict test fails; what the executable
 validation set provides is the report that in 4 of the 16 groups nothing in the
 searched space is safe, two of them already with three edited layers and two with
