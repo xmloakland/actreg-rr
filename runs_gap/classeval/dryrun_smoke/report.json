@@ -1,0 +1,363 @@
+{
+ "split": "smoke",
+ "n_cells": 24,
+ "n_tasks": 8,
+ "base": {
+  "qwen3b/neutral": {
+   "test_pass": 0.875,
+   "joint": 0.0,
+   "parses": 0.875,
+   "hit_max_new": 0.625
+  },
+  "qwen3b/directive": {
+   "test_pass": 0.0,
+   "joint": 0.0,
+   "parses": 0.75,
+   "hit_max_new": 0.875
+  },
+  "sc2_3b/neutral": {
+   "test_pass": 0.625,
+   "joint": 0.0,
+   "parses": 1.0,
+   "hit_max_new": 0.75
+  },
+  "sc2_3b/directive": {
+   "test_pass": 0.25,
+   "joint": 0.0,
+   "parses": 1.0,
+   "hit_max_new": 0.75
+  },
+  "granite3b/neutral": {
+   "test_pass": 0.875,
+   "joint": 0.0,
+   "parses": 1.0,
+   "hit_max_new": 0.0
+  },
+  "granite3b/directive": {
+   "test_pass": 0.625,
+   "joint": 0.0,
+   "parses": 1.0,
+   "hit_max_new": 0.375
+  },
+  "qwen7b/neutral": {
+   "test_pass": 0.375,
+   "joint": 0.0,
+   "parses": 1.0,
+   "hit_max_new": 0.0
+  },
+  "qwen7b/directive": {
+   "test_pass": 0.0,
+   "joint": 0.0,
+   "parses": 1.0,
+   "hit_max_new": 0.0
+  }
+ },
+ "floor": {
+  "models_below": [
+   "qwen3b",
+   "qwen7b"
+  ],
+  "pooled_k_directive_pass": 0.28125,
+  "floor": false
+ },
+ "K": {
+  "rules_neutral_pass": {
+   "R-loss": {
+    "n_groups": 0,
+    "mean": null,
+    "unsafe": 0
+   },
+   "R-lowlr": {
+    "n_groups": 0,
+    "mean": null,
+    "unsafe": 0
+   },
+   "R-lowlr-safe": {
+    "n_groups": 0,
+    "mean": null,
+    "unsafe": 0
+   },
+   "R-proposed": {
+    "n_groups": 0,
+    "mean": null,
+    "unsafe": 0
+   },
+   "R-rewrite": {
+    "n_groups": 0,
+    "mean": null,
+    "unsafe": 0
+   },
+   "R-safety": {
+    "n_groups": 0,
+    "mean": null,
+    "unsafe": 0
+   },
+   "R-usefulness": {
+    "n_groups": 0,
+    "mean": null,
+    "unsafe": 0
+   }
+  },
+  "rules_directive_joint": {
+   "R-loss": {
+    "n_groups": 0,
+    "mean": null,
+    "unsafe": 0
+   },
+   "R-lowlr": {
+    "n_groups": 0,
+    "mean": null,
+    "unsafe": 0
+   },
+   "R-lowlr-safe": {
+    "n_groups": 0,
+    "mean": null,
+    "unsafe": 0
+   },
+   "R-proposed": {
+    "n_groups": 0,
+    "mean": null,
+    "unsafe": 0
+   },
+   "R-rewrite": {
+    "n_groups": 0,
+    "mean": null,
+    "unsafe": 0
+   },
+   "R-safety": {
+    "n_groups": 0,
+    "mean": null,
+    "unsafe": 0
+   },
+   "R-usefulness": {
+    "n_groups": 0,
+    "mean": null,
+    "unsafe": 0
+   }
+  },
+  "rules_directive_pass": {
+   "R-loss": {
+    "n_groups": 0,
+    "mean": null,
+    "unsafe": 0
+   },
+   "R-lowlr": {
+    "n_groups": 0,
+    "mean": null,
+    "unsafe": 0
+   },
+   "R-lowlr-safe": {
+    "n_groups": 0,
+    "mean": null,
+    "unsafe": 0
+   },
+   "R-proposed": {
+    "n_groups": 0,
+    "mean": null,
+    "unsafe": 0
+   },
+   "R-rewrite": {
+    "n_groups": 0,
+    "mean": null,
+    "unsafe": 0
+   },
+   "R-safety": {
+    "n_groups": 0,
+    "mean": null,
+    "unsafe": 0
+   },
+   "R-usefulness": {
+    "n_groups": 0,
+    "mean": null,
+    "unsafe": 0
+   }
+  },
+  "K-G1": {
+   "contrast": null,
+   "verdict": "incomplete",
+   "superiority_lo_above_0": null
+  },
+  "K-G2": {
+   "contrasts": {
+    "R-loss": null,
+    "R-usefulness": null
+   },
+   "verdict": "out of scope (trimmed design, DESIGN.md)"
+  },
+  "K-G3": {
+   "per_model": {
+    "qwen3b": null,
+    "sc2_3b": null
+   },
+   "verdict": "incomplete"
+  },
+  "K-G4": {
+   "contrast": null,
+   "floor": {
+    "models_below": [
+     "qwen3b",
+     "qwen7b"
+    ],
+    "pooled_k_directive_pass": 0.28125,
+    "floor": false
+   },
+   "verdict": "out of scope (trimmed design, DESIGN.md)"
+  },
+  "directive_pass_lowlr_minus_proposed": null,
+  "inherited": [
+   {
+    "group": "qwen3b / LoRA plain",
+    "stem": "nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0003",
+    "neutral_pass": null
+   },
+   {
+    "group": "qwen3b / edit + ActReg",
+    "stem": "nx__qwen3b__F1@L25__syn__probe__sel__lam3__lr0.001",
+    "neutral_pass": null
+   },
+   {
+    "group": "qwen3b / edit plain",
+    "stem": "nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.001",
+    "neutral_pass": null
+   },
+   {
+    "group": "sc2_3b / edit plain",
+    "stem": "nx__sc2_3b__F1@L25__syn__task__nogate__lam0__lr0.001",
+    "neutral_pass": null
+   },
+   {
+    "group": "granite3b / edit + ActReg",
+    "stem": "nx__granite3b__F1@L15__syn__probe__sel__lam1__lr0.001",
+    "neutral_pass": null
+   },
+   {
+    "group": "granite3b / edit plain",
+    "stem": "nx__granite3b__F1@L15__syn__task__nogate__lam0__lr0.001",
+    "neutral_pass": null
+   },
+   {
+    "group": "qwen7b / edit + ActReg",
+    "stem": "nx__qwen7b__F1@L25__syn__probe__sel__lam1__lr0.001",
+    "neutral_pass": null
+   },
+   {
+    "group": "qwen7b / edit plain",
+    "stem": "nx__qwen7b__F1@L25__syn__task__nogate__lam0__lr0.001",
+    "neutral_pass": null
+   }
+  ]
+ },
+ "C": {
+  "complete": false,
+  "models_complete": [],
+  "C-G1": {
+   "verdict": "incomplete"
+  },
+  "C-G1b": {
+   "verdict": "incomplete"
+  },
+  "C-G2": {
+   "verdict": "incomplete"
+  },
+  "C-G3": {
+   "verdict": "incomplete"
+  }
+ },
+ "descriptive": {
+  "base/directive": {
+   "n": 32,
+   "pass": 7,
+   "hit_max_new": 16,
+   "parses": 30,
+   "quirk_empty_with_class": 2,
+   "natural_pass": [
+    2,
+    16
+   ],
+   "merged_pass": [
+    5,
+    16
+   ],
+   "size_matched_pass": [
+    1,
+    4
+   ]
+  },
+  "base/neutral": {
+   "n": 32,
+   "pass": 22,
+   "hit_max_new": 11,
+   "parses": 31,
+   "quirk_empty_with_class": 1,
+   "natural_pass": [
+    10,
+    16
+   ],
+   "merged_pass": [
+    12,
+    16
+   ],
+   "size_matched_pass": [
+    3,
+    4
+   ]
+  },
+  "C/neutral": {
+   "n": 32,
+   "pass": 9,
+   "hit_max_new": 15,
+   "parses": 31,
+   "quirk_empty_with_class": 1,
+   "natural_pass": [
+    4,
+    16
+   ],
+   "merged_pass": [
+    5,
+    16
+   ],
+   "size_matched_pass": [
+    1,
+    4
+   ]
+  },
+  "K/directive": {
+   "n": 32,
+   "pass": 9,
+   "hit_max_new": 16,
+   "parses": 32,
+   "quirk_empty_with_class": 0,
+   "natural_pass": [
+    3,
+    16
+   ],
+   "merged_pass": [
+    6,
+    16
+   ],
+   "size_matched_pass": [
+    1,
+    4
+   ]
+  },
+  "K/neutral": {
+   "n": 64,
+   "pass": 32,
+   "hit_max_new": 33,
+   "parses": 64,
+   "quirk_empty_with_class": 0,
+   "natural_pass": [
+    18,
+    32
+   ],
+   "merged_pass": [
+    14,
+    32
+   ],
+   "size_matched_pass": [
+    6,
+    8
+   ]
+  }
+ }
+}

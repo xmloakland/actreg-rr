@@ -1,0 +1,60 @@
+[2026-11-04 23:33:02] command: C:\Users\yangx\miniconda3\envs\actreg2\python.exe -m actreg2.gap_classeval_confirm --split smoke --subset timing
+[2026-11-04 23:33:03] commit: 48264ac0a6103248d943afff06c7354bf676d326; dirty frozen files: ['??', 'harness/actreg2/gap_classeval_confirm.py', '??', 'harness/actreg2/gap_classeval_plan.py']
+[2026-11-04 23:33:06] env: python 3.11.16 torch 2.6.0+cu124 transformers 5.5.4 cuda True gpu NVIDIA GeForce RTX 3090 host Xuemei-Desktop
+[2026-11-04 23:33:06] split smoke: 8 tasks ['ce_mrg_16_84', 'ce_mrg_20_53', 'ce_mrg_22_89', 'ce_mrg_76_7', 'ce_nat_12', 'ce_nat_23', 'ce_nat_24', 'ce_nat_80']; 24 units; records E:/actreg_gap/classeval\smoke
+[2026-11-04 23:33:06] GPU lock E:\gpu_lock held; retry in 180 s
+[2026-11-04 23:36:06] GPU lock acquired (pid 10304)
+[2026-11-04 23:38:01] unit qwen3b__base__neutral phase 1 pass 7/8 joint 0/8 parses 7/8 hit_max 5 sec 102 batches [98.2] (1 done, 0 skipped)
+[2026-11-04 23:39:44] unit qwen3b__base__directive phase 1 pass 0/8 joint 0/8 parses 6/8 hit_max 7 sec 102 batches [98.3] (2 done, 0 skipped)
+[2026-11-04 23:41:29] unit qwen3b__nx__qwen3b__F1@L25__syn__probe__sel__lam10__lr0.0001__s400__neutral phase 3 pass 7/8 joint 0/8 parses 8/8 hit_max 6 sec 105 batches [101.1] (3 done, 0 skipped)
+[2026-11-04 23:43:20] unit qwen3b__nx__qwen3b__F1@L25__syn__probe__sel__lam10__lr0.0001__s400__directive phase 3 pass 0/8 joint 0/8 parses 8/8 hit_max 7 sec 110 batches [106.5] (4 done, 0 skipped)
+[2026-11-04 23:46:19] unit qwen3b__nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0001__s400__neutral phase 3 pass 1/8 joint 0/8 parses 8/8 hit_max 6 sec 178 batches [174.3] (5 done, 0 skipped)
+[2026-11-04 23:47:48] unit qwen3b__ct__qwen3b__orig__F1@L25__task__lr0.001__s600__neutral phase 2 pass 3/8 joint 0/8 parses 8/8 hit_max 3 sec 89 batches [85.6] (6 done, 0 skipped)
+[2026-11-04 23:48:52] unit sc2_3b__base__neutral phase 1 pass 5/8 joint 0/8 parses 8/8 hit_max 6 sec 60 batches [56.2] (7 done, 0 skipped)
+[2026-11-04 23:49:51] unit sc2_3b__base__directive phase 1 pass 2/8 joint 0/8 parses 8/8 hit_max 6 sec 58 batches [54.1] (8 done, 0 skipped)
+[2026-11-04 23:50:53] unit sc2_3b__nx__sc2_3b__F1@L25__syn__probe__sel__lam10__lr0.0003__s400__neutral phase 3 pass 5/8 joint 0/8 parses 8/8 hit_max 6 sec 62 batches [56.2] (9 done, 0 skipped)
+[2026-11-04 23:52:29] unit sc2_3b__nx__sc2_3b__F1@L25__syn__probe__sel__lam10__lr0.0003__s400__directive phase 3 pass 2/8 joint 0/8 parses 8/8 hit_max 6 sec 95 batches [89.0] (10 done, 0 skipped)
+[2026-11-04 23:55:21] unit sc2_3b__nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0001__s400__neutral phase 3 pass 6/8 joint 1/8 parses 8/8 hit_max 5 sec 171 batches [164.8] (11 done, 0 skipped)
+[2026-11-04 23:56:58] unit sc2_3b__ct__sc2_3b__orig__F1@L25__task__lr0.001__s600__neutral phase 2 pass 6/8 joint 3/8 parses 8/8 hit_max 7 sec 96 batches [90.8] (12 done, 0 skipped)
+[2026-11-04 23:58:26] unit granite3b__base__neutral phase 1 pass 7/8 joint 0/8 parses 8/8 hit_max 0 sec 82 batches [76.1] (13 done, 0 skipped)
+[2026-11-05 00:03:58] unit granite3b__base__directive phase 1 pass 5/8 joint 0/8 parses 8/8 hit_max 3 sec 331 batches [327.8] (14 done, 0 skipped)
+[2026-11-05 00:05:00] unit granite3b__nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s400__neutral phase 3 pass 7/8 joint 0/8 parses 8/8 hit_max 0 sec 62 batches [59.2] (15 done, 0 skipped)
+[2026-11-05 00:11:06] unit granite3b__nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s400__directive phase 3 pass 7/8 joint 0/8 parses 8/8 hit_max 2 sec 365 batches [361.0] (16 done, 0 skipped)
+[2026-11-05 00:17:56] unit granite3b__nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0003__s400__neutral phase 3 pass 2/8 joint 0/8 parses 8/8 hit_max 6 sec 409 batches [406.3] (17 done, 0 skipped)
+[2026-11-05 00:23:33] unit granite3b__ct__granite3b__orig__F1@L15__task__lr0.001__s600__neutral phase 2 pass 0/8 joint 0/8 parses 8/8 hit_max 5 sec 336 batches [333.1] (18 done, 0 skipped)
+[2026-11-05 00:24:38] unit qwen7b__base__neutral phase 1 pass 3/8 joint 0/8 parses 8/8 hit_max 0 sec 56 batches [34.3, 21.1] (19 done, 0 skipped)
+[2026-11-05 00:25:50] unit qwen7b__base__directive phase 1 pass 0/8 joint 0/8 parses 8/8 hit_max 0 sec 71 batches [45.2, 25.1] (20 done, 0 skipped)
+[2026-11-05 00:26:46] unit qwen7b__nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s400__neutral phase 3 pass 2/8 joint 0/8 parses 8/8 hit_max 0 sec 56 batches [35.3, 19.5] (21 done, 0 skipped)
+[2026-11-05 00:28:10] unit qwen7b__nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s400__directive phase 3 pass 0/8 joint 0/8 parses 8/8 hit_max 1 sec 83 batches [57.3, 25.1] (22 done, 0 skipped)
+[2026-11-05 00:31:43] unit qwen7b__nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0001__s400__neutral phase 3 pass 2/8 joint 2/8 parses 8/8 hit_max 4 sec 212 batches [105.2, 105.4] (23 done, 0 skipped)
+[2026-11-05 00:33:21] unit qwen7b__ct__qwen7b__orig__F1@L25__task__lr0.001__s600__neutral phase 2 pass 0/8 joint 0/8 parses 7/8 hit_max 0 sec 97 batches [44.4, 51.9] (24 done, 0 skipped)
+[2026-11-05 00:33:21] all 24 units present: 24 scored now, 0 already stored
+[2026-11-05 00:33:21] GPU lock released
+[2026-11-05 00:33:21] END exit_code=0
+[2026-11-05 00:34:09] command: C:\Users\yangx\miniconda3\envs\actreg2\python.exe -m actreg2.gap_classeval_confirm --split smoke --probe qwen3b:41,21;qwen3b@F2:41;sc2_3b:41;sc2_3b@F2:41;qwen7b:21,41;qwen7b@F2:21
+[2026-11-05 00:34:10] commit: bb7ee444429be1d0df64d880b4b72fe223a77320; dirty frozen files: ['??', 'harness/actreg2/gap_classeval_confirm.py', '??', 'harness/actreg2/gap_classeval_plan.py', '??', 'harness/actreg2/gap_classeval_report.py', '??', 'harness/actreg2/gap_classeval_stats.py', '??', 'runs_gap/classeval/DESIGN.md']
+[2026-11-05 00:34:12] env: python 3.11.16 torch 2.6.0+cu124 transformers 5.5.4 cuda True gpu NVIDIA GeForce RTX 3090 host Xuemei-Desktop
+[2026-11-05 00:34:12] split smoke: 8 tasks ['ce_mrg_16_84', 'ce_mrg_20_53', 'ce_mrg_22_89', 'ce_mrg_76_7', 'ce_nat_12', 'ce_nat_23', 'ce_nat_24', 'ce_nat_80']; 51 units; records E:/actreg_gap/classeval\smoke
+[2026-11-05 00:34:12] GPU lock E:\gpu_lock held; retry in 180 s
+[2026-11-05 00:34:20] command: C:\Users\yangx\miniconda3\envs\actreg2\python.exe -m actreg2.gap_classeval_confirm --split smoke --probe qwen3b:41,21;qwen3b@F2:41;sc2_3b:41;sc2_3b@F2:41;qwen7b:21;qwen7b@F2:21;qwen7b:41
+[2026-11-05 00:34:21] commit: bb7ee444429be1d0df64d880b4b72fe223a77320; dirty frozen files: ['??', 'harness/actreg2/gap_classeval_confirm.py', '??', 'harness/actreg2/gap_classeval_plan.py', '??', 'harness/actreg2/gap_classeval_report.py', '??', 'harness/actreg2/gap_classeval_stats.py', '??', 'runs_gap/classeval/DESIGN.md']
+[2026-11-05 00:34:23] env: python 3.11.16 torch 2.6.0+cu124 transformers 5.5.4 cuda True gpu NVIDIA GeForce RTX 3090 host Xuemei-Desktop
+[2026-11-05 00:34:23] split smoke: 8 tasks ['ce_mrg_16_84', 'ce_mrg_20_53', 'ce_mrg_22_89', 'ce_mrg_76_7', 'ce_nat_12', 'ce_nat_23', 'ce_nat_24', 'ce_nat_80']; 51 units; records E:/actreg_gap/classeval\smoke
+[2026-11-05 00:34:23] GPU lock E:\gpu_lock held; retry in 180 s
+[2026-11-05 00:37:23] GPU lock E:\gpu_lock held; retry in 180 s
+[2026-11-05 00:40:23] GPU lock E:\gpu_lock held; retry in 180 s
+[2026-11-05 00:43:23] GPU lock E:\gpu_lock held; retry in 180 s
+[2026-11-05 00:46:23] GPU lock E:\gpu_lock held; retry in 180 s
+[2026-11-05 00:49:23] GPU lock E:\gpu_lock held; retry in 180 s
+[2026-11-05 00:50:51] probe pid 44680 stopped while waiting for the lock (never held it); relaunched with a smaller probe. END exit_code=stopped
+[2026-11-05 00:50:58] command: C:\Users\yangx\miniconda3\envs\actreg2\python.exe -m actreg2.gap_classeval_confirm --split smoke --probe qwen3b:12,41;qwen3b@F2:12,41
+[2026-11-05 00:50:59] commit: bb7ee444429be1d0df64d880b4b72fe223a77320; dirty frozen files: ['??', 'harness/actreg2/gap_classeval_confirm.py', '??', 'harness/actreg2/gap_classeval_plan.py', '??', 'harness/actreg2/gap_classeval_report.py', '??', 'harness/actreg2/gap_classeval_stats.py', '??', 'runs_gap/classeval/DESIGN.md']
+[2026-11-05 00:51:02] env: python 3.11.16 torch 2.6.0+cu124 transformers 5.5.4 cuda True gpu NVIDIA GeForce RTX 3090 host Xuemei-Desktop
+[2026-11-05 00:51:02] split smoke: 8 tasks ['ce_mrg_16_84', 'ce_mrg_20_53', 'ce_mrg_22_89', 'ce_mrg_76_7', 'ce_nat_12', 'ce_nat_23', 'ce_nat_24', 'ce_nat_80']; 51 units; records E:/actreg_gap/classeval\smoke
+[2026-11-05 00:51:02] GPU lock E:\gpu_lock held; retry in 180 s
+[2026-11-05 00:51:11] note: probe pid 25868 (00:3x) was also stopped while waiting for the lock, before any GPU use; its header lines above have no END.
+[2026-11-05 00:54:02] GPU lock E:\gpu_lock held; retry in 180 s
+[2026-11-05 00:57:02] GPU lock E:\gpu_lock held; retry in 180 s
+[2026-11-05 01:00:02] GPU lock E:\gpu_lock held; retry in 180 s
+[2026-11-05 01:03:02] GPU lock E:\gpu_lock held; retry in 180 s
+[2026-11-05 01:06:02] GPU lock E:\gpu_lock held; retry in 180 s

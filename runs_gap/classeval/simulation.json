@@ -1,0 +1,46 @@
+{
+ "n_sim": 400,
+ "n_tasks": 41,
+ "seed": 20261105,
+ "v3_effects": {
+  "K": {
+   "qwen3b / LoRA + ActReg": 0.32407407407407407,
+   "qwen3b / edit + ActReg": 0.03703703703703709,
+   "qwen3b / edit plain": 0.08333333333333337
+  },
+  "K_mean_4_groups": 0.11111111111111113,
+  "C": 0.5416666666666666
+ },
+ "share": {
+  "K-G1": {
+   "v3 effect": {
+    "held": 0.97,
+    "not resolved": 0.03
+   },
+   "zero effect": {
+    "not resolved": 0.995,
+    "held": 0.005
+   }
+  },
+  "C-G1": {
+   "v3 effect": {
+    "not resolved": 0.2325,
+    "held": 0.7675
+   },
+   "zero effect": {
+    "not held": 0.5025,
+    "not resolved": 0.495,
+    "held": 0.0025
+   }
+  },
+  "K-G1-NI": {
+   "v3 effect": {
+    "held": 1.0
+   },
+   "zero effect": {
+    "held": 0.4825,
+    "not resolved": 0.5175
+   }
+  }
+ }
+}

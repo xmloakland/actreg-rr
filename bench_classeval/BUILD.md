@@ -142,3 +142,15 @@ uncommitted at that moment and are committed by the parent task.
 * HELD-OUT: no model, base or adapted, has been run on it. A later frozen design will
   decide the adapters, prompts, generation budget, analysis and whether to report the
   size-matched subset, before anything is generated on it.
+
+## Deviations
+
+* **2026-11-04/05, smoke split scored with adapters (G1 dry run).** The rule above reserves the
+  SMOKE split for base models. For the G1 confirmatory design (`runs_gap/classeval/DESIGN.md`) the
+  parent task asked for a dry run of the adapter pipeline on the smoke split:
+  `actreg2.gap_classeval_confirm --split smoke --subset timing` scored 16 stored adapter cells (plus
+  8 base cells) on the 8 smoke tasks (log `runs_gap/classeval/dryrun_smoke/run.log`), and the
+  Qwen-3B part was re-run with the tagged code (`--run-name smoke_tagged`). Pipeline checks and
+  timing only: the values are not findings, are never pooled with the held-out split, and the
+  HELD-OUT split was untouched until the design was committed and tagged
+  (`classeval-confirm-design-v1`).
