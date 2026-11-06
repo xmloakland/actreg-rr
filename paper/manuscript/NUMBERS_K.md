@@ -957,7 +957,7 @@ log run_full.log END exit_code=0).
 | simulation P(held) 0.005 for the 16-group prediction | ad simulation table (conditional) |
 | StarCoder2 per-model [+0.030, +0.152] corrected; +0.037 [+0.008, +0.065] at 448 | cfa, cft per-model tables |
 | Qwen-3B four-group K-G1 +0.012 -> -0.016 at 448 (sign change), supp_threats | report.json / report_trunc448.json (round 5), unchanged in cf |
-| Qwen-7B edit passes the same 4 tasks on every run, 3 of them the base model's | ad-hoc check of the per-task records on E:ctreg_gap\classeval\heldout\qwen7b (NC licence, not in git; checked by the round-7 verifier): base {mrg_35_91, nat_70, nat_72, nat_99}, edit {mrg_35_91, nat_29, nat_70, nat_72} |
+| Qwen-7B edit passes the same 4 tasks on every run, 3 of them the base model's | ad-hoc check of the per-task records on E:\actreg_gap\classeval\heldout\qwen7b (NC licence, not in git; checked by the round-7 verifier): base {mrg_35_91, nat_70, nat_72, nat_99}, edit {mrg_35_91, nat_29, nat_70, nat_72} |
 
 ## Round 8 (2026-11-05): readiness edits after an internal review
 
