@@ -100,7 +100,9 @@ that fail do so by 0.10 to 0.63.
 \caption{Pre-specified replication: test tasks $T$, each condition at the setting of
 Table~\ref{tab:confirm-select}, seeds 500--519. Mean (SD) over runs. Collapsed: runs
 with neutral pass below 0.30. Sham: random orthogonal direction at the setting of the
-small edit with \actreg{}. Transferred: that edit at the setting selected for Qwen-3B.}
+small edit with \actreg{}. Transferred: that edit at the setting selected for Qwen-3B.
+On Qwen-7B the plain small edit has three edits (the rule's escalation) and the
+regularized one has one.}
 \label{tab:confirm-test}
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -128,22 +130,24 @@ descriptive layer check (one edit at 25\%, 50\% and 75\% of the depth at the sel
 setting, three seeds, $V$; Table~\ref{S-tab:layer}) finds the probe layer the best
 place for a single regularized edit on one model of four, Qwen-3B; on Qwen-7B a single
 regularized edit reaches 0.20 at the probe layer, the base model's rate, against 0.62
-at a quarter of the depth. The layer is therefore a quantity the rule should select (which layer it would have
-selected is not shown); step 2 of Section~\ref{sec:rule} fixed it per model in
+at a quarter of the depth. The check suggests that the layer should be selected too
+(which layer the rule would have selected is not shown); step 2 of Section~\ref{sec:rule} fixed it per model in
 advance
 (Section~\ref{S-sec:confirm-res-layer-full}).
 
 \paragraph{Answer to RQ2.}
-Under the same rule, the regularized one-layer edit is non-inferior to the base model on
-all four models, useful over the prompt on Qwen-3B and Granite, and on StarCoder2 and
-Granite safe because it is nearly inert. The plain edit is safe with one layer on Qwen-3B
-and breaks the code on StarCoder2 and Granite; three edits, plain or regularized, are the
-safe configuration on Qwen-7B. Plain LoRA is safe on Qwen-3B and Qwen-7B and the most
-useful approach on Qwen-3B ($+0.23$ over the prompt); regularized LoRA is safe on Qwen-7B
-only, and adding the regularizer to LoRA helps on no model. The pre-registered contrasts
-of the regularized edit against the plain edit and LoRA favoured it on the three 3B
-models and are neutral at an equal number of edits on Qwen-7B
-(Section~\ref{sec:confirm-res-primary}). The results repeat over training runs, not
-over new tasks.
+Under the pre-specified joint-win rule, the regularized one-layer edit is non-inferior
+to the base model on all four models (on Qwen-7B with 8 of its 20 runs collapsed,
+against a base model that passes 0.19), useful over the prompt on Qwen-3B and Granite,
+and on StarCoder2 and Granite safe and nearly inert. The plain edit is safe with one
+layer on Qwen-3B, on Qwen-7B only with three edits, and unsafe on StarCoder2 and
+Granite. Plain LoRA is safe on Qwen-3B and Qwen-7B and has the largest point gain over
+the prompt on Qwen-3B ($+0.23$; the regularized edit $+0.21$); regularized LoRA is safe
+on Qwen-7B only, and adding the regularizer to LoRA helps on no model. The
+pre-registered contrasts of the regularized edit against the plain edit and LoRA
+favoured it on the three 3B models and went against it on Qwen-7B, where it had one
+edit against three; at three edits each (post hoc) the regularizer adds nothing there
+(Section~\ref{sec:confirm-res-primary}). The results were replicated with new training
+runs, not on new tasks.
 
 \FloatBarrier

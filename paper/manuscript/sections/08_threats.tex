@@ -1,22 +1,20 @@
 \section{Threats to Validity}\label{sec:threats}
 
-Each threat is stated briefly here and in full, with every number behind it, in
-Section~\ref{S-sec:supp-threats} of the supplementary material.
+Section~\ref{S-sec:supp-threats} of the supplementary material states each threat in full.
 
 \subsection{What this paper does and does not claim}\label{sec:threats-scope}
 
 The paper asks how fine-tuning is configured per model, not what causes the collapse
-or the fragile layers the configuration studies map. The regularizer's contribution is
-isolated against the plain edit, a sham direction and LoRA, with two limits: in the
-first round the plain edit had three edits where the regularized edit had one on three
-models, and a random direction is as safe as the probe direction on StarCoder2 and
-Granite. The configuration studies were frozen before their cells ran (except 11
+or the fragile layers. The regularizer is compared with the plain edit, a sham
+direction and LoRA, with two limits: in the first round the plain edit had three
+edits where the regularized edit had one on three models, and a random direction is as safe as the probe direction on
+StarCoder2 and Granite. The configuration studies were frozen before their cells ran (except 11
 shared single-layer cells) but written after every other result; they train with the
 task loss alone, rest on one to three seeds, and decide several verdicts on point
 estimates whose intervals cross the line (K1, K2, K7, K8, S6-1, S7-1). LoRA's rank was 8
 in every study reported here; a supplementary study varied it from 4 to 32 on two
-models: on Qwen2.5-Coder-3B safety fell with the size of the update (R5 held), and its
-other predictions are not resolved (Table~\ref{S-tab:supp-rank}). The rule
+models: on Qwen2.5-Coder-3B safety fell with the size of the update, as predicted, and
+its other predictions are not resolved (Table~\ref{S-tab:supp-rank}). The rule
 comparison is a re-analysis: the alternatives were written after the replication's
 test stage, when the test outcomes of the joint-win picks were known, and 54 of the 96
 picks of the six alternatives are settings that stage had scored, so an alternative
@@ -35,12 +33,15 @@ Class. A passing test bounds behavior preservation from above, and a model that
 changes nothing passes every test, so the neutral pass rate is read only as safety.
 Decoding stops after 448 new tokens, the collapse threshold of 0.30 is absolute (on
 Qwen-7B the base model passes 0.20), and the shipped repetition penalty lowers
-Qwen-7B's base pass rate. The frozen code extractor scores an answer with stray code
+Qwen-7B's base pass rate. Joint-win measures passing rewrites that lower \lcomm{},
+not complete Extract Class refactorings: a stricter post hoc reading, which also
+requires the class the test uses to lose cohesion and keep its interface, holds for
+0.031 of the directive outputs over all 139 configuration cells. The frozen code extractor scores an answer with stray code
 fences as empty, which affects at most 3,803 of 288,324 stored records (1.32\%);
-counting every one of them as a pass and a joint-win moves the out-of-sample headline
-from 0.622 and 0.587 to 0.625 and 0.594 and changes no pre-registered test, no
-selection and no verdict of K1 to K8; only the Qwen-7B protection under the inherited
-rule could change sign ($+0.02$, $-0.009$ under the bound); under the bound the main
+counting every one of them as a pass and a joint-win (the bound) moves the
+out-of-sample headline from 0.622 and 0.587 to 0.625 and 0.594 and changes no
+pre-registered test, no selection and no verdict of K1 to K8; under the bound only the
+Qwen-7B protection under the inherited rule could change sign ($+0.02$ to $-0.009$), the main
 study's plain edit could have 20 rather than 26 of 60 runs collapsed, and the gain of
 the selected edit over the prompt on Qwen-3B could fall from 0.21 to 0.15
 (Table~\ref{S-tab:extract}).
@@ -49,19 +50,19 @@ the selected edit over the prompt on Qwen-3B could fall from 0.21 to 0.15
 
 A best learning rate has not been located for any approach; the selected settings are
 safe among those tried. $V$ is the 30 inherited easy tasks and $T$ the 36 AI-drafted
-medium and hard tasks, so a difference between them mixes held-out status with
+tasks (6 easy, 15 medium and 15 hard), so a difference between them mixes held-out status with
 difficulty and provenance. On the stored runs the rule and the split were defined after
 the results had been seen; the replication fixes the rule before its runs and
 separates the seeds, but its rule, margin and grid were written after the outcomes on
 $T$ had been seen, and its design is dated by the run ledger, not by a code hash. The
-post hoc round on Qwen-7B was revised after the first round's results. The edited
-layer was fixed per model in advance, so it is a selected quantity the rule left out,
-and no result here says which layer the rule would have chosen.
+second Qwen-7B round was designed after the first round's results. The edited
+layer was fixed per model in advance, outside the rule (Section~\ref{sec:confirm-res-layer}).
 
 \subsection{External validity}\label{sec:threats-external}
 
-The study covers four open code models of 3 to 7 billion parameters, so no statement
-about model size is supported, and the replication reused the exploratory tasks. The
+The study covers four open code models of 3 to 7 billion parameters, plus
+Qwen2.5-Coder-1.5B in one configuration study, so no statement about model size is
+supported, and the replication reused the exploratory tasks. The
 one check on tasks by other authors, ClassEval, covers the neutral prompt only and the
 two rules' picks, with its second part designed after its first part's results; 22 of
 its 41 tasks are classes we merged; its pass rates depend in part on the 1,024-token
@@ -73,10 +74,12 @@ LoRA are open.
 
 \subsection{Conclusion validity}\label{sec:threats-conclusion}
 
-The follow-up cells have 5 to 12 runs and wide uncorrected intervals. The base model
+The follow-up cells have 5 to 12 runs and wide intervals. The base model
 passes every task on Granite and 0.20 of $V$ on Qwen-7B, so comparisons with it sit at
 a ceiling on one model and near a floor on the other. Intervals describe variation
 over training seeds for a fixed set of tasks, and over tasks three of the four gains
-over the prompt alone include zero. The secondary contrasts, the rule comparison, the
+over the prompt alone include zero. The out-of-sample intervals are over the 16 groups,
+which share models and approaches, and omit variation over tasks; on ClassEval, where
+it is included, the interval includes zero. The follow-up cells, the secondary contrasts, the rule comparison, the
 layer check, RQ3 and the seventeen predictions of the configuration studies are not
 corrected for multiplicity.

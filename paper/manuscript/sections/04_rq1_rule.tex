@@ -3,7 +3,7 @@
 Table~\ref{tab:transfer} comes from the main study, whose contrasts on the three other
 models lie outside its five hypotheses and are read descriptively;
 Section~\ref{sec:permodel} is exploratory, Sections~\ref{sec:rules-summary}
-to~\ref{sec:limits} are a new re-analysis, and Section~\ref{sec:config-studies}
+to~\ref{sec:limits} are a post hoc re-analysis, and Section~\ref{sec:config-studies}
 reports the configuration studies. Values are on the 66-task benchmark unless a task
 set is named, and the outcome is the neutral pass rate unless stated.
 Section~\ref{S-sec:supp-rq1} of the supplementary material gives every part of this
@@ -129,8 +129,8 @@ The objective compares means to six decimals, and 4 of the 13 stored multi-candi
 and escalated groups have a margin at or under 0.03 between the best and second-best
 candidate. A tie rule that takes the lowest learning rate within 0.03 of the best
 changes no stored pick and 4 of the replication's 16, all to $10^{-4}$; scored from the
-same source in three of them, it is better on $T$ in one and worse in two, so it is a
-remedy for instability, not a gain (Section~\ref{S-sec:rules-ties}).
+same source in three of them, it is better on $T$ in one and worse in two, so it
+reduces the instability of the pick without improving test outcomes here (Section~\ref{S-sec:rules-ties}).
 
 \paragraph{Cost.}
 In the replication the selection stage took 6.4, 5.8, 10.7 and 9.7 GPU-hours on
@@ -140,26 +140,25 @@ of the replication's 86.6 GPU-hours; Section~\ref{S-sec:selcost}).
 \input{sections/04b_rq1_config}
 
 \paragraph{Answer to RQ1.}
-Which learning rate a criterion picks largely decides whether its pick is safe, and an
-executable validation set is what shows where no setting is. Out of sample, on the
+Whether a criterion's pick is safe tracks the learning rate it picks, and an
+executable validation set is what shows where no setting is safe. Out of sample, on the
 replication's 16 groups with every pick scored from the same stored selection-stage
 runs, selecting for usefulness or for the lowest training loss, or keeping the
 inherited development-split setting, leaves 10, 11 and 5 of 5 groups unsafe on $T$,
-against 6 for the lowest learning rate among the settings safe on $V$, mostly because
-of the rates they pick (above $10^{-4}$ in 8, 12 and 5 of their groups, against 3).
-The pre-specified joint-win objective did not hold up: the lowest safe rate is better
-on $T$ pass by $+0.035$ $[0.003, 0.079]$ and not measurably worse on joint-win
+against 6 for the lowest learning rate among the settings safe on $V$; their unsafe
+picks coincide with the higher rates they choose (above $10^{-4}$ in 8, 12 and 5 of
+their groups, against 3). Out of sample the lowest safe rate, defined after the fact,
+is better than the pre-specified joint-win objective on $T$ pass by $+0.035$ $[0.003, 0.079]$ and not measurably worse on joint-win
 ($-0.013$, $[-0.043, 0.013]$). The check is not shown to do the work in the
 pre-stated strict sense, since the unconstrained lowest rate does as well on average
 (0.623 against 0.622); what it provides that no other rule does is the report that in
 4 of the 16 groups nothing in the searched space is safe, so that none of their
-settings should be shipped. Selection on $V$ is selection on easy tasks, is unstable
+settings should be deployed. Selection on $V$ is selection on easy tasks, is unstable
 between near-tied settings, and leaves out the edited layer, which also needs
 selecting (Section~\ref{sec:confirm-res-layer}). The safety check is not a guarantee on
-$T$: plain LoRA passed it on $V$ and fell below the base model on $T$. Within the factor
-study's grid on two models the rate explains more of the variance in safety than the
-factor level, yet the other choices are not ignorable (one trained layer moves the pass
-rate from 0.028 to 0.889), and for LoRA trained with the task loss, layers
-ranked by probe accuracy are not resolved from random layers. This answer is
+$T$: plain LoRA passed it on $V$ and fell below the base model on $T$. The
+configuration studies add that above $10^{-4}$ a higher rate lowers safety on every model and that the
+other choices are not ignorable (one trained layer moves the pass rate from 0.028 to
+0.889; Section~\ref{sec:config-studies}). This answer is
 exploratory, and the rule comparison is a re-analysis in which every alternative was
 written after the fact.

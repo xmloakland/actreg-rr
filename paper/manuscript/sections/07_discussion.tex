@@ -7,75 +7,72 @@ $V$ was safe on $T$ in the replication except the two LoRA approaches on StarCod
 and regularized LoRA on Qwen-3B, and every approach without one broke the code.
 \emph{Safety by approach:} on Qwen-3B and Qwen-7B the plain edit and plain LoRA are
 safe once configured by the rule, so the regularizer is not needed for safety there;
-on StarCoder2 and Granite only the regularized one-layer edit is safe, because it is
-nearly inert. \emph{The inherited contrasts:} the contrasts
+on StarCoder2 and Granite only the regularized one-layer edit is safe, and it is
+nearly inert there. \emph{The inherited contrasts:} the contrasts
 inherited from \citet{actreg} replicate in direction, and its findings hold at its
 setting: the small edit breaks code without the alignment term and does not with it,
 in a pre-specified test with more than seven times the runs ($+0.35$, $[0.27, 0.42]$;
-Table~\ref{tab:transfer}); at that setting a random direction recovers most of the
-protection (79\%; the probe direction adds $+0.07$, $[0.01, 0.13]$), whereas at the
-selected settings the direction loses neutral pass on Qwen-3B and Qwen-7B, joint-win
-on Granite and nothing on StarCoder2 (Section~\ref{sec:confirm-res-primary}). On Qwen-7B, at three edits each, the plain
-edit is as safe as the regularized one (0.70 against 0.71) and as useful, and adding
-the regularizer to LoRA helps on no model, so the term is useful on a small edit at
-the probe layer, not as a general regularizer. Why the
+Table~\ref{tab:transfer}). At that setting a random direction of the same size
+recovers 79\% of the protection and the probe direction adds $+0.07$ $[0.01, 0.13]$;
+at the selected settings the probe direction adds neutral pass on Qwen-3B and Qwen-7B
+($+0.31$, $+0.13$), joint-win on Qwen-3B and Granite ($+0.22$, $+0.15$) and nothing on
+StarCoder2 (Section~\ref{sec:confirm-res-primary}). On Qwen-7B, at three edits each, the plain
+edit is as safe as the regularized one (0.70 against 0.71), and adding the regularizer
+to LoRA helps on no model: in this study the term helped the one-layer edit and did
+not help LoRA. Why the
 settings differ by model is discussed, as associations over four models, in
 Section~\ref{S-sec:why-models} of the supplementary material.
 
 \subsection{Implications for practitioners}\label{sec:practice}
 
-On two of the four models the directive prompt alone is as useful as the selected
-setting, at no training cost. The procedure:
+On two of the four models the selected setting is not shown to be more useful than
+the directive prompt alone, which costs no training. The procedure:
 \begin{enumerate}
 \item \emph{Assemble a validation set of executable tasks from outside the training
 distribution,} with tasks of the difficulty the deployment cares about (the 30 here
-are all easy, and no rule that sees them detects the loss on the hard tasks), and run
+are all easy, and no rule that sees them detects the drop in pass rate on the hard tasks), and run
 the base model on it under a prompt that does not ask for the trained behavior; its
 pass rate $p_0$ is the reference.
 \item \emph{Train a small grid for every approach,} including the baselines: three
 learning rates, three regularization strengths and three seeds per setting, 72 runs
-per model in the replication, 5.8 to 10.7 GPU-hours on one RTX~3090.
+per model in the replication before escalation, 5.8 to 10.7 GPU-hours on one RTX~3090.
 \item \emph{Keep the settings within 0.05 of $p_0$} and, where $p_0$ is low, require an
 absolute pass rate as well: with $p_0=0.20$ the relative threshold accepted a setting
-that only equaled the base model.
+that only equaled the base model (a repair not tested here).
 \item \emph{Among the safe settings, take the lowest learning rate, and treat
 candidates within 0.03 of each other on the validation set as tied, resolved to the
-lower rate.} Out of sample the lowest safe learning rate did as well as or better
-than the pre-specified joint-win objective (test pass 0.622 against 0.587). Where no
-candidate is safe, do not pick among the unsafe settings but escalate the number of
-edits; where nothing is safe even then, or the approach already edits every layer, as
-in 4 of the 16 groups out of sample, ship none of its settings and change the
-approach. The executable validation set is what shows that nothing is safe, although
-it is not shown to beat the lowest rate taken without it on average and the pre-stated
-strict test of the constraint failed; the training
+lower rate.} Out of sample this did as well as or better than the pre-specified
+objective (0.622 against 0.587; post hoc); the tie rule steadies the pick without
+improving test outcomes here. Where no candidate is safe, escalate the number of
+edits; where nothing is safe even then, or every layer is already edited, as in 4 of
+the 16 groups, deploy none of the settings and change the approach. Only the executable validation set shows this,
+although on average it does not beat the lowest rate taken without it; the training
 loss is no substitute, since it selects high rates.
 \item \emph{Give every approach the same choice of how many layers to edit, and select
-the layers on the validation set} rather than by probe accuracy: in the configuration studies, for
-LoRA trained with the task loss, layers ranked by probe accuracy were not
-resolved from random ones.
+the layers on the validation set} (a procedure not tested here): in the configuration
+studies, for LoRA trained with the task loss, layers ranked by probe accuracy could
+not be distinguished from random ones.
 \item \emph{Before deploying, measure the gain over the prompt alone and the share of
 unchanged outputs on held-out tasks:} the selected edits on StarCoder2 and Granite
-left 89\% and 97\% of the neutral outputs unchanged. On Qwen-3B plain LoRA is as useful as
-the regularized edit and less safe, so a baseline without the term is not excluded there.
+left 89\% and 97\% of the neutral outputs unchanged. On Qwen-3B plain LoRA has a similar
+gain to the regularized edit and is less safe, so a baseline without the term is not
+excluded there.
 \end{enumerate}
 
 \subsection{Implications for researchers}\label{sec:research}
 
-A comparison between methods trained at different learning rates cannot be read as a
-comparison between the methods: the main study compared two approaches at the rates
-each had inherited and found a difference that the learning-rate swap largely removed
-(Section~\ref{sec:permodel}), in line with the finding that fine-tuning variants
-converge once each has its own rate \citep{lee2026lrmatters} and that the rate
-regulates how much is forgotten \citep{rofin2026lrovertraining}. A selection rule,
-likewise, needs its own comparison on the same candidates, with regret on each axis, a
-budget curve \citep{dodge2019showyourwork} and an out-of-sample check in which every
-rule's pick is scored from the same source; here only that check showed the
-pre-specified objective to be worse on test pass than the lowest safe rate. A control
-on the content of a representation constraint, such as our sham, is needed at each
-selected setting, since its answer depends on the setting, which bears on studies that
-train with such objectives
-\citep{zou2024circuitbreakers,wu2025safetyprobe,wang2026rightmakesmight}; and probe
-accuracy selects a workable layer, not the configuration \citep{hewitt2019control}, so
-a study that chooses layers by probe accuracy needs a random-layer control of the same
-size. A share of variance explained by the learning rate within one grid depends on
-the range of the grid and is not a ranking of the factors' importance.
+Methods trained at different learning rates cannot be compared as methods: the main
+study's difference between two approaches at their inherited rates was largely
+removed by the learning-rate swap (Section~\ref{sec:permodel}), in line with
+fine-tuning variants converging once each has its own rate \citep{lee2026lrmatters}
+and the rate regulating forgetting \citep{rofin2026lrovertraining}. A selection rule
+needs its own comparison on the same candidates, with regret on each axis, a budget
+curve \citep{dodge2019showyourwork} and an out-of-sample check that scores every pick
+from the same source; here only that check showed the pre-specified objective to be
+worse on test pass than the lowest safe rate. A control on the content of a
+representation constraint, such as our sham, is needed at each selected setting,
+since its answer depends on the setting
+\citep{zou2024circuitbreakers,wu2025safetyprobe,wang2026rightmakesmight}; where layers
+are chosen by probe accuracy, a random-layer control of the same size shows whether
+the ranking matters \citep{hewitt2019control}. A share of variance explained within
+one grid depends on the grid's range and does not rank the factors.

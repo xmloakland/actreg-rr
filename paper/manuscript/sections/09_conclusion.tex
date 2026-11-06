@@ -1,43 +1,39 @@
 \section{Conclusion}\label{sec:conclusion}
 
 Functional correctness on executable tasks belongs in the selection of a fine-tuning
-configuration, as a check: the criteria that ignore it pick high rates and ship
-broken code, and only an executable check reveals where nothing is safe, although
+configuration, as a check: the criteria we tested that ignore it picked high rates
+whose models failed tests the base model passed, and only an executable check reveals where nothing is safe, although
 the check does not beat the unconstrained lowest learning rate on average and its
 pre-stated strict test fails. On six
-approaches and four code models, out of sample, on the 16 candidate groups of the
-replication with every pick scored on the 36 held-out test tasks from the same stored
-training runs, selecting for usefulness or for the lowest training loss, or keeping
-the development-split setting, picks a rate above $10^{-4}$ in 8 of 16, 12 of 16 and
-5 of 5 groups and leaves 10 of 16, 11 of 16 and 5 of 5 unsafe, against 6 of 16 for
+approaches and four code models, out of sample, those criteria leave 10 of 16, 11 of
+16 and 5 of 5 candidate groups unsafe on the held-out test tasks, against 6 of 16 for
 the lowest learning rate among the settings safe on 30 validation tasks. The
-pre-specified joint-win objective did not hold up: the lowest safe rate does as well
-or better (test pass 0.622 against 0.587; difference 0.035, $[0.003, 0.079]$; the
-alternatives were written after the fact), and
-neither is better on joint-win. On 41 external ClassEval tasks, over the same 16 groups, the
-difference points the same way, is smaller and is not resolved ($+0.023$,
+pre-specified joint-win objective was not the best rule: the lowest safe rate does as
+well or better (test pass 0.622 against 0.587; difference 0.035, $[0.003, 0.079]$;
+the alternatives were written after the fact), and on joint-win the difference is
+$-0.013$ $[-0.043, 0.013]$. On 41 external ClassEval tasks, over the same 16 groups, the
+difference points the same way, is smaller and its interval includes zero ($+0.023$,
 $[-0.001, 0.047]$; most of it from one group). What the executable validation set provides is the report that
 in 4 of the 16 groups nothing in the searched space is safe, so that none of their
-settings should be shipped and the approach itself must change. Easy validation tasks
-do not see the loss on hard tasks, near-ties leave the pick to chance, and the edited
+settings should be deployed and the approach itself must change. Easy validation tasks
+do not see the drop in pass rate on hard tasks, the pick between near-tied settings is
+sensitive to run noise, and the edited
 layer also needs selecting.
 
 In the configuration studies, raising the rate above $10^{-4}$ lowers the neutral pass
-rate on all four models, and, within one factor study's grid on two models, the rate explains
-more of the variance in safety than the factor level, although at one rate the single trained layer moves
-the neutral pass rate from 0.028 to 0.889. Under the rule, in a replication whose rule,
+rate on all four models, and at a fixed rate the trained layer alone moves it from
+0.028 to 0.889. Under the rule, in a replication whose rule,
 seeds and tests were written before its runs, the regularized one-layer edit is
-non-inferior to the base model on all four models, on two of them because it leaves
-89\% and 97\% of the neutral outputs unchanged; three edits, plain or regularized, are
-the safe configuration on Qwen2.5-Coder-7B; plain LoRA is safe on the two Qwen models;
+non-inferior to the base model on all four models, on two of them while leaving
+89\% and 97\% of the neutral outputs unchanged; the plain edit is safe on
+Qwen2.5-Coder-7B only with three edits; plain LoRA is safe on the two Qwen models;
 and adding the regularizer to LoRA helps on no model. Every condition that rewrites
-fails almost all of the hard test tasks. The results repeat over training runs, not
-over new tasks, apart from the check on ClassEval.
+fails almost all of the hard test tasks. The results were replicated with new
+training runs; on new tasks only the ClassEval check was run, where the direction
+repeats and the interval includes zero.
 
 \paragraph{Future work.}
-A prospective run of the lowest learning rate among the safe settings, written down
-before its runs and scored on new training runs and new tasks, with the edited layer
-selected on the validation tasks and the same layer options for every approach; a
-repaired rule (an absolute pass rate, the tie rule, a rewrite constraint with
+A prospective run of the lowest safe learning rate on new runs and new tasks, with the
+edited layer selected on the validation tasks for every approach; a repaired rule (an absolute pass rate, the tie rule, a rewrite constraint with
 candidates that can satisfy it, a validation set with tasks of the deployment's
 difficulty); more models and methods; and data mined from real projects.

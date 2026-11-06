@@ -19,7 +19,7 @@ Intervals are hierarchical percentile bootstraps (seeds, then tasks; 10,000 draw
 The study ran in two parts. In the first, the reproduction gate failed on its base-model
 part (the base model's directive outputs were identical on 35 of the 36 tasks, where the
 gate requires 36) and passed on its rank-8 part, which reran seed 700 of each model's
-rank-8 cell and reproduced it exactly. The runner then reran only the base cells, although
+rank-8 cell and reproduced it exactly. Only the base cells were then rerun, although
 the pre-registered fail action also required rerunning all seven stored rank-8 trainings
 and reporting the stored values beside the contrasts, not in them; and the three-hour
 budget ended the run before six of its 82 jobs, all in the neighbour row. A completion,

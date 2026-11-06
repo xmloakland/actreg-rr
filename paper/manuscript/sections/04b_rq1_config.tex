@@ -4,7 +4,7 @@
 %% NUMBERS_K.md, section "Round 3".
 \subsection{The configuration studies: how the rate acts and what else matters}\label{sec:config-studies}
 
-The rate a rule picks largely decides whether its pick is safe. Three configuration
+Whether a rule's pick is safe tracks the rate it picks. Three configuration
 studies (Section~\ref{sec:factors-design}; task loss only, predictions frozen before
 their runs) ask how the rate acts and what else the configuration must choose: a
 dense grid of seven rates from $3\times10^{-5}$ to $2\times10^{-3}$ for the plain small
@@ -16,6 +16,11 @@ top $k$ layers of a ranking by probe accuracy against random $k$ layers, and on 
 single layer. Table~\ref{tab:factors} lists every prediction with its verdict;
 Sections~\ref{S-sec:lr-route} to~\ref{S-sec:layers-probe} of the supplementary
 material give the full results (Tables~\ref{S-tab:factors-s4} to~\ref{S-tab:factors-s7}).
+In brief: above $10^{-4}$ a higher rate lowers safety on every model, and the joint-win
+follows whether refactored outputs still pass, not how often the model refactors; at
+a fixed rate the trained layer and LoRA's placement change safety by large amounts,
+larger batches are not shown better and full fine-tuning not shown more useful, LoRA's rank acts through the size of the
+update, and probe accuracy did not pick better layers than chance.
 
 \begin{table}[htb]
 \caption{Configuration studies: the predictions, frozen before their cells ran (except
@@ -83,9 +88,9 @@ to 0.139 on Qwen-3B between $10^{-4}$ and $2\times10^{-3}$), while the directive
 joint-win has no common peak (K1 not held). A post hoc decomposition shows why: 0.639
 to 1.000 of the directive outputs reduce \lcomm{} in every cell of the dense grid, so
 the joint-win follows whether the refactored output still passes, not how often the
-model refactors (a stricter post hoc reading, which also requires the class the test
-uses to lose cohesion and keep its interface, holds for 0.031 of them on average). The total update is part of the route on each model and all of it on
-neither (K2 not held): on Qwen-3B equal products of rate and steps do not equalize the
+model refactors (a stricter reading is in Section~\ref{sec:threats-construct}). The
+product of rate and steps accounts for part, but on neither model all, of the effect
+of the rate (K2 not held): on Qwen-3B equal products of rate and steps do not equalize the
 neutral pass rate (range ratio 0.973), and on StarCoder2 they do on the point estimate
 (0.292, $[0.081, 0.818]$) while the pass rate follows the edit norm only weakly
 ($\rho=-0.478$). On StarCoder2, training longer at $2.5\times10^{-4}$ lowers the pass
@@ -104,12 +109,16 @@ of Qwen2.5-Coder-1.5B is not shown to be more useful than the small edit (K8 hel
 first part on the point estimate, $+0.009$, $[-0.111, 0.130]$) and lowers the neutral
 pass rate by 0.602 and 0.611 at $3\times10^{-5}$ and $10^{-4}$. Within a level the
 lowest safe rate is within 0.10 of the level's best neutral pass rate in 14 of the 16
-levels that have a safe rate, but 6 of 22 levels have none (K4 not held).
+levels that have a safe rate, but 6 of 22 levels have none (K4 not held). LoRA's
+rank, varied from 4 to 32 on two models in a supplementary study, acts through the
+size of the update: on Qwen2.5-Coder-3B safety fell as the update grew (Spearman's
+$\rho=-0.659$), and its other predictions are not resolved
+(Table~\ref{S-tab:supp-rank}).
 
 \paragraph{Layers.}
 For the plain edit trained with the task loss, the probe layer was not special (K5
-held). Layers ranked by probe AUC are not resolved from random layers (S6-2 not
-resolved: pooled gap $-0.057$, $[-0.133, 0.020]$, with all four point estimates
+held). Layers ranked by probe AUC could not be distinguished from random layers (S6-2
+not resolved: pooled gap $-0.057$, $[-0.133, 0.020]$, with all four point estimates
 negative); the ranking follows depth on Qwen-3B, and its near-tied top is unstable
 under resampling of the probe's training pairs. In the single-layer sweep a layer's
 probe AUC showed no association with how useful it was to train ($|\rho|\le0.16$, one

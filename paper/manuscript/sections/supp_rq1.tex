@@ -118,7 +118,7 @@ test pass rates are 0.18 and 0.22.
 %% Table bodies: harness/analysis/rule_compare.py (rule_compare.md lists the design,
 %% the input trees and their hashes, and every per-group value).
 
-This section is a new re-analysis of the stored runs, made after the replication: how
+This section is a post hoc re-analysis of the stored runs, made after the replication: how
 does the joint-win objective compare with alternative selection procedures when every
 procedure is given the same candidates, sees the same validation data and is scored
 on the same held-out tasks? On the stored runs no rule is tested against another.
@@ -174,7 +174,7 @@ the pick on the full cell's $T$; and a budget curve, after
 (2,000 draws) and reports the expected $T$ outcome of the pick as a function of $k$.
 
 \begin{table}[htb]
-\caption{Selection rules on the same candidates (new re-analysis; 10 multi-candidate
+\caption{Selection rules on the same candidates (post hoc re-analysis; 10 multi-candidate
 groups over four models; single-candidate and escalated groups excluded). Every rule
 sees $V$ only, except the training-loss rule (training logs) and the inherited
 reference (development split); picks are scored on $T$. Unsafe: groups whose pick is more than 0.05
@@ -316,7 +316,7 @@ among unsafe settings.
 
 \begin{table}[htb]
 \caption{The joint-win objective, the lowest safe learning rate and the unconstrained
-lowest learning rate on the same candidates (new re-analysis). Candidates (safe):
+lowest learning rate on the same candidates (post hoc re-analysis). Candidates (safe):
 stored settings in the group and how many are safe on $V$. Each rule: its pick
 ($\lr$, $\lambda$), $T$ pass and regret in pass / in joint-win. Pooled row: the 10
 multi-candidate groups (escalated groups, marked esc., excluded), with the number of
@@ -339,7 +339,8 @@ Model & Approach & (safe) & $\lr$, $\lambda$ & $T$ pass & Regret & $\lr$, $\lamb
 
 \paragraph{First pass, mixed sources.}
 Table~\ref{M-tab:rules-oos} (upper block) takes a joint-win pick's outcome from the
-test stage and every other pick's from its selection-stage adapters. Differences
+test stage, every other pick's from the test stage where that stage scored the
+setting and otherwise from its selection-stage adapters. Differences
 below are always the other rule minus the joint-win objective. On the first pass the
 lowest safe learning rate leads the objective on test pass (0.610 against 0.569;
 $+0.041$, $[0.004, 0.091]$), and the unconstrained lowest rate leads by more (0.623;
@@ -424,7 +425,7 @@ statement about tasks of the validation set's difficulty, and the validation set
 must contain tasks of the difficulty the deployment cares about.
 
 \begin{table}[htb]
-\caption{Sensitivity of the picks to the split (new re-analysis; the 10
+\caption{Sensitivity of the picks to the split (post hoc re-analysis; the 10
 multi-candidate groups). Swapped: the primary $T$ (6 easy, 15 medium, 15 hard) as
 the validation set and the primary $V$ (30 easy) as the test set. Hard-V: 15 medium
 and 18 easy tasks as the validation set (one seed), the other 18 easy and the 15
@@ -475,7 +476,7 @@ The tie rule enters the procedure of Section~\ref{M-sec:practice} as the remedy 
 instability between neighboring safe settings noted in Section~\ref{sec:selected}.
 
 \begin{table}[htb]
-\caption{Near-ties (new re-analysis). Objective: what the joint-win objective ranks in the
+\caption{Near-ties (post hoc re-analysis). Objective: what the joint-win objective ranks in the
 group (directive joint-win over the safe set, or neutral pass over all candidates
 where nothing is safe). Pool: candidates the objective ranks. Margin: best minus
 second best. Tie-rule pick: the lowest learning rate among the candidates within
@@ -513,7 +514,7 @@ over the replication, training took 13.0 of its 86.6 GPU-hours and evaluation 73
 %% Sources: runs_factors/DESIGN.md (S4, diag; K1, K2), runs_factors/k_report.md/.json;
 %% NUMBERS_K.md, section "Round 3".
 
-The rate a rule picks largely decides whether its pick is safe
+Whether a rule's pick is safe tracks the rate it picks
 (Section~\ref{M-sec:rules-oos}). The configuration studies
 (Section~\ref{M-sec:factors-design}) ask how the rate acts on the two outcomes, with the
 task loss alone. A dense grid trains the plain small edit at the probe layer at seven

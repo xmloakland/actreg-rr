@@ -87,10 +87,12 @@ reach a high neutral pass rate by changing nothing, as the Granite base model do
 training run is \emph{collapsed} (new) if its neutral pass rate is below 0.30; the
 difference in neutral pass rate between
 \actreg{} and plain fine-tuning of the same approach at the same learning rate is the
-\emph{protection}. A setting is \emph{safe} on the validation tasks by the criterion of
-Section~\ref{sec:rule}; we also call a condition safe on the test tasks when its
-neutral pass rate is within 0.05 of the base model's, the non-inferiority criterion of
-Section~\ref{sec:confirm-design}.
+\emph{protection}. \emph{Safe} has three uses, each with the margin 0.05: a setting is
+safe on the validation tasks by the criterion of Section~\ref{sec:rule}; in the rule
+comparison, a pick is unsafe on the test tasks when its mean neutral pass rate is more
+than 0.05 below the base model's; and in the replication a condition is safe when it
+is non-inferior to the base model, the lower end of its 95\% interval above $-0.05$
+(Section~\ref{sec:confirm-design}).
 
 \subsection{Approaches, training and statistics}\label{sec:approaches}
 
@@ -166,7 +168,10 @@ factor study with full fine-tuning on one smaller model; a top-$k$ layer study; 
 single-layer study. Each design and its predictions were committed before its cells
 ran (tags \texttt{factors-design-v1}, \texttt{s6-design-v2} and
 \texttt{s7-design-v1}), except 11 of the 66 single-layer cells, which had already run
-in the other studies and are shared by key. All train with the task loss alone
+in the other studies and are shared by key. A prediction is \emph{held} when its
+stated criterion is met and \emph{not held} when it is not (several criteria are point
+estimates; Table~\ref{tab:factors}), and \emph{not resolved} when an interval-based
+criterion's interval spans the threshold. All train with the task loss alone
 ($\lambda=0$), with Adam at a constant rate, batch size one and 200 steps unless
 stated, on seeds 700 and 701 (700 alone in the single-layer study; a third seed, 702,
 where the designs' rules add it), are scored on $T$ under both prompts, and choose a

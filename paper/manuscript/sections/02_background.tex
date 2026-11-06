@@ -62,11 +62,11 @@ inherited without change from our earlier study \citep{actreg}, which evaluated 
 small edit with the regularizer at one configuration ($\lambda=3$, $\lr=10^{-3}$, the
 edit at the probe layer) on Qwen2.5-Coder-3B with eight runs per condition, carried it without tuning to three other
 models, and named per-model calibration as work for a confirmatory study; its findings
-hold at its setting (Section~\ref{sec:repl-changes}). That calibration, by the highest
-joint-win on a development split drawn from the training generator, is one instance of
-the configuration problem of Section~\ref{sec:intro}: on the three other models it
-chose settings with $+0.02$ to $+0.09$ of protection against the collapse, because the
-split does not show the collapse there (Section~\ref{sec:inherited}). One inherited quantity is reset: the gate threshold is
+hold at its setting (Section~\ref{sec:repl-changes}). Our main study applied its
+development-split criterion, with $\lambda$ chosen per model, to the three other models
+(Section~\ref{sec:inherited}); there it chose settings with $+0.02$ to $+0.09$ of
+protection, and the split does not show the collapse; this paper therefore calibrates
+on executable tasks. One inherited quantity is reset: the gate threshold is
 set per model, by bisection, to the gate rate of 0.19 that the inherited threshold
 gives on Qwen-3B. New are the per-model choice of $\lambda$, the learning rate and the
 edited layers, LoRA and the three-edit variant, 36 new benchmark tasks, a run-level
