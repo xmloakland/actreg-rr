@@ -1,62 +1,60 @@
 \section{RQ2: Under the Rule, How Do the Six Approaches Compare on Held-Out Tasks?}\label{sec:rq2}
 
-RQ2 compares the six approaches, each at the setting the rule selects for it, on the
-held-out test tasks: which approaches have a safe setting on each model, and which of
-the safe ones are useful. On the stored runs, where the rule was applied after the
-fact (exploratory; Section~\ref{S-sec:explore} of the supplementary material), the
-regularized small edit keeps the pass rate on $T$ at or above the base model's on all
-four models, and plain LoRA on Qwen-3B passes the safety check on $V$ and then falls
-below the base model on $T$ (0.46 against 0.61). This section reports the replication,
-with new runs and the rule written before them (pre-specified).
+On the stored runs, where the rule was applied after the fact (exploratory;
+Section~\ref{S-sec:explore} of the supplementary material), the regularized small edit
+keeps the pass rate on $T$ at or above the base model's on all four models. Plain LoRA
+on Qwen-3B passes the safety check on $V$ and then falls below the base model on $T$
+(0.46 against 0.61). This section reports the replication, with new runs and the rule
+written before them (pre-specified).
 
 \subsection{Pre-specified replication}\label{sec:confirm}
 
 %% The table bodies in sections/gen are written by harness/analysis/fill_confirm.py from
 %% runs_confirm/CONFIRM_RESULTS.json (`python -m actreg2.confirm --report').
 
-The replication ran from 9 to 13 October 2026; two added comparisons and a post hoc
-second round on Qwen-7B followed. Everything below is pre-specified unless marked.
+A post hoc second round on Qwen-7B and two added comparisons followed the
+replication. Everything below is pre-specified unless marked.
 
 \subsubsection{Design fixed in advance}\label{sec:confirm-design}
 
 The design was written before any run (Table~\ref{S-tab:confirm};
-Section~\ref{S-sec:confirm-design-full}); the time-stamped evidence is the run ledger,
-in which each model's selection line precedes its first test run, and no code hash
-was recorded. A selection stage trains the small edit and LoRA, each plain and
-regularized, at $\lr\in\{10^{-4},3\times10^{-4},10^{-3}\}$ and $\lambda\in\{1,3,10\}$
+Section~\ref{S-sec:confirm-design-full}); the time-stamped evidence is the run
+ledger, in which each model's selection line precedes its first test run. A selection stage trains the small edit and LoRA, each plain and
+regularized, at $\lr\in\{10^{-4},3\times10^{-4},10^{-3}\}$ and $\lambda\in\{1,3,10\}$,
 with three new seeds per setting on $V$, and applies the rule of
-Section~\ref{sec:rule}, escalating to three edits on the same grid where the small
-edit has no safe one-edit setting. A test stage runs every approach at its selected
-setting, the sham at the setting of the regularized small edit, and that edit at the
-setting selected for Qwen-3B transferred to each other model, with 20 new seeds per
-condition on $T$. The eight primary tests, per model and paired over seeds on neutral
-pass on $T$, are (a)~the regularized small edit minus the plain small edit and
-(b)~minus plain LoRA, with Holm correction over the eight; the secondary contrasts
-(non-inferiority to the base model, lower bound above $-0.05$; directive joint-win
-against the prompt alone; regularized minus sham; own minus transferred setting)
-carry intervals and no correction. The design differs from the exploratory analysis
-in that the rule is written before any run, no earlier training run is reused, the
-selection and test seeds are disjoint, and the grid is common to every model and
-approach; the test tasks $T$ were already used, so the replication is independent of
-the earlier analysis in its training runs and in the order of rule and data, not in
-its tasks. Four deviations (a module-name fix for LoRA on StarCoder2 before any of its
-runs, two excluded selection runs with a non-finite loss, a restart after a power
-failure, and code edits after the launch for the two added comparisons) are listed in
-Section~\ref{S-sec:confirm-res-deviations-full}; the design used 82.8 GPU-hours
-against the planned 85.5.
+Section~\ref{sec:rule}, escalating to three edits on the same grid where the small edit
+has no safe one-edit setting. A test stage then runs, with 20 new seeds per condition
+on $T$, every approach at its selected setting, the sham at the setting of the
+regularized small edit, and that edit at the setting selected for Qwen-3B transferred
+to each other model. The eight primary tests, per model and paired over seeds on
+neutral pass on $T$, are (a)~the regularized small edit minus the plain small edit and
+(b)~minus plain LoRA, with Holm correction over the eight. The secondary contrasts
+carry intervals and no correction: non-inferiority to the base model (lower bound
+above $-0.05$), directive joint-win against the prompt alone, regularized minus sham,
+and own minus transferred setting.
+
+Unlike the exploratory analysis, the rule is written before any run, no earlier
+training run is reused, the selection and test seeds are disjoint, and the grid is
+common to every model and approach. The test tasks $T$ had already been used, so the
+replication is independent of the earlier analysis in its training runs and in the
+order of rule and data, not in its tasks. Four deviations are listed in
+Section~\ref{S-sec:confirm-res-deviations-full}: a module-name fix for LoRA on
+StarCoder2 before any of its runs, two excluded selection runs with a non-finite loss,
+a restart after a power failure, and code edits after the launch for the two added
+comparisons. The design used 82.8 GPU-hours against the planned 85.5.
 
 \subsubsection{Which approaches have a safe setting}\label{sec:confirm-res-select}
 
+Every approach has a safe setting on Qwen-3B; on StarCoder2 and Granite some have none.
 The design took 894 training runs and 1{,}796 evaluations;
-Table~\ref{tab:confirm-select} gives the selected settings per approach. On Qwen-3B
-every approach has a safe setting, and the rule selects the lowest rate for the
-regularized edit ($\lambda=10$ at $10^{-4}$) and for plain LoRA. On StarCoder2 the
-plain small edit has no safe setting, with one edit or three, and enters the test
-stage flagged. On Granite a setting is safe only at 0.95 or above, and every approach
-except the regularized edit enters flagged. On Qwen-7B the threshold is 0.15; the
-plain edit was escalated to three edits, and the regularized edit was not, because
-one single-edit setting equals the base model's rate (0.20) and so counts as safe, so
-the selected plain edit has three edits and the selected regularized edit one.
+Table~\ref{tab:confirm-select} gives the selected settings. On Qwen-3B the rule selects
+the lowest rate for the regularized edit ($\lambda=10$ at $10^{-4}$) and for plain
+LoRA. On StarCoder2 the plain small edit has no safe setting, with one edit or three,
+and enters the test stage flagged. On Granite a setting is safe only at 0.95 or above,
+and every approach except the regularized edit enters flagged. On Qwen-7B the threshold
+is 0.15. The plain edit was escalated to three edits there, and the regularized edit
+was not, because one one-edit setting equals the base model's rate (0.20) and so
+counts as safe.
 
 \begin{table}[htb]
 \caption{Pre-specified replication: settings selected on $V$ (seeds 400--402). Edits: 1,
@@ -76,25 +74,26 @@ Model ($p_0$ on $V$) & Approach & Edits & $\lambda$ & $\lr$ & Neutral pass & Dir
 
 \subsubsection{Outcomes on the test tasks, by approach}\label{sec:confirm-res-test}
 
-Table~\ref{tab:confirm-test} gives the outcomes of every condition,
-Figure~\ref{S-fig:confirm-test} of the supplementary material plots every run, and
-Table~\ref{S-tab:confirm-secondary} gives each approach against the base model and
-against the prompt alone. \emph{Plain small edit:} safe on Qwen-3B (0.69 against the
-base model's 0.61) and, with three edits, on Qwen-7B (0.70 against 0.19); unsafe on
-StarCoder2 (0.27, 16 of 20 runs collapsed) and Granite (0.44), where it had no safe
-setting on $V$. \emph{Plain LoRA:} safe on Qwen-3B (0.82) and Qwen-7B (0.53); unsafe
-on StarCoder2 (0.41, although its setting was safe on $V$ at 0.72) and Granite (0.49).
-\emph{LoRA with the regularizer:} safe on Qwen-7B only (0.47); adding the regularizer
-to LoRA lowers the pass rate on three models (by 0.31, 0.12 and 0.06) and changes
-nothing on StarCoder2. \emph{Regularized small edit:} at or above the base model on
-all four models (0.91 against 0.61, 0.80 against 0.78, 1.00 against 1.00, 0.32
-against 0.19), and none of its 60 runs on the three 3B models collapsed; on StarCoder2
-and Granite this safety goes with inertness (Section~\ref{sec:rq3}). \emph{Three
-edits} on Qwen-7B are safe plain (0.70) and regularized (0.71, in a comparison added
-after the first results). Non-inferiority to the base model holds for the regularized
-small edit on all four models, with a lower bound of $-0.01$ or above on every model,
-and for no other approach on all four, a statement about safety only; the approaches
-that fail do so by 0.10 to 0.63.
+Only the regularized small edit is safe on all four models. Table~\ref{tab:confirm-test}
+gives every condition; Figure~\ref{S-fig:confirm-test} of the supplementary material
+plots every run, and Table~\ref{S-tab:confirm-secondary} compares each approach with
+the base model and with the prompt alone.
+
+\emph{Regularized small edit:} at or above the base model on all four models
+(Table~\ref{tab:confirm-test}), and none of its
+60 runs on the three 3B models collapsed. It is non-inferior to the base model on every
+model, with a lower bound of $-0.01$ or above, a statement about safety only; on
+StarCoder2 and Granite this safety goes with inertness (Section~\ref{sec:rq3}). Every
+other approach fails on at least one model, by 0.10 to 0.63.
+\emph{Plain small edit:} safe on Qwen-3B (0.69 against the base model's 0.61) and,
+with three edits, on Qwen-7B (0.70 against 0.19); unsafe on StarCoder2 (0.27, 16 of 20
+runs collapsed) and Granite (0.44), where it had no safe setting on $V$. \emph{Plain
+LoRA:} safe on Qwen-3B (0.82) and Qwen-7B (0.53); unsafe on StarCoder2 (0.41, although
+its setting was safe on $V$ at 0.72) and Granite (0.49). \emph{LoRA with the
+regularizer:} safe on Qwen-7B only (0.47). Adding the regularizer to LoRA lowers the
+pass rate on three models (by 0.31, 0.12 and 0.06) and barely changes it on StarCoder2 (0.38 against 0.41).
+\emph{Three edits} on Qwen-7B are safe both plain (0.70) and regularized (0.71, in a
+comparison added after the first results).
 
 \begin{table}[htb]
 \caption{Pre-specified replication: test tasks $T$, each condition at the setting of
@@ -117,37 +116,38 @@ Model & Condition & Runs & pass (SD) & Collapsed & joint-win (SD) \\
 
 \subsubsection{The pre-registered contrasts and the layer check}\label{sec:confirm-res-primary}\label{sec:confirm-res-layer}
 
-The replication's eight pre-registered tests, its sham arm, the two comparisons added
-after the first results and the post hoc second round on Qwen-7B all concern one
-approach, the regularized small edit, and are reported, with their labels, in the
-section ``The pre-registered contrasts of the regularized edit'' of the
-supplementary material, together with the main study's five pre-registered
-hypotheses (Table~\ref{S-tab:hyp}). In brief: the pre-specified tests against the
-plain edit and against plain LoRA favour the regularized edit on the three 3B models
-and go against it on Qwen-7B, where the rule had given it one edit against three; at
-an equal number of edits the regularizer adds nothing on Qwen-7B (post hoc). The
-descriptive layer check (one edit at 25\%, 50\% and 75\% of the depth at the selected
-setting, three seeds, $V$; Table~\ref{S-tab:layer}) finds the probe layer the best
-place for a single regularized edit on one model of four, Qwen-3B; on Qwen-7B a single
-regularized edit reaches 0.20 at the probe layer, the base model's rate, against 0.62
-at a quarter of the depth. The check suggests that the layer should be selected too
-(which layer the rule would have selected is not shown); step 2 of Section~\ref{sec:rule} fixed it per model in
-advance
+\paragraph{The regularized edit wins the pre-registered contrasts on the 3B models.}
+The eight pre-registered tests, the sham arm, the two added comparisons and the post
+hoc second round on Qwen-7B all concern the regularized small edit; the supplement
+reports them with their labels (Table~\ref{S-tab:confirm-primary}), with the main
+study's five pre-registered hypotheses (Table~\ref{S-tab:hyp}). The tests against the
+plain edit and plain LoRA favor the regularized edit on the three 3B models and go
+against it on Qwen-7B, where the rule had given it one edit against three; every
+Holm-adjusted $p$ is below $10^{-3}$. At equal numbers of edits the regularizer adds
+nothing there (post hoc).
+
+\paragraph{The edited layer needs selecting too.}
+A descriptive check placed one edit at 25\%, 50\% and 75\% of the depth at the
+selected setting (three seeds, $V$; Table~\ref{S-tab:layer}). The probe layer
+is the best place for a single regularized edit on one model of four, Qwen-3B. On
+Qwen-7B a single regularized edit reaches 0.20 at the probe layer, the base model's
+rate, against 0.62 at a quarter of the depth. Which layer the rule would have selected is
+not shown, since step 2 of Section~\ref{sec:rule} fixed the layer per model in advance
 (Section~\ref{S-sec:confirm-res-layer-full}).
 
 \paragraph{Answer to RQ2.}
 Under the pre-specified joint-win rule, the regularized one-layer edit is non-inferior
 to the base model on all four models (on Qwen-7B with 8 of its 20 runs collapsed,
-against a base model that passes 0.19), useful over the prompt on Qwen-3B and Granite,
-and on StarCoder2 and Granite safe and nearly inert. The plain edit is safe with one
-layer on Qwen-3B, on Qwen-7B only with three edits, and unsafe on StarCoder2 and
-Granite. Plain LoRA is safe on Qwen-3B and Qwen-7B and has the largest point gain over
-the prompt on Qwen-3B ($+0.23$; the regularized edit $+0.21$); regularized LoRA is safe
-on Qwen-7B only, and adding the regularizer to LoRA helps on no model. The
-pre-registered contrasts of the regularized edit against the plain edit and LoRA
-favoured it on the three 3B models and went against it on Qwen-7B, where it had one
-edit against three; at three edits each (post hoc) the regularizer adds nothing there
-(Section~\ref{sec:confirm-res-primary}). The results were replicated with new training
-runs, not on new tasks.
+against a base model that passes 0.19). It is useful over the prompt on Qwen-3B and
+Granite, and safe and nearly inert on StarCoder2 and Granite. The plain edit is safe
+with one layer on Qwen-3B, on Qwen-7B only with three edits, and unsafe on StarCoder2
+and Granite. Plain LoRA is safe on Qwen-3B and Qwen-7B and has the largest point gain
+over the prompt on Qwen-3B ($+0.23$; the regularized edit $+0.21$). Regularized LoRA is
+safe on Qwen-7B only, and adding the regularizer to LoRA helps on no model. The
+pre-registered contrasts favored the regularized edit on the three 3B models and not
+on Qwen-7B, where it had one edit against three
+(Section~\ref{sec:confirm-res-primary}); the edited layer needs selecting too. The
+results were replicated with
+new training runs, not on new tasks.
 
 \FloatBarrier

@@ -1,39 +1,31 @@
 \section{Conclusion}\label{sec:conclusion}
 
 Functional correctness on executable tasks belongs in the selection of a fine-tuning
-configuration, as a check: the criteria we tested that ignore it picked high rates
-whose models failed tests the base model passed, and only an executable check reveals where nothing is safe, although
-the check does not beat the unconstrained lowest learning rate on average and its
-pre-stated strict test fails. On six
-approaches and four code models, out of sample, those criteria leave 10 of 16, 11 of
-16 and 5 of 5 candidate groups unsafe on the held-out test tasks, against 6 of 16 for
-the lowest learning rate among the settings safe on 30 validation tasks. The
-pre-specified joint-win objective was not the best rule: the lowest safe rate does as
-well or better (test pass 0.622 against 0.587; difference 0.035, $[0.003, 0.079]$;
-the alternatives were written after the fact), and on joint-win the difference is
-$-0.013$ $[-0.043, 0.013]$. On 41 external ClassEval tasks, over the same 16 groups, the
-difference points the same way, is smaller and its interval includes zero ($+0.023$,
-$[-0.001, 0.047]$; most of it from one group). What the executable validation set provides is the report that
-in 4 of the 16 groups nothing in the searched space is safe, so that none of their
-settings should be deployed and the approach itself must change. Easy validation tasks
-do not see the drop in pass rate on hard tasks, the pick between near-tied settings is
-sensitive to run noise, and the edited
-layer also needs selecting.
+configuration, as a check. The criteria we tested without the safety constraint picked high rates
+whose models failed tests the base model passed, and only an executable check reveals
+where nothing is safe. On average the check does not beat the unconstrained lowest
+rate, and its pre-stated strict test fails.
 
-In the configuration studies, raising the rate above $10^{-4}$ lowers the neutral pass
-rate on all four models, and at a fixed rate the trained layer alone moves it from
-0.028 to 0.889. Under the rule, in a replication whose rule,
-seeds and tests were written before its runs, the regularized one-layer edit is
-non-inferior to the base model on all four models, on two of them while leaving
-89\% and 97\% of the neutral outputs unchanged; the plain edit is safe on
-Qwen2.5-Coder-7B only with three edits; plain LoRA is safe on the two Qwen models;
-and adding the regularizer to LoRA helps on no model. Every condition that rewrites
-fails almost all of the hard test tasks. The results were replicated with new
-training runs; on new tasks only the ClassEval check was run, where the direction
-repeats and the interval includes zero.
+Out of sample, those criteria leave 10 of 16, 11 of 16 and 5 of 5 candidate groups
+unsafe on the held-out test tasks, against 6 of 16 for the lowest safe learning rate. That
+rule, defined after the fact, beats the pre-specified joint-win objective on test pass
+by 0.035 $[0.003, 0.079]$; on ClassEval the difference points the same way, and its
+interval includes zero. In 4 of the 16 groups nothing in the searched space is safe,
+so the approach itself must change. Easy validation tasks do not see the drop in pass rate on hard tasks, the pick between
+near-tied settings is sensitive to run noise, and the edited layer also needs
+selecting.
+
+In the configuration studies a rate above $10^{-4}$ lowers the neutral pass rate on
+all four models, and at a fixed rate the trained layer alone moves it from 0.028 to
+0.889. In the replication, the regularized one-layer edit is non-inferior to the base
+model on all four models, on two of them while mostly returning the base model's
+output. The plain edit is safe on Qwen-7B only with three edits, plain LoRA on the two
+Qwen models, and adding the regularizer to LoRA helps on none. Every condition that rewrites scores at most 0.09 in
+directive joint-win on the hard tasks. The results were replicated with new training
+runs; on new tasks only the ClassEval check was run.
 
 \paragraph{Future work.}
-A prospective run of the lowest safe learning rate on new runs and new tasks, with the
-edited layer selected on the validation tasks for every approach; a repaired rule (an absolute pass rate, the tie rule, a rewrite constraint with
-candidates that can satisfy it, a validation set with tasks of the deployment's
-difficulty); more models and methods; and data mined from real projects.
+A prospective run of the lowest safe rate on new runs and tasks, with the edited layer
+selected on the validation tasks; a repaired rule (an absolute pass rate, the tie rule,
+a satisfiable rewrite constraint, validation tasks of the deployment's difficulty);
+more models and methods; and data from real projects.

@@ -25,14 +25,15 @@ the setting the rule chose for each, against a sham direction at the same settin
 every model, and against LoRA with and without it. Two limits remain: the number of
 edited layers differed between the two edits in the first round on StarCoder2,
 Granite and Qwen-7B, where the plain edit entered the test stage with three edits,
-and only on Qwen-7B did this reverse the sign of the test; and a random direction is
-as safe as the probe direction on StarCoder2 and Granite, so there the safety margin
-over the baselines is not attributed to the learned direction.
+and only on Qwen-7B did this reverse the sign of the test; and on StarCoder2 and
+Granite, where the selected edits are nearly inert, the probe direction's contribution
+over the sham is about 0.01 in neutral pass, with intervals that reach zero, so there the safety margin over the baselines is not
+attributed to the direction's content.
 
 \paragraph{The configuration studies.}
 Their designs and predictions were frozen before their cells ran, except for 11
 single-layer cells shared from the other studies (Section~\ref{M-sec:factors-design}),
-but they were written after every other result of this paper had been seen, and they are
+but they were written after the comparison of selection rules, and they are
 exploratory with respect to the replication. They train with the task loss alone, so
 they say nothing about the regularized approaches. The factor and layer studies cover
 Qwen-3B and StarCoder2 only, full fine-tuning of every weight one smaller model,

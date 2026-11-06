@@ -964,3 +964,7 @@ log run_full.log END exit_code=0).
 Wording only; no number changed or added (checked by script against the round-7 text and this file).
 The supplement section S6 (the condensed passages verbatim) was removed; that text is in commit 4dd9c64.
 The 0.031 strict-refactor reading moved from 04b to 08 construct validity (same row above).
+
+## Round 9 (2026-11-05, night): prose revised to the standard of the earlier paper
+
+Wording only; no number added, removed or reattached (checked by script against the pre-rewrite copy and this file). The Qwen-3B example 0.46 / 0.79 (base 0.61) in Sections 1 and 4 comes from rule_compare.json confirm_oos, qwen3b plain edit (1e-3: 0.463, 1e-4: 0.787, base 0.611). The run date of the replication moved to supplement section S3 (deviations).

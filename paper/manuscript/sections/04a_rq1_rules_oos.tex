@@ -7,37 +7,35 @@
 %% tree" (gen/rule_compare_oos.tex: mixed sources; gen/rule_compare_oos_same.tex: same
 %% source); the claims block is rule_compare.json confirm_oos.outcomes(.same_source).claims.
 
-The replication's selection stage is a second test bed, on which the joint-win
-objective was prospective (a post hoc re-analysis): 24 candidates on Qwen-3B and 36 on each
-other model, in 16 groups with the escalated ones included, each candidate with three
+The replication's selection stage is a second test bed (a post hoc re-analysis), on
+which the joint-win objective was prospective. It has 24 candidates on Qwen-3B and 36
+on each other model, in 16 groups with the escalated ones included, each with three
 stored training runs (seeds 400 to 402). The objective was applied to them before any
 test run (Section~\ref{sec:confirm-design}); the other rules were written after the
-replication's test stage, when the test outcomes of the joint-win picks were known.
-To give every pick a test outcome we scored the stored selection-stage adapters on
-$T$, with no new training (240 evaluation cells, produced after every rule had been
-fixed). The primary comparison takes every pick, the joint-win picks included,
-from its own three selection-stage runs, so that no comparison crosses sources; a
-first pass that took the joint-win picks from the test stage crossed sources, since a
-pick scored on the runs whose $V$ outcome selected it carries their favourable seed variation into $T$
-(a setting's $T$ pass falls short of its $V$ pass by 0.134 on test-stage runs and
-0.090 on selection-stage ones; Section~\ref{S-sec:rules-oos-detail}).
-Regret is against the best candidate in the group that has a test outcome; intervals
-are percentile bootstrap intervals over the 16 groups (2,000 draws, shared by every
-rule, so that differences are paired).
+replication's test stage, when the test outcomes of the joint-win picks were known. To
+give every pick a test outcome, we scored the stored selection-stage adapters on $T$
+with no new training (240 evaluation cells, produced after every rule had been fixed).
+The primary comparison takes every pick, the joint-win picks included, from its own
+three selection-stage runs, so that no comparison crosses sources. A first pass that
+took the joint-win picks from the test stage crossed sources: a pick scored on the
+runs whose $V$ outcome selected it carries their favorable seed variation into $T$.
+A setting's $T$ pass falls short of its $V$ pass by 0.134 on test-stage runs and 0.090
+on selection-stage ones (Section~\ref{S-sec:rules-oos-detail}). Intervals are
+percentile bootstrap intervals over the 16 groups (2,000 draws, shared by every rule,
+so that differences are paired).
 
 \begin{table}[htb]
 \caption{Out of sample: every rule's pick on the replication's 16 groups, scored on
-$T$ (post hoc re-analysis; the joint-win objective prospective, the others applied after the
-fact). Upper: first pass, mixed sources, the joint-win picks from the test stage (20
-runs each) and the other picks from the test stage where it scored that setting,
-otherwise from their 3 stored selection-stage runs (groups with
-an outcome, test stage / selection stage, in parentheses). Lower: same source, every
-pick, the joint-win picks included, from its own 3 stored selection-stage runs; this
-comparison decides. Mean over groups with the 95\% bootstrap interval over groups
-(2,000 draws). Regret: the best candidate with an outcome in the group minus the
-pick, per axis. Unsafe: groups whose pick is more than 0.05 below the base model's
-$T$ pass. The inherited reference has an outcome in 5 groups. ``Proposed'': the
-joint-win objective (pre-specified), not the lowest safe rate this paper ends with.}
+$T$ (post hoc re-analysis; the joint-win objective prospective, the others applied
+after the fact). Upper, first pass with mixed sources: joint-win picks from the test
+stage (20 runs each), other picks from the test stage where it scored that setting,
+else from their 3 stored selection-stage runs (groups with an outcome, test stage /
+selection stage, in parentheses). Lower, same source, which decides: every pick from
+its own 3 stored selection-stage runs. Means over groups with 95\% bootstrap intervals
+(2,000 draws). Regret: the group's best candidate with an outcome minus the pick, per
+axis. Unsafe: groups whose pick is more than 0.05 below the base model's $T$ pass.
+The inherited reference has an outcome in 5 groups. ``Proposed'': the pre-specified
+joint-win objective, not the lowest safe rate this paper ends with.}
 \label{tab:rules-oos}
 \centering\footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -61,69 +59,78 @@ Rule & Groups & $T$ pass & $T$ joint-win & Regret pass & Regret joint-win & Unsa
 \end{tabular}}
 \end{table}
 
-\paragraph{The lowest safe learning rate against the objective.}
+\paragraph{The lowest safe rate beats the objective on test pass.}
 Pooled over the 16 groups (Table~\ref{tab:rules-oos}, lower block), the lowest safe
-learning rate has a mean $T$ pass of 0.622 $[0.521, 0.731]$ and a mean $T$ joint-win
-of 0.498 $[0.446, 0.553]$, against 0.587 $[0.492, 0.691]$ and 0.512
-$[0.461, 0.564]$ for the joint-win objective; the unconstrained lowest rate reaches
-0.623 and 0.502, safety only 0.613 and 0.506, usefulness only 0.492 and 0.490, the
-lowest training loss 0.465 and 0.454, and the inherited reference, with an outcome in
-5 groups, all of them unsafe, a $T$ pass of 0.257. The lowest safe rate, the
+learning rate has a mean $T$ pass of 0.622 $[0.521, 0.731]$ against 0.587
+$[0.492, 0.691]$ for the joint-win objective. Its mean $T$ joint-win is 0.498
+$[0.446, 0.553]$ against 0.512 $[0.461, 0.564]$. Paired over the groups, the lowest
+safe rate is better on $T$ pass, $+0.035$ $[0.003, 0.079]$, and not measurably worse
+on joint-win, $-0.013$ $[-0.043, 0.013]$. The two picks differ in 6 groups; the lowest
+safe rate is better on $T$ pass in 5 and worse in 1. In four of the six the objective
+takes the higher rate, $3\times10^{-4}$, for a higher validation joint-win. The
+largest difference is regularized LoRA on Qwen-3B, where the objective's pick is
+unsafe on $T$ (0.528 against 0.852 at $10^{-4}$).
+
+\paragraph{Usefulness only and the training loss pick worse.}
+Mean $T$ pass and joint-win are 0.623 and 0.502 for the unconstrained lowest rate,
+0.613 and 0.506 for safety only, 0.492 and 0.490 for usefulness only, and 0.465 and
+0.454 for the lowest training loss. The inherited reference has an outcome in 5
+groups, all of them unsafe, and a $T$ pass of 0.257. The lowest safe rate, the
 unconstrained rate and safety only leave 6 groups unsafe on $T$, the joint-win
-objective 7, usefulness only 10 and the lowest training loss 11. Paired over the
-groups, the lowest safe rate is better than the objective on $T$ pass, $+0.035$
-$[0.003, 0.079]$, and not measurably worse on joint-win, $-0.013$ $[-0.043, 0.013]$;
-the two picks differ in 6 groups, in which the lowest safe rate is better on $T$
-pass in 5 and worse in 1. In four of the six the objective takes the higher rate,
-$3\times10^{-4}$, for a higher validation joint-win; the largest difference is
-regularized LoRA on Qwen-3B, where the objective's pick is unsafe on $T$ (0.528
-against 0.852 at $10^{-4}$). The unconstrained lowest rate differs from the objective
-by $+0.035$ $[-0.001, 0.082]$ in $T$ pass and safety only by $+0.026$
-$[-0.008, 0.072]$, both intervals including zero; usefulness only by $-0.095$
-$[-0.178, -0.025]$ and the lowest training loss by $-0.123$ $[-0.202, -0.057]$.
+objective 7, usefulness only 10 and the lowest training loss 11. Against the
+objective, the unconstrained lowest rate differs by $+0.035$ $[-0.001, 0.082]$ in $T$
+pass and safety only by $+0.026$ $[-0.008, 0.072]$, both intervals including zero.
+Usefulness only differs by $-0.095$ $[-0.178, -0.025]$ and the lowest training loss by
+$-0.123$ $[-0.202, -0.057]$.
 
-\paragraph{What separates the rules: mostly the learning rate.}
+\paragraph{What separates the rules is mostly the learning rate.}
 Over the 16 groups, usefulness only picks a rate above $10^{-4}$ in 8 groups
-($10^{-3}$ in 5), the lowest training loss in 12 ($10^{-3}$ in 8), the inherited
-reference $10^{-3}$ wherever it has an outcome, the joint-win objective in 7 (never
-$10^{-3}$) and the lowest safe rate in 3 (never $10^{-3}$); the unconstrained lowest
-rate picks $10^{-4}$ in all 16 and does as well as the lowest safe rate on average.
-The difference between the rules that read correctness on $V$ and those that do not
-coincides mostly with the learning rate they end up choosing, not with the absence of
-a check alone. Since $10^{-4}$ is the lowest rate the replication searched, ``the
-lowest rate'' is relative to that grid; below it, at $3\times10^{-5}$, only the
-configuration studies have runs (Section~\ref{sec:config-studies}). Two criteria from practice were added afterwards, with predictions frozen
-before any of their picks was computed (PB1 and PB2 were written when the final-loss
-rule's result was already known). The lowest \emph{late} training loss (the mean logged task loss over
-the second half of training) picks a rate at least as high as the objective's in 10 of
-the 10 stored multi-candidate groups and leaves 8 of them unsafe against 4 (PB1 and
-PB2 held), and out of sample it leaves 10 of the 14 groups in which it has an outcome
-unsafe; the default LoRA rate of $2\times10^{-4}$ \citep{dettmers2023qlora} could not
-be evaluated out of sample (PB3), since its setting has a test outcome in only 5 of
-the 16 groups. A validation loss and early stopping could not be compared, because
-neither a validation loss nor an intermediate checkpoint was stored.
+($10^{-3}$ in 5) and the lowest training loss in 12 ($10^{-3}$ in 8). The inherited
+reference picks $10^{-3}$ wherever it has an outcome. The joint-win objective picks a
+rate above $10^{-4}$ in 7 groups and the lowest safe rate in 3, neither ever
+$10^{-3}$. The unconstrained lowest rate picks $10^{-4}$ in all 16 and does as well as
+the lowest safe rate on average. On Qwen-3B's plain edit, for example, usefulness
+only, the lowest training loss and the inherited reference all pick $10^{-3}$, which
+passes 0.46 of $T$ against the base model's 0.61; the lowest safe rate, $10^{-4}$,
+passes 0.79. The gap between rules that apply the safety constraint on $V$ and rules
+that do not coincides mostly with the rate they choose, not with the absence of a
+check alone. Since $10^{-4}$ is the lowest
+rate the replication searched, ``the lowest rate'' is relative to that grid; below it,
+at $3\times10^{-5}$, only the configuration studies have runs
+(Section~\ref{sec:config-studies}).
 
-\paragraph{Reading.}
-Out of sample, the pre-specified joint-win objective has a lower test pass rate than the
-lowest learning rate among the settings that are safe on $V$ ($-0.035$,
-$[-0.079, -0.003]$) and no measurable gain on joint-win.
-Its in-sample readings, tested here with stated criteria
-(Section~\ref{S-sec:rules-oos-detail}), fare as follows: ``the lowest safe rate does
-as well as the objective'' does not hold, since it does better; ``the constraint does
-the work'', in the strict form that every rule with the constraint does at least as
-well as every rule without it, does not hold, since the objective leaves 7 groups
-unsafe against 6 for the unconstrained lowest rate; and ``the unconstrained rate wins
-only where nothing is safe'' holds, on little evidence (one group of three runs where
-a safe candidate exists, worse by 0.056; $+0.065$ in sum in the two groups with none).
-That a small learning rate makes fine-tuning more stable is known
-\citep{mosbach2021stability}; what the executable validation set adds is evidence
-about the candidates themselves. Its main contribution is to reveal the groups in which no candidate
-is safe (4 of the 16: the plain edit on StarCoder2 and on Granite, both already
-escalated to three edits, and plain and regularized LoRA on Granite, which edit every
-layer), where none of the group's settings should be deployed and the approach must
-change; a rule that never reads correctness, the unconstrained lowest rate included,
-cannot report this. Each outcome rests on three training runs and the aggregates on
-16 groups.
+\paragraph{A late training loss also picks high rates.}
+Two criteria from practice were added afterwards, with predictions frozen before any of
+their picks was computed (PB1 and PB2 were written when the final-loss rule's result
+was already known). The lowest \emph{late} training loss, the mean logged task loss
+over the second half of training, picks a rate at least as high as the objective's in
+10 of the 10 stored multi-candidate groups and leaves 8 of them unsafe against 4 (PB1
+and PB2 held). Out of sample it leaves 10 of the 14 groups in which it has an outcome
+unsafe. The default LoRA rate of $2\times10^{-4}$ \citep{dettmers2023qlora} could not
+be evaluated out of sample (PB3), since its setting has a test outcome in only 5 of
+the 16 groups. Early stopping could not be compared, since no intermediate checkpoint
+was stored, and no validation loss exists on $V$ (Section~\ref{sec:rules-summary}).
+
+\paragraph{One in-sample reading holds out of sample.}
+The objective's in-sample readings were tested with stated criteria
+(Section~\ref{S-sec:rules-oos-detail}). First, ``the lowest safe rate does as well as
+the objective'' does not hold: it does better. Second, ``the constraint does the
+work'' does not hold in its strict form, that every rule with the constraint does at
+least as well as every rule without it. The objective leaves 7 groups unsafe against 6
+for the unconstrained lowest rate. Third, ``the unconstrained rate wins only where
+nothing is safe'' holds, on little evidence: it is worse by 0.056 in the one group of
+three runs where a safe candidate exists, and $+0.065$ in sum in the two groups with
+none.
+
+\paragraph{The check reveals where nothing is safe.}
+The executable validation set adds evidence about the
+candidates themselves, chiefly the groups in which no candidate is safe: 4 of the 16,
+namely the plain edit on StarCoder2 and on Granite,
+both already escalated to three edits, and plain and regularized LoRA on Granite,
+which edit every layer. There none of the group's settings should be deployed, and the
+approach must change. A rule without the safety constraint, the unconstrained lowest
+rate included, cannot report this. Each outcome rests on three training runs and the
+aggregates on 16 groups.
 
 \subsubsection{On an external benchmark (ClassEval)}\label{sec:rules-classeval}
 
@@ -134,33 +141,38 @@ cannot report this. Each outcome rests on three training runs and the aggregates
 
 As a check on tasks that played no part in developing either rule, we scored stored
 adapters, with no new training, on 41 held-out Extract Class tasks built from ClassEval
-\citep{du2023classeval} (hand-written classes with unit tests by other authors; 19
-natural tasks and 22 that fuse two classes). The check ran in two frozen-prediction
-parts, each committed and tagged before its generations: Qwen2.5-Coder-3B's four
-groups, then, under an addendum written after those results were known, the
-differing groups of StarCoder2 and Qwen-7B and the safety prediction on all four
-models. Picks were scored from their three stored selection-stage runs, paired by seed,
-under the neutral prompt with up to 1,024 new tokens. The primary prediction (K-G1) was
-that the lowest safe rate's picks pass more tasks, decided by a hierarchical bootstrap
-over tasks and paired seeds with the groups fixed.
+\citep{du2023classeval}: hand-written classes with unit tests by other authors, 19 as
+natural tasks and 22 fusing two classes. The check ran in two parts with frozen
+predictions, each committed and tagged before its generations. The first covered
+Qwen2.5-Coder-3B's four groups. The second, under an addendum written after those
+results were known, covered the differing groups of StarCoder2 and Qwen-7B and the
+safety prediction on all four models. Picks were scored from their three stored
+selection-stage runs, paired by seed, under the neutral prompt with up to 1,024 new
+tokens. The primary prediction (K-G1) was that the lowest safe rate's picks pass more
+tasks, decided by a hierarchical bootstrap over tasks and paired seeds with the groups
+fixed.
 
-Over all 16 groups (a difference of 0 in the 10 where the picks agree), the lowest-safe-lr
-minus joint-win difference in neutral pass is $+0.023$ $[-0.001, +0.047]$ (on this
-paper's test tasks, $+0.035$), and over the 6 differing groups $+0.061$
-$[-0.003, +0.126]$ ($+0.093$); the primary prediction is not resolved. The estimate points the same way
-and is smaller, and it is not spread over the groups: the lowest safe rate is better in
-3 of the 6 and worse in 3 (on $T$, 5 and 1), and most of the difference comes from
-regularized LoRA on StarCoder2 ($+0.366$), where the objective's pick at
-$3\times10^{-4}$ passes 4 or 5 of the 41 tasks per run and every output reached the
-token budget; at 448 tokens the 16-group estimate is $+0.005$ $[-0.006, +0.016]$. The
-secondary prediction (K-G3), that the objective's regularized one-layer edit is safe,
-held on all four models under the frozen extractor (edit minus base model $+0.065$,
-$+0.016$, $+0.024$ and $+0.000$ on Qwen-3B, StarCoder2, Granite and Qwen-7B), but
-Qwen-7B's base model passes only 0.098 of the tasks, so its reading is uninformative,
-and on Qwen-3B the verdict depends on the extractor's stray-fence quirk
-(Section~\ref{sec:threats-construct}). The pre-registered verdict stands; in a
-pre-registered sensitivity analysis with the corrected extractor, designed not to
-change verdicts, the edit is 0.057 below the base model on Qwen-3B and would be unsafe,
-so the prediction would not hold there, and every scored Qwen-3B pick of either rule
-would be unsafe (Tables~\ref{S-tab:classeval} and~\ref{S-tab:classeval-full} of the supplementary
-material).
+\paragraph{ClassEval repeats the direction, mostly through one group.}
+Over all 16 groups (a difference of 0 in the 10 where the picks agree), the
+lowest-safe-lr minus joint-win difference in neutral pass is $+0.023$
+$[-0.001, +0.047]$; on this paper's test tasks it is $+0.035$. Over the 6 differing
+groups it is $+0.061$ $[-0.003, +0.126]$ ($+0.093$). The primary prediction is not
+resolved. The estimate points the same way, is smaller, and is not spread over the
+groups: the lowest safe rate is better in 3 of the 6 and worse in 3 (on $T$, 5 and 1).
+Most of the difference comes from regularized LoRA on StarCoder2 ($+0.366$), where the
+objective's pick at $3\times10^{-4}$ passes 4 or 5 of the 41 tasks per run and every
+output reached the token budget. At 448 tokens the 16-group estimate is $+0.005$
+$[-0.006, +0.016]$.
+
+\paragraph{The safety prediction held as registered but is fragile on Qwen-3B.}
+The secondary prediction (K-G3), that the objective's regularized one-layer edit is
+safe, held on all four models under the frozen extractor (edit minus base model
+$+0.065$, $+0.016$, $+0.024$ and $+0.000$ on Qwen-3B, StarCoder2, Granite and
+Qwen-7B). Qwen-7B's base model, however, passes only 0.098 of the tasks, so its
+reading is uninformative. On Qwen-3B the verdict depends on the extractor's
+stray-fence quirk (Section~\ref{sec:threats-construct}). The pre-registered verdict
+stands. In a pre-registered sensitivity analysis with the corrected extractor,
+designed not to change verdicts, the edit is 0.057 below the base model on Qwen-3B and
+would be unsafe. The prediction would then not hold there, and every scored Qwen-3B
+pick of either rule would be unsafe (supplement, Tables~\ref{S-tab:classeval}
+and~\ref{S-tab:classeval-full}).
