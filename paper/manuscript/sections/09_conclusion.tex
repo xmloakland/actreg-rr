@@ -1,31 +1,26 @@
 \section{Conclusion}\label{sec:conclusion}
 
 Functional correctness on executable tasks belongs in the selection of a fine-tuning
-configuration, as a check. The criteria we tested without the safety constraint picked high rates
-whose models failed tests the base model passed, and only an executable check reveals
-where nothing is safe. On average the check does not beat the unconstrained lowest
-rate, and its pre-stated strict test fails.
-
-Out of sample, those criteria leave 10 of 16, 11 of 16 and 5 of 5 candidate groups
-unsafe on the held-out test tasks, against 6 of 16 for the lowest safe learning rate. That
-rule, defined after the fact, beats the pre-specified joint-win objective on test pass
-by 0.035 $[0.003, 0.079]$; on ClassEval the difference points the same way, and its
-interval includes zero. In 4 of the 16 groups no searched setting is safe,
-so the approach must change. Easy validation tasks miss the drop in pass rate on hard tasks, the pick between
-near-tied settings is sensitive to run noise, and the layer needs
-selecting.
-
-In the configuration studies a rate above $10^{-4}$ lowers the neutral pass rate on
-all four models, and at a fixed rate the trained layer alone moves it from 0.028 to
-0.889. In the replication, the regularized one-layer edit is non-inferior to the base
-model on all four models, on two of them while mostly returning the base model's
-output. The plain edit is safe on Qwen-7B only with three edits, plain LoRA on the two
-Qwen models, and adding the regularizer to LoRA helps on none. Every condition that rewrites scores at most 0.09 in
-directive joint-win on the hard tasks. The results were replicated with new training
-runs; on new tasks only the ClassEval check was run.
+configuration, as a check. The criteria we tested without it picked high learning
+rates whose models failed tests the base model passed: out of sample they leave 10 of
+16, 11 of 16 and 5 of 5 candidate groups unsafe on the held-out tasks, against 6 of 16
+for the lowest safe learning rate. That rule, defined after the fact, beats the
+pre-specified objective on mean test pass rate by 3.5 points; on ClassEval the
+difference points the same way, with an interval that includes zero. On average the
+check does not beat the unconstrained lowest rate, and its strict test fails, but only
+the check reveals the 4
+groups in which no searched setting is safe and the approach must change. Above
+$10^{-4}$ a higher rate lowers the neutral pass rate on all four models, but the layer
+needs selecting too: at a fixed rate the trained layer alone moves the neutral pass rate from
+2.8\% to 88.9\%.
+In the pre-specified replication the regularized one-layer edit is non-inferior to the
+base model on all four models, on StarCoder2 and Granite while mostly returning the
+base model's output; plain LoRA is safe on the two Qwen models, and adding the regularizer to LoRA
+helps on none. The results were replicated with new training runs; on new tasks only
+the ClassEval check was run.
 
 \paragraph{Future work.}
 A prospective test of the lowest safe rate on new runs and tasks, with the layer chosen
-on validation tasks; a repaired rule (an absolute pass rate, the tie rule,
-a satisfiable rewrite constraint, validation tasks of the deployment's difficulty);
-more models, methods and real projects.
+on validation tasks; a repaired rule (an absolute pass rate, the tie rule, a satisfiable
+rewrite constraint, validation tasks of the deployment's difficulty); more models,
+methods and real projects.

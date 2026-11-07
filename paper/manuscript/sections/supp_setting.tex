@@ -1,6 +1,6 @@
 %% Moved verbatim from the main paper at the round-7 cut (2026-11-05); labels suffixed -full.
 \section{The bodies of evidence in full}\label{sec:supp-evidence}
-Moved from Section~\ref{M-sec:evidence} of the main paper, which keeps a summary; the text is unchanged. Section, table and equation numbers without the prefix S refer to the main paper.
+Section~\ref{M-sec:evidence} of the main paper summarizes this material. Section, table and equation numbers without the prefix S refer to the main paper.
 
 \paragraph{Main study (pre-specified).}\label{sec:study1-full}
 The main study compares the small edit and LoRA on Qwen-3B, each plain, with \actreg{}
@@ -13,12 +13,7 @@ benchmark generation (five settings tied, and the tie-break gave the weakest ter
 secondary block runs the small edit on the three other models (24 runs per
 condition, seeds 100--123, $\lr=10^{-3}$), with $\lambda$ chosen per model by the
 inherited rule. Five hypotheses, four outcome-neutral checks, the sample size and the
-analysis were committed to the replication repository before data collection
-(commit \texttt{9d7439e}, tag \texttt{design-freeze-2026-09-30}; the repository's
-history was rewritten on 17 October 2026 to correct the author identity, so the hash
-recorded inside the frozen design file, \texttt{07e9609}, names the commit that was
-current when the design was frozen, the parent of the freeze commit, in the
-pre-rewrite history)
+analysis were fixed and archived in the replication package before data collection
 \citep{chambers2013registered,lakens2017equivalence,holm1979simple}. The five
 hypotheses were one-sided $t$-tests (paired where both arms vary; two of them
 equivalence tests) with Holm
@@ -62,12 +57,11 @@ learning rate acts and which other configuration choices matter
 configuration studies. The first covers a dense learning-rate grid with a route test
 and a factor study with full fine-tuning on one smaller model, the second a top-$k$
 layer study and the third a single-layer study. Each design, with its hypotheses and their tests, was
-committed to the replication repository before its cells ran (tags
-\texttt{factors-design-v1}, \texttt{s6-design-v2} and \texttt{s7-design-v1}), with
+archived in the replication package before its cells ran, with
 one exception: 11 of the 66 single-layer cells (LoRA at $3\times10^{-4}$, seed 700;
 Qwen-3B layers 13, 25, 27, 32 and 35, StarCoder2 layers 6, 12, 13, 20, 25 and 29) had
 already run in the factor and top-$k$ studies before the single-layer design was
-tagged, and are shared with it by key (S7-4 rests on one of them, S7-2 partly). Each
+archived, and are shared with it (S7-4 rests on one of them, S7-2 partly). Each
 hypothesis is reported as supported, not supported or not
 resolved, as its design defines; the studies are new runs, exploratory with respect to
 the replication. All train with the task loss alone ($\lambda=0$, no regularizer) on

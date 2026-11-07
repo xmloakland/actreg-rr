@@ -1,11 +1,9 @@
 %% Supplement: the rule comparison on ClassEval (input from supplement.tex).
-%% Sources: runs_gap/classeval/heldout/report.json, report_trunc448.json and ledger.jsonl
-%% (commit 147e13c); design runs_gap/classeval/DESIGN.md (tag classeval-confirm-design-v1,
-%% commit 2080f0d). NUMBERS_K.md, round 5.
+%% Sources: see REPRODUCE.md in the replication package.
 \FloatBarrier
 \section*{The rule comparison on an external benchmark (ClassEval)}\label{sec:supp-classeval}
 Section~\ref{M-sec:rules-classeval} of the main paper. The design, its hypotheses, their tests and its analysis were
-committed and tagged (\texttt{classeval-confirm-design-v1}) before anything was
+fixed and archived before anything was
 generated on the 41 held-out tasks built from ClassEval \citep{du2023classeval}; the
 check scores stored adapters and trains nothing. Model Qwen2.5-Coder-3B, neutral
 prompt, the frozen greedy decoding, 1,024 new tokens, batches of 12 in one task order
@@ -111,11 +109,9 @@ Code truncated, per adapter setting & 0.000 to 0.049 & 0.000 to 0.049 & -- \\
 \end{table}
 
 \paragraph{The extension to all four models.}
-%% Sources: runs_gap/classeval/heldout/report_full.json, report_full_altx.json,
-%% report_full_trunc448.json, run_full.log (END exit_code=0; commit c587595),
-%% RESULTS_full_notes.md; addendum ADDENDUM_full.md (tag classeval-full-design-v1, 0cae3af).
-A second part, under an addendum committed and tagged before its generations
-(\texttt{classeval-full-design-v1}) but written after the first part's results were known,
+%% Sources: see REPRODUCE.md in the replication package.
+A second part, under an addendum archived before its generations
+but written after the first part's results were known,
 scored the two rules' picks in the two other models whose groups differ between the
 rules, StarCoder2-3B (two groups) and Qwen2.5-Coder-7B (one group), and the joint-win
 objective's regularized one-layer edit on StarCoder2-3B, Granite-3B and Qwen2.5-Coder-7B,

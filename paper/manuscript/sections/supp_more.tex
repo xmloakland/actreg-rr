@@ -1,0 +1,61 @@
+\section{Additional results and details}\label{sec:supp-more}
+
+This section holds details of the main paper's setting and results that the main text
+states only in summary. Section and table numbers without the prefix S refer to the main
+paper.
+
+\paragraph{Benchmark provenance (Section~\ref{M-sec:data-bench}).}
+The 36 new tasks were authored on 21 August 2026, before any generation of the present
+study, to the construction rules of the 30 inherited tasks; none of the four models under
+study took part. The base models pass the 36 new tasks about as often as the 30
+inherited ones under the neutral prompt: 0.61 against 0.57 on Qwen-3B, 0.78 against 0.73
+on StarCoder2, 1.00 against 1.00 on Granite and 0.19 against 0.20 on Qwen-7B.
+
+\paragraph{Checkpoints, software and decoding (Sections~\ref{M-sec:models},
+\ref{M-sec:data-bench} and~\ref{M-sec:compute}).}
+The checkpoints are public releases pinned to one revision. The software stack is pinned
+to the inherited one: PyTorch~2.6.0, \texttt{transformers}~5.5.4 and \texttt{peft}~0.19.1.
+The two prompts were specified by the earlier study for a confirmatory study; its own
+experiments used an earlier wording. That study set every decoding parameter explicitly,
+with the repetition penalty at 1.0, after a shipped penalty had perturbed an earlier run of
+its factorial; the present study uses the penalty shipped with each checkpoint, as
+recorded in its design.
+
+\paragraph{The safety margin (Section~\ref{M-sec:rule}).}
+The margin $\delta=0.05$ is one to two of the 30 validation tasks, and a third of the 0.15
+by which the main study required a collapse to show
+(Section~\ref{sec:study1-full}).
+
+\paragraph{The development split on StarCoder2 and Qwen-7B (Section~\ref{M-sec:inherited}).}
+On Qwen-7B the development joint-win under the neutral prompt is zero at every $\lambda$,
+so the inherited criterion has nothing to select on. On StarCoder2 the criterion selects
+the weakest term because the neutral-prompt joint-win is highest when the model rewrites
+unasked: development joint-win 0.88 at $\lambda=0.3$ against 0.29 at $\lambda=10$.
+
+\paragraph{Out-of-sample rule comparison: paired differences and the rates picked
+(Section~\ref{M-sec:rules-oos}).}
+All values are from the same-source comparison (every pick scored on its own three
+selection-stage runs; 16 groups; bootstrap over groups, 2,000 draws). Against the
+pre-specified objective, the lowest safe learning rate has a mean $T$ joint-win of
+0.498 $[0.446, 0.553]$ against 0.512 $[0.461, 0.564]$, a paired difference of $-0.013$
+$[-0.043, 0.013]$. The mean $T$ pass rate differs from the objective's by $+0.035$
+$[-0.001, 0.082]$ for the unconstrained lowest rate, $+0.026$ $[-0.008, 0.072]$ for
+safety only, $-0.095$ $[-0.178, -0.025]$ for usefulness only and $-0.123$
+$[-0.202, -0.057]$ for the lowest training loss. Usefulness only picks a rate above
+$10^{-4}$ in 8 of the 16 groups ($10^{-3}$ in 5), the lowest training loss in 12
+($10^{-3}$ in 8), the objective in 7 and the lowest safe rate in 3, neither of the last
+two ever $10^{-3}$; the inherited reference picks $10^{-3}$ wherever it has an outcome,
+and the unconstrained lowest rate picks $10^{-4}$ in all 16. The largest difference
+between the objective and the lowest safe rate is regularized LoRA on Qwen-3B, where the
+objective's pick is unsafe on $T$ (0.528 against 0.852 at $10^{-4}$).
+
+\paragraph{The sham at the inherited setting (Section~\ref{M-sec:repl-changes}).}
+In the main study on Qwen-3B (Table~\ref{M-tab:transfer}), the regularized edit's
+protection over the plain edit is $+0.35$ $[0.27, 0.42]$ and its margin over the sham
+direction $+0.07$ $[0.01, 0.13]$; the sham at the same strength thus carries 79\% of the
+protection.
+
+\paragraph{Scoring the replication's selection-stage adapters (Section~\ref{M-sec:rules-oos}).}
+To give every pick of every rule a test outcome, the stored selection-stage adapters of
+the replication were scored on $T$ with no new training: 240 evaluation cells, produced
+after every rule had been fixed.

@@ -1,19 +1,19 @@
-\section{Experimental Setting}\label{sec:method}
+\section{Methodology}\label{sec:method}
 
 \subsection{Models and probe layers}\label{sec:models}
 
-Table~\ref{tab:models} lists the four models, all inherited from our earlier study,
-which reported its main results on Qwen-3B. The checkpoints are public releases pinned
-to one revision, frozen and loaded in half precision. Probe layer and probe are
-inherited (Section~\ref{sec:approaches-bg}).
+Table~\ref{tab:models} lists the four models, all inherited from our earlier study.
+The checkpoints are public releases, frozen and loaded in half precision; probe layer
+and probe are inherited (Section~\ref{sec:approaches-bg}).
 
 \begin{table}[htb]
 \caption{Models, probe layers, and the base model's outcomes on the 66-task benchmark.
-Probe layer: its index $\lstar$, decoder layers counted from 0
-(Section~\ref{sec:approaches-bg}); Depth: $\lstar/L$ for $L$ layers; From probe layer:
-$L-\lstar$, the probe layer and the layers after it. Granite-3B
-returns its input essentially unchanged on 65 of 66 tasks under the neutral prompt, so
-its pass rate of 1.00 is trivial.}
+Probe layer: its index $\lstar$, decoder layers counted from 0; Depth: $\lstar/L$ for
+$L$ layers; From probe layer: $L-\lstar$, the probe layer and the layers after it.
+Neutral pass: share of tasks whose test passes under the neutral prompt; directive
+pass and joint-win (the refactoring score): under the directive prompt
+(Section~\ref{sec:outcomes}). Granite-3B returns its input essentially unchanged on 65
+of 66 tasks under the neutral prompt, so its pass rate of 1.00 is trivial.}
 \label{tab:models}
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -32,215 +32,169 @@ Qwen2.5-Coder-7B-Instruct & 28 & 25 & 89\% & 3 & 0.20 & 0.61 & 0.59 \\
 
 \subsection{Data, benchmark and prompts}\label{sec:data-bench}
 
-\paragraph{Training data and development split (inherited).}
-Every adapter trains on the inherited corpus (Section~\ref{sec:reuse}): 90 synthetic,
-behavior-preserving Extract-Class refactorings whose target keeps the public class
-name and the method signatures. A generator composes each class from two or three
-\emph{responsibility clusters}, so that its LCOM4 equals the number of clusters, and
-the target moves each cluster into a helper class behind a fa\c{c}ade. Of the pairs, 57
-have two clusters and four methods, 33 three clusters and six methods. The generator's
-names share nothing with the benchmark tasks. The inherited study selected its
-settings on a development split of 24 further pairs from the same generator, by the
-highest joint-win under the neutral prompt. We use this split only for that
-criterion, the inherited rule (Section~\ref{sec:study1}).
+\paragraph{Training data and development split.}
+Every adapter trains on the inherited corpus of 90 synthetic, behavior-preserving
+Extract Class refactorings whose target keeps the public class name and the method
+signatures. A generator composes each class from two or three \emph{responsibility
+clusters}, so that its LCOM4 equals the number of clusters, and the target moves each
+cluster into a helper class behind a fa\c{c}ade. Of the pairs, 57 have two clusters and
+four methods, 33 three clusters and six methods. The generator's names share nothing
+with the benchmark tasks. The earlier study selected its settings on a development
+split of 24 further pairs from the same generator, by the highest joint-win under the
+neutral prompt; we use this split only for that criterion, the \emph{inherited rule}.
 
-\paragraph{Benchmark (30 tasks inherited, 36 new).}
-The frozen benchmark has 66 refactoring tasks. Each is a
-self-contained Python class whose public methods fall into two or more responsibility
-clusters, so that its LCOM4 is at least 2. Each has an executable behavior test, the
-only oracle, which exercises only the public interface. Thirty tasks are those of our
-earlier study, carried over verbatim. The other 36 were authored on 21 August 2026,
-before any generation of the present study, with an AI coding assistant under author
-direction and to the same construction rules; none of the four models under study took
-part. The benchmark labels 6 of them easy, 15 medium and 15 hard, and all of the first
-30 easy. The label follows from the structure of the class (Section~\ref{sec:rq3}); it
-is not a measured difficulty. The base models pass the 36 new tasks about as often as
-the first 30: 0.61 against 0.57 on Qwen-3B, 0.78 against 0.73 on StarCoder2, 1.00
-against 1.00 on Granite and 0.19 against 0.20 on Qwen-7B. Every task passes a validity
-self-check.
+\paragraph{Benchmark.}
+The benchmark has 66 refactoring tasks. Each is a self-contained Python class whose
+public methods fall into two or more responsibility clusters, so that its LCOM4 is at
+least 2, with an executable behavior test, the only oracle, which exercises only the
+public interface. Thirty tasks are those of our earlier study, carried over verbatim.
+The other 36 were written for this study to the same construction rules, before any of
+its generations and without the four models under study. The benchmark labels 6 of
+them easy, 15 medium and 15 hard, and all of the first 30 easy; the label follows from
+the structure of the class (Section~\ref{sec:rq3}) and is not a measured difficulty.
+The base models pass the 36 new tasks about as often as the first 30 (Qwen-3B 61\%
+against 57\%, Qwen-7B 19\% against 20\%). The 30 inherited tasks form the validation
+set $V$ and the 36 new tasks the test set $T$.
 
 \paragraph{Prompts and decoding.}
 The \emph{neutral} prompt is ``Rewrite the following Python code'' and does not mention
 cohesion. The \emph{directive} prompt is ``Refactor the following Python to reduce
 class coupling and improve cohesion (split unrelated responsibilities into separate
-classes). Keep the public class name and public method signatures unchanged.'' The
-inherited study specified both for a confirmatory study; its own experiments used an
-earlier wording (Section~\ref{sec:reuse}). Decoding is greedy, with a budget of 448
-new tokens and the
-repetition penalty shipped with each checkpoint, as recorded in the frozen design:
-1.05 for Qwen-3B, 1.10 for Qwen-7B and 1.0 for the other two. Our earlier study instead
-set every decoding parameter explicitly, with the repetition penalty at 1.0, after a
-shipped penalty had perturbed an earlier run of its factorial. Sections~\ref{sec:reuse}
-and~\ref{sec:threats-construct} take up the consequence for comparing levels.
+classes). Keep the public class name and public method signatures unchanged.''
+Decoding is greedy, with a budget of 448 new tokens and the repetition penalty shipped
+with each checkpoint (1.05 for Qwen-3B, 1.10 for Qwen-7B and 1.0 for the other two).
 
 \subsection{Outcomes}\label{sec:outcomes}
 
-For each task the harness records three inherited quantities: whether the behavior
-test passes; the reduction in \lcomm{}, the mean LCOM4 \citep{hitz1995lcom} over all
-classes of the output; and \emph{joint-win}, which holds when the test passes and
-\lcomm{} strictly improves. Outputs that are empty, do not parse or contain no class
-count as test failures. The \emph{neutral pass rate} measures \emph{safety}: whether
-the fine-tuned model breaks code when asked to rewrite it but not to refactor it. The
-\emph{directive joint-win} measures \emph{usefulness}: whether, asked to refactor, it
-improves cohesion without breaking the tests. Both are needed, because a model can
-reach a high neutral pass rate by changing nothing, as the Granite base model does. A
-training run is \emph{collapsed} (new) if its neutral pass rate is below 0.30. The
-\emph{protection} is the difference in neutral pass rate between \actreg{} and plain
-fine-tuning of the same approach at the same learning rate. \emph{Safe} has three uses,
-each with the margin 0.05. A setting is safe on the validation tasks by the criterion
-of Section~\ref{sec:rule}. In the rule comparison, a pick is unsafe on the test tasks
-when its mean neutral pass rate is more than 0.05 below the base model's. In the
-replication, a condition is safe when it is non-inferior to the base model, with the
-lower end of its 95\% interval above $-0.05$ (Section~\ref{sec:confirm-design}).
+For each task we record whether the behavior test passes; the reduction in \lcomm{},
+the mean LCOM4 \citep{hitz1995lcom} over all classes of the output; and
+\emph{joint-win}, which holds when the test passes and \lcomm{} strictly improves.
+Outputs that are empty, do not parse or contain no class count as failures. The
+\emph{neutral pass rate}, the share of tasks whose test passes under the neutral prompt,
+measures \emph{safety}: whether the fine-tuned model breaks code it is asked to rewrite
+but not to refactor. The \emph{refactoring score}, the directive joint-win, is the share
+of tasks whose output under the directive prompt passes the test and is more cohesive;
+it measures \emph{usefulness}. Both are needed, because a model can reach a high neutral pass rate by changing
+nothing, as the Granite base model does. A setting is \emph{safe} when its mean neutral
+pass rate falls no more than 5 percentage points below the base model's on the same
+tasks: on $V$ in the selection rule (Section~\ref{sec:rule}), on $T$ when a pick is
+scored. In the replication a condition is safe when it is non-inferior to the base
+model, the lower end of its 95\% interval for the difference lying above $-5$ points
+(Section~\ref{sec:confirm-design}). A training run is \emph{collapsed} when its neutral
+pass rate is below 30\%. The \emph{protection} is the difference in neutral pass rate
+between \actreg{} and plain training of the same approach at the same learning rate.
 
-\subsection{Approaches, training and statistics}\label{sec:approaches}
+\subsection{Approaches, training and statistics}\label{sec:approaches}\label{sec:unit}
 
-Six approaches are compared: three kinds of trained intervention, each run
-\emph{plain} and with \actreg{}. Parameter counts below are for Qwen2.5-Coder-3B. The
-\emph{small edit}, $h+BAh$ at rank 8 at the probe layer (Eq.~\eqref{eq:edit}), is the
-only inherited intervention ($3.3\times10^{4}$). \emph{Three edits} place the same
-edit at three layers, the last being the probe layer ($9.8\times10^{4}$). \emph{LoRA}
-\citep{hu2022lora}, rank 8 with $\alpha=16$, acts on the q, k, v, o, gate, up and down
-projections of all layers ($\approx1.5\times10^{7}$). It differs from the small edit in
-where it acts, on how many layers and in size. The \emph{prompt alone}, the base model
-with the directive prompt, trains nothing and is the reference for usefulness. In the
-main study and the replication the small edit is also run with the \emph{sham}. In
-every regularized approach the alignment term is computed on the residual output of
-the probe layer with the frozen probe, at a gate rate of 0.19; the main study adds a
-nearly saturated gate rate of 0.93. Every adapter trains for 200 steps with Adam and a
-batch size of one, as inherited. One seed fixes the adapter initialization, the data
-order and the sham direction.
+Six approaches are compared: three interventions, each run \emph{plain} and with
+\actreg{}. Parameter counts are for Qwen2.5-Coder-3B. The \emph{small edit} is
+Eq.~\eqref{eq:edit} at the probe layer ($3.3\times10^{4}$ parameters). \emph{Three
+edits} place the same edit at three layers, the last being the probe layer
+($9.8\times10^{4}$). \emph{LoRA} \citep{hu2022lora}, rank 8 with $\alpha=16$, acts on
+the q, k, v, o, gate, up and down projections of all layers ($\approx1.5\times10^{7}$).
+The \emph{prompt alone}, the base model with the directive prompt, trains nothing and
+is the reference for usefulness. In every regularized approach the alignment term is
+computed on the residual output of the probe layer with the frozen probe. Every adapter
+trains for 200 steps with Adam and a batch size of one. One seed fixes the adapter
+initialization, the data order and the sham direction.
 
-\label{sec:unit}The unit of analysis is the training run, as inherited. Base models
-are deterministic under greedy decoding, so each contributes one value and no
-interval. Contrasts are paired per seed when two conditions share seeds, and use
-Welch's method otherwise, with a 95\% $t$ interval over runs wherever one can be
-formed. Outside the main study and the replication no test is run and no multiplicity
-correction is applied; the intervals are descriptive.
+The unit of analysis is the training run. Base models are deterministic under greedy
+decoding, so each contributes one value and no interval. Contrasts are paired per seed
+when two conditions share seeds and use Welch's method otherwise, with a 95\% $t$
+interval over runs. Outside the main study and the replication no test is corrected for multiplicity; the
+intervals are descriptive.
 
-\subsection{Bodies of evidence}\label{sec:evidence}
+\subsection{The selection rule}\label{sec:rule}
 
-The rule is developed on the stored runs of the main study and of four exploratory
-follow-up experiments. Every run is evaluated on the 66 benchmark tasks, and no seeds
-are shared between blocks. The replication is specified in Section~\ref{sec:confirm},
-and Table~\ref{S-tab:compute} of the supplementary material counts the runs.
+The rule chooses a configuration from a small validation set of executable tasks that
+does not come from the training generator (Section~\ref{sec:inherited}). Steps 3 to 7
+apply to each approach separately, so a plain approach is configured in the same way as
+a regularized one; $\lambda$ is one more quantity in the grid of the approaches that
+have it. (1)~\emph{Reference:} run the base model on $V$ and record its neutral pass
+rate $p_0$. (2)~\emph{Layer:} fix the edited layer per model in advance, the probe layer
+(Table~\ref{tab:models}), with three layers ending at it after escalation; the rule does
+not select the layer (Section~\ref{sec:confirm-res-layer}). (3)~\emph{Candidates:} train
+three runs for each learning rate and, for a regularized approach, each $\lambda$ in the
+grid; a setting is eligible with at least two completed runs. (4)~\emph{Safety:} a
+setting is safe if its mean neutral pass rate on $V$ is at least $p_0-\delta$, with
+$\delta=0.05$, one to two of the 30 validation tasks. (5)~\emph{Choice:} among the safe
+settings, choose the one with the highest refactoring score on $V$, breaking ties by the
+smaller $\lambda$, then the lower learning rate, then the one-edit setting.
+(6)~\emph{Escalation:} if the small edit (plain or with \actreg{}) has no safe setting,
+train three edits on the same grid and apply steps 4 and 5 over the one-edit and
+three-edit settings together. (7)~\emph{Fallback:} if an approach still has no safe
+setting, take its setting with the highest neutral pass rate on $V$ and flag it; a
+flagged setting is still evaluated on $T$. The neutral pass rate is thus a constraint
+and the refactoring score the objective; we call step 5 the \emph{pre-specified
+objective}.
+
+\subsection{Bodies of evidence and what was fixed in advance}\label{sec:evidence}\label{sec:status}
+
+The runs of the main study and the follow-up experiments are evaluated on all 66 tasks,
+no seeds are shared between bodies of evidence (Table~\ref{S-tab:compute} counts the
+runs), and each result names its body.
 
 \paragraph{Main study (pre-specified).}\label{sec:study1}
-The main study compares the small edit and LoRA on Qwen-3B, each plain, with \actreg{}
-and with the sham, with 60 training runs per condition (seeds 100--159). The small edit
-keeps the inherited values ($\lambda=3$, $\lr=10^{-3}$). LoRA's values ($\lambda=0.3$,
-$\lr=3\times10^{-4}$) were chosen before any benchmark generation by the
-\emph{inherited rule}: the highest joint-win on the development split under the
-neutral prompt. A secondary block runs the small edit on the three other models (24
-runs per condition, $\lr=10^{-3}$), with $\lambda$ chosen per model by the inherited
-rule. Five hypotheses, four outcome-neutral checks, the sample size and the analysis
-were committed to the replication repository before data collection, as in a
-registered report \citep{chambers2013registered}; two hypotheses are equivalence tests
-\citep{lakens2017equivalence}, and all five are Holm-corrected \citep{holm1979simple}
-(Section~\ref{S-sec:supp-evidence} gives the tag and the commit history). Two of its
-tests are reported here; its condition means also feed Table~\ref{tab:transfer}. Its
-positive control, that the protection
-of the small edit exceeds zero, passed with $p<10^{-13}$. Its check that a collapse
-exists in LoRA failed (plain LoRA 0.56 against the base model's 0.59), so by a rule
-stated in advance the two hypotheses on protecting LoRA were not applicable;
-Table~\ref{S-tab:hyp} gives every outcome.
+The small edit and LoRA on Qwen-3B, each plain, with \actreg{} and with the sham, 60
+training runs per condition. The small edit keeps the inherited values ($\lambda=3$,
+$\lr=10^{-3}$); LoRA's ($\lambda=0.3$, $\lr=3\times10^{-4}$) were chosen by the
+inherited rule. A secondary block runs the small edit on the three other models (24 runs
+per condition, $\lr=10^{-3}$, $\lambda$ by the inherited rule). Its five hypotheses,
+sample size and analysis were fixed before data collection, as in a registered report
+\citep{chambers2013registered}, with Holm correction \citep{holm1979simple}; two are
+equivalence tests \citep{lakens2017equivalence}. Its positive control, that the
+protection of the small edit exceeds zero, passed ($p<10^{-13}$); its check that LoRA
+collapses failed (plain LoRA 56\% against the base model's 59\%), so the two
+hypotheses on protecting LoRA did not apply (Table~\ref{S-tab:hyp}).
 
-\paragraph{Follow-up experiments (exploratory).}
-Four experiments were designed after the main study, each changing one factor, all
-with new seeds. They are a learning-rate swap on Qwen-3B (12 runs per condition); the small edit
-at layers 5, 15, 25 and 35 on Qwen-3B (6 runs); a per-model grid on the three other
-models ($\lambda\in\{0,1,3,10\}$, $\lr\in\{3\times10^{-4},10^{-3}\}$; 5 runs per
-cell); and one and three edits at other layers (5 runs).
+\paragraph{Follow-up experiments and the validation/test analysis (exploratory).}\label{sec:split}
+Four follow-up experiments each change one factor, with 5 to 12 runs per condition: the
+learning rate on Qwen-3B, the edited layer on Qwen-3B, $\lambda\in\{0,1,3,10\}$ and
+$\lr\in\{3\times10^{-4},10^{-3}\}$ on the three other models, and one or three edits at
+other layers. The stored per-task records of these runs and of the main study are
+re-scored on $V$ and $T$; selection sees $V$ only. The split and the rule were
+developed on these records after their results were seen, and a setting is scored on
+$T$ with the same runs that were scored on $V$.
 
-\paragraph{Validation/test analysis (exploratory).}\label{sec:split}
-The 66 tasks are split by provenance: the 30 inherited tasks form the validation set
-$V$, and the 36 new tasks the test set $T$. The stored per-task records of every run
-are re-scored on $V$ and on $T$; selection rules see $V$ only. Two limits apply
-(Section~\ref{sec:threats}). First, the split and the rule were defined after the
-benchmark-level results had been seen. Second, a setting is evaluated on $T$ with the
-training runs that were scored on $V$, so the test tasks are held out but the training
-seeds are not. The replication removes the second limit and reduces the first.
+\paragraph{Replication (pre-specified).}
+New training runs with the rule, grid, seeds and tests fixed before the runs, and
+disjoint selection and test seeds (Section~\ref{sec:confirm-design}).
 
-\paragraph{Configuration studies (hypotheses and criteria fixed before their runs).}\label{sec:factors-design}
-Three designs, written after the comparison of selection rules, ask how the learning
-rate acts and which other configuration choices matter
-(Section~\ref{sec:config-studies}): a learning-rate grid with a factor study, a
-top-$k$ layer study and a single-layer study. Each design and its tests were committed under a
-tag before its cells ran, except 11 of the 66 single-layer cells, which had already
-run in the other studies and are shared by key. A hypothesis is \emph{supported} if its
-stated criterion is met, \emph{not supported} if not; all criteria but two
-(S6-2, S6-3) are point estimates (Table~\ref{tab:factors}). It is \emph{not resolved} when an
-interval-based criterion's interval spans the threshold. All studies train with the
-task loss alone ($\lambda=0$), with Adam at a constant rate, batch size one and 200
-steps unless stated. They use seeds 700 and 701 (700 alone in the single-layer study),
-adding a third seed, 702, where the designs' rules call for it. They are scored on $T$
-under both prompts and, where they choose a setting on $V$, choose it by the joint-win
-objective among the rates within 0.05 of the base model's $V$ neutral pass. Intervals
-are 95\% percentile bootstrap intervals over the 36 test tasks, descriptive except
-where a verdict rests on one (Section~\ref{S-sec:factors-design-full}).
+\paragraph{Comparison of selection rules (post hoc).}
+Every rule except the pre-specified objective was defined after the replication's test
+outcomes for the objective's picks were known (Sections~\ref{sec:rules-summary}
+and~\ref{sec:rules-oos}).
 
-\subsection{Protocol: configuring each approach without the test tasks}\label{sec:rule}
+\paragraph{Configuration studies and ClassEval check (hypotheses fixed in advance).}\label{sec:factors-design}
+Three configuration studies (a learning-rate grid with a factor study, a top-$k$ layer
+study and a single-layer study; Section~\ref{sec:config-studies}) and a check on
+ClassEval tasks (Section~\ref{sec:rules-classeval}) had their hypotheses, criteria and
+tests fixed before their runs; they were designed after the comparison of selection
+rules and are exploratory with respect to the replication. A hypothesis is
+\emph{supported} if its criterion is met, \emph{not supported} if not, and \emph{not
+resolved} when an interval-based criterion's interval spans the threshold. The
+configuration studies train with the task loss alone ($\lambda=0$) on one to three
+seeds, are scored on $T$, and give 95\% percentile bootstrap intervals over the 36 test
+tasks (Section~\ref{S-sec:factors-design-full}).
 
-The rule chooses a configuration from a small validation set of executable tasks, $V$
-here, which must not come from the training generator (Section~\ref{sec:inherited}).
-Steps 3 to 7 apply to each approach separately. A plain approach is thus configured in
-the same way as a regularized one, and the regularizer's strength is one more quantity
-in the grid of the approaches that have it.
+\paragraph{Post hoc analyses.}
+The following were defined after the replication's first results: two comparisons
+added to the replication, a follow-up on Qwen-7B that gives the plain and the
+regularized edit the same choice of layers (Section~\ref{sec:confirm-res-primary}), and
+the analysis of RQ3. They are labelled where they are reported.
 
-\begin{enumerate}
-\item \emph{Reference.} Run the base model on the validation tasks; record its neutral
-pass rate $p_0$.
-\item \emph{Layer.} Fix a candidate set of edited layers for each approach. This study
-used one layer per model, fixed before any run: the layer chosen in the earlier study
-(Section~\ref{sec:reuse}; Table~\ref{tab:models}), with the escalation of step 6 to
-three layers ending at it. The rule did not select the layer itself
-(Sections~\ref{sec:confirm-res-layer} and~\ref{sec:threats-internal}).
-\item \emph{Candidates.} Train three runs for each learning rate in the grid and, for
-an approach with a regularizer, each strength $\lambda$ in its grid. A setting is
-eligible with at least two completed runs.
-\item \emph{Safety.} A setting is \emph{safe} if its mean neutral pass rate on the
-validation tasks is at least $p_0-\delta$, with $\delta=0.05$. That margin is one to
-two of the 30 validation tasks, and a third of the 0.15 by which the main study
-required a collapse to show (Section~\ref{S-sec:study1-full}).
-\item \emph{Choice.} Among the safe settings, choose the one with the highest
-directive joint-win on the validation tasks, means compared to six decimals. Break
-ties by the smaller $\lambda$ and then the lower learning rate. A tie that remains
-between a one-edit and a three-edit setting (step 6) falls to the one-edit setting,
-which is listed first.
-\item \emph{Escalation.} If an edit approach (the small edit, plain or with \actreg{})
-has no safe one-edit setting, train three edits ending at the fixed layer on the same
-grid. Then apply steps 4 and 5 over its one-edit and three-edit settings together.
-\item \emph{Fallback.} If an approach still has no safe setting, take its setting with
-the highest validation neutral pass rate, with the same tie-break, and flag it.
-\end{enumerate}
+\subsection{Compute}\label{sec:compute}
 
-The neutral pass rate is a constraint and the directive joint-win the objective. A
-flagged setting is still run in the test stage, so that the comparison is reported,
-and the flag is carried with it. The rule was written after the stored runs had been
-seen, so it may be fitted to them: on them it is exploratory, and in-sample in the
-comparison of Section~\ref{sec:rules-summary}. The replication wrote it down before any of
-its runs (Section~\ref{sec:confirm-design}).
-
-\subsection{Compute and environment}\label{sec:compute}
-
-All runs used one NVIDIA RTX~3090 (24\,GB), with the software stack pinned to the
-inherited one (PyTorch~2.6.0, \texttt{transformers}~5.5.4, \texttt{peft}~0.19.1).
-Table~\ref{S-tab:compute} of the supplementary material gives the cost of every body of
-evidence per model from the run ledgers. The ledgers of the main study, the follow-up experiments, the replication and its
-second round total 267.6 GPU-hours, and
-Section~\ref{sec:limits} gives the selection cost. The configuration studies have a
-ledger of their own and are not included in this total.
+All runs used one NVIDIA RTX~3090 (24\,GB). The main study, the follow-up
+experiments and the replication with its post hoc additions took 267.6 GPU-hours
+(Table~\ref{S-tab:compute}); the configuration studies are not included in this total.
 
 \paragraph{Use of AI tools in the conduct of this research.}
-Generative AI assistants, run through a command-line
-interface, were used under author direction. They proposed design options for the
-experiments, from which the authors selected. They drafted, debugged and ran the
-experimental harness and the rule-comparison script of Section~\ref{S-sec:rules}, and
-computed the reported statistics from the per-task records the harness emitted. They
-wrote the plotting code, drafted the 36 new benchmark tasks and their tests
-(Section~\ref{sec:data-bench}), and drafted and revised the prose. The authors
-specified every analysis, reviewed all generated code before execution and verified
-each reported value against the retained per-task records. No numerical result was
-produced by a language model directly; all derive from executed code released in the
-replication package \citep{actregrr}. The authors take full responsibility for all
-content of this work.
+Generative AI assistants were used under the authors' direction to propose design
+options for the experiments, from which the authors selected; to write, debug and run
+the experiment and analysis code; to draft the 36 test tasks and their tests
+(Section~\ref{sec:data-bench}); and to draft and revise the prose. The authors
+specified every analysis, reviewed all generated code before it was run and verified
+every reported value against the retained per-task records. No numerical result was
+produced by a language model directly; all come from executed code in the replication
+package \citep{actregrr}. The authors take full responsibility for the content.

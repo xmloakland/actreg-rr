@@ -1,6 +1,6 @@
-%% acmart (nonacm). NUMBERS_K.md lists the source of every number in the text; the
-%% generated table bodies in sections/gen are written by the analysis scripts named in
-%% their headers. Detail tables S1--S16 and Figure S1 are in supplement.tex (same
+%% acmart (nonacm). The replication package's reproduction guide lists the source of every
+%% number, table and figure; the generated table bodies are written by its analysis
+%% scripts. Detail tables S1--S16 and Figure S1 are in supplement.tex (same
 %% preamble), built separately.
 %% Compile: pdflatex main && bibtex main && pdflatex main && pdflatex main
 %% Class: acmart, which loads natbib, hyperref, amsmath, graphicx and xcolor itself.
@@ -9,12 +9,12 @@
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{placeins}
-%% round 7: references into the separately built supplement (prefix S-)
+%% references into the separately built supplement (prefix S-)
 \usepackage{xr-hyper}
 
 \newcommand{\actreg}{\textsc{ActReg}}
 \newcommand{\lcomm}{mean-LCOM4}
-%% \PCELL marks a table cell that fill_confirm.py could not fill; none remains.
+%% \PCELL marks a table cell that the table generator could not fill; none remains.
 \newcommand{\PCELL}{\textcolor{red}{[P]}}
 \newcommand{\gbar}{\bar{g}}
 \newcommand{\lstar}{\ell^\ast}
@@ -29,12 +29,11 @@
 
 %% expandable \input for generated table bodies (a body may start with \multicolumn)
 \makeatletter\newcommand{\rawinput}[1]{\@@input #1 }\makeatother
-%% round 7: after the macros, since the other document's aux uses them
+%% after the macros, since the other document's aux uses them
 \externaldocument[S-]{supplement}
 
 \begin{document}
 
-%% title set 2026-10-30 (round 5: the paper is a study of the evidence configuration needs)
 \title[What Evidence Does Configuring Code-Model Fine-Tuning Need?]{What Evidence Does
 Configuring Code-Model Fine-Tuning Need? Learning Rate, Executable Validation and
 Selection Rules}
@@ -56,35 +55,32 @@ Selection Rules}
   \country{USA}}
 
 \begin{abstract}
-A code model fine-tuned to refactor can break the code it rewrites, returning classes
-that fail tests the originals passed. Whether it does depends on the
-fine-tuning configuration, above all the learning rate, and the safe configuration
-differs by model. We ask what evidence choosing a configuration needs. We fine-tune four
-open code models (3B to 7B) for the Extract Class refactoring with six
-approaches (a trained edit of one layer or of three layers, or LoRA, each with or
-without an activation regularizer from earlier work \citep{actreg}), choose
-configurations on 30 validation tasks with executable tests and judge them on 36
-held-out test tasks. A configuration is safe when its pass rate, under a prompt not
-asking for refactoring, falls no more than 0.05 below the base model's; its refactoring
-score is the share of tasks, when the model is asked to refactor, whose rewrite passes
-the tests and becomes more cohesive.
-(1)~In a post hoc re-analysis of a replication over its 16 groups (one of the four
-approaches it trains, on one model), criteria without the safety check (the best refactoring score, the lowest
-training loss, the best development-split score) tend to choose higher learning rates.
-Their choices are unsafe on the test tasks in 10 and 11 of the 16 groups and in all 5
-groups where the development-split choice could be scored; the lowest learning rate
-that is safe on the validation tasks is unsafe in 6.
-(2)~That rule matched or beat our objective fixed in advance, the best validation
-refactoring score among safe configurations (test pass rate 0.622 against 0.587;
-difference 0.035, 95\% interval $[0.003, 0.079]$). On 41 ClassEval tasks the
-difference points the same way, mostly through one group, and its interval includes
+A code model fine-tuned to refactor can break the code it rewrites: the rewritten
+classes fail tests the originals passed. Whether it does depends on the fine-tuning
+configuration, above all the learning rate, and the safe configuration differs by
+model. We fine-tune four open code models (3B to 7B) for Extract Class with six
+approaches (an edit of one or three layers, or LoRA, each with or without an activation
+regularizer \citep{actreg}), choose configurations on 30 validation tasks with
+executable tests and evaluate them on 36 held-out test tasks. A configuration is safe
+when its pass rate under a prompt not asking for refactoring is at most 5 percentage
+points below the base model's, and its refactoring score is the share of tasks whose
+requested refactoring passes the tests and improves cohesion.
+(1)~In a post hoc re-analysis of a replication's 16 candidate groups (one approach on
+one model each), criteria without the safety check (best refactoring score, lowest
+training loss, best development-split score) tend to choose higher learning rates and
+leave 10, 11 and all 5 scorable groups unsafe on the test tasks; the lowest learning
+rate safe on the validation tasks leaves 6 unsafe.
+(2)~That rule matched or beat our pre-specified objective, the best refactoring score
+among safe configurations: its choices pass 62.2\% of the test tasks on average against
+58.7\% (difference 3.5 points, 95\% interval $[0.3, 7.9]$). On 41 ClassEval tasks the
+difference points the same way, mostly through one group, with an interval including
 zero.
 (3)~Only the safety check reveals the 4 groups in which no searched configuration is
 safe; on average it does not choose better than the lowest learning rate alone.
-(4)~In the replication, under the objective fixed in advance, the regularized one-layer
-edit is safe on all four models, on two of them while mostly returning the base model's
-output; plain LoRA is safe on two, and the regularizer helps LoRA on none. Tasks new to
-the rules were checked only on ClassEval.
+(4)~In the pre-specified replication, the regularized one-layer edit is safe on all four
+models, on StarCoder2 and Granite while mostly returning the base model's output; plain
+LoRA is safe on two, and the regularizer helps LoRA on none. Tasks new to the rules
+were checked only on ClassEval.
 \end{abstract}
 
 %% ACM CCS 2012 concepts, reused from the authors' previous paper.

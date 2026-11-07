@@ -3,126 +3,74 @@
 Code models are widely used to write and rewrite code, and the code they produce often
 works but is hard to maintain \citep{siddiq2022smells,liu2024refining}. A natural
 remedy is to fine-tune the model on examples of good refactorings. But a model
-fine-tuned to refactor can rewrite code it was not asked to refactor, and the rewrites
-can fail tests that the original passed. We call this the \emph{collapse}: a fine-tuned
-model whose behavior-test pass rate falls far below that of the model it was trained
-from (operationally, a training run whose neutral-prompt pass rate is below 0.30;
-Section~\ref{sec:outcomes}).
+fine-tuned to refactor can also rewrite code it was not asked to refactor, and the
+rewrites can fail tests that the original passed. We call a training run
+\emph{collapsed} when, under a prompt that asks for a rewrite but not for refactoring,
+its outputs pass the tests of fewer than 30\% of the tasks
+(Section~\ref{sec:outcomes}).
 
 \paragraph{The configuration problem.}
 Whether a fine-tuning method breaks the code depends on how it is configured, and the
 configuration that is safe on one model is unsafe on another. On
 Qwen2.5-Coder-3B-Instruct, a rank-8 edit of the residual stream at one layer, trained
-plain at a learning rate of $10^{-3}$, passes the tests on 0.40 of 66 tasks under a
-neutral prompt, below the base model's 0.59, and 26 of its 60 training runs collapse.
-At $3\times10^{-4}$ the same edit passes 0.64, with 1 of 12 runs collapsed. On
-StarCoder2-3B and Granite-3B the same lower rate leaves the plain edit unsafe (0.26 and
-0.25), and on Qwen2.5-Coder-7B no one-layer setting in the follow-up grid reaches the base
-model's 0.20 (Section~\ref{sec:permodel}). A common development criterion, the best
-score on a split held out from the training data, does not expose the collapse here,
-because that split comes from the training-data generator, not from tasks with tests
-(Section~\ref{sec:inherited}). In our setting, each of the three interventions, with
-or without a regularizer, needed its learning rate and any method-specific strength
-chosen per model, from tasks with executable tests and without touching the tasks on
-which the result is reported. Its edited layers mattered too. That a small learning
-rate makes fine-tuning more stable is known \citep{mosbach2021stability}, and the rule
-this study ends with is close to that advice. What is
-missing is evidence, for code refactoring, of which selection criteria fail and of
-what an executable validation set adds.
+at a learning rate of $10^{-3}$, passes the tests of 40\% of 66 refactoring tasks under
+that prompt, against 59\% for the base model, and 26 of its 60 training runs collapse;
+at $3\times10^{-4}$ the same edit passes 64\%. On two other 3B models the lower rate
+does not make the edit safe (Section~\ref{sec:permodel}). A common development
+criterion, the best score on a split held out from the training data, does not expose
+the collapse here, because that split comes from the training-data generator, not
+from tasks with tests (Section~\ref{sec:inherited}). That a small learning rate makes
+fine-tuning more stable is known \citep{mosbach2021stability}, and the rule this study
+ends with is close to that advice. What is missing is evidence, for code refactoring,
+of which selection criteria fail and of what a validation set with executable tests
+adds.
 
 Our earlier study \citep{actreg} evaluated one such method at one configuration and
 named its per-model calibration as further work (Section~\ref{sec:reuse}); we treat
 that calibration as a general question about configuring code-model fine-tuning. The
-cause and the mechanism of the collapse are outside our scope. The stored runs are
-also analyzed in a separate study; here they serve only as the candidates and the
+cause and the mechanism of the collapse are outside our scope. The stored training
+runs are also analyzed in a separate study; here they serve only as candidates and
 evidence for configuring the fine-tuning.
 
 \paragraph{Research questions.}
 \begin{description}
 \item[RQ1 (rule, alternatives and configuration choices).] How can the configuration
-be chosen per model from validation tasks alone, and how does the pre-specified
-joint-win objective compare with alternative selection procedures on the same
-candidates? Which configuration choices matter, beginning with the learning rate?
-\item[RQ2 (pre-specified evaluation).] Under the rule, how do the six approaches
-compare on held-out test tasks, in a replication whose rule, seeds and tests were
-written before its runs?
+be chosen per model from validation tasks alone, how does the pre-specified objective
+compare with alternative selection criteria on the same candidates, and which
+configuration choices matter, beginning with the learning rate?
+\item[RQ2 (pre-specified evaluation).] Under the selection rule, how do the six
+approaches compare on held-out test tasks in a pre-specified replication with new
+training runs?
 \item[RQ3 (safety and usefulness).] Which selected configurations refactor, and which
 are safe because they leave the code unchanged?
 \end{description}
 
 \paragraph{This study.}
-We choose a fine-tuning configuration per code model from a small validation set, for
-six approaches: a one-layer residual edit (the \emph{small edit}), the same edit at
-three layers (\emph{three edits}) and all-layer LoRA \citep{hu2022lora}, each trained plain or with \actreg{}, an activation-alignment
-regularizer that keeps a frozen linear probe's cohesion direction readable on the
-edited activations (Sections~\ref{sec:approaches-bg} and~\ref{sec:reuse}). Its
-strength $\lambda$ is the method-specific parameter the rule treats explicitly. The
-four models are Qwen2.5-Coder-3B and -7B (Qwen-3B, Qwen-7B), StarCoder2-3B
-(StarCoder2) and Granite-3B (Granite; Table~\ref{tab:models}). The 66 refactoring
-tasks are split by provenance into 30 validation tasks $V$, which selection may see,
-and 36 held-out test tasks $T$, on which every result is reported.
+We configure six approaches per model: a one-layer residual edit (the \emph{small
+edit}), the same edit at three layers (\emph{three edits}) and all-layer LoRA
+\citep{hu2022lora}, each trained plain or with \actreg{}, an activation-alignment
+regularizer (Section~\ref{sec:approaches-bg}). The four models are Qwen2.5-Coder-3B and
+-7B (Qwen-3B, Qwen-7B), StarCoder2-3B (StarCoder2) and Granite-3B (Granite). Selection
+sees 30 validation tasks $V$; every result is reported on 36 held-out test tasks $T$.
 
 \paragraph{Contributions.}
 \begin{enumerate}
 \item \emph{Whether the selected model breaks the code tracks the learning rate its
-criterion picks.} The evidence is a post hoc out-of-sample re-analysis (RQ1;
-exploratory). Over the 16 candidate groups of a replication (one approach on one model
-each), three criteria without the safety constraint (usefulness only, the lowest
-training loss and the development split) pick a rate above $10^{-4}$ in 8 of 16, 12
-of 16 and 5 of 5 groups. They leave 10 of 16, 11 of 16 and 5 of 5 groups unsafe,
-against 6 of 16 for the lowest learning rate among the settings safe on $V$. On Qwen2.5-Coder-3B's plain edit, all three pick
-$10^{-3}$, whose fine-tuned model passes 0.46 of the held-out tasks against the base
-model's 0.61; the lowest safe rate, $10^{-4}$, passes 0.79
-(Section~\ref{sec:rules-oos}).
-\item \emph{The lowest safe learning rate matches or beats the pre-specified
-objective, and only the executable check shows where nothing is safe.} We compare the
-pre-specified joint-win objective with seven alternative procedures and the inherited
-criterion as a reference, on the same
-candidates, in-sample and out of sample, scoring every out-of-sample pick from the
-same stored runs (RQ1). The lowest safe rate matches or beats the objective (test pass
-0.622 against 0.587, a comparison defined after the fact). On ClassEval the
-difference points the same way, and its interval includes zero
-(Section~\ref{sec:rules-classeval}). Only the
-executable check reveals the 4 groups in which nothing in the searched space is safe.
-A low rate alone is not a procedure: the lowest rate is relative to the grid searched,
-and a validation set of easy tasks cannot reveal that nothing is safe on hard ones. On
-average the check is not shown to beat the lowest rate taken without it.
+criterion picks} (post hoc re-analysis, RQ1): three criteria without the safety check
+pick higher rates and leave 10, 11 and 5 (of 5 scorable) of 16 candidate groups unsafe
+on $T$, against 6 for the lowest learning rate among the settings safe on $V$.
+\item \emph{The lowest safe learning rate matches or beats the pre-specified objective,
+and only the executable check shows where nothing is safe} (post hoc re-analysis, RQ1): its picks pass 62.2\%
+of the test tasks on average against 58.7\%, and only the check reveals the 4 groups in
+which nothing searched is safe.
 \item \emph{Above $10^{-4}$ a higher rate lowers safety on every model, and the other
-choices still matter.} Three configuration studies test 17 hypotheses fixed before
-their runs (5 supported, 10 not supported, 2 not resolved; RQ1; task loss only). The directive
-joint-win follows whether the refactored output still passes, not how often the model
-refactors. Within one grid on two models, the rate explains more of the variance in
-safety than batch size, edited layer, LoRA placement or one-layer full fine-tuning, a
-share that depends on the grid. Yet at one rate the trained layer alone moves the
-neutral pass rate from 0.028 to 0.889, and layers ranked by probe accuracy could not be
-distinguished from random layers.
+choices still matter} (configuration studies, RQ1; of 17 hypotheses, 5 supported, 10
+not supported, 2 not resolved): at one rate the trained layer alone moves the neutral pass
+rate from 2.8\% to 88.9\%.
 \item \emph{Under the rule, only the regularized one-layer edit is safe on all four
-models.} A pre-specified evaluation of the six approaches on four models, with one
-post hoc round reported as such (RQ2), finds this edit non-inferior to the base
-model on all four. The plain edit is non-inferior on Qwen-3B with one layer and on Qwen-7B only with three, and plain LoRA on two models;
-adding the regularizer to LoRA helps on none.
-\item \emph{Safe can mean inert.} A post hoc analysis separates a model that refactors
-safely from one that has stopped refactoring (RQ3). On StarCoder2 and Granite the
-selected edit returns the base model's own output for 89\% and 97\% of the neutral
-prompts, and every condition that rewrites scores at most 0.09 in directive joint-win
-on the hard tasks.
+models} (pre-specified replication, RQ2); plain LoRA is safe on two, and the
+regularizer helps LoRA on none.
+\item \emph{Safe can mean inert} (post hoc, RQ3): on StarCoder2 and Granite the
+selected edit returns the base model's own output for 89\% and 97\% of the prompts not
+asking for refactoring.
 \end{enumerate}
-
-\paragraph{Status of the evidence.}\label{sec:status}
-Each result carries one of five labels. \emph{Pre-specified}: the main study's five
-hypotheses (Section~\ref{sec:study1}) and the replication's design
-(Section~\ref{sec:confirm-design}). \emph{Exploratory}: the follow-up experiments, the
-validation/test split and the rule itself, all written after the stored runs had been
-seen (Section~\ref{sec:split}). \emph{Post hoc}: the second round on Qwen-7B and RQ3.
-\emph{Re-analysis (post hoc)}: the comparison of selection rules, in which every rule
-but the joint-win objective was defined after the fact, when the test-stage outcomes
-of the joint-win picks were known (Section~\ref{sec:threats-scope}).
-\emph{Studies with hypotheses fixed in advance}: the configuration studies and the ClassEval check,
-whose designs, hypotheses and tests were committed before their runs (ClassEval's second
-part after its first part's results were known). Both are exploratory with respect to
-the replication.
-
-Sections~\ref{sec:background} and~\ref{sec:method} give the background and the
-setting, Sections~\ref{sec:rq1} to~\ref{sec:rq3} answer the research questions, and
-Sections~\ref{sec:discussion} to~\ref{sec:conclusion} discuss them, state the threats
-and conclude.

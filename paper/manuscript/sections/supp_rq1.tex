@@ -1,6 +1,6 @@
 %% Moved verbatim from the main paper at the round-7 cut (2026-11-05); labels kept.
 \section{RQ1 in full: configuration, rule comparison and configuration studies}\label{sec:supp-rq1}
-Moved from the main paper, which keeps a summary; the text is unchanged. Section, table and equation numbers without the prefix S refer to the main paper.
+The main paper summarizes this material. Section, table and equation numbers without the prefix S refer to the main paper.
 
 \subsection{Regularization strength and learning rate, per model}\label{sec:grid}
 
@@ -115,8 +115,7 @@ test pass rates are 0.18 and 0.22.
 
 \subsection{Alternative selection rules on the same candidates}\label{sec:rules}
 
-%% Table bodies: harness/analysis/rule_compare.py (rule_compare.md lists the design,
-%% the input trees and their hashes, and every per-group value).
+%% Sources: see REPRODUCE.md in the replication package.
 
 This section is a post hoc re-analysis of the stored runs, made after the replication: how
 does the joint-win objective compare with alternative selection procedures when every
@@ -258,7 +257,7 @@ to 0.62 at $k=2$ and then climbs to the same 0.81 at $k=7$, whereas on Granite i
 falls from 0.68 to 0.32, the clearest contrast between the two rules. On the edit
 with \actreg{} on Qwen-7B,
 where no candidate is safe, the joint-win objective's curve falls from 0.23 to 0.21
-(curves in the replication package, \path{rule_compare_curve_<model>.csv}). On the
+(curves in the replication package). On the
 stored grid, then, what separates the rules is not the size of the search (out of
 sample the rules are separated mainly by the learning rate they pick;
 Section~\ref{M-sec:rules-oos}). The edit with \actreg{}
@@ -287,7 +286,7 @@ could choose.
 
 \subsection{The lowest safe learning rate}\label{sec:rules-lowlr}
 
-%% Table body: harness/analysis/rule_compare.py, section "Lowest safe learning rate (K3)".
+%% Sources: see REPRODUCE.md in the replication package.
 
 The constraint's simplest instance, the lowest learning rate among the safe
 settings, is a rule of its own, distinct from the unconstrained lowest-lr rule, which
@@ -400,7 +399,7 @@ regularized LoRA on Granite, $-0.046$ on the escalated plain edit on Granite).
 
 \subsection{Sensitivity to the difficulty of the validation tasks}\label{sec:rules-hardv}
 
-%% Table body: harness/analysis/rule_compare.py, section "Sensitivity to the validation/test split (K4c)".
+%% Sources: see REPRODUCE.md in the replication package.
 
 $V$ is the 30 easy tasks and $T$ 6 easy, 15 medium and 15 hard
 (Section~\ref{M-sec:data-bench}), so a rule that sees $V$ selects on easy tasks only.
@@ -449,7 +448,7 @@ Rule & Changed & Unsafe & Pass & Regret & Changed & Unsafe & Pass & Regret & Reg
 
 \subsection{Near-ties between candidates}\label{sec:rules-ties}
 
-%% Table body: harness/analysis/rule_compare.py, section "Ties (K6)".
+%% Sources: see REPRODUCE.md in the replication package.
 
 The joint-win objective compares means to six decimals, so two candidates a few hundredths
 apart on $V$ are ordered by noise. Table~\ref{tab:rules-ties} gives the margin
@@ -504,15 +503,14 @@ the replication, where the selection stage is a separate block, it trained 24 se
 with three seeds each per model and, on StarCoder2, Granite and Qwen-7B, where the
 plain edit had no safe one-edit setting, the three-edit grid for both edits (3 plain
 and 9 \actreg{} settings, three seeds each); only the plain edit escalated, so only its
-three-edit settings entered the selection. From the run ledger this stage took 6.4
+three-edit settings entered the selection. From the run log this stage took 6.4
 GPU-hours on Qwen-3B, 5.8 on StarCoder2, 10.7 on Granite and 9.7 on Qwen-7B on one RTX
 3090 (Table~\ref{tab:compute}); the post hoc second round on Qwen-7B,
 with 8 plain, 24 \actreg{} and 2 LoRA settings, took 6.8. The evaluation dominates:
 over the replication, training took 13.0 of its 86.6 GPU-hours and evaluation 73.5.
 \subsection{How the learning rate acts}\label{sec:lr-route}
 
-%% Sources: runs_factors/DESIGN.md (S4, diag; K1, K2), runs_factors/k_report.md/.json;
-%% NUMBERS_K.md, section "Round 3".
+%% Sources: see REPRODUCE.md in the replication package.
 
 Whether a rule's pick is safe tracks the rate it picks
 (Section~\ref{M-sec:rules-oos}). The configuration studies
@@ -551,7 +549,7 @@ $[-0.139, 0.148]$). Outputs that pass without refactoring are at most 0.153 of a
 on StarCoder2 and at most 0.065 on the other models, so the joint-win follows the
 directive pass rate, and the rate acts on it by changing whether the rewritten class
 still passes its test: outputs that refactor and fail are 0.22 to 0.99 of a cell. In
-these runs the refactoring that the joint-win counts is the harness's, any reduction
+these runs the refactoring that the joint-win counts is the inherited one, any reduction
 of \lcomm{} over the classes of the output; a stricter post hoc reading, which also requires the class
 the test uses to lose cohesion and to keep the interface the test calls, holds for
 0.031 of the directive outputs on average over the 139 distinct cells of the dense
@@ -590,7 +588,7 @@ models, with two seeds.
 
 \subsection{Which other configuration choices matter}\label{sec:factors}
 
-%% Sources: runs_factors/DESIGN.md (S5, fullft; K3--K8), k_report.md/.json, third_seed/*.
+%% Sources: see REPRODUCE.md in the replication package.
 
 The factor study crosses eleven levels with learning rates on Qwen-3B and StarCoder2
 (Table~\ref{tab:factors-s5}): the reference, the small edit at the probe
@@ -689,8 +687,7 @@ layer (0.102, $[0.000, 0.222]$).
 
 \subsection{Layers chosen by probe accuracy, and single layers}\label{sec:layers-probe}
 
-%% Sources: runs_factors/DESIGN_s6.md, s6_report.md/.json, s6_third_seed.json,
-%% probe_rank/<model>.json and <model>_boot.json; DESIGN_s7.md, s7_report.json.
+%% Sources: see REPRODUCE.md in the replication package.
 
 Two studies ask the layer question for LoRA trained with the task loss. If the layers
 are ranked by the accuracy of a linear cohesion probe and only the top $k$ are

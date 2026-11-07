@@ -1,8 +1,5 @@
 %% Supplement: the LoRA rank study (input from supplement.tex).
-%% Sources: runs_gap/rank/report_completion.json/.md (the completion, tag rank-completion-v1, commits
-%% 83ca992 and 4748aa9; addendum runs_gap/rank/ADDENDUM_completion.md), report.json (the first run),
-%% repro/gate.json, DEVIATIONS.md, ledger.jsonl; design runs_gap/rank/DESIGN.md (tag rank-design-v1,
-%% commit 04f6bed). NUMBERS_K.md, rounds 6 and 7.
+%% Sources: see REPRODUCE.md in the replication package.
 \FloatBarrier
 \section*{The LoRA rank}\label{sec:supp-rank}
 The main paper trains LoRA at rank 8 throughout. This study varies the rank of plain
@@ -12,7 +9,7 @@ with $\alpha = 32$, seeds 700 to 702) and StarCoder2-3B (rate $3\times10^{-4}$; 
 32, seeds 700 to 702), plus Qwen2.5-Coder-3B at the next rate up, $3\times10^{-4}$, as a
 neighbour (ranks 4, 8 and 32, seeds 700 and 701). Outcomes are the neutral pass rate and
 the directive joint-win on the 36 test tasks. The design, its hypotheses, their tests and its analysis
-code were committed and tagged (\texttt{rank-design-v1}) before any study cell was run.
+code were fixed and archived before any study cell was run.
 Intervals are hierarchical percentile bootstraps (seeds, then tasks; 10,000 draws, seed
 20261103).
 
@@ -23,16 +20,15 @@ rank-8 cell and reproduced it exactly. Only the base cells were then rerun, alth
 the pre-registered fail action also required rerunning all seven stored rank-8 trainings
 and reporting the stored values beside the contrasts, not in them; and the three-hour
 budget ended the run before six of its 82 jobs, all in the neighbour row. A completion,
-written down and tagged before it ran (\texttt{rank-completion-v1}; the analysis rules
+written down and archived before it ran (the analysis rules
 unchanged), ran the six missing jobs and reran the seven stored rank-8 trainings with their 14
 test cells in this study (Qwen2.5-Coder-3B's seed-702 rank-8 cell at $10^{-4}$ had been
 trained in the first part and has no stored counterpart), so that the fail action is applied as written. All seven reran
 exactly as stored (the same data order, identical loss traces and update sizes, and the
 same outcome on 36 of 36 tasks in every cell), so the rerun changed no value. The verdicts
-below are the completion's: every contrast uses the rank-8 cells rerun in this study. The
-logs of both parts record uncommitted changes in the harness at their start; at the
-completion's launch these were two untracked log files, and the code the rank runs import
-was that of the tags.
+below are the completion's: every contrast uses the rank-8 cells rerun in this study. At the
+start of both parts the logs record files not yet archived; at the completion's launch
+these were two log files, and the code the rank runs used was the archived version.
 
 Whether the selected rate stays safe at every rank (R2), whether safety at ranks 4, 16 and
 32 is no worse than at rank 8 by 0.10 (R3), and whether usefulness is equivalent (R4) are

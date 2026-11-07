@@ -89,8 +89,7 @@ Sections~\ref{sec:lr-route} to~\ref{sec:layers-probe}), and the sensitivity of t
 benchmark, ClassEval (Table~\ref{tab:classeval}, Section~\ref{M-sec:rules-classeval}), and a study of the LoRA
 rank (Table~\ref{tab:supp-rank}; Sections~\ref{M-sec:threats-scope} and~\ref{M-sec:threats-external}). Table bodies are
 written by the analysis scripts of the replication package \citep{actregrr}, those of
-Tables~\ref{tab:factors-s4} to~\ref{tab:factors-s7} by
-\path{paper/manuscript/gen_round3_tables.py} from the reports of the configuration
+Tables~\ref{tab:factors-s4} to~\ref{tab:factors-s7} from the reports of the configuration
 studies;
 abbreviations and settings are those of the main paper.
 
@@ -126,7 +125,7 @@ the gate contrast and the equivalence of the two plain approaches were not
 
 
 \begin{table}[htb]
-\caption{Compute per model and body of evidence, from the run ledgers. Evaluations:
+\caption{Compute per model and body of evidence, from the run logs. Evaluations:
 one model on one task set under one prompt. Selection: GPU-hours of the replication's
 selection stage; elsewhere the validation tasks are scored inside the 66-task
 evaluations and the step cannot be separated.}
@@ -162,10 +161,9 @@ Model & Variation & Edit, plain & Edit, \actreg{} & LoRA, plain & LoRA, \actreg{
 \end{table}
 
 \begin{table}[htb]
-\caption{Design of the pre-specified replication, as implemented
-(\texttt{harness/actreg2/confirm.py}), written before any of its runs; the
-time-stamped evidence is the run ledger, in which each model's selection line
-(\texttt{cf\_selected}) precedes its first test run, and no code hash was recorded.}
+\caption{Design of the pre-specified replication, as implemented, written before any
+of its runs; the time-stamped evidence is the run log, in which each model's selection
+precedes its first test run, and no code version was recorded.}
 \label{tab:confirm}
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -180,7 +178,7 @@ Selection stage & Small edit (rank 8 at the probe layer) and LoRA (rank 8, all l
 Rule & That of Section~\ref{M-sec:rule} of the main paper (three seeds per setting; a setting needs
   two completed runs to be eligible). The selection file of each model is
   written once, when the rule is applied, and precedes that model's test runs in the
-  ledger (replication package \citep{actregrr}). \\
+  run log (replication package \citep{actregrr}). \\
 Escalation & Only if the small edit, plain or with \actreg{}, has no safe one-edit
   setting: three rank-8 edits are trained on the same grid (layers 15, 20, 25 on
   Qwen-3B; 15, 21, 25 on StarCoder2; 5, 10, 15 on Granite; 13, 19, 25 on Qwen-7B), and
@@ -316,7 +314,7 @@ Model & Condition & $\lambda$, $\lr$ & Runs & Neutral pass (SD) & Directive join
 
 \begin{table}[htb]
 \caption{The five pre-registered hypotheses of the main study (Section~\ref{M-sec:evidence} of the main
-paper), as computed by the main study's frozen analysis module and recorded in its
+paper), as computed by the main study's frozen analysis code and recorded in its
 results file. Small edit and LoRA on Qwen-3B, 60 runs per condition; one-sided paired $t$-tests for
 H1--H3 and equivalence tests (TOST) for H4 and H5, whose $p$ is the larger of the two
 one-sided $p$-values; Holm correction over the five at 0.05, all five counted even
@@ -417,8 +415,8 @@ Approach & Rule & $\lr$ & $\lambda$ & Layers & $n$ & pass & Collapsed & joint-wi
 \caption{Pick agreement between selection rules (Section~\ref{sec:rules}): the
 share of the 10 multi-candidate groups in which two rules pick the same cell.
 ``Proposed + rewrite'' picks the same cell as ``Proposed'' in every group, so its row
-and column equal those of ``Proposed''. Values from
-\texttt{harness/analysis/rule\_compare.md}.}
+and column equal those of ``Proposed''. Values from the rule-comparison report of the
+replication package.}
 \label{tab:rules-agree}
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -540,8 +538,8 @@ Model & Test & Pairs & Difference & 95\% CI & $p$ & Holm-adjusted $p$ \\
 A post hoc second round on this model only, with a rule revised after the first
 round's results, asks which configuration is safe for each edit when the rule gives
 both the same choice of where to edit; the first round's tests stand as reported, and
-nothing in this round is pre-specified. Its design file
-(\path{runs_confirm2/DESIGN2.json}) was written on 13 October 2026, before its first
+nothing in this round is pre-specified. Its design was
+written on 13 October 2026, before its first
 training run. Three design changes: both edits are given the same four options, one
 edit at the probe layer (layer 25), at half of the depth (layer 13), at a quarter of
 the depth (layer 6), and three edits at layers 13, 19 and 25, each at
@@ -604,9 +602,7 @@ Condition & Edit at & $\lambda$ & $\lr$ & pass / joint-win & pass (SD) & Collaps
 
 \FloatBarrier
 \section*{The configuration studies}\label{sec:supp-factors}
-Detail tables of the three configuration studies (Sections~\ref{sec:lr-route} to~\ref{sec:layers-probe}), written by \path{paper/manuscript/gen_round3_tables.py} from the reports
-\path{runs_factors/k_report.json}, \path{s6_report.json} and \path{s7_report.json} of
-the replication package. Task loss only; outcomes on the 36 test tasks $T$; cell means
+Detail tables of the three configuration studies (Sections~\ref{sec:lr-route} to~\ref{sec:layers-probe}), generated by a script of the replication package from the studies' reports. Task loss only; outcomes on the 36 test tasks $T$; cell means
 over the seeds present.
 
 \begin{table}[htb]
@@ -851,6 +847,7 @@ Layer & AUC & Neutral pass & Joint-win & AUC & Neutral pass & Joint-win \\
 \input{sections/supp_rq23}
 \input{sections/supp_threats}
 \input{sections/supp_package}
+\input{sections/supp_more}
 
 \FloatBarrier
 \bibliographystyle{ACM-Reference-Format}
