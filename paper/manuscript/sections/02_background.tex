@@ -15,11 +15,11 @@ with $B$ initialized to zero; only $A$ and $B$ train. \emph{Three edits} and
 \emph{LoRA} are defined in Section~\ref{sec:approaches}. Each intervention is trained
 \emph{plain}, with the task loss alone, or with the regularizer below.
 
-\paragraph{The regularizer (\actreg{}).}
+\paragraph{The regularizer.}
 The small edit was introduced together with an activation-alignment term that keeps
 the cohesion direction of a frozen linear probe readable on the edited activations
-\citep{actreg}. We call this \actreg{}; crossed with the three interventions it gives
-the six approaches. The probe and the term act at one layer $\lstar$, the \emph{probe
+\citep{actreg}; we call it the \emph{alignment term}. The three interventions, each
+trained plain or with it, give the six approaches. The probe and the term act at one layer $\lstar$, the \emph{probe
 layer}, where a linear cohesion probe is most accurate. Let $z(x)$ be the standardized
 last-token activation of code text $x$ at $\lstar$; a logistic probe gives
 \begin{equation}

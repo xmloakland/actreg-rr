@@ -26,10 +26,10 @@ MODELS = [("qwen3b", "Qwen-3B"), ("sc2_3b", "StarCoder2-3B"),
 # (key in the results file, label, colour, marker)
 CONDITIONS = [
     ("edit_plain", "Small edit, plain", "0.45", "s"),
-    ("edit_actreg", "Small edit, ActReg", "#1b6ca8", "o"),
+    ("edit_actreg", "Small edit, regularized", "#1b6ca8", "o"),
     ("edit_sham", "Small edit, sham", "#7fb3d5", "o"),
     ("lora_plain", "LoRA, plain", "#b9770e", "D"),
-    ("lora_actreg", "LoRA, ActReg", "#e5b25d", "D"),
+    ("lora_actreg", "LoRA, regularized", "#e5b25d", "D"),
 ]
 OUTCOMES = [("neutral_pass", "T_neutral_pass", "Neutral pass rate on $T$"),
             ("directive_joint", "T_directive_joint", "Directive joint-win on $T$")]

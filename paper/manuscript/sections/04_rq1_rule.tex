@@ -15,15 +15,15 @@ the main study's hypotheses and are descriptive).
 \begin{table}[htb]
 \caption{The small edit on four models under the inherited rule (main study,
 $\lr=10^{-3}$; $\lambda$ chosen by development joint-win, for Qwen-3B as inherited). 66
-tasks; 60 runs for Qwen-3B, 24 for the others. Base, Plain, \actreg{}: neutral pass
-rate. Collapsed: runs with a neutral pass rate below 0.30. Protection: \actreg{} minus
+tasks; 60 runs for Qwen-3B, 24 for the others. Base, Plain, Regularized: neutral pass
+rate. Collapsed: runs with a neutral pass rate below 0.30. Protection: regularized minus
 plain, neutral pass, paired over seeds, with 95\% CI.}
 \label{tab:transfer}
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{lcccccL{2.6cm}L{2.6cm}}
 \toprule
-Model & Base & $\lambda$ & Plain & Collapsed & \actreg{} & Protection & \actreg{} $-$ sham \\
+Model & Base & $\lambda$ & Plain & Collapsed & Regularized & Protection & Regularized $-$ sham \\
 \midrule
 Qwen-3B & 0.59 & 3 & 0.40 & 26/60 & 0.74 & $+0.35$ $[0.27, 0.42]$ & $+0.07$ $[0.01, 0.13]$ \\
 StarCoder2-3B & 0.76 & 0.3 & 0.15 & 23/24 & 0.23 & $+0.08$ $[0.03, 0.13]$ &

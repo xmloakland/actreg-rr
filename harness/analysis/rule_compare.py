@@ -48,9 +48,9 @@ RULE_TEX = {"R-inherited": "Inherited (reference)", "R-proposed": "Proposed", "R
             "R-lowlr": "Lowest lr, unconstrained", "R-lowlr-safe": "Lowest safe lr",
             "R-loss": "Lowest training loss", "R-none": "No selection (mean)", "oracle_pass": "Oracle, pass ($T$)",
             "oracle_joint": "Oracle, joint-win ($T$)"}
-APPR_TEX = {"edit plain": "Small edit, plain", "edit + ActReg": r"Small edit, \actreg{}",
-            "LoRA plain": "LoRA, plain", "LoRA + ActReg": r"LoRA, \actreg{}",
-            "3 edits plain": "Three edits, plain", "3 edits + ActReg": r"Three edits, \actreg{}"}
+APPR_TEX = {"edit plain": "Small edit, plain", "edit + ActReg": r"Small edit, regularized",
+            "LoRA plain": "LoRA, plain", "LoRA + ActReg": r"LoRA, regularized",
+            "3 edits plain": "Three edits, plain", "3 edits + ActReg": r"Three edits, regularized"}
 AGG = ("T_neutral", "T_directive", "unchanged", "regret_pass", "regret_joint")
 
 

@@ -174,7 +174,7 @@ Model & Condition & Joint-win & $\Delta$ prompt & median [IQR] & $>0$ & Same &
 \end{table}
 
 \paragraph{Cohesion gain against the prompt alone (post hoc).}
-Over runs, the small edit with \actreg{} raises the directive joint-win over the prompt
+Over runs, the small edit with the alignment term raises the directive joint-win over the prompt
 alone on Qwen-3B ($+0.21$, $[+0.19, +0.23]$) and on Granite ($+0.08$,
 $[+0.07, +0.09]$); on StarCoder2 it is at the prompt's level ($-0.01$,
 $[-0.03, +0.01]$) at the selected setting and above it at the transferred setting
@@ -202,7 +202,7 @@ almost every condition on Qwen-3B, StarCoder2 and Qwen-7B (StarCoder2's base mod
 the transferred setting on it: 1.00; the plain edit on Qwen-7B: 1.33), with 77\% to
 100\% of the passing outputs above zero. Granite is the exception: its base model's
 passing outputs reduce \lcomm{} by a median of 2.27 $[1.64, 2.73]$, the selected edit
-with \actreg{} keeps this (2.12 $[1.50, 2.67]$), and the plain edit and both LoRA
+with the alignment term keeps this (2.12 $[1.50, 2.67]$), and the plain edit and both LoRA
 conditions fall to 1.50. The joint-win differences between conditions therefore come
 from how many outputs pass with any improvement, not from larger improvements.
 
@@ -215,7 +215,7 @@ and lowers it from 0.20 to 0.04 on the hard ones; plain LoRA behaves alike (0.91
 0.09). Every condition that returns the base model's output in at most 4\% of the
 cases scores 0.00 to 0.09 on the hard tasks, on every model and in both rounds, against
 0.20 to 0.80 for the base models; the conditions that keep the base model's hard-task
-score are those that leave the code unchanged (StarCoder2 and Granite with \actreg{},
+score are those that leave the code unchanged (StarCoder2 and Granite with the alignment term,
 0.53 and 0.78 against 0.53 and 0.80 for the prompt alone; the sham and the transferred
 setting; the single edit on Qwen-7B, 0.20). A hard task has an LCOM4 of 4 and ten or
 eleven methods with a chain of calls and an exception path, whereas the training

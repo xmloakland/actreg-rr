@@ -16,13 +16,13 @@ import sys
 
 SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "runs_confirm2", "CONFIRM2_RESULTS.json")
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "paper", "manuscript", "sections", "gen")
-ROWS = [("edit_plain", "Small edit, plain"), ("edit_actreg", r"Small edit, \actreg{}"),
+ROWS = [("edit_plain", "Small edit, plain"), ("edit_actreg", r"Small edit, regularized"),
         ("edit_sham", "Small edit, sham"), ("lora_plain", "LoRA, plain")]
-CONTRASTS = [("actreg_minus_plain_edit", r"(a) \actreg{} $-$ plain small edit", True),
-             ("actreg_minus_plain_lora", r"(b) \actreg{} $-$ plain LoRA", True),
-             ("actreg_minus_sham", r"\actreg{} $-$ sham", False),
+CONTRASTS = [("actreg_minus_plain_edit", r"(a) Regularized $-$ plain small edit", True),
+             ("actreg_minus_plain_lora", r"(b) Regularized $-$ plain LoRA", True),
+             ("actreg_minus_sham", r"Regularized $-$ sham", False),
              ("edit_plain_vs_base", r"Plain small edit $-$ base / prompt", False),
-             ("edit_actreg_vs_base", r"\actreg{} $-$ base / prompt", False),
+             ("edit_actreg_vs_base", r"Regularized $-$ base / prompt", False),
              ("lora_plain_vs_base", r"Plain LoRA $-$ base / prompt", False),
              ("edit_sham_vs_base", r"Sham $-$ base / prompt", False)]
 COLLAPSE = 0.30

@@ -3,7 +3,7 @@
 Section~\ref{M-sec:evidence} of the main paper summarizes this material. Section, table and equation numbers without the prefix S refer to the main paper.
 
 \paragraph{Main study (pre-specified).}\label{sec:study1-full}
-The main study compares the small edit and LoRA on Qwen-3B, each plain, with \actreg{}
+The main study compares the small edit and LoRA on Qwen-3B, each plain, with the alignment term
 and with the sham, with 60 training runs per condition (seeds 100--159). The small edit
 keeps the inherited values ($\lambda=3$, $\lr=10^{-3}$). LoRA's values
 ($\lambda=0.3$, $\lr=3\times10^{-4}$) were chosen by the \emph{inherited rule}, the
@@ -33,7 +33,7 @@ the same setting in the validation/test analysis.
 Four experiments were designed after the main study, none pre-specified, each changing
 one factor, all with new seeds (200--211 and 300--304): a learning-rate swap on Qwen-3B
 (LoRA at $10^{-3}$, the small edit at $3\times10^{-4}$ and $10^{-3}$, plain and with
-\actreg{}; 12 runs per condition), the small edit at layers 5, 15, 25 and 35 on
+the alignment term; 12 runs per condition), the small edit at layers 5, 15, 25 and 35 on
 Qwen-3B with the term always read at layer 25 (6 runs), a per-model grid on the three
 other models ($\lambda\in\{0,1,3,10\}$, $\lr\in\{3\times10^{-4},10^{-3}\}$; 5 runs per
 cell), and one edit at the relative depth of Qwen-3B's probe layer (layers 21 and 19 on

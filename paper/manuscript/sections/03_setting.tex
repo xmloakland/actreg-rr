@@ -82,12 +82,12 @@ scored. In the replication a condition is safe when it is non-inferior to the ba
 model, the lower end of its 95\% interval for the difference lying above $-5$ points
 (Section~\ref{sec:confirm-design}). A training run is \emph{collapsed} when its neutral
 pass rate is below 30\%. The \emph{protection} is the difference in neutral pass rate
-between \actreg{} and plain training of the same approach at the same learning rate.
+between training with the alignment term and plain training of the same approach at the same learning rate.
 
 \subsection{Approaches, training and statistics}\label{sec:approaches}\label{sec:unit}
 
 Six approaches are compared: three interventions, each run \emph{plain} and with
-\actreg{}. Parameter counts are for Qwen2.5-Coder-3B. The \emph{small edit} is
+the alignment term. Parameter counts are for Qwen2.5-Coder-3B. The \emph{small edit} is
 Eq.~\eqref{eq:edit} at the probe layer ($3.3\times10^{4}$ parameters). \emph{Three
 edits} place the same edit at three layers, the last being the probe layer
 ($9.8\times10^{4}$). \emph{LoRA} \citep{hu2022lora}, rank 8 with $\alpha=16$, acts on
@@ -120,7 +120,7 @@ setting is safe if its mean neutral pass rate on $V$ is at least $p_0-\delta$, w
 $\delta=0.05$, one to two of the 30 validation tasks. (5)~\emph{Choice:} among the safe
 settings, choose the one with the highest refactoring score on $V$, breaking ties by the
 smaller $\lambda$, then the lower learning rate, then the one-edit setting.
-(6)~\emph{Escalation:} if the small edit (plain or with \actreg{}) has no safe setting,
+(6)~\emph{Escalation:} if the small edit (plain or with the alignment term) has no safe setting,
 train three edits on the same grid and apply steps 4 and 5 over the one-edit and
 three-edit settings together. (7)~\emph{Fallback:} if an approach still has no safe
 setting, take its setting with the highest neutral pass rate on $V$ and flag it; a
@@ -135,7 +135,7 @@ no seeds are shared between bodies of evidence (Table~\ref{S-tab:compute} counts
 runs), and each result names its body.
 
 \paragraph{Main study (pre-specified).}\label{sec:study1}
-The small edit and LoRA on Qwen-3B, each plain, with \actreg{} and with the sham, 60
+The small edit and LoRA on Qwen-3B, each plain, with the alignment term and with the sham, 60
 training runs per condition. The small edit keeps the inherited values ($\lambda=3$,
 $\lr=10^{-3}$); LoRA's ($\lambda=0.3$, $\lr=3\times10^{-4}$) were chosen by the
 inherited rule. A secondary block runs the small edit on the three other models (24 runs

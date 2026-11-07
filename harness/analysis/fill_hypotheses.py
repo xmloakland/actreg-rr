@@ -14,9 +14,9 @@ SRC = r"D:\actreg_rr\runs\RESULTS.json"
 DST = r"D:\actreg_rr\paper\manuscript\sections\gen\hypotheses.tex"
 
 STATEMENTS = {
-    "H1": r"LoRA with \actreg{} minus plain LoRA $>0$, neutral pass ($n=60$)",
-    "H2": (r"Pooled over the small edit and LoRA: (\actreg{} at gate rate 0.19 minus "
-           r"\actreg{} at 0.93) minus (sham at 0.19 minus sham at 0.93) $>0$, neutral "
+    "H1": r"LoRA with the alignment term minus plain LoRA $>0$, neutral pass ($n=60$)",
+    "H2": (r"Pooled over the small edit and LoRA: (regularized at gate rate 0.19 minus "
+           r"regularized at 0.93) minus (sham at 0.19 minus sham at 0.93) $>0$, neutral "
            r"pass ($n=120$)"),
     "H3": r"Plain LoRA minus the directive prompt alone $>0$, directive joint-win ($n=60$)",
     "H4": (r"$|$protection of LoRA minus protection of the small edit$|<0.20$, neutral "

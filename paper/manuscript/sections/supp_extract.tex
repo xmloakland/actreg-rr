@@ -14,7 +14,7 @@ its second round, RQ3 and the rule comparison. For a single rate, a value under 
 extractor lies between the stored value and the bound, or below the bound if the
 recovered code fails its test. A difference between two arms can move either way,
 from the stored value minus the shift of the subtracted arm to the stored value plus
-the shift of the other: the main study's positive control (\actreg{} minus the plain
+the shift of the other: the main study's positive control (the regularized edit minus the plain
 edit, neutral pass, $+0.348$) lies in $[0.317, 0.355]$ and H3 ($+0.169$) in
 $[0.108, 0.171]$; the upper-bound column of Table~\ref{tab:extract} counts both arms'
 empty extractions at once. Of the empty extractions, 3,453 are on Qwen-3B, 343 on Qwen-7B, 5 on
@@ -54,14 +54,14 @@ OOS lowest safe lr minus objective, $T$ pass & $+0.035$ & \multicolumn{2}{r}{$+0
 OOS unsafe groups: lowest safe lr / objective / lowest training loss & 6 / 7 / 11 & \multicolumn{2}{r}{6 / 7 / 10} \\
 In-sample objective: mean $T$ pass; unsafe groups & 0.492; 4 & \multicolumn{2}{r}{0.490; 5} \\
 In-sample lowest training loss: unsafe groups & 8 & \multicolumn{2}{r}{8} \\
-Replication, \actreg{} minus plain edit, $T$ pass: Qwen-3B & $+0.217$ & \multicolumn{2}{r}{$+0.203$} \\
+Replication, regularized minus plain edit, $T$ pass: Qwen-3B & $+0.217$ & \multicolumn{2}{r}{$+0.203$} \\
 \quad StarCoder2 / Granite & $+0.533$ / $+0.557$ & \multicolumn{2}{r}{$+0.533$ / $+0.557$} \\
 \quad Qwen-7B & $-0.379$ & \multicolumn{2}{r}{$-0.344$} \\
-Second round on Qwen-7B, \actreg{} minus plain edit & $+0.289$ & \multicolumn{2}{r}{$+0.285$} \\
-Main study, Qwen-3B: \actreg{} minus plain edit, neutral pass & $+0.348$ & \multicolumn{2}{r}{$+0.324$} \\
+Second round on Qwen-7B, regularized minus plain edit & $+0.289$ & \multicolumn{2}{r}{$+0.285$} \\
+Main study, Qwen-3B: regularized minus plain edit, neutral pass & $+0.348$ & \multicolumn{2}{r}{$+0.324$} \\
 Main study, Qwen-3B plain edit: neutral pass; collapsed runs of 60 & 0.395; 26 & \multicolumn{2}{r}{0.426; 20} \\
 Main study, H3: plain LoRA minus prompt alone, joint-win ($p$) & $+0.169$ ($6.7{\times}10^{-10}$) & \multicolumn{2}{r}{$+0.110$ ($6.6{\times}10^{-6}$)} \\
-Main study, inherited rule, \actreg{} minus plain: Qwen-7B & $+0.024$ & \multicolumn{2}{r}{$-0.009$} \\
+Main study, inherited rule, regularized minus plain: Qwen-7B & $+0.024$ & \multicolumn{2}{r}{$-0.009$} \\
 \quad StarCoder2 / Granite & $+0.081$ / $+0.087$ & \multicolumn{2}{r}{$+0.081$ / $+0.087$} \\
 RQ3, Qwen-3B: selected edit minus prompt alone, joint-win & $+0.210$ & \multicolumn{2}{r}{$+0.154$} \\
 \bottomrule

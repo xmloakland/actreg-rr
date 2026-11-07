@@ -17,12 +17,12 @@ SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "runs
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "paper", "manuscript", "sections", "gen")
 MODELS = [("qwen3b", "Qwen-3B"), ("sc2_3b", "StarCoder2-3B"),
           ("granite3b", "Granite-3B"), ("qwen7b", "Qwen-7B")]
-APPROACHES = [("edit_plain", "Small edit, plain"), ("edit_actreg", r"Small edit, \actreg{}"),
-              ("lora_plain", "LoRA, plain"), ("lora_actreg", r"LoRA, \actreg{}")]
-TEST_ROWS = [("edit_plain", "Small edit, plain"), ("edit_actreg", r"Small edit, \actreg{}"),
+APPROACHES = [("edit_plain", "Small edit, plain"), ("edit_actreg", r"Small edit, regularized"),
+              ("lora_plain", "LoRA, plain"), ("lora_actreg", r"LoRA, regularized")]
+TEST_ROWS = [("edit_plain", "Small edit, plain"), ("edit_actreg", r"Small edit, regularized"),
              ("edit_sham", "Small edit, sham"), ("lora_plain", "LoRA, plain"),
-             ("lora_actreg", r"LoRA, \actreg{}"),
-             ("edit_transferred", r"Small edit, \actreg{}, transferred")]
+             ("lora_actreg", r"LoRA, regularized"),
+             ("edit_transferred", r"Small edit, regularized, transferred")]
 P = r"\PCELL"
 
 
@@ -133,14 +133,14 @@ def table_secondary(R: dict) -> str:
           r"directive prompt alone}} \\"]
     L += [row(lab, vs_base(a, "T_directive_joint_vs_prompt_only")) for a, lab in APPROACHES]
     L += [r"\midrule", r"\multicolumn{5}{l}{\emph{Neutral pass, between conditions}} \\",
-          row(r"Small edit, \actreg{} minus sham", between("actreg_minus_sham")),
-          row(r"Small edit, \actreg{}: own minus transferred", between("own_minus_transferred"),
+          row(r"Small edit, regularized minus sham", between("actreg_minus_sham")),
+          row(r"Small edit, regularized: own minus transferred", between("own_minus_transferred"),
               skip_first=True),
-          row(r"LoRA, \actreg{} minus LoRA, plain", between("lora_actreg_minus_lora_plain")),
+          row(r"LoRA, regularized minus LoRA, plain", between("lora_actreg_minus_lora_plain")),
           r"\midrule", r"\multicolumn{5}{l}{\emph{Directive joint-win, between conditions}} \\",
-          row(r"Small edit, \actreg{} minus sham",
+          row(r"Small edit, regularized minus sham",
               between("actreg_minus_sham", "T_directive_joint")),
-          row(r"Small edit, \actreg{}: own minus transferred",
+          row(r"Small edit, regularized: own minus transferred",
               between("own_minus_transferred", "T_directive_joint"), skip_first=True),
           r"\bottomrule"]
     return "\n".join(L)
@@ -175,7 +175,7 @@ def table_layer(R: dict) -> str:
     return "\n".join(L)
 
 
-MECH_ROWS = [("edit_plain", "Small edit, plain"), ("edit_actreg", r"Small edit, \actreg{}"),
+MECH_ROWS = [("edit_plain", "Small edit, plain"), ("edit_actreg", r"Small edit, regularized"),
              ("edit_sham", "Small edit, sham")]
 
 
@@ -232,10 +232,10 @@ def table_mechanism(R: dict, root: str) -> str:
     return "\n".join(L)
 
 
-SUPP_ROWS = [("sc2_3b", [("edit_transferred", r"Small edit, \actreg{}, transferred", False),
+SUPP_ROWS = [("sc2_3b", [("edit_transferred", r"Small edit, regularized, transferred", False),
                          ("supp.edit_transferred_sham", r"Small edit, sham, same setting", True)]),
              ("qwen7b", [("edit_plain", r"Three edits, plain", False),
-                         ("supp.edit3_actreg", r"Three edits, \actreg{}", True),
+                         ("supp.edit3_actreg", r"Three edits, regularized", True),
                          ("supp.edit3_sham", r"Three edits, sham", True),
                          ("lora_plain", r"LoRA, plain", False)])]
 

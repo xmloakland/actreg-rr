@@ -58,10 +58,10 @@ METRICS = (("neutral", "neutral", "pass"), ("directive", "directive", "joint"),
 TOL = 1e-9          # tolerance on the safety comparison (matters only at DELTA 0)
 MODEL_NAMES = {"qwen3b": "Qwen-3B", "sc2_3b": "StarCoder2-3B",
                "granite3b": "Granite-3B", "qwen7b": "Qwen-7B"}
-GROUP_NAMES = {"edit plain": "Small edit, plain", "edit + ActReg": r"Small edit, \actreg{}",
-               "LoRA plain": "LoRA, plain", "LoRA + ActReg": r"LoRA, \actreg{}",
+GROUP_NAMES = {"edit plain": "Small edit, plain", "edit + ActReg": r"Small edit, regularized",
+               "LoRA plain": "LoRA, plain", "LoRA + ActReg": r"LoRA, regularized",
                "3 edits plain": "Three edits, plain",
-               "3 edits + ActReg": r"Three edits, \actreg{}"}
+               "3 edits + ActReg": r"Three edits, regularized"}
 
 
 # ----------------------------------------------------------------------------- loading

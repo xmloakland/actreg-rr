@@ -52,11 +52,11 @@ OUT_MD = os.path.join(HERE, "effectiveness.md")
 MODELS = [("qwen3b", "Qwen-3B"), ("sc2_3b", "StarCoder2-3B"),
           ("granite3b", "Granite-3B"), ("qwen7b", "Qwen-7B")]
 LABELS = {"base": "Base model / prompt alone", "edit_plain": "Small edit, plain",
-          "edit_actreg": r"Small edit, \actreg{}", "edit_sham": "Small edit, sham",
-          "lora_plain": "LoRA, plain", "lora_actreg": r"LoRA, \actreg{}",
-          "edit_transferred": r"Small edit, \actreg{}, transferred",
+          "edit_actreg": r"Small edit, regularized", "edit_sham": "Small edit, sham",
+          "lora_plain": "LoRA, plain", "lora_actreg": r"LoRA, regularized",
+          "edit_transferred": r"Small edit, regularized, transferred",
           "supp.edit_transferred_sham": "Small edit, sham, transferred setting",
-          "supp.edit3_actreg": r"Three edits, \actreg{}", "supp.edit3_sham": "Three edits, sham"}
+          "supp.edit3_actreg": r"Three edits, regularized", "supp.edit3_sham": "Three edits, sham"}
 ORDER = list(LABELS)
 DIFFS = ("easy", "medium", "hard")
 NAN = float("nan")

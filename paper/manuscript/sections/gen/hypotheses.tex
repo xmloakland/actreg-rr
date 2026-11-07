@@ -1,5 +1,5 @@
-H1 & LoRA with \actreg{} minus plain LoRA $>0$, neutral pass ($n=60$) & $-0.03$ [$-0.10$, $+0.03$] & 0.825 & 0.025 & not applicable (no collapse in LoRA) \\
-H2 & Pooled over the small edit and LoRA: (\actreg{} at gate rate 0.19 minus \actreg{} at 0.93) minus (sham at 0.19 minus sham at 0.93) $>0$, neutral pass ($n=120$) & $-0.00$ [$-0.08$, $+0.07$] & 0.535 & 0.0167 & not supported \\
+H1 & LoRA with the alignment term minus plain LoRA $>0$, neutral pass ($n=60$) & $-0.03$ [$-0.10$, $+0.03$] & 0.825 & 0.025 & not applicable (no collapse in LoRA) \\
+H2 & Pooled over the small edit and LoRA: (regularized at gate rate 0.19 minus regularized at 0.93) minus (sham at 0.19 minus sham at 0.93) $>0$, neutral pass ($n=120$) & $-0.00$ [$-0.08$, $+0.07$] & 0.535 & 0.0167 & not supported \\
 H3 & Plain LoRA minus the directive prompt alone $>0$, directive joint-win ($n=60$) & $+0.17$ [$+0.12$, $+0.22$] & $6.7{\times}10^{-10}$ & 0.01 & supported \\
 H4 & $|$protection of LoRA minus protection of the small edit$|<0.20$, neutral pass, paired by seed (TOST; $n=60$) & $-0.38$ [$-0.47$, $-0.28$] & 1.000 & 0.05 & not applicable (no collapse in LoRA) \\
 H5 & $|$plain LoRA minus plain small edit$|<0.10$, directive joint-win (TOST; $n=60$) & $+0.06$ [$+0.01$, $+0.10$] & 0.038 & 0.0125 & not supported; difference demonstrated \\
