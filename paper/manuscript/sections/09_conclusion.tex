@@ -10,9 +10,9 @@ Out of sample, those criteria leave 10 of 16, 11 of 16 and 5 of 5 candidate grou
 unsafe on the held-out test tasks, against 6 of 16 for the lowest safe learning rate. That
 rule, defined after the fact, beats the pre-specified joint-win objective on test pass
 by 0.035 $[0.003, 0.079]$; on ClassEval the difference points the same way, and its
-interval includes zero. In 4 of the 16 groups nothing in the searched space is safe,
-so the approach itself must change. Easy validation tasks do not see the drop in pass rate on hard tasks, the pick between
-near-tied settings is sensitive to run noise, and the edited layer also needs
+interval includes zero. In 4 of the 16 groups no searched setting is safe,
+so the approach must change. Easy validation tasks miss the drop in pass rate on hard tasks, the pick between
+near-tied settings is sensitive to run noise, and the layer needs
 selecting.
 
 In the configuration studies a rate above $10^{-4}$ lowers the neutral pass rate on
@@ -25,7 +25,7 @@ directive joint-win on the hard tasks. The results were replicated with new trai
 runs; on new tasks only the ClassEval check was run.
 
 \paragraph{Future work.}
-A prospective run of the lowest safe rate on new runs and tasks, with the edited layer
-selected on the validation tasks; a repaired rule (an absolute pass rate, the tie rule,
+A prospective test of the lowest safe rate on new runs and tasks, with the layer chosen
+on validation tasks; a repaired rule (an absolute pass rate, the tie rule,
 a satisfiable rewrite constraint, validation tasks of the deployment's difficulty);
-more models and methods; and data from real projects.
+more models, methods and real projects.

@@ -353,8 +353,8 @@ on its own selection-stage adapters, so that no comparison crosses sources
 (Section~\ref{M-sec:threats-scope} gives what remains).
 
 \paragraph{Two criteria from practice: late training loss and the default rate.}
-Two criteria that need no executable check were added afterwards as baselines, with
-a design and three predictions frozen before any of their picks was computed (new
+Two criteria that need no executable check were added afterwards as baselines; their
+design, three hypotheses and tests were fixed before any of their picks was computed (new
 re-analysis; the same candidates, outcomes and stability bootstrap as above). The
 \emph{lowest late training loss} takes per run the mean of the logged task loss over
 the second half of training (steps 100 to 180 and the last step) and picks the
@@ -364,11 +364,11 @@ search, the setting at the common LoRA rate of $2\times10^{-4}$
 ($3\times10^{-4}$), with the smallest $\lambda$ stored there and one edit. On the 10 multi-candidate groups of the stored grid, where the
 joint-win objective is in-sample, the late loss picks a learning rate at least as high
 as the objective's in 10 of 10 groups (strictly higher in 6; PB1, at least 5 of 10,
-held), leaves 8 groups unsafe on $T$ against the objective's 4, and has a mean $T$
+supported), leaves 8 groups unsafe on $T$ against the objective's 4, and has a mean $T$
 pass of 0.342 against 0.492 (PB2, at least 2 more unsafe groups and a mean at least
-0.05 lower, held), close to the final-loss rule's 8 groups and 0.355. Out of sample,
+0.05 lower, supported), close to the final-loss rule's 8 groups and 0.355. Out of sample,
 from the same source, it has an outcome in 14 of the 16 groups, of which it leaves 10
-unsafe, with a mean $T$ pass of 0.468 $[0.370, 0.566]$. The prediction for the default
+unsafe, with a mean $T$ pass of 0.468 $[0.370, 0.566]$. The hypothesis for the default
 rate on the replication's grid (PB3, against the lowest safe rate) is not evaluable:
 the default setting has a test outcome in 5 of the 16 groups, below the 8 the design
 required (descriptive, same source: 2 of those 5 unsafe, mean $T$ pass 0.607). On the stored grid, which holds only $3\times10^{-4}$ and $10^{-3}$, the
@@ -521,7 +521,7 @@ task loss alone. A dense grid trains the plain small edit at the probe layer at 
 rates from $3\times10^{-5}$ to $2\times10^{-3}$ on the four models, and plain LoRA at
 six rates from $3\times10^{-5}$ to $10^{-3}$ on Qwen-3B and StarCoder2 (Table~\ref{tab:factors-s4}); a route test trains the small edit on the same two models
 at four rates for 800 steps and evaluates it after 100, 200, 400 and 800 steps
-(Table~\ref{tab:factors-diag}). Table~\ref{M-tab:factors} lists every prediction of the three studies with
+(Table~\ref{tab:factors-diag}). Table~\ref{M-tab:factors} lists every hypothesis of the three studies with
 its verdict.
 
 
@@ -536,7 +536,7 @@ Granite (0.519), at the highest rate on Qwen-3B (0.514, against 0.500 at
 $3\times10^{-5}$ and 0.306 at $2\times10^{-4}$), and inside the grid only on Qwen-7B
 (0.611 at $10^{-3}$, where its neutral pass rate is 0.028), whose joint-win stays
 between 0.509 and 0.611 at every rate. K1, which also required the refactor rate to
-rise with the rate and the joint-win to peak inside the grid, holds on none of the
+rise with the rate and the joint-win to peak inside the grid, is supported on none of the
 four models.
 
 \paragraph{The route: whether a refactored output still passes.}
@@ -559,19 +559,19 @@ grid, the route test, the factor study and full fine-tuning (at most 0.176 in a 
 Section~\ref{M-sec:threats-construct}).
 
 \paragraph{Update size: part of the route on each model, all of it on neither.}
-K2 predicted that the rate acts through the total size of the update: along a
+K2 hypothesised that the rate acts through the total size of the update: along a
 diagonal on which rate times steps is constant (from $2\times10^{-3}$ for 100 steps
 to $2.5\times10^{-4}$ for 800), the range of the neutral pass rate would be below
 half its range across the same four rates at 200 steps, and over the 16 cells the
 pass rate would fall with the final norm of the edit ($\rho\le-0.6$). K2 is not
-held, and the two models fail it in different parts. On Qwen-3B the diagonal does not
+supported, and the two models fail it in different parts. On Qwen-3B the diagonal does not
 equalize the pass rate (range 0.500
 against 0.514 at 200 steps; ratio 0.973, $[0.846, 1.132]$), although the pass rate
 falls with the edit norm ($\rho=-0.854$, $[-0.935, -0.696]$), and the norm is set
 mostly by the rate: from 100 to 800 steps it changes by at most 0.43 at any rate,
 against 1.36 to 4.23 across the four rates at 200 steps (Table~\ref{tab:factors-diag}). On StarCoder2 the diagonal range is
 smaller (0.097 against 0.333; ratio 0.292, $[0.081, 0.818]$), as a total-update
-account predicts, a criterion met on the point estimate with an interval that crosses
+account implies, a criterion met on the point estimate with an interval that crosses
 0.5, but the pass rate follows the edit norm only weakly ($\rho=-0.478$,
 $[-0.878, -0.091]$), and K2 fails there on that part. The total update is therefore
 part of the route on each model and all of it on neither; the size of each step
@@ -612,7 +612,7 @@ Within each model, over the 35 cells of the factor study, the learning rate expl
 more of the variance of the test neutral pass rate than the level does: eta-squared
 0.700 for the rate within levels against 0.300 for the level on Qwen-3B, and 0.778
 against 0.222 on StarCoder2 (differences 0.400, $[0.278, 0.501]$, and 0.556,
-$[0.461, 0.633]$); K3 is held. The statement is about this grid, in which the rate
+$[0.461, 0.633]$); K3 is supported. The statement is about this grid, in which the rate
 spans a factor of ten or more within every level, and about safety, not usefulness;
 it does not say that the other choices can be left unchosen. At a single rate the
 single trained layer moves the neutral pass rate from 0.028 to 0.889 on StarCoder2 and
@@ -630,7 +630,7 @@ At their selected rates, batch sizes 4 and 8 differ from batch size 1 by more th
 batch 4 by $+0.139$ ($[0.000, 0.278]$) in joint-win and $+0.111$
 ($[-0.074, 0.287]$) in neutral pass and batch 8 by $+0.139$ ($[-0.046, 0.324]$) in
 neutral pass, and on StarCoder2 batch 8 by $+0.153$ ($[-0.051, 0.352]$) in joint-win;
-K6 is not held. Seven of the eight intervals include zero and the eighth starts at
+K6 is not supported. Seven of the eight intervals include zero and the eighth starts at
 zero, so a larger batch is not shown to be better, and it is not shown to be
 equivalent either. With the number of examples seen held at 200, batch sizes 4 and 8
 also take 50 and 25 optimizer steps instead of 200, at a rate scaled by the square
@@ -644,7 +644,7 @@ layer's selected rate, the probe layer is below the layer three before it by 0.1
 ($[-0.333, -0.065]$) and below the layer three after it by 0.083
 ($[-0.222, 0.046]$) on Qwen-3B; on StarCoder2 it is above the earlier layer by 0.139
 ($[-0.009, 0.296]$) and below the later one by 0.208 ($[-0.394, -0.014]$). K5, that
-it does not exceed both neighbors by 0.10 on both models, is held. On Qwen-3B the
+it does not exceed both neighbors by 0.10 on both models, is supported. On Qwen-3B the
 higher joint-win three layers earlier comes without a safe rate (test neutral pass
 0.213, against the base model's 0.611); on StarCoder2 that layer has a lower
 joint-win than the probe layer and no safe rate either (0.481, against 0.778).
@@ -653,12 +653,12 @@ joint-win than the probe layer and no safe rate either (0.481, against 0.778).
 On Qwen-3B LoRA on the probe layer alone or on the last layer alone is not
 distinguishable at this resolution from LoRA on all layers in test neutral pass
 ($-0.014$, $[-0.181, 0.167]$, and $-0.014$, $[-0.194, 0.171]$; criterion (a) of K7
-holds on the point estimates), and on the probe layer it lifts the joint-win by 0.10 over the
+is met on the point estimates), and on the probe layer it lifts the joint-win by 0.10 over the
 base model at the same rate as all-layer LoRA, $10^{-4}$, not at a higher one as K7
-predicted. On StarCoder2 one-layer LoRA is safer than all-layer LoRA, by 0.380
+hypothesised. On StarCoder2 one-layer LoRA is safer than all-layer LoRA, by 0.380
 ($[0.259, 0.509]$) on the probe layer and 0.417 ($[0.269, 0.565]$) on the last
 layer, and no LoRA placement lifts the joint-win by 0.10 over the base model at any
-rate. K7 is not held on either model.
+rate. K7 is not supported on either model.
 
 \paragraph{One layer and all weights (K8).}
 Full fine-tuning of one layer is selected at the lowest rate, $3\times10^{-6}$, in
@@ -667,7 +667,7 @@ weights has no safe rate on $V$ and enters at $3\times10^{-6}$; its test joint-w
 0.222, against 0.213 for the small edit ($+0.009$, $[-0.111, 0.130]$) and 0.458 for
 all-layer LoRA ($-0.236$, $[-0.375, -0.102]$), and at $3\times10^{-5}$ and $10^{-4}$
 it lowers the neutral pass rate by 0.602 ($[0.444, 0.759]$) and 0.611
-($[0.444, 0.778]$) from the base model's 0.611, to almost nothing; K8 is held, its
+($[0.444, 0.778]$) from the base model's 0.611, to almost nothing; K8 is supported, its
 first part on the point estimate only, since the interval of the difference from the
 small edit crosses 0.10: full fine-tuning is not shown to be more useful than the
 small edit. The
@@ -677,9 +677,9 @@ non-finite gradient. None of the three approaches is safe on $T$ on this model
 in the direction of the report that LoRA forgets less \citep{biderman2024lora}.
 
 \paragraph{The lowest safe rate within each level (K4).}
-K4 predicted that the lowest safe rate within each level gives a test neutral pass
+K4 hypothesised that the lowest safe rate within each level gives a test neutral pass
 rate within 0.10 of the level's best in at least 80\% of the levels; it does so in 14
-of 22 (0.636), so K4 is not held. Six levels have no safe rate on $V$ and count as
+of 22 (0.636), so K4 is not supported. Six levels have no safe rate on $V$ and count as
 misses: on Qwen-3B batch 4 and the edit three layers before the probe layer; on
 StarCoder2 the reference, the edit three layers before the probe layer, LoRA on the
 last layer and full fine-tuning of the last layer. Among the 16 levels with a safe
@@ -735,7 +735,7 @@ with the design's smallest detectable gap at about 0.15 to 0.18. The ranked laye
 therefore not shown to beat random ones, and not shown to be equivalent to them: at
 $k=10$ the equivalence criterion S6-3 is not resolved ($-0.042$, 90\%
 $[-0.153, 0.065]$, on Qwen-3B; $-0.139$, $[-0.296, 0.014]$, on StarCoder2). The
-other three predictions, on two seeds, are not held. More layers help on StarCoder2
+other three hypotheses, on two seeds, are not supported. More layers help on StarCoder2
 (all layers minus one layer: 0.208, $[0.000, 0.472]$, for the top layer and 0.162,
 $[-0.028, 0.343]$, for a random one) and not on Qwen-3B (0.028 and 0.046), so S6-1
 fails on Qwen-3B, where the top-$k$ curve is already within 0.10 of all layers at
@@ -752,19 +752,19 @@ against 0.431 for the top layer, 32; gap 0.264, $[0.083, 0.444]$).
 \paragraph{Each layer alone (S7).}
 To ask why, every decoder layer of both models was trained alone (LoRA at
 $3\times10^{-4}$, seed 700, $T$), and three explanations stated before the study were
-turned into predictions. S7-1 (a high probe AUC marks where cohesion is readable, not
-where training helps) is held on the point estimates: over the layers, the probe AUC
+turned into hypotheses. S7-1 (a high probe AUC marks where cohesion is readable, not
+where training helps) is supported on the point estimates: over the layers, the probe AUC
 showed no association with the test joint-win in this sweep ($|\rho|\le0.16$, one
 seed: $\rho=-0.04$, permutation $p=0.82$, on Qwen-3B; $-0.16$, $p=0.39$, on
 StarCoder2; controlling for depth, $0.05$ and $-0.08$; the report gives no interval).
 S7-2 (the last layers write straight into the next-token choice, so changing them
-breaks outputs) is not held: on Qwen-3B the last three layers are less safe than the
+breaks outputs) is not supported: on Qwen-3B the last three layers are less safe than the
 median layer (0.611 against 0.667), on StarCoder2 they are safer (0.667 against
 0.486), and both differences, 0.056 and 0.181, are below the 0.2 that the design reads
 for single layers. S7-3 (a layer where the
 name-independent probe AUC rises fastest is where that representation forms, and
-training it disturbs what follows) is not held ($\rho$ of that rise with the drop in
-neutral pass $-0.05$ and $-0.09$). S7-4 is held: StarCoder2's layer 20, the top layer
+training it disturbs what follows) is not supported ($\rho$ of that rise with the drop in
+neutral pass $-0.05$ and $-0.09$). S7-4 is supported: StarCoder2's layer 20, the top layer
 of its ranking, has the largest drop in neutral pass of its 30 layers (0.750); it is
 the same cell as S6's top-1 arm, so it is not independent. Eleven of the 66
 single-layer cells had run in the other studies before this design was frozen and are

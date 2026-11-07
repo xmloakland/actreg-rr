@@ -4,7 +4,7 @@
 %% commit 2080f0d). NUMBERS_K.md, round 5.
 \FloatBarrier
 \section*{The rule comparison on an external benchmark (ClassEval)}\label{sec:supp-classeval}
-Section~\ref{M-sec:rules-classeval} of the main paper. The design, its predictions and its analysis were
+Section~\ref{M-sec:rules-classeval} of the main paper. The design, its hypotheses, their tests and its analysis were
 committed and tagged (\texttt{classeval-confirm-design-v1}) before anything was
 generated on the 41 held-out tasks built from ClassEval \citep{du2023classeval}; the
 check scores stored adapters and trains nothing. Model Qwen2.5-Coder-3B, neutral
@@ -26,7 +26,7 @@ followed by stray fences (6 of the base model's 41 outputs, 16 of the 738 adapte
 outputs); by design neither sensitivity changes a verdict. Under it the base
 model's pass rises to 0.585, the adapters' passes are unchanged, K-G1 is unchanged
 and the regularized edit is 0.057 below the base model, unsafe by the paper's
-rule (K-G3 not held there). Under the corrected extractor every scored pick of every rule is unsafe on
+rule (K-G3 not supported there). Under the corrected extractor every scored pick of every rule is unsafe on
 ClassEval: the lowest safe rate in 3 of 3 groups and the objective in 3 of 3, against
 1 of 3 each under the frozen extractor. Unsafe on ClassEval: a mean neutral pass more than 0.05
 below the base model's (0.463 at 1,024 tokens, 0.220 at 448). The per-criterion block
@@ -37,8 +37,8 @@ outside the check's trimmed scope.
 
 \begin{table}[htb]
 \caption{The rule comparison on 41 held-out ClassEval tasks (19 natural, 22 merged),
-Qwen2.5-Coder-3B, neutral prompt (Section~\ref{M-sec:rules-classeval} of the main paper; frozen-prediction
-check). Upper block: per group, the setting each rule picked on $V$ (learning rate,
+Qwen2.5-Coder-3B, neutral prompt (Section~\ref{M-sec:rules-classeval} of the main paper; a check
+with hypotheses fixed in advance). Upper block: per group, the setting each rule picked on $V$ (learning rate,
 and $\lambda$ for the regularized approaches), the mean neutral pass of the two picks
 at 1,024 new tokens (lowest safe rate / objective), and the lowest safe rate minus the
 joint-win objective at 1,024 tokens (all tasks, natural, merged), at 448 tokens, and
@@ -98,7 +98,7 @@ Lowest training loss (1) & 0.220 & 1 & 0.098 & 1 & 1 \\
 Base model, neutral pass & 0.463 & 0.220 & 0.585 \\
 K-G1 (lowest safe lr minus objective) & $+0.012$ & $-0.016$ & $+0.012$ \\
 K-G3: edit + \actreg{} ($\lambda=10$, $10^{-4}$) minus base & $+0.065$ $[-0.130, +0.260]$ & $+0.008$ $[-0.130, +0.146]$ & $-0.057$ $[-0.244, +0.130]$ \\
-\quad verdict & held (point estimate) & held (point estimate; base below 0.30, weak) & not held (sensitivity) \\
+\quad verdict & supported (point estimate) & supported (point estimate; base below 0.30, weak) & not supported (sensitivity) \\
 Stray-fence quirk (class present, extraction empty): base & 6 of 41 & 2 of 41 & 0 of 41 \\
 \quad adapters & 16 of 738 & 11 of 738 & 0 of 738 \\
 Outputs reaching the budget: base model & 28 of 41 & 36 of 41 & 28 of 41 \\
@@ -124,8 +124,8 @@ same tasks, prompt, decoding, budget and statistics; no task was excluded on any
 Its primary estimand is the mean difference over all 16 groups, with a difference of 0
 in the 10 groups where the two rules pick the same setting; the mean over the 6
 differing groups is reported beside it. Before the run, a simulation that took the first part's results as observed and the
-three new groups at their v3 effect gave the 16-group prediction a probability of being
-held of 0.005.
+three new groups at their v3 effect gave the 16-group hypothesis a probability of being
+supported of 0.005.
 Table~\ref{tab:classeval-full} gives the verdicts under the frozen extractor and both
 sensitivities, the per-group differences and the per-model safety readings. The only
 interval in the frozen report that excludes zero, StarCoder2-3B's per-model difference
@@ -138,7 +138,7 @@ base model passes 4 of the 41 tasks, below the 0.30 that the design flags as wea
 the edit passes 4 tasks on every run (the same 4 on each run, 3 of them the base model's),
 so its safety reading carries no information. Among the K-G3 cells the corrected
 extractor changes only Qwen2.5-Coder-3B's base model (0.463 to 0.585), so K-G3 is then
-not held, 3 of 4 models safe; elsewhere it moves a few adapter cells slightly (K-G1
+not supported, 3 of 4 models safe; elsewhere it moves a few adapter cells slightly (K-G1
 $+0.022$ over 16 groups).
 
 \begin{table}[htb]

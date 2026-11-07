@@ -13,7 +13,7 @@ StarCoder2 and Granite, and whether the failure sits in particular layers or
 activations, are outside its scope; where it touches them
 (Section~\ref{M-sec:repl-changes}), it reports associations over four models and
 labels them as such. The configuration studies map which single layers are fragile to
-train and test two explanations of that fragility, neither of which holds
+train and test two explanations of that fragility, neither of which is supported
 (Section~\ref{sec:layers-probe}); they establish no cause, and StarCoder2's fragile
 band of layers 19 to 21 is unexplained. The rule is empirical and its settings differ
 by model; an
@@ -31,7 +31,7 @@ over the sham is about 0.01 in neutral pass, with intervals that reach zero, so 
 attributed to the direction's content.
 
 \paragraph{The configuration studies.}
-Their designs and predictions were frozen before their cells ran, except for 11
+Their designs, hypotheses and tests were fixed before their cells ran, except for 11
 single-layer cells shared from the other studies (Section~\ref{M-sec:factors-design}),
 but they were written after the comparison of selection rules, and they are
 exploratory with respect to the replication. They train with the task loss alone, so
@@ -44,7 +44,7 @@ seeds and the rest on two; the route test rests on two seeds, the top-$k$ study 
 two (three for its confirmatory arms) and the single-layer study on one. The factor study's reference for the third seed of
 full fine-tuning, the small edit, was chosen because the design named none. LoRA's
 rank was 8 in every study of the main paper; a supplementary study varied it from 4 to 32 on
-two models: on Qwen2.5-Coder-3B safety fell with the size of the update (R5 held), and its other predictions are not resolved (Table~\ref{tab:supp-rank}); the batch size was varied for the small edit
+two models: on Qwen2.5-Coder-3B safety fell with the size of the update (R5 supported), and its other hypotheses are not resolved (Table~\ref{tab:supp-rank}); the batch size was varied for the small edit
 only and with the number of examples seen held fixed, and training length only
 through the checkpoints of the route test, for the small edit on two models. Several
 verdicts are decided on point estimates whose intervals cross the line: K8's
@@ -231,7 +231,7 @@ regularized edit (K-G3) also depends on the code extractor: on Qwen2.5-Coder-3B 
 41 outputs and 16 of the 738 adapter outputs hold a class that the frozen extractor
 drops, and under the corrected extractor, a pre-registered sensitivity that by
 design changes no verdict, the edit on Qwen2.5-Coder-3B is 0.057 below the base model,
-unsafe by the paper's rule, so K-G3 is not held there (3 of 4 models safe); and
+unsafe by the paper's rule, so K-G3 is not supported there (3 of 4 models safe); and
 Qwen2.5-Coder-7B's base model passes only 0.098 of the tasks, so its K-G3 reading is
 uninformative. All
 adapters train on one corpus of 90 synthetic refactorings, and the benchmark consists
@@ -258,7 +258,7 @@ four (Granite, StarCoder2 at the transferred setting, Qwen-7B) include zero. The
 secondary contrasts, the layer check, the added comparisons, the sensitivity
 analysis, the rule comparison and the whole of RQ3 are descriptive and not corrected
 for multiplicity, and the added comparisons and the rule of the post hoc second
-round were chosen with the first results in view. The seventeen predictions of the
+round were chosen with the first results in view. The seventeen hypotheses of the
 configuration studies are each decided as written, with no correction for
 multiplicity; their intervals are over the 36 test tasks (and, in the top-$k$ study,
 seeds and random draws) and are descriptive except for S6-2 and S6-3.

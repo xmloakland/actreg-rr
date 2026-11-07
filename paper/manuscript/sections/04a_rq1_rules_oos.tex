@@ -100,12 +100,12 @@ at $3\times10^{-5}$, only the configuration studies have runs
 (Section~\ref{sec:config-studies}).
 
 \paragraph{A late training loss also picks high rates.}
-Two criteria from practice were added afterwards, with predictions frozen before any of
+Two criteria from practice were added afterwards, with tests fixed before any of
 their picks was computed (PB1 and PB2 were written when the final-loss rule's result
 was already known). The lowest \emph{late} training loss, the mean logged task loss
 over the second half of training, picks a rate at least as high as the objective's in
 10 of the 10 stored multi-candidate groups and leaves 8 of them unsafe against 4 (PB1
-and PB2 held). Out of sample it leaves 10 of the 14 groups in which it has an outcome
+and PB2 supported). Out of sample it leaves 10 of the 14 groups in which it has an outcome
 unsafe. The default LoRA rate of $2\times10^{-4}$ \citep{dettmers2023qlora} could not
 be evaluated out of sample (PB3), since its setting has a test outcome in only 5 of
 the 16 groups. Early stopping could not be compared, since no intermediate checkpoint
@@ -142,13 +142,13 @@ aggregates on 16 groups.
 As a check on tasks that played no part in developing either rule, we scored stored
 adapters, with no new training, on 41 held-out Extract Class tasks built from ClassEval
 \citep{du2023classeval}: hand-written classes with unit tests by other authors, 19 as
-natural tasks and 22 fusing two classes. The check ran in two parts with frozen
-predictions, each committed and tagged before its generations. The first covered
+natural tasks and 22 fusing two classes. The check ran in two parts with tests
+fixed in advance, each committed and tagged before its generations. The first covered
 Qwen2.5-Coder-3B's four groups. The second, under an addendum written after those
 results were known, covered the differing groups of StarCoder2 and Qwen-7B and the
-safety prediction on all four models. Picks were scored from their three stored
+safety hypothesis on all four models. Picks were scored from their three stored
 selection-stage runs, paired by seed, under the neutral prompt with up to 1,024 new
-tokens. The primary prediction (K-G1) was that the lowest safe rate's picks pass more
+tokens. The primary hypothesis (K-G1) was that the lowest safe rate's picks pass more
 tasks, decided by a hierarchical bootstrap over tasks and paired seeds with the groups
 fixed.
 
@@ -156,7 +156,7 @@ fixed.
 Over all 16 groups (a difference of 0 in the 10 where the picks agree), the
 lowest-safe-lr minus joint-win difference in neutral pass is $+0.023$
 $[-0.001, +0.047]$; on this paper's test tasks it is $+0.035$. Over the 6 differing
-groups it is $+0.061$ $[-0.003, +0.126]$ ($+0.093$). The primary prediction is not
+groups it is $+0.061$ $[-0.003, +0.126]$ ($+0.093$). The primary hypothesis is not
 resolved. The estimate points the same way, is smaller, and is not spread over the
 groups: the lowest safe rate is better in 3 of the 6 and worse in 3 (on $T$, 5 and 1).
 Most of the difference comes from regularized LoRA on StarCoder2 ($+0.366$), where the
@@ -164,15 +164,15 @@ objective's pick at $3\times10^{-4}$ passes 4 or 5 of the 41 tasks per run and e
 output reached the token budget. At 448 tokens the 16-group estimate is $+0.005$
 $[-0.006, +0.016]$.
 
-\paragraph{The safety prediction held as registered but is fragile on Qwen-3B.}
-The secondary prediction (K-G3), that the objective's regularized one-layer edit is
-safe, held on all four models under the frozen extractor (edit minus base model
+\paragraph{The safety hypothesis is supported as registered but fragile on Qwen-3B.}
+The secondary hypothesis (K-G3), that the objective's regularized one-layer edit is
+safe, was supported on all four models under the frozen extractor (edit minus base model
 $+0.065$, $+0.016$, $+0.024$ and $+0.000$ on Qwen-3B, StarCoder2, Granite and
 Qwen-7B). Qwen-7B's base model, however, passes only 0.098 of the tasks, so its
 reading is uninformative. On Qwen-3B the verdict depends on the extractor's
 stray-fence quirk (Section~\ref{sec:threats-construct}). The pre-registered verdict
 stands. In a pre-registered sensitivity analysis with the corrected extractor,
 designed not to change verdicts, the edit is 0.057 below the base model on Qwen-3B and
-would be unsafe. The prediction would then not hold there, and every scored Qwen-3B
+would be unsafe. The hypothesis would then not be supported there, and every scored Qwen-3B
 pick of either rule would be unsafe (supplement, Tables~\ref{S-tab:classeval}
 and~\ref{S-tab:classeval-full}).

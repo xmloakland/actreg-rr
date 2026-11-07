@@ -161,14 +161,14 @@ benchmark-level results had been seen. Second, a setting is evaluated on $T$ wit
 training runs that were scored on $V$, so the test tasks are held out but the training
 seeds are not. The replication removes the second limit and reduces the first.
 
-\paragraph{Configuration studies (predictions frozen before their runs).}\label{sec:factors-design}
+\paragraph{Configuration studies (hypotheses and criteria fixed before their runs).}\label{sec:factors-design}
 Three designs, written after the comparison of selection rules, ask how the learning
 rate acts and which other configuration choices matter
 (Section~\ref{sec:config-studies}): a learning-rate grid with a factor study, a
-top-$k$ layer study and a single-layer study. Each design and its predictions were committed, under a
-tag, before its cells ran, except 11 of the 66 single-layer cells, which had already
-run in the other studies and are shared by key. A prediction is \emph{held} when its
-stated criterion is met and \emph{not held} when it is not; all criteria but two
+top-$k$ layer study and a single-layer study. Each design and its tests were committed under a
+tag before its cells ran, except 11 of the 66 single-layer cells, which had already
+run in the other studies and are shared by key. A hypothesis is \emph{supported} if its
+stated criterion is met, \emph{not supported} if not; all criteria but two
 (S6-2, S6-3) are point estimates (Table~\ref{tab:factors}). It is \emph{not resolved} when an
 interval-based criterion's interval spans the threshold. All studies train with the
 task loss alone ($\lambda=0$), with Adam at a constant rate, batch size one and 200
@@ -177,7 +177,7 @@ adding a third seed, 702, where the designs' rules call for it. They are scored 
 under both prompts and, where they choose a setting on $V$, choose it by the joint-win
 objective among the rates within 0.05 of the base model's $V$ neutral pass. Intervals
 are 95\% percentile bootstrap intervals over the 36 test tasks, descriptive except
-where a prediction is decided on one (Section~\ref{S-sec:factors-design-full}).
+where a verdict rests on one (Section~\ref{S-sec:factors-design-full}).
 
 \subsection{Protocol: configuring each approach without the test tasks}\label{sec:rule}
 
@@ -232,8 +232,8 @@ Section~\ref{sec:limits} gives the selection cost. The configuration studies hav
 ledger of their own and are not included in this total.
 
 \paragraph{Use of AI tools in the conduct of this research.}
-Generative AI assistants (Anthropic's Claude, through the Claude Code command-line
-interface) were used under author direction. They proposed design options for the
+Generative AI assistants, run through a command-line
+interface, were used under author direction. They proposed design options for the
 experiments, from which the authors selected. They drafted, debugged and ran the
 experimental harness and the rule-comparison script of Section~\ref{S-sec:rules}, and
 computed the reported statistics from the per-task records the harness emitted. They

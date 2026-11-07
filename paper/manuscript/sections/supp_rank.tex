@@ -11,7 +11,7 @@ on Qwen2.5-Coder-3B (rate $10^{-4}$; ranks 4, 8, 16 and 32 with $\alpha = 2r$, a
 with $\alpha = 32$, seeds 700 to 702) and StarCoder2-3B (rate $3\times10^{-4}$; ranks 4 to
 32, seeds 700 to 702), plus Qwen2.5-Coder-3B at the next rate up, $3\times10^{-4}$, as a
 neighbour (ranks 4, 8 and 32, seeds 700 and 701). Outcomes are the neutral pass rate and
-the directive joint-win on the 36 test tasks. The design, its predictions and its analysis
+the directive joint-win on the 36 test tasks. The design, its hypotheses, their tests and its analysis
 code were committed and tagged (\texttt{rank-design-v1}) before any study cell was run.
 Intervals are hierarchical percentile bootstraps (seeds, then tasks; 10,000 draws, seed
 20261103).
@@ -36,12 +36,12 @@ was that of the tags.
 
 Whether the selected rate stays safe at every rank (R2), whether safety at ranks 4, 16 and
 32 is no worse than at rank 8 by 0.10 (R3), and whether usefulness is equivalent (R4) are
-not resolved. Three individual contrasts are held: rank 4 is safe on Qwen2.5-Coder-3B (R2,
+not resolved. Three individual contrasts are supported: rank 4 is safe on Qwen2.5-Coder-3B (R2,
 difference from the base model $+0.259$ $[0.074, 0.444]$, 95\%) and no worse than rank 8
 there (R3, $+0.139$ $[-0.028, 0.343]$, 90\%), and usefulness at rank 16 is equivalent to
 rank 8 on StarCoder2-3B (R4), a model already below its base model at rank 8, so this
-reading is in an unsafe regime. The prediction that safety falls with the size of the
-update (R5) is held: across the eight Qwen2.5-Coder-3B cells, Spearman's $\rho$ between
+reading is in an unsafe regime. The hypothesis that safety falls with the size of the
+update (R5) is supported: across the eight Qwen2.5-Coder-3B cells, Spearman's $\rho$ between
 the final update size and the neutral pass rate is $-0.659$ ($[-0.922, -0.310]$, 95\%,
 over tasks; the rule is a point estimate at or below $-0.6$), and the update size rises with
 the rank at every model and rate (the manipulation check, $\rho = 1.0$). In the first part

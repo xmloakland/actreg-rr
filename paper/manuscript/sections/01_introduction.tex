@@ -88,8 +88,8 @@ A low rate alone is not a procedure: the lowest rate is relative to the grid sea
 and a validation set of easy tasks cannot reveal that nothing is safe on hard ones. On
 average the check is not shown to beat the lowest rate taken without it.
 \item \emph{Above $10^{-4}$ a higher rate lowers safety on every model, and the other
-choices still matter.} Three configuration studies carry 17 predictions frozen before
-their runs (5 held, 10 not held, 2 not resolved; RQ1; task loss only). The directive
+choices still matter.} Three configuration studies test 17 hypotheses fixed before
+their runs (5 supported, 10 not supported, 2 not resolved; RQ1; task loss only). The directive
 joint-win follows whether the refactored output still passes, not how often the model
 refactors. Within one grid on two models, the rate explains more of the variance in
 safety than batch size, edited layer, LoRA placement or one-layer full fine-tuning, a
@@ -117,8 +117,8 @@ seen (Section~\ref{sec:split}). \emph{Post hoc}: the second round on Qwen-7B and
 \emph{Re-analysis (post hoc)}: the comparison of selection rules, in which every rule
 but the joint-win objective was defined after the fact, when the test-stage outcomes
 of the joint-win picks were known (Section~\ref{sec:threats-scope}).
-\emph{Frozen-prediction studies}: the configuration studies and the ClassEval check,
-whose designs and predictions were committed before their runs (ClassEval's second
+\emph{Studies with hypotheses fixed in advance}: the configuration studies and the ClassEval check,
+whose designs, hypotheses and tests were committed before their runs (ClassEval's second
 part after its first part's results were known). Both are exploratory with respect to
 the replication.
 

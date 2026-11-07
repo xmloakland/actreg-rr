@@ -24,8 +24,8 @@ lowest safe rate in particular was coded after the in-sample comparison and afte
 out-of-sample counts of the test stage were known. Every pick is scored on the three
 selection-stage runs whose $V$ outcome the rules read, so the levels are optimistic.
 The advantage of the lowest safe rate is small (lower end 0.003), the strict test of
-the constraint fails, and neither a validation loss, which $V$ cannot provide, nor
-early stopping, for which no checkpoint was stored, was compared.
+the constraint fails, and neither a validation loss nor early stopping, both
+unavailable here, was compared.
 
 \subsection{Construct validity: one quality facet, and tests that inert models pass}\label{sec:threats-construct}
 
@@ -84,5 +84,5 @@ seeds for a fixed set of tasks; over tasks, three of the four gains over the pro
 alone include zero. The out-of-sample intervals are over the 16 groups, which share
 models and approaches, and omit variation over tasks; on ClassEval, where it is
 included, the interval includes zero. The follow-up cells, the secondary contrasts,
-the rule comparison, the layer check, RQ3 and the seventeen predictions of the
+the rule comparison, the layer check, RQ3 and the seventeen hypotheses of the
 configuration studies are not corrected for multiplicity.

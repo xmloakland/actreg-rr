@@ -55,20 +55,20 @@ benchmark-level results had been seen, and a setting is evaluated on $T$ with th
 training runs that were scored on $V$, so the test tasks are held out but the training
 seeds are not. The replication removes the second limit and reduces the first.
 
-\paragraph{Configuration studies (predictions frozen before their runs).}\label{sec:factors-design-full}
+\paragraph{Configuration studies (hypotheses and criteria fixed before their runs).}\label{sec:factors-design-full}
 Three frozen designs, written after the comparison of selection rules, ask how the
 learning rate acts and which other configuration choices matter
 (Sections~\ref{sec:lr-route} to~\ref{sec:layers-probe}); we call their runs the
 configuration studies. The first covers a dense learning-rate grid with a route test
 and a factor study with full fine-tuning on one smaller model, the second a top-$k$
-layer study and the third a single-layer study. Each design and its predictions were
+layer study and the third a single-layer study. Each design, with its hypotheses and their tests, was
 committed to the replication repository before its cells ran (tags
 \texttt{factors-design-v1}, \texttt{s6-design-v2} and \texttt{s7-design-v1}), with
 one exception: 11 of the 66 single-layer cells (LoRA at $3\times10^{-4}$, seed 700;
 Qwen-3B layers 13, 25, 27, 32 and 35, StarCoder2 layers 6, 12, 13, 20, 25 and 29) had
 already run in the factor and top-$k$ studies before the single-layer design was
 tagged, and are shared with it by key (S7-4 rests on one of them, S7-2 partly). Each
-prediction is reported as held, not held or not
+hypothesis is reported as supported, not supported or not
 resolved, as its design defines; the studies are new runs, exploratory with respect to
 the replication. All train with the task loss alone ($\lambda=0$, no regularizer) on
 the inherited corpus, with Adam at a constant learning rate, a batch size of one and
@@ -87,5 +87,5 @@ so some cells rest on three seeds and others on two. One such run, full fine-tun
 at $10^{-4}$ with seed 702, stopped at a non-finite gradient and is reported missing,
 not imputed. Intervals are 95\% percentile bootstrap intervals over the 36 test tasks
 (10,000 draws, paired across the cells compared; the layer study also resamples seeds
-and random draws), descriptive except where a prediction is decided on one.
+and random draws), descriptive except where a hypothesis is decided on one.
 
