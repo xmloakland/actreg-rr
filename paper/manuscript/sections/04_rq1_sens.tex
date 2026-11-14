@@ -1,0 +1,133 @@
+\section{RQ1: How Do the Learning Rate and the Regularization Strength Matter?}\label{sec:rq1}
+
+Values are on the 66 tasks unless a task set is named, and ``pass rate'' is the neutral
+pass rate unless stated. The supplement gives this section in full
+(Section~\ref{S-sec:supp-rq1}).
+
+\subsection{The learning rate}\label{sec:lr-sens}\label{sec:config-studies}
+
+\paragraph{The rate decides whether an approach breaks the code.}
+In the follow-up experiments (exploratory), on Qwen-3B both the small edit and LoRA
+collapse at $10^{-3}$ and mostly do not at $3\times10^{-4}$: plain LoRA passes 21\% of the
+tasks (9 of 12 runs collapsed) against 56\%, and the plain edit 38\% against 64\%. On the
+three other models the lower rate alone does not make the plain edit safe
+(Table~\ref{S-tab:grid}).
+
+\paragraph{Above $10^{-4}$, a higher rate lowers safety on every model.}
+The learning-rate grid trains the plain small edit on the four models and plain LoRA on
+two over seven rates from $3\times10^{-5}$ to $2\times10^{-3}$ (Table~\ref{tab:factors}).
+Above $10^{-4}$ the neutral pass rate of the small edit on $T$ falls with the rate on all
+four models (Spearman's $\rho$ from $-0.486$ to $-1.000$); on Qwen-3B it falls from
+83.3\% to 13.9\% between $10^{-4}$ and $2\times10^{-3}$. The refactoring score has no
+common peak (K1 not supported). A post hoc decomposition shows why: in every cell of the
+grid at least 63.9\% of the directive outputs reduce \lcomm{}, so the score follows whether
+the refactored output still passes, not how often the model refactors.
+
+\paragraph{Training longer at a lower rate is not the same as a higher rate.}
+The route test trains the edit for up to 800 steps with the product of rate and steps
+held constant. On Qwen-3B the neutral pass rate along the constant product varies almost
+as much as across rates at 200 steps, so there the rate, not only the total amount of
+update, sets the outcome; on StarCoder2 the constant product narrows the range to 0.292 of
+it, as a total-update account implies (K2 not supported; Section~\ref{S-sec:lr-route}).
+
+\begin{table}[htb]
+\caption{Learning-rate studies: the hypotheses and their verdicts. Task loss only; pass
+rates and joint-win are shares of the 36 test tasks. K1: the plain small edit on four
+models; K2: Qwen-3B; StarCoder2.}
+\label{tab:factors}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lL{5.8cm}L{1.95cm}L{4.35cm}}
+\toprule
+ & Hypothesis & Verdict & Values \\
+\midrule
+K1 & Small edit, 4 models: above $10^{-4}$ the neutral pass falls with $\lr$, the
+  refactor rate rises from $3\times10^{-5}$ to $5\times10^{-4}$, and the joint-win
+  peaks inside the grid, on $\ge3$ models & not supported & 0 of 4 models; the fall on all
+  4 ($\rho$ $-1.000$, $-0.943$, $-0.486$, $-0.928$), the rise on 1, the inner peak
+  on 1 \\
+K2 & Route test: along equal $\lr\times$steps the neutral pass range is below half its
+  range across $\lr$ at 200 steps, and $\rho$(edit norm, pass) $\le-0.6$ & not supported &
+  range ratio 0.973; 0.292; $\rho$ $-0.854$; $-0.478$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The regularization strength}\label{sec:lam-sens}
+
+\paragraph{The strength can make a regularized approach safe.}
+In the follow-up experiments the strength decides safety at a given rate on StarCoder2:
+at $\lambda=10$ and $3\times10^{-4}$ the regularized edit passes 82\% of the tasks, above
+the base model's 76\%, against 26\% for the plain edit. The protection the term gives
+depends on the setting: on Qwen-3B it holds at the lower rate too, and among layers 5, 15
+and 25 only at the probe layer (protection $+18$ points there), where the term is read
+(Section~\ref{S-sec:layer}).
+
+\paragraph{The rate matters more than the strength.}
+The replication's selection stage trained every regularized approach on the full grid of
+three rates and three strengths, three runs per setting (Section~\ref{sec:confirm-design}).
+Decomposing these grids on $V$ (post hoc, descriptive; Table~\ref{tab:lamlr}), the rate
+accounts for a larger share of the variation in the neutral pass rate between settings
+than the strength in all 11 grids, and for a larger share of the variation in the
+refactoring score in 10; in some grids the interaction of the two is as
+large as the rate's share (Table~\ref{tab:lamlr}). Changing the rate at a fixed strength moves the neutral pass
+rate by 9 to 69 points on average, and changing the strength at a fixed rate by 7 to 40
+points. Lower rates are safe more often: of the regularized approaches, 24 settings are
+safe at $10^{-4}$, 15 at $3\times10^{-4}$ and 8 at $10^{-3}$. The strength still matters
+where the rate leaves a choice: on StarCoder2's regularized edit one setting is safe at
+$\lambda=1$ and two each at 3 and 10, and on Granite's regularized LoRA no setting is
+safe at any strength.
+
+\begin{table}[htb]
+\caption{The learning rate against the regularization strength in the replication's
+selection grid (post hoc, descriptive): every regularized approach with a full grid of
+$\lr\in\{10^{-4},3\times10^{-4},10^{-3}\}$ and $\lambda\in\{1,3,10\}$, three runs per
+setting, on $V$. Range: the mean, over the other quantity, of the largest minus the
+smallest setting mean when one quantity varies. $\eta^2$: the share of the
+between-setting sum of squares due to the main effect of that quantity (the rest is their
+interaction). Safe: settings safe on $V$, by $\lr$ from low to high. Three edits were
+trained only where the rule escalated.}
+\label{tab:lamlr}
+\centering\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{llcccccccc}
+\toprule
+ & & \multicolumn{4}{c}{Neutral pass on $V$} & \multicolumn{3}{c}{Refactoring score on $V$} & \\
+Model & Approach & range $\lr$ & range $\lambda$ & $\eta^2_{\lr}$ & $\eta^2_{\lambda}$ & range $\lr$ & range $\lambda$ & $\eta^2_{\lr}$ / $\eta^2_{\lambda}$ & Safe by $\lr$ \\
+\midrule
+Qwen-3B & edit & 0.170 & 0.126 & 0.49 & 0.24 & 0.211 & 0.141 & 0.56 / 0.16 & 3, 3, 3 \\
+ & LoRA & 0.685 & 0.241 & 0.88 & 0.12 & 0.670 & 0.200 & 0.88 / 0.07 & 3, 2, 0 \\
+StarCoder2 & edit & 0.367 & 0.241 & 0.61 & 0.20 & 0.141 & 0.085 & 0.51 / 0.07 & 3, 2, 0 \\
+ & three edits & 0.278 & 0.107 & 0.82 & 0.04 & 0.159 & 0.178 & 0.37 / 0.44 & 2, 0, 0 \\
+ & LoRA & 0.470 & 0.248 & 0.79 & 0.18 & 0.622 & 0.159 & 0.92 / 0.04 & 1, 1, 0 \\
+Granite & edit & 0.467 & 0.181 & 0.68 & 0.10 & 0.144 & 0.093 & 0.64 / 0.10 & 3, 1, 0 \\
+ & three edits & 0.344 & 0.159 & 0.74 & 0.17 & 0.267 & 0.178 & 0.46 / 0.11 & 2, 0, 0 \\
+ & LoRA & 0.422 & 0.400 & 0.29 & 0.19 & 0.289 & 0.348 & 0.18 / 0.15 & 0, 0, 0 \\
+Qwen-7B & edit & 0.093 & 0.074 & 0.26 & 0.18 & 0.152 & 0.104 & 0.55 / 0.29 & 1, 0, 0 \\
+ & three edits & 0.189 & 0.170 & 0.45 & 0.24 & 0.204 & 0.100 & 0.73 / 0.04 & 3, 3, 3 \\
+ & LoRA & 0.489 & 0.267 & 0.71 & 0.04 & 0.531 & 0.139 & 0.91 / 0.05 & 3, 3, 2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The safe configuration differs by model}\label{sec:permodel}
+
+Applied to the follow-up runs, the rule selects one edit at $3\times10^{-4}$ on the three
+3B models ($\lambda=10$ on StarCoder2 and Granite) and three edits on Qwen-7B, where no
+one-edit setting reaches the base model's 20\% and three edits raise the plain edit from
+2\% to 51\%. In the replication it selects different rates and strengths per model and
+approach (Table~\ref{tab:confirm-select}). The selected setting need not be the only safe
+one: the regularized edit at the setting selected for Qwen-3B is as safe on StarCoder2 and
+Granite (78\% and 100\% of $T$; Table~\ref{tab:confirm-test}). What does not carry over is
+a setting found safe for one approach on one model: the plain edit that is safe at the
+lower rate on Qwen-3B is not safe at it on StarCoder2 and Granite (Table~\ref{S-tab:grid}).
+
+\paragraph{Answer to RQ1.}
+The learning rate decides most of whether a fine-tuned code model breaks the code: above
+$10^{-4}$ a higher rate lowers the neutral pass rate on every model, on Qwen-3B a lower
+rate trained longer does not stand in for a higher one, and in the replication's grids the
+rate
+accounts for more of the variation in safety than the regularization strength in every
+grid. The strength matters within the rates that are safe, where it can make a
+regularized approach safe or not. Which settings are safe differs by model and approach, so
+each needs its own check on executable tasks.

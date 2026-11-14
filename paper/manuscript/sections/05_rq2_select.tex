@@ -1,8 +1,9 @@
-\section{RQ1: Choosing the Configuration and the Selection Rule}\label{sec:rq1}
+\section{RQ2: What Does Selecting the Rate and the Strength Need?}\label{sec:rq2-select}
 
-Values are on the 66 tasks unless a task set is named, and ``pass rate'' is the neutral
-pass rate unless stated. The supplement gives this section in full
-(Section~\ref{S-sec:supp-rq1}).
+RQ1 shows that the safe rate and strength must be found per model and approach. RQ2 asks
+what evidence that choice needs: which criteria choose safe settings, and what a
+validation set with executable tests adds. Values are on the 66 tasks unless a task set
+is named.
 
 \subsection{The development-split criterion does not see the collapse on the other models}\label{sec:inherited}
 
@@ -43,28 +44,6 @@ prompt, $\lambda=0.3$) passes 23\% of the benchmark tasks. And a neutral-prompt
 joint-win is highest when the model rewrites unasked, so on StarCoder2 the criterion
 selects the weakest strength (0.3). Both are conditions on the data it sees, not on the
 method it configures.
-
-\subsection{What each model needs: learning rate, strength and layers}\label{sec:permodel}
-
-In the follow-up experiments (exploratory), the safe configuration differs by model in
-all three quantities. On Qwen-3B both the small edit and LoRA collapse at $10^{-3}$ and
-mostly do not at $3\times10^{-4}$: plain LoRA passes 21\% of the tasks (9 of 12 runs
-collapsed) against 56\%, and the plain edit 38\% against 64\%. On the three other models
-the lower rate alone does not make the plain edit safe (Table~\ref{S-tab:grid}). The
-term still helps at the lower rate on Qwen-3B, and among layers 5, 15 and 25 only at the
-probe layer (protection $+18$ points at the probe layer), so the protection depends on
-the setting.
-
-The regularizer's strength and the edited layers matter too. On StarCoder2 at
-$\lambda=10$ and $3\times10^{-4}$ the regularized edit passes 82\% against 26\% for the
-plain edit, above the base model's 76\%. On Qwen-7B no one-edit setting reaches the base
-model's 20\%, while three edits raise the plain edit from 2\% to 51\%; on Qwen-3B and
-StarCoder2, three regularized edits are worse than one (Section~\ref{S-sec:layer}), so
-the rule treats the number of edited layers as an escalation step. Applied to these runs, the rule selects one edit at $3\times10^{-4}$
-on the three 3B models ($\lambda=10$ on StarCoder2 and Granite) and three edits on
-Qwen-7B. Its choice is the same at each margin $\delta$ of 0, 0.025, 0.05 and 0.1, and
-varies with the size of $V$ where two safe candidates are within 0.01 or none is safe
-(Tables~\ref{S-tab:select} and~\ref{S-tab:sens}).
 
 \subsection{Selection rules on the stored candidates}\label{sec:rules-summary}
 
@@ -112,13 +91,14 @@ In the replication the selection stage took 5.8 to 10.7 GPU-hours per model on o
 RTX~3090, and evaluation took 73.5 of the replication's 86.6 GPU-hours
 (Section~\ref{S-sec:selcost}).
 
-\input{sections/04b_rq1_config}
 
-\paragraph{Answer to RQ1.}
-Whether a criterion's pick is safe tracks the learning rate it picks. Out of sample
-(post hoc), criteria without the safety check leave 10 or 11 of the 16 groups unsafe on
-$T$, and the lowest safe learning rate, which leaves 6, beats the pre-specified
-objective on mean test pass rate. The unconstrained lowest rate does as well on
-average, but only the check reports the groups in which nothing searched is safe.
-Selection on $V$ misses the loss on hard tasks, is unstable between near-tied settings,
-and leaves out the edited layer, which at a fixed rate moves the pass rate widely.
+\paragraph{Answer to RQ2.}
+Selecting the rate and the strength needs an executable check on validation tasks. A
+criterion's pick is safe or not mostly according to the learning rate it picks: out of
+sample (post hoc), criteria without the safety check leave 10 or 11 of the 16 groups
+unsafe on $T$, against 6 for the lowest safe learning rate. That the lowest safe rate
+passed more test tasks than the pre-specified objective is an observation from a
+re-analysis, not a validated rule: the unconstrained lowest rate does as well on
+average, and on ClassEval the difference is not resolved. What only the check provides
+is the evidence that no searched setting is safe, in 4 of the 16 groups. Selection on
+$V$ misses the loss on hard tasks and is unstable between near-tied settings.

@@ -1,8 +1,10 @@
-\section{RQ2: Under the Rule, How Do the Six Approaches Compare on Held-Out Tasks?}\label{sec:rq2}
+\section{RQ3: How Do the Configured Approaches Compare on Held-Out Tasks?}\label{sec:rq3}
 
-This section reports the pre-specified replication: new training runs, with the rule,
-grid, seeds and tests of Section~\ref{sec:confirm-design}. Results marked post hoc come
-from the follow-up on Qwen-7B and two added comparisons.
+This section reports the pre-specified replication, Step D of the methodology: each
+approach is configured on $V$ by the rule and its selected configuration is trained anew
+and scored on $T$, with the grid, seeds and tests of Section~\ref{sec:confirm-design}.
+Results marked post hoc come from the follow-up on Qwen-7B, two added comparisons and the
+analysis of inertness.
 
 \subsection{Pre-specified replication}\label{sec:confirm}
 
@@ -59,7 +61,7 @@ Table~\ref{tab:confirm-test} gives every condition, and
 Table~\ref{S-tab:confirm-secondary} compares each approach with the base model and with
 the prompt alone. \emph{The regularized small edit} is the only approach safe on all
 four models: non-inferior to the base model on each, with a lower bound of $-1$ point or
-above; on StarCoder2 and Granite this safety goes with inertness (Section~\ref{sec:rq3}).
+above; on StarCoder2 and Granite this safety goes with inertness (Section~\ref{sec:rq3-inert}).
 \emph{The plain small edit} is safe on Qwen-3B and, with three edits, on Qwen-7B, and
 unsafe on StarCoder2, where 16 of its 20 runs collapse, and on Granite, where it had no
 safe setting on $V$. \emph{Plain LoRA} is safe on the two Qwen models and unsafe on
@@ -87,7 +89,7 @@ Model & Condition & Runs & pass (SD) & Collapsed & joint-win (SD) \\
 \end{tabular}
 \end{table}
 
-\subsubsection{The pre-registered contrasts and the layer check}\label{sec:confirm-res-primary}\label{sec:confirm-res-layer}
+\subsubsection{The pre-registered contrasts}\label{sec:confirm-res-primary}
 
 \paragraph{The regularized edit wins the primary tests on the 3B models.}
 The tests against the plain edit and plain LoRA favor the regularized edit on the three
@@ -98,20 +100,46 @@ the first results (post hoc), the plain and the regularized edit are equally saf
 Qwen-7B (70\% and 71\%), so at equal numbers of edits the regularizer adds nothing
 there (Table~\ref{S-tab:added}).
 
-\paragraph{The edited layer needs selecting too.}
-A descriptive check placed one regularized edit at 25\%, 50\% and 75\% of the depth at
-the selected setting (three seeds, on $V$; Table~\ref{S-tab:layer}). The probe layer is
-the best place on one model of four, Qwen-3B; on Qwen-7B a single regularized edit
-passes 20\% at the probe layer, the base model's rate, against 62\% at a quarter of the
-depth. Which layer the rule would have selected is not shown, since the layer was fixed
-per model (Section~\ref{sec:rule}).
+\subsection{Which selected configurations refactor}\label{sec:rq3-inert}
 
-\paragraph{Answer to RQ2.}
-Under the pre-specified rule, only the regularized one-layer edit is non-inferior to the
-base model on all four models (on Qwen-7B with 8 of its 20 runs collapsed, against a
-base model that passes 19\%), on StarCoder2 and Granite while mostly returning the base
-model's output. The plain edit is safe on Qwen-3B and, with three edits,
-on Qwen-7B; plain LoRA on the two Qwen models; and adding the regularizer to LoRA helps
-on no model. The results were replicated with new training runs, not on new tasks.
+A model that returns its input unchanged passes every test, so a safe setting need not
+refactor. We measure this post hoc and descriptively on the replication's per-task
+records (Table~\ref{S-tab:eff}, Section~\ref{S-sec:rq3-detail}).
 
-\FloatBarrier
+\paragraph{Safe can mean rewriting and passing, or barely rewriting.}
+On Qwen-3B the selected regularized edit rewrites and still passes: under the neutral
+prompt it never returns the base model's output, and it passes 91\% of the test tasks.
+On StarCoder2 and Granite the selected edit is safe and nearly inert: it returns the
+base model's output for 89\% and 97\% of the neutral prompts, and the sham at the same
+settings is inert to a similar degree (79\% and 93\%). On Qwen-7B the three-edit
+conditions never return the base model's output and are safe. Under the directive
+prompt every condition rewrites. The rule's objective, the refactoring score on $V$,
+does not see the neutral inertness, and requiring a rewrite changes no stored pick,
+because on StarCoder2 and Granite no candidate that rewrites under the neutral prompt
+passes the safety check on $V$ (Section~\ref{S-sec:rules-rewrite}).
+
+\paragraph{The gains come from more passing outputs, on easy and medium tasks only.}
+The selected regularized edit raises the refactoring score over the prompt alone on
+Qwen-3B by 21 points $[19, 23]$ over runs, and on Granite by 8 points $[7, 9]$; over tasks only the
+gain on Qwen-3B excludes zero. Plain LoRA on Qwen-3B gains about as much at a lower
+neutral pass rate (Table~\ref{S-tab:eff}). Where directive outputs pass, the median reduction in \lcomm{} is about the
+same for almost every condition on three of the four models, so the differences come
+from how many outputs pass, not from larger improvements. The gains are confined to easy and medium tasks
+(Table~\ref{S-tab:eff-diff}): every condition that rewrites (returning the base model's output for at most 4\% of
+prompts) has a refactoring score of
+at most 9\% on the 15 hard tasks, on every model, against at least 20\% for the base
+models. A hard task has an
+LCOM4 of 4 and ten or eleven methods, whereas the training classes have two or three
+clusters with four or six methods; the rule cannot see this loss, since its validation
+tasks are all easy.
+
+\paragraph{Answer to RQ3.}
+Configured per approach on $V$, only the regularized one-layer edit is non-inferior to the
+base model on all four models (on Qwen-7B with 8 of its 20 runs collapsed, against a base
+model that passes 19\%), on StarCoder2 and Granite while mostly returning the base model's
+output. The plain edit is safe on Qwen-3B and, with three edits, on Qwen-7B; plain LoRA on
+the two Qwen models; and adding the regularizer to LoRA helps on no model. The safety
+check does not distinguish a model that rewrites and still passes (Qwen-3B) from one that
+has stopped rewriting (StarCoder2 and Granite), and where gains over the prompt alone
+exist they come from more outputs passing, on the easy and medium tasks only. The results
+were replicated with new training runs, not on new tasks.

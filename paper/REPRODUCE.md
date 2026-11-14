@@ -154,9 +154,9 @@ Generated table bodies are in `paper/manuscript/sections/gen/`; the paper inputs
 | Pick agreement | `tab:rules-agree` | hand-set | `harness/analysis/rule_compare.md` |
 | Exploratory test / selection on stored runs | `tab:test`, `tab:select` | hand-set | `harness/analysis/select_config.py` output |
 | Grid on the stored runs | `tab:grid` | hand-set | stored runs (`NUMBERS_K.md`) |
-| Configuration-study details | `tab:factors-s4`, `tab:factors-diag`, `tab:factors-s5`, `tab:factors-s6`, `tab:factors-s7` | `paper/manuscript/gen_round3_tables.py` | `runs_factors/k_report.json`, `s6_report.json`, `s6_third_seed.json`, `s7_report.json`, `probe_rank/` |
+| Learning-rate study details | `tab:factors-s4`, `tab:factors-diag` (the factor and layer tables `tab:factors-s5` to `s7` were removed from the paper on 2026-11-13; the script still writes them) | `paper/manuscript/gen_round3_tables.py` | `runs_factors/k_report.json`, `s6_report.json`, `s6_third_seed.json`, `s7_report.json`, `probe_rank/` |
 | Extractor sensitivity | `tab:extract` | hand-set | `runs_gap/extract_audit/report.md` |
 | ClassEval, first part | `tab:classeval` | hand-set | `runs_gap/classeval/heldout/report.json`, `report_trunc448.json`, `ledger.jsonl` |
 | ClassEval, four models | `tab:classeval-full` | hand-set | `heldout/report_full.json`, `report_full_altx.json`, `report_full_trunc448.json` |
-| LoRA rank | `tab:supp-rank` | hand-set | `runs_gap/rank/report_completion.json` |
+| Rate against strength (main) | `tab:lamlr` | hand-set from `harness/actreg2/lam_lr_sens.py` | `runs_gap/lamlr/lam_lr_sens.json` (reads `runs_confirm/CONFIRM_RESULTS.json`) |
 | Replication outcomes figure | `fig:confirm-test` | `harness/analysis/fig_confirm.py` (`figs/fig_confirm_test.pdf`) | `CONFIRM_RESULTS.json` |

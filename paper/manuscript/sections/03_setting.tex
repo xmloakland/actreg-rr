@@ -1,31 +1,43 @@
 \section{Methodology}\label{sec:method}
 
+The methodology follows four steps: define the approaches (Section~\ref{sec:approaches}),
+give each approach its own configuration space, fixing everything except the learning
+rate and, for a regularized approach, the regularization strength
+(Section~\ref{sec:config-space}), select a configuration within each approach on
+validation tasks (Section~\ref{sec:rule}), and compare the configured approaches on
+held-out tasks (Section~\ref{sec:across}).
+
 \subsection{Models and probe layers}\label{sec:models}
 
-Table~\ref{tab:models} lists the four models, all inherited from our earlier study.
-The checkpoints are public releases, frozen and loaded in half precision; probe layer
-and probe are inherited (Section~\ref{sec:approaches-bg}).
+Table~\ref{tab:models} lists the four models, inherited from our earlier study. We keep
+them for four reasons: their weights are open; they come from three developers with
+different training data (Alibaba's Qwen, the BigCode project's StarCoder2 and IBM's
+Granite), and one family appears at two sizes (3B and 7B); each fits for training and
+evaluation on one 24\,GB GPU; and the earlier study fitted and validated a cohesion probe
+for each, which the regularized approaches need. Four models of 3
+to 7 billion parameters support no statement about model size; they do show whether a
+configuration found on one model carries over to another (Section~\ref{sec:rq1}). The checkpoints are public releases, frozen and loaded in half
+precision.
 
 \begin{table}[htb]
 \caption{Models, probe layers, and the base model's outcomes on the 66-task benchmark.
 Probe layer: its index $\lstar$, decoder layers counted from 0; Depth: $\lstar/L$ for
-$L$ layers; From probe layer: $L-\lstar$, the probe layer and the layers after it.
-Neutral pass: share of tasks whose test passes under the neutral prompt; directive
-pass and joint-win (the refactoring score): under the directive prompt
+$L$ layers. Neutral pass: share of tasks whose test passes under the neutral prompt;
+directive pass and joint-win (the refactoring score): under the directive prompt
 (Section~\ref{sec:outcomes}). Granite-3B returns its input essentially unchanged on 65
 of 66 tasks under the neutral prompt, so its pass rate of 1.00 is trivial.}
 \label{tab:models}
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{lccccccc}
+\begin{tabular}{lcccccc}
 \toprule
- & & Probe & & From probe & Neutral & Directive & Directive \\
-Model & Layers & layer & Depth & layer & pass & pass & joint-win \\
+ & & Probe & & Neutral & Directive & Directive \\
+Model & Layers & layer & Depth & pass & pass & joint-win \\
 \midrule
-Qwen2.5-Coder-3B-Instruct & 36 & 25 & 69\% & 11 & 0.59 & 0.44 & 0.44 \\
-StarCoder2-3B & 30 & 25 & 83\% & 5 & 0.76 & 0.74 & 0.62 \\
-Granite-3B-Code-Instruct & 32 & 15 & 47\% & 17 & 1.00 & 0.59 & 0.56 \\
-Qwen2.5-Coder-7B-Instruct & 28 & 25 & 89\% & 3 & 0.20 & 0.61 & 0.59 \\
+Qwen2.5-Coder-3B-Instruct & 36 & 25 & 69\% & 0.59 & 0.44 & 0.44 \\
+StarCoder2-3B & 30 & 25 & 83\% & 0.76 & 0.74 & 0.62 \\
+Granite-3B-Code-Instruct & 32 & 15 & 47\% & 1.00 & 0.59 & 0.56 \\
+Qwen2.5-Coder-7B-Instruct & 28 & 25 & 89\% & 0.20 & 0.61 & 0.59 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -74,59 +86,131 @@ Outputs that are empty, do not parse or contain no class count as failures. The
 measures \emph{safety}: whether the fine-tuned model breaks code it is asked to rewrite
 but not to refactor. The \emph{refactoring score}, the directive joint-win, is the share
 of tasks whose output under the directive prompt passes the test and is more cohesive;
-it measures \emph{usefulness}. Both are needed, because a model can reach a high neutral pass rate by changing
-nothing, as the Granite base model does. A setting is \emph{safe} when its mean neutral
-pass rate falls no more than 5 percentage points below the base model's on the same
-tasks: on $V$ in the selection rule (Section~\ref{sec:rule}), on $T$ when a pick is
-scored. In the replication a condition is safe when it is non-inferior to the base
-model, the lower end of its 95\% interval for the difference lying above $-5$ points
-(Section~\ref{sec:confirm-design}). A training run is \emph{collapsed} when its neutral
-pass rate is below 30\%. The \emph{protection} is the difference in neutral pass rate
-between training with the alignment term and plain training of the same approach at the same learning rate.
+it measures \emph{usefulness}. Both are needed, because a model can reach a high neutral
+pass rate by changing nothing, as the Granite base model does. A training run is
+\emph{collapsed} when its neutral pass rate is below 30\%. The \emph{protection} is the
+difference in neutral pass rate between training with the alignment term and plain
+training of the same approach at the same learning rate.
 
-\subsection{Approaches, training and statistics}\label{sec:approaches}\label{sec:unit}
+\paragraph{The safety margin.}
+A setting is \emph{safe} when its mean neutral pass rate falls no more than
+$\delta=5$ percentage points below the base model's on the same tasks: on $V$ in the
+selection rule, on $T$ when a pick is scored. In the replication a condition is safe when
+it is non-inferior to the base model, the lower end of its 95\% interval for the
+difference lying above $-5$ points (Section~\ref{sec:confirm-design}). The margin is a
+parameter of the rule, not of the training, and was set by design, not tuned. Its scale is
+that of the validation set: one of the 30 validation tasks is 3.3 points, so a margin of 5
+points tolerates the loss of one task, the smallest change the set can show, and not of
+two (one of the 36 test tasks is 2.8 points). The choice is not critical on
+the stored runs: the rule selects the same settings at margins of 0, 2.5, 5 and 10
+points (Table~\ref{S-tab:sens}).
 
-Six approaches are compared: three interventions, each run \emph{plain} and with
-the alignment term. Parameter counts are for Qwen2.5-Coder-3B. The \emph{small edit} is
+\subsection{Step A: the approaches}\label{sec:approaches}\label{sec:unit}
+
+Three interventions are each trained \emph{plain}, with the task loss alone, and
+\emph{regularized}, with the alignment term (Section~\ref{sec:approaches-bg}), which gives
+six approaches. Parameter counts are for Qwen2.5-Coder-3B. The \emph{small edit} is
 Eq.~\eqref{eq:edit} at the probe layer ($3.3\times10^{4}$ parameters). \emph{Three
-edits} place the same edit at three layers, the last being the probe layer
-($9.8\times10^{4}$). \emph{LoRA} \citep{hu2022lora}, rank 8 with $\alpha=16$, acts on
-the q, k, v, o, gate, up and down projections of all layers ($\approx1.5\times10^{7}$).
-The \emph{prompt alone}, the base model with the directive prompt, trains nothing and
-is the reference for usefulness. In every regularized approach the alignment term is
-computed on the residual output of the probe layer with the frozen probe. Every adapter
-trains for 200 steps with Adam and a batch size of one. One seed fixes the adapter
-initialization, the data order and the sham direction.
+edits} place the same edit at three layers, the last being the probe layer (layers 15, 20
+and 25 on Qwen-3B, 15, 21 and 25 on StarCoder2, 5, 10 and 15 on Granite, and 13, 19 and 25
+on Qwen-7B) ($9.8\times10^{4}$). \emph{LoRA} \citep{hu2022lora} acts on the weight
+matrices of all layers ($\approx1.5\times10^{7}$). The \emph{prompt alone}, the base
+model with the directive prompt, trains nothing and is the reference for usefulness.
 
-The unit of analysis is the training run. Base models are deterministic under greedy
-decoding, so each contributes one value and no interval. Contrasts are paired per seed
-when two conditions share seeds and use Welch's method otherwise, with a 95\% $t$
-interval over runs. Outside the main study and the replication no test is corrected for multiplicity; the
-intervals are descriptive.
+\subsection{Step B: one configuration space per approach}\label{sec:config-space}
 
-\subsection{The selection rule}\label{sec:rule}
+Table~\ref{tab:config-space} gives, for each approach, what is fixed by design and what is
+searched. Only two quantities are searched: the learning rate $\lr$, for every
+approach, and the regularization strength $\lambda$, for the regularized approaches
+only; plain training has no $\lambda$. Random seeds are not configuration choices: they
+give the repeated runs from which each setting's outcome is estimated.
 
-The rule chooses a configuration from a small validation set of executable tasks that
-does not come from the training generator (Section~\ref{sec:inherited}). Steps 3 to 7
-apply to each approach separately, so a plain approach is configured in the same way as
-a regularized one; $\lambda$ is one more quantity in the grid of the approaches that
-have it. (1)~\emph{Reference:} run the base model on $V$ and record its neutral pass
-rate $p_0$. (2)~\emph{Layer:} fix the edited layer per model in advance, the probe layer
-(Table~\ref{tab:models}), with three layers ending at it after escalation; the rule does
-not select the layer (Section~\ref{sec:confirm-res-layer}). (3)~\emph{Candidates:} train
-three runs for each learning rate and, for a regularized approach, each $\lambda$ in the
-grid; a setting is eligible with at least two completed runs. (4)~\emph{Safety:} a
-setting is safe if its mean neutral pass rate on $V$ is at least $p_0-\delta$, with
-$\delta=0.05$, one to two of the 30 validation tasks. (5)~\emph{Choice:} among the safe
-settings, choose the one with the highest refactoring score on $V$, breaking ties by the
-smaller $\lambda$, then the lower learning rate, then the one-edit setting.
-(6)~\emph{Escalation:} if the small edit (plain or with the alignment term) has no safe setting,
-train three edits on the same grid and apply steps 4 and 5 over the one-edit and
-three-edit settings together. (7)~\emph{Fallback:} if an approach still has no safe
-setting, take its setting with the highest neutral pass rate on $V$ and flag it; a
-flagged setting is still evaluated on $T$. The neutral pass rate is thus a constraint
-and the refactoring score the objective; we call step 5 the \emph{pre-specified
-objective}.
+\begin{table}[htb]
+\caption{The configuration space of each approach. Fixed: chosen by design for every model
+before any selection (reasons in the text). Searched: the candidate values of the
+replication; the follow-up experiments searched $\lambda\in\{0,1,3,10\}$ and
+$\lr\in\{3\times10^{-4},10^{-3}\}$. Every approach trains for 200 steps with Adam and a
+batch of one example.}
+\label{tab:config-space}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{L{2.4cm}L{6.4cm}L{3.8cm}}
+\toprule
+Approach & Fixed by design & Searched \\
+\midrule
+Small edit & one rank-8 residual edit at the probe layer & $\lr\in\{10^{-4},3\times10^{-4},10^{-3}\}$ \\
+\quad regularized & the same; alignment term read at the probe layer, gate rate 0.19 & the same $\lr$; $\lambda\in\{1,3,10\}$ \\
+Three edits & three rank-8 residual edits, the last at the probe layer & as the small edit \\
+\quad regularized & the same; alignment term as above & as the regularized small edit \\
+LoRA & rank 8, $\alpha=16$, on the q, k, v, o, gate, up and down projections of every layer & as the small edit \\
+\quad regularized & the same; alignment term as above & as the regularized small edit \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Why the layer is fixed.}
+The alignment term reads a frozen probe at the probe layer, where the earlier study found
+the probe most accurate, so a regularized edit acts there. The plain edit is placed at the
+same layer so that plain and regularized training differ only in the term; a different
+layer per approach would confound the term with the placement. The layer is therefore a
+design choice and not selected. The cost is generality: the results hold for this
+placement, and a descriptive check shows that another layer can be safer for a single
+regularized edit on Qwen-7B (Section~\ref{sec:threats-internal}).
+
+\paragraph{Why the other settings are fixed.}
+The edit's rank, the optimizer, the batch of one and the form of the gate are those of the
+earlier study, kept so that its setting ($\lambda=3$, $\lr=10^{-3}$) lies inside the
+grid. LoRA uses the same rank, on every projection of every layer, and the gate rate is
+held on every model at 0.19, the value the main study used (it also ran a nearly saturated
+gate of 0.93; Table~\ref{S-tab:hyp}). These choices were not searched. The training length of 200 steps is the earlier study's; with a fixed length, the learning
+rate also sets the total amount of update. A route test checked whether a lower rate
+trained longer stands in for a higher one: it does not on Qwen-3B, and on StarCoder2 it
+does in part, while training longer at a low rate there makes the edit less safe
+(Section~\ref{sec:lr-sens}). The length is therefore a fixed choice whose interaction with
+the rate is not resolved here.
+
+\subsection{Step C: selection within an approach}\label{sec:rule}
+
+The rule chooses $\lr$ and $\lambda$ from a small validation set of executable tasks that
+does not come from the training generator (Section~\ref{sec:inherited}). It is applied
+to each approach separately, so a plain approach is configured in the same way as a
+regularized one. (1)~\emph{Reference:} run the base model on $V$ and record its neutral
+pass rate $p_0$. (2)~\emph{Candidates:} train three runs for each $\lr$ and, for a
+regularized approach, each $\lambda$ of the grid; a setting is eligible with at least two
+completed runs. (3)~\emph{Safety:} a setting is safe if its mean neutral pass rate on $V$
+is at least $p_0-\delta$. (4)~\emph{Choice:} among the safe settings, choose the one
+with the highest refactoring score on $V$, breaking ties by the smaller $\lambda$, then
+the lower learning rate. (5)~\emph{Fallback:} if no setting is safe, take the setting
+with the highest neutral pass rate on $V$ and flag it; a flagged setting is still
+evaluated on $T$. The neutral pass rate is thus a constraint and the refactoring score
+the objective; we call step 4 the \emph{pre-specified objective}.
+
+\paragraph{The transition from one edit to three, a separate policy.}
+The number of edited layers is not a configuration parameter but a choice between two
+approaches, and the replication links them by a fixed policy: if the small edit (plain
+or regularized) has no safe setting on $V$, three edits are trained on the same grid and
+the choice of step 4 is made over the one-edit and three-edit settings together; three
+edits are not trained where one edit has a safe setting. The policy follows the smallest
+intervention that is safe, and it limits cost: three edits are needed on some models and
+hurt on others. In the follow-up experiments, three edits raised the plain edit's
+neutral pass rate on Qwen-7B from 2\% to 51\%, where no one-edit setting reached the base
+model's 20\%, while on Qwen-3B and StarCoder2 three regularized edits passed fewer tasks
+than one (Section~\ref{S-sec:layer}). The number three was fixed by design when the
+follow-up experiments were planned and was not searched; whether two edits, or more than
+three, would do better is not known. Ties between a one-edit and a three-edit setting go
+to the one-edit setting. Because the policy runs only where one edit fails,
+it can leave two approaches with different numbers of edits on one model; the
+replication then adds a comparison with three edits each (Section~\ref{sec:confirm-res-primary}).
+
+\subsection{Step D: evaluation across approaches}\label{sec:across}
+
+Each approach's selected configuration is trained anew with 20 new seeds and scored on
+the 36 held-out test tasks under both prompts, for safety and usefulness
+(Section~\ref{sec:confirm-design}). The unit of analysis is the training run. Base models
+are deterministic under greedy decoding, so each contributes one value and no interval.
+Contrasts are paired per seed when two conditions share seeds and use Welch's method
+otherwise, with a 95\% $t$ interval over runs. Outside the main study and the replication
+no test is corrected for multiplicity; the intervals are descriptive.
 
 \subsection{Bodies of evidence and what was fixed in advance}\label{sec:evidence}\label{sec:status}
 
@@ -148,11 +232,11 @@ collapses failed (plain LoRA 56\% against the base model's 59\%), so the two
 hypotheses on protecting LoRA did not apply (Table~\ref{S-tab:hyp}).
 
 \paragraph{Follow-up experiments and the validation/test analysis (exploratory).}\label{sec:split}
-Four follow-up experiments each change one factor, with 5 to 12 runs per condition: the
-learning rate on Qwen-3B, the edited layer on Qwen-3B, $\lambda\in\{0,1,3,10\}$ and
-$\lr\in\{3\times10^{-4},10^{-3}\}$ on the three other models, and one or three edits at
-other layers. The stored per-task records of these runs and of the main study are
-re-scored on $V$ and $T$; selection sees $V$ only. The split and the rule were
+Follow-up experiments each change one quantity, with 5 to 12 runs per condition: the
+learning rate on Qwen-3B; $\lambda\in\{0,1,3,10\}$ and $\lr\in\{3\times10^{-4},10^{-3}\}$
+on the three other models; the edited layer on Qwen-3B; and one or three edits. The last
+two vary choices that this paper fixes; their results inform the transition policy. The stored per-task records of these runs and of the main
+study are re-scored on $V$ and $T$; selection sees $V$ only. The split and the rule were
 developed on these records after their results were seen, and a setting is scored on
 $T$ with the same runs that were scored on $V$.
 
@@ -165,29 +249,31 @@ Every rule except the pre-specified objective was defined after the replication'
 outcomes for the objective's picks were known (Sections~\ref{sec:rules-summary}
 and~\ref{sec:rules-oos}).
 
-\paragraph{Configuration studies and ClassEval check (hypotheses fixed in advance).}\label{sec:factors-design}
-Three configuration studies (a learning-rate grid with a factor study, a top-$k$ layer
-study and a single-layer study; Section~\ref{sec:config-studies}) and a check on
+\paragraph{Learning-rate studies and ClassEval check (hypotheses fixed in advance).}\label{sec:factors-design}
+A learning-rate grid and a route test (Section~\ref{sec:lr-sens}) and a check on
 ClassEval tasks (Section~\ref{sec:rules-classeval}) had their hypotheses, criteria and
 tests fixed before their runs; they were designed after the comparison of selection
 rules and are exploratory with respect to the replication. A hypothesis is
 \emph{supported} if its criterion is met, \emph{not supported} if not, and \emph{not
 resolved} when an interval-based criterion's interval spans the threshold. The
-configuration studies train with the task loss alone ($\lambda=0$) on one to three
+learning-rate studies train with the task loss alone ($\lambda=0$) on one to three
 seeds, are scored on $T$, and give 95\% percentile bootstrap intervals over the 36 test
 tasks (Section~\ref{S-sec:factors-design-full}).
 
 \paragraph{Post hoc analyses.}
 The following were defined after the replication's first results: two comparisons
 added to the replication, a follow-up on Qwen-7B that gives the plain and the
-regularized edit the same choice of layers (Section~\ref{sec:confirm-res-primary}), and
-the analysis of RQ3. They are labelled where they are reported.
+regularized edit the same choice between one and three edits, the one place where the
+paper compares placements across approaches (Section~\ref{sec:confirm-res-primary}), the
+decomposition of the replication's grid into the effects of $\lr$ and $\lambda$
+(Section~\ref{sec:lam-sens}), and the analysis of inertness (Section~\ref{sec:rq3-inert}).
+They are labelled where they are reported.
 
 \subsection{Compute}\label{sec:compute}
 
 All runs used one NVIDIA RTX~3090 (24\,GB). The main study, the follow-up
 experiments and the replication with its post hoc additions took 267.6 GPU-hours
-(Table~\ref{S-tab:compute}); the configuration studies are not included in this total.
+(Table~\ref{S-tab:compute}); the learning-rate studies are not included in this total.
 
 \paragraph{Use of AI tools in the conduct of this research.}
 Generative AI assistants were used under the authors' direction to propose design

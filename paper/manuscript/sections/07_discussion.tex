@@ -21,19 +21,20 @@ prompt alone, which costs no training. The procedure we recommend: (1)~assemble
 executable validation tasks from outside the training distribution, at the difficulty
 the deployment cares about, and record the base model's pass rate $p_0$ under a prompt
 that does not ask for the trained behavior, since no rule that sees only easy tasks
-detects the drop on hard ones; (2)~train a small grid for every approach, the baselines
-included (the replication used three learning rates, three regularization strengths and
-three seeds per setting: 72 runs per model before escalation); (3)~keep the settings
+detects the drop on hard ones; (2)~fix the approach's design choices (layer, rank, length) first, then train a small
+grid of learning rates and, for a regularized approach, strengths, for every approach,
+the baselines included (the replication used three rates, three strengths and three seeds
+per setting: 72 runs per model before escalation), searching the rate first, since it
+decides most of the safety; (3)~keep the settings
 within 5 points of $p_0$ and, where $p_0$ is low, also require an absolute pass rate
 (with $p_0$ at 20\% the relative threshold accepted a setting that only equaled the base
-model; a repair not tested here); (4)~among the safe settings, take the lowest learning
-rate, which out of sample did as well as or better than the pre-specified objective
-(post hoc), or, if the objective is kept, resolve near-ties to the lower rate to steady
-the pick; (5)~where no candidate is safe, escalate the number of edited layers, and where
+model; a repair not tested here); (4)~among the safe settings, consider the lowest learning rate, which in a post hoc
+re-analysis did as well as or better than the pre-specified objective but has not been
+validated on new runs, or, if the objective is kept, resolve near-ties to the lower rate to steady
+the pick; (5)~where no candidate is safe, move to a larger approach (here, three edits), and where
 nothing is safe even then, deploy none of the settings and change the approach (the
-training loss, which selects high rates, is no substitute for this check); (6)~give every
-approach the same choice of layers and select them on the validation set (not tested
-here); and (7)~before deploying, measure the gain over the prompt alone and the share of
+training loss, which selects high rates, is no substitute for this check); and (6)~before
+deploying, measure the gain over the prompt alone and the share of
 unchanged outputs on held-out tasks, since a safe setting may be inert.
 
 \subsection{Implications for researchers}\label{sec:research}
@@ -48,6 +49,6 @@ out-of-sample check that scores every pick from the same runs, the only check he
 showed the objective worse on test pass. A control on the content of a representation
 constraint, such as our sham, is needed at each selected setting, since its answer
 depends on the setting, a question the representation objectives cited in
-Section~\ref{sec:related} face too. Where layers are chosen by probe
-accuracy, a random-layer control of the same size shows whether the ranking matters
-\citep{hewitt2019control}.
+Section~\ref{sec:related} face too. And a configuration study should say which choices it
+fixes and why, and search only the rest: here two quantities, the rate and the strength,
+were enough to show that no fixed configuration carries over between models.

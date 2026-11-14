@@ -21,7 +21,7 @@ correction at 0.05; Table~\ref{tab:hyp} gives every outcome. Two
 of its tests are reported here, and its condition means feed
 Table~\ref{M-tab:transfer}: its positive control, that the protection of the small
 edit exceeds zero (one-sided paired $t$-test), passed with $p<10^{-13}$
-(Section~\ref{M-sec:intro}); its check that a collapse exists in LoRA failed (plain LoRA
+(Section~\ref{M-sec:study1}); its check that a collapse exists in LoRA failed (plain LoRA
 0.56 against the base model's 0.59, not 0.15 below it), so by a rule stated in advance
 the two hypotheses on protecting LoRA were not applicable. Of the other three, the
 directive gain of plain LoRA over the prompt alone was supported, and the gate
@@ -50,36 +50,22 @@ benchmark-level results had been seen, and a setting is evaluated on $T$ with th
 training runs that were scored on $V$, so the test tasks are held out but the training
 seeds are not. The replication removes the second limit and reduces the first.
 
-\paragraph{Configuration studies (hypotheses and criteria fixed before their runs).}\label{sec:factors-design-full}
-Three frozen designs, written after the comparison of selection rules, ask how the
-learning rate acts and which other configuration choices matter
-(Sections~\ref{sec:lr-route} to~\ref{sec:layers-probe}); we call their runs the
-configuration studies. The first covers a dense learning-rate grid with a route test
-and a factor study with full fine-tuning on one smaller model, the second a top-$k$
-layer study and the third a single-layer study. Each design, with its hypotheses and their tests, was
-archived in the replication package before its cells ran, with
-one exception: 11 of the 66 single-layer cells (LoRA at $3\times10^{-4}$, seed 700;
-Qwen-3B layers 13, 25, 27, 32 and 35, StarCoder2 layers 6, 12, 13, 20, 25 and 29) had
-already run in the factor and top-$k$ studies before the single-layer design was
-archived, and are shared with it (S7-4 rests on one of them, S7-2 partly). Each
-hypothesis is reported as supported, not supported or not
-resolved, as its design defines; the studies are new runs, exploratory with respect to
-the replication. All train with the task loss alone ($\lambda=0$, no regularizer) on
-the inherited corpus, with Adam at a constant learning rate, a batch size of one and
-200 steps unless stated, and seeds 700 and 701 (700 alone in the single-layer
-study), and are scored on $T$ under both prompts with the decoding of
-Section~\ref{M-sec:data-bench}, and on $V$ where a rate is selected (the factor study,
-full fine-tuning and the top-$k$ study). There a setting is chosen on $V$ by the
-joint-win objective among the rates within 0.05 of the base model's $V$ neutral pass
-rate; results are on $T$, and a cell is the mean over its seeds. A third
-seed, 702, was added by rules fixed in the designs: in the factor study for every
-level whose selected test joint-win was within 0.15 of the reference's after two
-seeds (for full fine-tuning, where the design names no reference, the small edit was
-used as the reference), in the dense grid at the two rates bracketing each model's
-largest drop in neutral pass, and in the layer study for its confirmatory contrast;
-so some cells rest on three seeds and others on two. One such run, full fine-tuning
-at $10^{-4}$ with seed 702, stopped at a non-finite gradient and is reported missing,
-not imputed. Intervals are 95\% percentile bootstrap intervals over the 36 test tasks
-(10,000 draws, paired across the cells compared; the layer study also resamples seeds
-and random draws), descriptive except where a hypothesis is decided on one.
+\paragraph{Learning-rate studies (hypotheses and criteria fixed before their runs).}\label{sec:factors-design-full}
+A frozen design, written after the comparison of selection rules, asks how the learning
+rate acts (Section~\ref{sec:lr-route}): a dense learning-rate grid and a route test. The
+design, with its hypotheses and their tests, was archived in the replication package
+before its cells ran. Each hypothesis is reported as supported or not supported, as the
+design defines; the studies are new runs, exploratory with respect to the replication.
+Both train with the task loss alone ($\lambda=0$, no regularizer) on the inherited corpus,
+with Adam at a constant learning rate and a batch size of one, for 200 steps in the grid
+and up to 800 in the route test, with seeds 700 and 701, and are scored on $T$ under both
+prompts with the decoding of Section~\ref{M-sec:data-bench}; a cell is the mean over its
+seeds. A third seed, 702, was added by a rule fixed in the design at the two rates
+bracketing each model's largest drop in neutral pass, so 16 of the 40 cells of the grid
+rest on three seeds and the others on two. Intervals are 95\% percentile bootstrap
+intervals over the 36 test tasks (10,000 draws, paired across the cells compared),
+descriptive except where a hypothesis is decided on one. The same design also covered a
+factor study (batch size, placement and full fine-tuning) and two studies of layer
+choice; they vary choices that this paper fixes by design, and their reports are kept in
+the replication package.
 

@@ -34,8 +34,8 @@
 \begin{document}
 
 \title[What Evidence Does Configuring Code-Model Fine-Tuning Need?]{What Evidence Does
-Configuring Code-Model Fine-Tuning Need? Learning Rate, Executable Validation and
-Selection Rules}
+Configuring Code-Model Fine-Tuning Need? Learning Rate, Regularization Strength and
+Executable Validation}
 
 \author{Xuemei Li}
 \email{xuemeili@oakland.edu}
@@ -55,31 +55,29 @@ Selection Rules}
 
 \begin{abstract}
 A code model fine-tuned to refactor can break the code it rewrites: the rewritten
-classes fail tests the originals passed. Whether it does depends on the fine-tuning
-configuration, above all the learning rate, and the safe configuration differs by
-model. We fine-tune four open code models (3B to 7B) for Extract Class with six
-approaches (an edit of one or three layers, or LoRA, each with or without an activation
-regularizer \citep{actreg}), choose configurations on 30 validation tasks with
-executable tests and evaluate them on 36 held-out test tasks. A configuration is safe
-when its pass rate under a prompt not asking for refactoring is at most 5 percentage
-points below the base model's, and its refactoring score is the share of tasks whose
-requested refactoring passes the tests and improves cohesion.
-(1)~In a post hoc re-analysis of a replication's 16 candidate groups (one approach on
-one model each), criteria without the safety check (best refactoring score, lowest
-training loss, best development-split score) tend to choose higher learning rates and
-leave 10, 11 and all 5 scorable groups unsafe on the test tasks; the lowest learning
-rate safe on the validation tasks leaves 6 unsafe.
-(2)~That rule matched or beat our pre-specified objective, the best refactoring score
-among safe configurations: its choices pass 62.2\% of the test tasks on average against
-58.7\% (difference 3.5 points, 95\% interval $[0.3, 7.9]$). On 41 ClassEval tasks the
-difference points the same way, mostly through one group, with an interval including
-zero.
-(3)~Only the safety check reveals the 4 groups in which no searched configuration is
-safe; on average it does not choose better than the lowest learning rate alone.
-(4)~In the pre-specified replication, the regularized one-layer edit is safe on all four
-models, on StarCoder2 and Granite while mostly returning the base model's output; plain
-LoRA is safe on two, and the regularizer helps LoRA on none. Tasks new to the rules
-were checked only on ClassEval.
+classes fail tests the originals passed. We ask what evidence is needed to configure
+such fine-tuning, limiting the configuration to the learning rate and, for a regularized
+method, the regularization strength. We fine-tune four open code models (3B to 7B) for
+Extract Class with six approaches (an edit of one or three layers, or LoRA, each with or
+without an activation regularizer \citep{actreg}), each with its own configuration
+space, choose configurations on 30 validation tasks with executable tests and evaluate
+them on 36 held-out test tasks. A configuration is safe when its pass rate under a prompt
+not asking for refactoring is at most 5 percentage points below the base model's.
+(1)~Above a rate of $10^{-4}$ a higher rate lowers that pass rate on every model, and in
+the replication's grids the rate accounts for more of the variation in safety than the
+regularization strength in all 11 grids; the strength decides safety among the rates
+that leave a choice.
+(2)~In a post hoc re-analysis of 16 candidate groups (one approach on one model each),
+three criteria without the safety check (best refactoring score, lowest training loss,
+best development-split score) choose higher rates and leave 10, 11 and all 5 scorable
+groups unsafe on the test tasks, against 6 for the lowest rate safe on the validation
+tasks; the lowest rate without the check does as well, but only the check reveals the 4
+groups in which no searched configuration is safe.
+The lowest safe rate also passed more test tasks than our pre-specified objective (62.2\%
+against 58.7\%), an observation not yet validated on new runs.
+(3)~In the pre-specified replication, the regularized one-layer edit is safe on all four
+models, on two of them while mostly returning the base model's output; plain LoRA is safe
+on two, and the regularizer helps LoRA on none.
 \end{abstract}
 
 %% ACM CCS 2012 concepts, reused from the authors' previous paper.
@@ -122,9 +120,9 @@ regularization, software maintainability, LCOM4}
 \input{sections/01_introduction}
 \input{sections/02_background}
 \input{sections/03_setting}
-\input{sections/04_rq1_rule}
-\input{sections/05_rq2_evaluation}
-\input{sections/06_rq3_effectiveness}
+\input{sections/04_rq1_sens}
+\input{sections/05_rq2_select}
+\input{sections/06_rq3_compare}
 \input{sections/07_discussion}
 \input{sections/08_threats}
 \input{sections/09_conclusion}

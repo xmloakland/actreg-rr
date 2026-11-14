@@ -4,14 +4,15 @@ Section~\ref{S-sec:supp-threats} states each threat in full.
 
 \subsection{Scope and the post hoc rule comparison}\label{sec:threats-scope}
 
-The paper asks how fine-tuning is configured per model, not what causes the collapse or
-the fragile layers. The regularizer is compared with the plain edit, a sham direction
+The paper asks how the learning rate and the regularization strength are configured per
+model, not what causes the collapse, and it fixes every other choice by design. The regularizer is compared with the plain edit, a sham direction
 and LoRA, with two limits: on three models the replication's rule gave the plain edit
 three edits where the regularized edit had one, and on StarCoder2 and Granite, where the
 selected edits are nearly inert, the probe direction's contribution over the sham is
-about 1 point in neutral pass rate, with intervals that reach zero. The configuration
-studies decide several verdicts on point estimates whose intervals cross the line (K1,
-K2, K7, K8, S6-1, S7-1).
+about 1 point in neutral pass rate, with intervals that reach zero. The learning-rate
+studies decide their verdicts on point estimates whose intervals cross the line (K1, K2),
+and the decomposition of the replication's grids into the rate and the strength is post
+hoc, on setting means of three runs each, over a grid of three values of each.
 
 The rule comparison is a re-analysis: its alternatives were defined after the
 replication's test stage had scored the objective's picks, and 54 of the 96 picks of
@@ -30,27 +31,31 @@ Extract Class. A passing test bounds behavior preservation from above, and a mod
 changes nothing passes every test, so the neutral pass rate is read only as safety.
 Decoding stops after 448 new tokens; the collapse threshold of 30\% is absolute,
 although Qwen-7B's base model passes 20\%. The refactoring score counts passing
-rewrites that lower \lcomm{}, not complete Extract Class refactorings: a stricter
-post hoc reading, which also requires the class the test uses to lose cohesion and keep its
-interface, holds for 3.1\% of the directive outputs over all 139 configuration-study
-cells. The study's code extractor scores an answer with stray code fences as empty,
+rewrites that lower \lcomm{}, not complete Extract Class refactorings. The study's code extractor scores an answer with stray code fences as empty,
 which affects 1.32\% of the stored records. Counting every such record as a pass and a
 joint-win moves the out-of-sample headline from 62.2\% and 58.7\% to 62.5\% and 59.4\%
-and changes no pre-registered test, no selection and no verdict of K1 to K8; only the
+and changes no pre-registered test, no selection and no verdict of K1 or K2; only the
 Qwen-7B protection under the inherited rule could change sign
 (Table~\ref{S-tab:extract}).
 
 \subsection{Internal validity}\label{sec:threats-internal}
 
 No best learning rate has been located; the selected settings are safe among those
-tried. $V$ holds the inherited easy tasks and $T$ the new ones, so a difference between
+tried. The edited layer is fixed at the probe layer for every approach, so the results
+hold for that placement: a descriptive check of one regularized edit at 25\%, 50\% and 75\%
+of the depth (three seeds, on $V$) found the probe layer the best place on one model of
+four, Qwen-3B, and on Qwen-7B a single regularized edit passes 20\% of $V$ at the probe
+layer, the base model's rate, against 62\% at a quarter of the depth
+(Table~\ref{S-tab:layer}). The transition to three edits is a policy, not a search: three
+edits were trained only where one edit had no safe setting, and the number three was not
+varied. $V$ holds the inherited easy tasks and $T$ the new ones, so a difference between
 them mixes held-out status with difficulty and provenance. The replication's rule,
 margin and grid were written after the exploratory outcomes on $T$ had been seen.
 
 \subsection{External validity}\label{sec:threats-external}
 
-Four open code models of 3 to 7 billion parameters (plus Qwen2.5-Coder-1.5B in one
-configuration study) support no statement about model size. The one check on tasks by
+Four open code models of 3 to 7 billion parameters support no statement about model
+size. The one check on tasks by
 other authors, ClassEval, covers only the neutral prompt and the two rules' picks; its
 second part (the StarCoder2 and Qwen-7B groups and the safety hypothesis) was designed
 after the Qwen-3B results were known, 22 of

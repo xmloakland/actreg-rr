@@ -27,50 +27,54 @@ adds.
 
 Our earlier study \citep{actreg} evaluated one such method at one configuration and
 named its per-model calibration as further work (Section~\ref{sec:reuse}); we treat
-that calibration as a general question about configuring code-model fine-tuning. The
-cause and the mechanism of the collapse are outside our scope. The stored training
-runs are also analyzed in a separate study; here they serve only as candidates and
-evidence for configuring the fine-tuning.
+that calibration as a general question about configuring code-model fine-tuning. We
+limit the configuration to the two quantities that a practitioner must set for every run:
+the learning rate and, for a regularized method, the regularization strength. Everything
+else (the edited layer, the rank, the training length) is fixed by design and its reasons
+stated. The cause and the mechanism of the collapse are outside our scope. The stored
+training runs are also analyzed in a separate study; here they serve only as candidates
+and evidence for configuring the fine-tuning.
 
 \paragraph{Research questions.}
 \begin{description}
-\item[RQ1 (rule, alternatives and configuration choices).] How can the configuration
-be chosen per model from validation tasks alone, how does the pre-specified objective
-compare with alternative selection criteria on the same candidates, and which
-configuration choices matter, beginning with the learning rate?
-\item[RQ2 (pre-specified evaluation).] Under the selection rule, how do the six
-approaches compare on held-out test tasks in a pre-specified replication with new
-training runs?
-\item[RQ3 (safety and usefulness).] Which selected configurations refactor, and which
-are safe because they leave the code unchanged?
+\item[RQ1 (sensitivity).] How do the learning rate and the regularization strength affect
+whether a fine-tuned code model breaks the code and whether it refactors, per model and
+approach?
+\item[RQ2 (selection).] What evidence does selecting the rate and the strength need: which
+criteria choose safe configurations, and what does a validation set with executable tests
+add?
+\item[RQ3 (comparison).] Configured in this way, how do the approaches compare on held-out
+test tasks, and which of the selected configurations actually refactor?
 \end{description}
 
 \paragraph{This study.}
-We configure six approaches per model: a one-layer residual edit (the \emph{small
-edit}), the same edit at three layers (\emph{three edits}) and all-layer LoRA
-\citep{hu2022lora}, each trained plain or with an activation-alignment regularizer, the \emph{alignment
-term} (Section~\ref{sec:approaches-bg}). The four models are Qwen2.5-Coder-3B and
--7B (Qwen-3B, Qwen-7B), StarCoder2-3B (StarCoder2) and Granite-3B (Granite). Selection
-sees 30 validation tasks $V$; every result is reported on 36 held-out test tasks $T$.
+We define six approaches: a one-layer residual edit (the \emph{small edit}), the same edit
+at three layers (\emph{three edits}) and all-layer LoRA \citep{hu2022lora}, each trained
+plain or with an activation-alignment regularizer, the \emph{alignment term}
+(Section~\ref{sec:approaches-bg}). Each approach gets its own configuration space: the
+learning rate for all, the strength for the regularized ones. The four models are
+Qwen2.5-Coder-3B and -7B (Qwen-3B, Qwen-7B), StarCoder2-3B (StarCoder2) and Granite-3B
+(Granite). Selection within an approach sees 30 validation tasks $V$; every result is
+reported on 36 held-out test tasks $T$.
 
 \paragraph{Contributions.}
 \begin{enumerate}
-\item \emph{Whether the selected model breaks the code tracks the learning rate its
-criterion picks} (post hoc re-analysis, RQ1): three criteria without the safety check
-pick higher rates and leave 10, 11 and 5 (of 5 scorable) of 16 candidate groups unsafe
-on $T$, against 6 for the lowest learning rate among the settings safe on $V$.
-\item \emph{The lowest safe learning rate matches or beats the pre-specified objective,
-and only the executable check shows where nothing is safe} (post hoc re-analysis, RQ1): its picks pass 62.2\%
-of the test tasks on average against 58.7\%, and only the check reveals the 4 groups in
-which nothing searched is safe.
-\item \emph{Above $10^{-4}$ a higher rate lowers safety on every model, and the other
-choices still matter} (configuration studies, RQ1; of 17 hypotheses, 5 supported, 10
-not supported, 2 not resolved): at one rate the trained layer alone moves the neutral pass
-rate from 2.8\% to 88.9\%.
-\item \emph{Under the rule, only the regularized one-layer edit is safe on all four
-models} (pre-specified replication, RQ2); plain LoRA is safe on two, and the
+\item \emph{The learning rate decides most of whether the code breaks} (RQ1): above
+$10^{-4}$ a higher rate lowers the neutral pass rate on all four models, on Qwen-3B a lower
+rate trained longer does not stand in for a higher one, and in the replication's grids the
+rate accounts for more of the variation in safety than the regularization strength in all
+11 grids (post hoc), while the strength decides safety among the rates that leave a
+choice.
+\item \emph{Selection needs an executable check} (RQ2, post hoc re-analysis): three
+criteria without the safety check pick higher rates and leave 10, 11 and 5 (of 5 scorable)
+of 16 candidate groups unsafe on $T$, against 6 for the lowest learning rate among the
+settings safe on $V$; only the check reveals the 4 groups in which nothing searched is
+safe. That the lowest safe rate also passed more test tasks than our pre-specified
+objective (62.2\% against 58.7\%) is an observation, not a validated rule.
+\item \emph{Configured per approach, only the regularized one-layer edit is safe on all
+four models} (pre-specified replication, RQ3); plain LoRA is safe on two, and the
 regularizer helps LoRA on none.
-\item \emph{Safe can mean inert} (post hoc, RQ3): on StarCoder2 and Granite the
-selected edit returns the base model's own output for 89\% and 97\% of the prompts not
-asking for refactoring.
+\item \emph{Safe can mean inert} (post hoc, RQ3): on StarCoder2 and Granite the selected
+edit returns the base model's own output for 89\% and 97\% of the prompts not asking for
+refactoring.
 \end{enumerate}

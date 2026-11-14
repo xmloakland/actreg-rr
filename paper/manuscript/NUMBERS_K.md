@@ -968,3 +968,20 @@ The 0.031 strict-refactor reading moved from 04b to 08 construct validity (same 
 ## Round 9 (2026-11-05, night): prose revised to the standard of the earlier paper
 
 Wording only; no number added, removed or reattached (checked by script against the pre-rewrite copy and this file). The Qwen-3B example 0.46 / 0.79 (base 0.61) in Sections 1 and 4 comes from rule_compare.json confirm_oos, qwen3b plain edit (1e-3: 0.463, 1e-4: 0.787, base 0.611). The run date of the replication moved to supplement section S3 (deviations).
+
+## Round 10 (2026-11-13): configuration limited to the learning rate and the regularization strength (Dr. Kim)
+
+Restructured as Steps A-D (03_setting); RQ1 sensitivity (04_rq1_sens), RQ2 selection (05_rq2_select, from the former
+04_rq1_rule + 04a), RQ3 comparison (06_rq3_compare, from the former 05 + 06). Removed from main text and supplement:
+factor study K3-K8, top-k study S6, single-layer study S7, LoRA rank study, the "layer needs selecting" claims (the layer
+check is now a threat). Every kept number moved unchanged. Pre-revision state: tag pre-lr-lambda-focus. New numbers:
+
+| number(s) as written | source |
+|---|---|
+| Table tab:lamlr (every cell); "in all 11 grids" (eta2_lr > eta2_lam, neutral pass); "in 10" (refactoring score, StarCoder2 three edits the exception) | runs_gap/lamlr/lam_lr_sens.md / .json (`python -m actreg2.lam_lr_sens`, reads runs_confirm/CONFIRM_RESULTS.json) |
+| "9 to 69 points" (range over lr), "7 to 40 points" (range over lambda) | lam_lr_sens: range_lr min 0.093 max 0.685; range_lam min 0.074 max 0.400 |
+| 24 / 15 / 8 safe settings at 1e-4 / 3e-4 / 1e-3 | lam_lr_sens safe_by_lr summed over the 11 rows |
+| StarCoder2 regularized edit safe by lambda 1, 2, 2; Granite regularized LoRA none safe | lam_lr_sens safe_by_lam |
+| transferred setting as safe on StarCoder2 and Granite (78%, 100% of T) | gen/confirm_test.tex rows "Small edit, regularized, transferred" (0.78, 1.00) |
+| plain edit at 3e-4 not safe on StarCoder2 (0.26 vs 0.76) and Granite (0.25 vs 1.00) | supplement tab:grid (supp_rq1.tex) |
+| one task of 30 = 3.3 points | arithmetic 1/30 |

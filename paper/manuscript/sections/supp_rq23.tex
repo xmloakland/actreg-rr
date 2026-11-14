@@ -1,5 +1,5 @@
 %% Moved verbatim from the main paper at the round-7 cut (2026-11-05); labels kept.
-\section{RQ2 and RQ3 in full}\label{sec:supp-rq23}
+\section{RQ3 in full}\label{sec:supp-rq23}
 The main paper summarizes this material. Section, table and equation numbers without the prefix S refer to the main paper.
 
 \subsection{Exploratory evaluation on the test tasks}\label{sec:explore}
@@ -123,9 +123,8 @@ directive joint-win (0.74 against 0.57); on Qwen-7B a single regularized edit
 reaches 0.20 at the probe layer, the base model's rate, against 0.62 at a quarter
 depth and 0.58 at half depth, where its directive joint-win is 0.92. The plain edit
 is unsafe at every depth on StarCoder2 and Granite. The check is descriptive, on $V$
-with three seeds; it says that the layer is a quantity the rule should select
-(step 2 of Section~\ref{M-sec:rule} fixed it per model in advance), not which layer
-the rule would have selected.
+with three seeds; it shows that the results hold for the fixed layer
+(Section~\ref{M-sec:config-space}), not which layer a search would have selected.
 
 \subsection{The replication's deviations and cost}\label{sec:confirm-res-deviations-full}
 

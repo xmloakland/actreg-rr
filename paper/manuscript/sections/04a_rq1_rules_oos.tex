@@ -46,7 +46,7 @@ Rule & Groups & $T$ pass & $T$ joint-win & Regret pass & Regret joint-win & Unsa
 \end{tabular}}
 \end{table}
 
-\paragraph{The lowest safe rate beats the objective on test pass.}
+\paragraph{In this re-analysis the lowest safe rate passed more test tasks than the objective.}
 Averaged over the 16 groups, the picks of the lowest safe learning rate pass 62.2\%
 $[52.1, 73.1]$ of the test tasks under the neutral prompt, against 58.7\%
 $[49.2, 69.1]$ for the pre-specified objective: a paired difference of $+3.5$
@@ -55,7 +55,7 @@ percentage points $[0.3, 7.9]$, with a refactoring score not measurably lower
 the objective takes the higher rate, $3\times10^{-4}$, for a higher refactoring score on
 $V$, and the lowest safe rate passes more test tasks in 5 of the 6.
 
-\paragraph{Criteria without the safety check pick higher rates and break code.}
+\paragraph{Three criteria without the safety check pick higher rates and break code.}
 Usefulness only leaves 10 groups unsafe on $T$ and the lowest training loss 11, against
 6 for the lowest safe rate; the inherited criterion, with an outcome in 5 groups, leaves
 all 5 unsafe (Table~\ref{tab:rules-oos}). What separates the rules is mostly the

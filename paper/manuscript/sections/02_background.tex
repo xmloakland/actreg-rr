@@ -57,8 +57,8 @@ Qwen2.5-Coder-3B, with eight runs per condition, carried it without tuning to th
 other models, and named per-model calibration as work for a confirmatory study; its
 findings hold at its setting (Section~\ref{sec:repl-changes}). From it we inherit the probe layer and the frozen probe of each model, the loss, the
 form of the gate, the 90-pair training corpus, 30 benchmark tasks and the outcome
-metric. New are the per-model gate threshold, the per-model choice of $\lambda$, the
-learning rate and the edited layers; LoRA and the three-edit variant; 36 new benchmark
+metric. New are the per-model gate threshold, the per-model choice of $\lambda$ and the
+learning rate; LoRA and the three-edit variant; 36 new benchmark
 tasks; the run-level definition of the collapse; and the selection rule and its
 comparison with alternatives. The prompt wording and the decoding differ from that
 study's (Section~\ref{sec:data-bench}): under them the Qwen-3B base model passes 57\%
@@ -80,7 +80,7 @@ report expected performance as a function of the number of configurations tried.
 code models, parameter-efficient fine-tuning has been compared across methods and sizes
 with the configuration chosen per method on a development set
 \citep{weyssow2025peftcode}. None of these works treats a functional-correctness check
-as part of the selection, the gap RQ1 addresses. Forgetting has also been countered by
+as part of the selection, the gap RQ2 addresses. Forgetting has also been countered by
 restraining important parameters \citep{kirkpatrick2017ewc}, and fine-tuning on benign
 data can erode a base model's safety behavior \citep{qi2024finetuning}.
 
@@ -92,9 +92,7 @@ representations have been used for robustness to harmful inputs
 \citep{zou2024circuitbreakers}, to keep safety behavior during fine-tuning
 \citep{wu2025safetyprobe}, and to align hidden states during reinforcement learning
 \citep{wang2026rightmakesmight}; read by a probe, they have also set an output
-regularizer's strength \citep{goel2026staysafe}. None asks how such a constraint must
-be configured per model. Layer choice rests on probing \citep{alain2016probes}, whose
-accuracy can overstate what a layer encodes \citep{hewitt2019control}.
+regularizer's strength \citep{goel2026staysafe}. None asks how the strength of such a constraint must be set per model.
 
 \paragraph{Refactoring with language models.}
 Generated code carries code smells \citep{siddiq2022smells} and maintainability issues
