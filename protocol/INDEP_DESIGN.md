@@ -1,0 +1,75 @@
+# Independent configuration and an insulated test of the selection rules (design, frozen before any run)
+
+Date: 2026-11-20. Module: `harness/actreg2/indep.py` (runs), `harness/actreg2/indep_report.py` (analysis).
+Output tree: `indep_runs/` (new; no earlier tree is read for outcomes or written).
+
+## Why
+
+Dr. Kim's documents of 2026-11-10/13 (`D:\se_quality\feedback`) ask:
+
+1. Revised proposal, sections 3 and 5: the three-edit approach is tried only when one edit has no safe
+   setting (an approach-transition policy). "Alternatively, configure each approach independently before
+   comparing approaches ... otherwise, additional experiments would be required."
+2. Evaluation, section 2.3: the lowest-safe-learning-rate criterion "was developed through post hoc
+   analysis. Its apparent advantage was not independently established in new training runs or an
+   experimental setting insulated from the outcomes that informed the rule."
+3. Evaluation, section 2.1: the unconstrained lowest rate gives almost the same result as the lowest safe
+   rate.
+4. Annotation p2: "Why 3? why not 4, 5, or any other numbers? It should be justified."
+
+## Runs
+
+- Models: qwen3b, sc2_3b, granite3b, qwen7b. Base model on all 66 tasks, both prompts (deterministic).
+- Approaches, each configured on its own (no escalation): one edit at the probe layer, and three edits
+  (layers of the replication: hidden indices qwen3b 16/21/26, sc2_3b 16/22/26, granite3b 6/11/16,
+  qwen7b 14/20/26), each plain and regularized. 4 groups per model, 16 groups.
+- Grid per group: plain lr {1e-4, 3e-4, 1e-3}; regularized lambda {1, 3, 10} x the same lr. 12 settings
+  per edit count, 24 per model.
+- Seeds 800, 801, 802 (never used before in this repository). Training otherwise as the replication
+  (200 steps, Adam, batch 1, gate 0.19, 90 synthetic pairs).
+- Phase 1: every setting x seed is trained and scored on the 30 validation tasks V, both prompts.
+- Decision (CPU, written once to `<model>/selected.json`): the seven rules below are applied to each group
+  from V outcomes and training losses only.
+- Phase 2: every setting picked by at least one rule in a group is scored on the 36 test tasks T, both
+  prompts, from the same three runs.
+- Phase 3 (number of edits, descriptive): at the setting the pre-specified objective picks for each
+  three-edit group, edits at 2 and 4 layers with the same spacing ending at the probe layer (hidden
+  indices: qwen3b 21/26 and 11/16/21/26; sc2_3b 22/26 and 10/16/22/26; granite3b 11/16 and 1/6/11/16;
+  qwen7b 20/26 and 8/14/20/26), seeds 800-802, scored on V and T; the one-edit setting at the same
+  (lambda, lr) is scored on T as well, so that 1, 2, 3 and 4 edits are compared on the same seeds.
+
+## Rules (definitions of `harness/analysis/rule_compare_rules.py`, unchanged)
+
+R-proposed (pre-specified objective), R-rewrite, R-safety, R-usefulness, R-lowlr (unconstrained lowest
+rate), R-lowlr-safe (lowest safe rate), R-loss (lowest final training loss). Safe: mean V neutral pass
+>= base V neutral pass - 0.05. Unsafe on T: mean T neutral pass < base T neutral pass - 0.05.
+
+## Hypotheses (fixed before any run)
+
+- H1 (primary; item 2). Over the 16 groups, the picks of R-lowlr-safe pass more T tasks under the neutral
+  prompt than the picks of R-proposed: paired percentile bootstrap over groups (2,000 draws, seed 0);
+  supported if the 95% interval of the mean difference lies above zero.
+- H2 (item 2). R-lowlr-safe leaves fewer groups unsafe on T than R-usefulness and fewer than R-loss.
+  Supported if both counts are strictly lower.
+- H3 (the check). In every group where no setting is safe on V, the fallback pick is also unsafe on T.
+  Supported if this holds in all such groups (not evaluable if there is none).
+
+## Descriptive (no hypothesis)
+
+- R-lowlr minus R-lowlr-safe on T pass and T joint-win (item 3).
+- Each approach configured on its own (item 1): which groups have a safe setting on V; the R-proposed
+  picks of one and three edits compared on T (pass, joint-win), paired by seed.
+- Number of edits 1-4 at the same setting (item 4).
+- Collapse is reported with the relative line (a run is collapsed when its T neutral pass is below half
+  of the base model's T neutral pass) and with the earlier 30% line.
+
+## Not done, and why
+
+- LoRA is not re-run: it was already configured on its own (no transition policy applies to it), and its
+  grid would double the cost. The insulated rule test therefore covers the two edit approaches.
+- The test stage of the replication (20 new seeds per pick) is not repeated: picks are scored from their
+  own three runs, as in the paper's same-source comparison.
+
+## Estimated cost
+
+About 15 GPU-hours for phase 1, about 6 for phase 2, about 6 for phase 3 (RTX 3090).
