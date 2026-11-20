@@ -235,19 +235,28 @@ def dry_run() -> dict:
     return out
 
 
-def _take_stale_lock() -> None:
-    """Remove the GPU lock only when it was left by an earlier indep process that no longer runs."""
+def _take_over_stale_lock() -> bool:
+    """If the GPU lock was left by an earlier indep process that no longer runs, take it over by
+    rewriting its owner file (no deletion); return True. False if there is no such lock."""
     from .gap_rank import LOCK_DIR
     own = os.path.join(LOCK_DIR, "owner.txt")
     if not os.path.exists(own):
-        return
+        return False
     txt = open(own, encoding="utf-8").read()
     pid = int(txt.split()[1]) if txt.startswith("pid ") else -1
     alive = os.system('tasklist /FI "PID eq %d" | find "%d" >NUL' % (pid, pid)) == 0
-    if "actreg_rr indep" in txt and not alive:
-        os.remove(own)
-        os.rmdir(LOCK_DIR)
-        print("[indep] removed the stale lock of pid %d" % pid, flush=True)
+    if "actreg_rr indep" not in txt or alive:
+        return False
+    with open(own, "w", encoding="utf-8") as f:
+        f.write("pid %d\npurpose actreg_rr indep\nsince %s\n(taken over from dead pid %d)\n"
+                % (os.getpid(), time.strftime("%Y-%m-%d %H:%M:%S"), pid))
+    print("[indep] took over the lock left by dead pid %d" % pid, flush=True)
+    return True
+
+
+def _release(lock_dir: str) -> None:
+    os.remove(os.path.join(lock_dir, "owner.txt"))
+    os.rmdir(lock_dir)
 
 
 def _commit() -> str:
@@ -286,9 +295,15 @@ def main(argv=None):
         if a.no_lock:
             rc = run_all(frozen, a.max_hours, models, a.phase)
         else:
-            _take_stale_lock()
-            with gpu_lock("actreg_rr indep"):
-                rc = run_all(frozen, a.max_hours, models, a.phase)
+            from .gap_rank import LOCK_DIR
+            if _take_over_stale_lock():
+                try:
+                    rc = run_all(frozen, a.max_hours, models, a.phase)
+                finally:
+                    _release(LOCK_DIR)
+            else:
+                with gpu_lock("actreg_rr indep"):
+                    rc = run_all(frozen, a.max_hours, models, a.phase)
         print("=== end %s exit %d" % (time.strftime("%Y-%m-%d %H:%M:%S"), rc), flush=True)
         sys.exit(rc)
     ap.error("nothing to do")
