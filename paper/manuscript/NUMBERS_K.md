@@ -1018,4 +1018,4 @@ of that JSON; each entry holds `abs30` and `rel50`. Generated tables are regener
 
 | Number (where) | Source | Command |
 |---|---|---|
-| +51 pp at 1e-3, 24 of 24 pairs; +23 pp at 3e-4; lowers two models at 1e-4 (03_setting.tex Training data; cited, not this study's result) | companion paper D:\actreg3\paper\manuscript\sections\05_cause.tex lines 14-16 (51.4, [44.3, 57.9]) and 63-64 (8.8 at 1e-4, lower on Qwen-3B and StarCoder2; 23.4 at 3e-4) | quoted; the companion repository's NUMBERS_C.md traces them |
+| +51 pp at 1e-3, 24 of 24 pairs; +23 pp at 3e-4; lowers two models at 1e-4 (03_setting.tex Training data; cited, not this study's result) | companion paper D:\actreg3\paper\manuscript\sections\05_cause.tex lines 13-16 (51.4, [44.3, 57.9]), 62-64 and 71-76 (descriptive order x rate pattern) (8.8 at 1e-4, lower on Qwen-3B and StarCoder2; 23.4 at 3e-4) | quoted; the companion repository's NUMBERS_C.md traces them |

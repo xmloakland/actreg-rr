@@ -63,7 +63,8 @@ without an activation regularizer \citep{actreg}), each with its own configurati
 space, choose configurations on 30 validation tasks with executable tests and evaluate
 them on 36 held-out test tasks. A configuration is safe when its pass rate under a prompt
 not asking for refactoring is at most 5 percentage points below the base model's.
-(1)~Above a rate of $10^{-4}$ a higher rate lowers that pass rate on every model, and in
+(1)~With training targets that list the public class last, as ours do, above a rate of
+$10^{-4}$ a higher rate lowers that pass rate on every model, and in
 the replication's grids the rate accounts for more of the variation in safety than the
 regularization strength in all 11 grids; the strength decides safety among the rates
 that leave a choice.

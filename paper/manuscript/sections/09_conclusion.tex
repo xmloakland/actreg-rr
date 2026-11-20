@@ -1,8 +1,8 @@
 \section{Conclusion}\label{sec:conclusion}
 
 Configuring the fine-tuning of a code model comes down, in this study, to two quantities
-and one check. The learning rate decides most of whether the fine-tuned model breaks the
-code: above $10^{-4}$ a higher rate lowers the neutral pass rate on all four models (on
+and one check. With training targets that list the public class last, the learning rate
+decides most of whether the fine-tuned model breaks the code: above $10^{-4}$ a higher rate lowers the neutral pass rate on all four models (on
 Granite only weakly), and in
 the replication's grids it accounts for more of the variation in safety than the
 regularization strength in every grid; the strength decides safety among the rates that

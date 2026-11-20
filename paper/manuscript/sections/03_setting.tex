@@ -54,13 +54,15 @@ four methods, 33 three clusters and six methods. The generator's names share not
 with the benchmark tasks. The earlier study selected its settings on a development
 split of 24 further pairs from the same generator, by the highest joint-win under the
 neutral prompt; we use this split only for that criterion, the \emph{inherited rule}.
-Every target lists the helper classes first and the public class last. A companion
-study \citep{collapse} found that this order is a cause of the collapse and that its
-effect depends on the learning rate: listing the public class first raises the neutral
-pass rate by 51 percentage points at $10^{-3}$ (24 of 24 paired runs) and by 23 points at
-$3\times10^{-4}$, and lowers it on two models at $10^{-4}$. We therefore hold the training
-data fixed in their original order, the condition under which the earlier study's
-setting was chosen, and the safe rates found here are conditional on it.
+Every target lists the helper classes first and the public class last; the order came
+with the inherited corpus. A companion study \citep{collapse} found that this order is a
+cause of the collapse: listing the public class first raises the neutral pass rate by 51
+percentage points at $10^{-3}$ (24 of 24 paired runs) and by 23 points at
+$3\times10^{-4}$, and lowers it on two models at $10^{-4}$. In that study the pass rate
+falls with the learning rate mainly under the original order, a pattern it describes but
+did not test as an interaction. We keep the corpus as inherited, so every result here
+holds for targets that list the public class last, and with targets in the other order
+the learning rate may matter less for safety.
 
 \paragraph{Benchmark.}
 The benchmark has 66 refactoring tasks. Each is a self-contained Python class whose
@@ -98,7 +100,10 @@ pass rate by changing nothing, as the Granite base model does. A training run is
 \emph{collapsed} when its neutral pass rate is below half the base model's on the same
 tasks. A fixed line would call a weak base model collapsed: Qwen-7B's base model passes
 20\%, below a line of 30\%. On the 66 tasks the line is 30\%, 38\%, 50\% and 10\% for
-Qwen-3B, StarCoder2, Granite and Qwen-7B, and on $T$ 31\%, 39\%, 50\% and 10\%. The
+Qwen-3B, StarCoder2, Granite and Qwen-7B, and on $T$ 31\%, 39\%, 50\% and 10\%. Half
+is a convention: the pass rates of the runs spread over the whole range without a gap, so
+any line is arbitrary, and the line only counts runs; every comparison in this paper is a
+difference in pass rate or the safety margin. The
 replication's design fixed a line of 30\%; where its count differs, it is given beside.
 The \emph{protection} is the
 difference in neutral pass rate between training with the alignment term and plain

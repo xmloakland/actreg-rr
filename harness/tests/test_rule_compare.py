@@ -35,7 +35,8 @@ def _setting(lam, lr, v_pass, v_joint, v_unch, t_pass, t_joint, fam="edit@probe"
     row = [v_pass, v_joint, v_unch, t_pass, t_joint, 0.0, 3.0, 2.0, 0.0, loss]   # red_sum 3 over 2 passing
     return {"key": ["m", fam, "probe", "sel", lam, lr], "model": "m", "fam": fam, "lam": lam,
             "lr": lr, "three": "." in fam, "layers": D.layers_of("qwen3b", fam),
-            "seeds": list(range(n)), "n": n, "runs": np.array([row] * n, float)}
+            "seeds": list(range(n)), "n": n, "runs": np.array([row] * n, float),
+            "line_T": D.collapse_line(0.80)}   # base T pass of the toy groups
 
 
 def _toy():
@@ -357,3 +358,10 @@ def test_real_build_is_deterministic_on_one_model():
     g = a["models"]["sc2_3b"]["groups"]["edit + ActReg"]
     assert g["bootstrap"]["R-proposed"]["B"] == R.B_BOOT
     assert 0 <= g["bootstrap"]["R-proposed"]["share_full_pick"] <= 1
+
+
+def test_collapse_line_is_strictly_below_half_the_base():
+    """A run passing exactly half of the base model's tasks is not collapsed (StarCoder2: 28/36 -> 14/36)."""
+    line = D.collapse_line(28 / 36)
+    assert not (14 / 36 < line)
+    assert 13 / 36 < line
