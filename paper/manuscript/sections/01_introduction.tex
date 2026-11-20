@@ -6,7 +6,7 @@ remedy is to fine-tune the model on examples of good refactorings. But a model
 fine-tuned to refactor can also rewrite code it was not asked to refactor, and the
 rewrites can fail tests that the original passed. We call a training run
 \emph{collapsed} when, under a prompt that asks for a rewrite but not for refactoring,
-its outputs pass the tests of fewer than 30\% of the tasks
+its outputs pass the tests of fewer than half as many tasks as the base model's
 (Section~\ref{sec:outcomes}).
 
 \paragraph{The configuration problem.}

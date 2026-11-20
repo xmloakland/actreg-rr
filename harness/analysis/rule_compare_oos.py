@@ -137,7 +137,7 @@ def t_summary(t: dict, base_t: list) -> dict:
     seeds = [s for s, pr in sorted(t["seeds"].items()) if "neutral" in pr and "directive" in pr]
     return {"cell": t["cell"], "source": t.get("source", "confirm"), "seeds": seeds,
             "n_T": int(a.shape[0]), "T_neutral": float(a[:, 0].mean()),
-            "T_directive": float(a[:, 1].mean()), "collapsed": float((a[:, 0] < D.COLLAPSE).mean()),
+            "T_directive": float(a[:, 1].mean()), "collapsed": float((a[:, 0] < D.collapse_line(float(np.mean([r[0] for r in base_t])))).mean()),
             "unchanged": float(a[:, 2].mean()),
             "lcom4": float(a[:, 3].sum() / red_n) if red_n else float("nan"),
             "n_passing_scored": int(red_n), "n_passing_unscored": int(a[:, 5].sum())}

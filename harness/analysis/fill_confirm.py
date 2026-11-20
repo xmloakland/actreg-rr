@@ -24,6 +24,20 @@ TEST_ROWS = [("edit_plain", "Small edit, plain"), ("edit_actreg", r"Small edit, 
              ("lora_actreg", r"LoRA, regularized"),
              ("edit_transferred", r"Small edit, regularized, transferred")]
 P = r"\PCELL"
+# Collapsed runs: rel50 = T neutral pass below half the base model's T neutral pass (the definition
+# of the text); the design fixed abs30 (< COLLAPSE_ABS), stored as n_collapsed in the report and
+# shown in parentheses where it differs. COLLAPSE_DEF = "abs30" restores the registered column.
+COLLAPSE_DEF = "rel50"
+COLLAPSE_ABS = 0.30
+EPS = 1e-9
+
+
+def collapsed_cell(t: dict, base_t: float) -> str:
+    """Collapsed-run count of a test condition: rel50 count, registered abs30 count beside."""
+    if COLLAPSE_DEF == "abs30":
+        return "%d" % t["n_collapsed"]
+    rel = sum(v < 0.5 * base_t - EPS for v in t["runs"]["neutral_pass"].values())
+    return "%d" % rel if rel == t["n_collapsed"] else "%d (%d)" % (rel, t["n_collapsed"])
 
 
 def f2(x: float) -> str:
@@ -86,9 +100,9 @@ def table_test(R: dict) -> str:
                 L.append(" & %s & %s & %s & %s & %s \\\\" % (label, P, P, P, P))
                 continue
             dj = list(t["runs"]["directive_joint"].values())
-            L.append(" & %s & %d & %s (%s) & %d & %s (%s) \\\\" % (
+            L.append(" & %s & %d & %s (%s) & %s & %s (%s) \\\\" % (
                 label, t["n"], f2(t["T_neutral_pass"]), f2(t["T_neutral_pass_sd"]),
-                t["n_collapsed"], f2(t["T_directive_joint"]), f2(st.stdev(dj))))
+                collapsed_cell(t, b["T_neutral_pass"]), f2(t["T_directive_joint"]), f2(st.stdev(dj))))
         L.append(r"\midrule" if i < len(MODELS) - 1 else r"\bottomrule")
     return "\n".join(L)
 

@@ -114,9 +114,10 @@ neutral pass rate is read only as safety, with the directive joint-win and, in R
 the share of unchanged outputs. Empty, unparseable or classless outputs count as failures, and decoding
 stops after 448 new tokens, so the pass rate does not separate a rewrite that changes
 behavior from one that is cut off.
-The collapse threshold of 0.30 is absolute, so on
-Qwen-7B, whose base model passes 0.20, a run can count as collapsed without
-fine-tuning having made it worse. Decoding uses the repetition penalty shipped with
+A run is collapsed below half its base model's neutral pass rate. A fixed line of 0.30,
+which the replication's design used, would count a Qwen-7B run as collapsed without
+fine-tuning having made it worse, since that base model passes 0.20; the counts at the
+registered line are given beside the new ones, and no test or selection uses either. Decoding uses the repetition penalty shipped with
 each checkpoint, 1.10 on Qwen-7B and 1.05 on Qwen-3B (Section~\ref{M-sec:data-bench}),
 whereas the inherited code pinned it at 1.0; its audit records that the shipped
 penalty lowers Qwen-7B's base neutral pass rate substantially, so every result on

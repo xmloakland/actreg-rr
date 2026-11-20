@@ -25,7 +25,10 @@ CONTRASTS = [("actreg_minus_plain_edit", r"(a) Regularized $-$ plain small edit"
              ("edit_actreg_vs_base", r"Regularized $-$ base / prompt", False),
              ("lora_plain_vs_base", r"Plain LoRA $-$ base / prompt", False),
              ("edit_sham_vs_base", r"Sham $-$ base / prompt", False)]
-COLLAPSE = 0.30
+COLLAPSE = 0.30      # abs30, the absolute line of the first rounds
+COLLAPSE_REL = 0.5   # rel50: below half the base model's T neutral pass (the definition of the text)
+COLLAPSE_DEF = "rel50"
+EPS = 1e-9
 
 
 def f2(x: float) -> str:
@@ -53,15 +56,17 @@ def where_tex(where: str) -> str:
     return where
 
 
-def collapsed(cells: str, cell: str) -> tuple[int, int]:
-    """Runs of a test condition whose neutral pass rate on T is below COLLAPSE."""
+def collapsed(cells: str, cell: str, base_t: float) -> tuple[int, int]:
+    """Runs of a test condition whose neutral pass rate on T is below the collapse line
+    (COLLAPSE_DEF: rel50 = COLLAPSE_REL x the base model's T neutral pass, abs30 = COLLAPSE)."""
+    line = COLLAPSE if COLLAPSE_DEF == "abs30" else COLLAPSE_REL * base_t - EPS
     vals = []
     for p in glob.glob(os.path.join(cells, "cfT*__neutral.json")):
         with open(p, encoding="utf-8") as f:
             d = json.load(f)
         if d["meta"]["job"]["cell"] == cell:
             vals.append(d["summary"]["pass"])
-    return sum(v < COLLAPSE for v in vals), len(vals)
+    return sum(v < line for v in vals), len(vals)
 
 
 def table_test(R: dict, cells: str) -> str:
@@ -76,7 +81,7 @@ def table_test(R: dict, cells: str) -> str:
         sel = "--" if a == "edit_sham" else "%s / %s" % (f2(pk["V_neutral_pass"]),
                                                          f2(pk["V_directive_joint"]))
         lam = "--" if t["lam"] == 0 else "%g" % t["lam"]
-        n_c, n = collapsed(cells, "test2." + a)
+        n_c, n = collapsed(cells, "test2." + a, base["T_neutral_pass"])
         L.append(r"%s & %s & %s & %s & %s & %s (%s) & %d/%d & %s (%s) \\"
                  % (label, where_tex(t["where"]), lam, lr_tex(t["lr"]), sel,
                     f2(t["T_neutral_pass"]), f2(t["T_neutral_pass_sd"]), n_c, n,

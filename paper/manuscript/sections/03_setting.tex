@@ -88,7 +88,12 @@ but not to refactor. The \emph{refactoring score}, the directive joint-win, is t
 of tasks whose output under the directive prompt passes the test and is more cohesive;
 it measures \emph{usefulness}. Both are needed, because a model can reach a high neutral
 pass rate by changing nothing, as the Granite base model does. A training run is
-\emph{collapsed} when its neutral pass rate is below 30\%. The \emph{protection} is the
+\emph{collapsed} when its neutral pass rate is below half the base model's on the same
+tasks. A fixed line would call a weak base model collapsed: Qwen-7B's base model passes
+20\%, below a line of 30\%. On the 66 tasks the line is 30\%, 38\%, 50\% and 10\% for
+Qwen-3B, StarCoder2, Granite and Qwen-7B, and on $T$ 31\%, 39\%, 50\% and 10\%. The
+replication's design fixed a line of 30\%; where its count differs, it is given beside.
+The \emph{protection} is the
 difference in neutral pass rate between training with the alignment term and plain
 training of the same approach at the same learning rate.
 

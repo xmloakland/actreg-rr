@@ -17,7 +17,7 @@ the main study's hypotheses and are descriptive).
 \caption{The small edit on four models under the inherited rule (main study,
 $\lr=10^{-3}$; $\lambda$ chosen by development joint-win, for Qwen-3B as inherited). 66
 tasks; 60 runs for Qwen-3B, 24 for the others. Base, Plain, Regularized: neutral pass
-rate. Collapsed: runs with a neutral pass rate below 0.30. Protection: regularized minus
+rate. Collapsed: runs with a neutral pass rate below half the base model's. Protection: regularized minus
 plain, neutral pass, paired over seeds, with 95\% CI.}
 \label{tab:transfer}
 \centering\footnotesize
@@ -29,9 +29,9 @@ Model & Base & $\lambda$ & Plain & Collapsed & Regularized & Protection & Regula
 Qwen-3B & 0.59 & 3 & 0.40 & 26/60 & 0.74 & $+0.35$ $[0.27, 0.42]$ & $+0.07$ $[0.01, 0.13]$ \\
 StarCoder2-3B & 0.76 & 0.3 & 0.15 & 23/24 & 0.23 & $+0.08$ $[0.03, 0.13]$ &
   $+0.05$ $[-0.00, 0.11]$ \\
-Granite-3B & 1.00 & 1 & 0.28 & 12/24 & 0.37 & $+0.09$ $[0.01, 0.17]$ &
+Granite-3B & 1.00 & 1 & 0.28 & 22/24 & 0.37 & $+0.09$ $[0.01, 0.17]$ &
   $+0.09$ $[0.03, 0.16]$ \\
-Qwen-7B & 0.20 & 1 & 0.04 & 24/24 & 0.06 & $+0.02$ $[0.00, 0.04]$ &
+Qwen-7B & 0.20 & 1 & 0.04 & 23/24 & 0.06 & $+0.02$ $[0.00, 0.04]$ &
   $-0.05$ $[-0.08, -0.02]$ \\
 \bottomrule
 \end{tabular}

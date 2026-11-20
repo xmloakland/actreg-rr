@@ -63,7 +63,7 @@ the prompt alone. \emph{The regularized small edit} is the only approach safe on
 four models: non-inferior to the base model on each, with a lower bound of $-1$ point or
 above; on StarCoder2 and Granite this safety goes with inertness (Section~\ref{sec:rq3-inert}).
 \emph{The plain small edit} is safe on Qwen-3B and, with three edits, on Qwen-7B, and
-unsafe on StarCoder2, where 16 of its 20 runs collapse, and on Granite, where it had no
+unsafe on StarCoder2, where all 20 of its runs collapse (16 at the registered 30\% line), and on Granite, where it had no
 safe setting on $V$. \emph{Plain LoRA} is safe on the two Qwen models and unsafe on
 StarCoder2, although its setting was safe on $V$, and on Granite. \emph{Regularized
 LoRA} is safe on Qwen-7B only: adding the regularizer to LoRA lowers the pass rate on
@@ -73,7 +73,8 @@ three models and barely changes it on StarCoder2.
 \caption{Pre-specified replication: test tasks $T$, each condition at the setting of
 Table~\ref{tab:confirm-select}, 20 runs. Mean (SD) over runs. Neutral pass and directive
 joint-win (the refactoring score) as shares of the 36 tasks. Collapsed: runs with
-neutral pass below 0.30. Sham: random orthogonal direction at the setting of the small
+neutral pass below half the base model's on $T$; in parentheses, the count at the
+design's line of 0.30 where it differs. Sham: random orthogonal direction at the setting of the small
 edit with the alignment term. Transferred: that edit at the setting selected for Qwen-3B. On
 Qwen-7B the plain small edit has three edits (the rule's escalation) and the regularized
 one has one.}
@@ -135,8 +136,8 @@ tasks are all easy.
 
 \paragraph{Answer to RQ3.}
 Configured per approach on $V$, only the regularized one-layer edit is non-inferior to the
-base model on all four models (on Qwen-7B with 8 of its 20 runs collapsed, against a base
-model that passes 19\%), on StarCoder2 and Granite while mostly returning the base model's
+base model on all four models (on Qwen-7B with none of its 20 runs collapsed, 8 at the registered 30\% line, against a
+base model that passes 19\%), on StarCoder2 and Granite while mostly returning the base model's
 output. The plain edit is safe on Qwen-3B and, with three edits, on Qwen-7B; plain LoRA on
 the two Qwen models; and adding the regularizer to LoRA helps on no model. The safety
 check does not distinguish a model that rewrites and still passes (Qwen-3B) from one that

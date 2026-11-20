@@ -197,7 +197,8 @@ Secondary & With intervals, no correction: non-inferiority of each selected sett
   against the prompt alone; regularized minus sham; own minus transferred setting; LoRA
   with the alignment term minus plain LoRA. \\
 Conventions & A run with a non-finite loss is excluded and recorded; a run is collapsed
-  if its neutral pass on $T$ is below 0.30; a contrast is the mean of the per-seed
+  if its neutral pass on $T$ is below 0.30 (the reported counts use half the base model's
+  rate, with this count beside where it differs); a contrast is the mean of the per-seed
   differences over the seeds both conditions completed, with a 95\% $t$ interval. \\
 Cost & At most 85.5 GPU-hours on one RTX~3090 (planned); 82.8 were used. \\
 \bottomrule
@@ -338,7 +339,8 @@ H & Statement & Estimate [95\% CI] & $p$ & Holm level & Status \\
 \caption{Comparison of selection rules (Section~\ref{sec:rules}; new
 re-analysis): per-group picks on Qwen-3B. Every rule sees $V$ only, except the
 training-loss rule, which reads the training logs; the pick is scored
-on $T$ (36 tasks): neutral pass, share of collapsed runs, directive joint-win, share of
+on $T$ (36 tasks): neutral pass, share of collapsed runs (below half the base model's
+$T$ pass), directive joint-win, share of
 neutral outputs identical to the base model's, and regret in pass / in joint-win
 against the two oracles. $n$: training runs behind the picked setting. The inherited
 rule is a reference (development split); the oracles read $T$ and are upper bounds.
@@ -581,8 +583,7 @@ pass rate over the sham and costs $-0.04$, $[-0.06, -0.03]$, in directive joint-
 \begin{table}[htb]
 \caption{Post hoc second round on Qwen-7B: settings selected on $V$ (seeds 410--412)
 and outcomes on $T$ (seeds 600--619). $V$: mean neutral pass / directive joint-win over the three
-selection runs. Collapsed: runs with neutral pass on $T$ below 0.30; the base model
-itself is below this line. The sham uses the setting of the regularized edit.}
+selection runs. Collapsed: runs with neutral pass on $T$ below half the base model's (0.10). The sham uses the setting of the regularized edit.}
 \label{tab:confirm2}
 \centering\footnotesize
 \setlength{\tabcolsep}{3pt}

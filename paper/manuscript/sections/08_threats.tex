@@ -29,8 +29,10 @@ strict test of the constraint fails, and neither a validation loss nor early sto
 The study measures one quality facet, LCOM4 class cohesion, on one refactoring,
 Extract Class. A passing test bounds behavior preservation from above, and a model that
 changes nothing passes every test, so the neutral pass rate is read only as safety.
-Decoding stops after 448 new tokens; the collapse threshold of 30\% is absolute,
-although Qwen-7B's base model passes 20\%. The refactoring score counts passing
+Decoding stops after 448 new tokens. A run is collapsed below half its base model's
+neutral pass rate, not below a fixed 30\%, because Qwen-7B's base model passes 20\% and a
+fixed line would call it collapsed. The replication's design fixed the 30\% line; its
+counts are reported beside the new ones, and no test or selection uses either count. The refactoring score counts passing
 rewrites that lower \lcomm{}, not complete Extract Class refactorings. The study's code extractor scores an answer with stray code fences as empty,
 which affects 1.32\% of the stored records. Counting every such record as a pass and a
 joint-win moves the out-of-sample headline from 62.2\% and 58.7\% to 62.5\% and 59.4\%

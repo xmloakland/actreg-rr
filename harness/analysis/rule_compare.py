@@ -59,7 +59,7 @@ def design() -> dict:
                     "listed and excluded from every aggregate; '(escalated)' groups are reported "
                     "separately and excluded from aggregates",
             "V": "V: first %d benchmark tasks; T: the remaining 36" % sc.N_VAL,
-            "delta_safety": D.DELTA, "collapse_threshold_T_pass": D.COLLAPSE,
+            "delta_safety": D.DELTA, "collapse_threshold_T_pass": D.COLLAPSE, "collapse_definition": D.COLLAPSE_DEF,
             "rewrite_identity_max": R.REWRITE_MAX, "min_runs_per_candidate": D.MIN_RUNS,
             "run_inclusion": "a run enters a candidate only with both prompt cells stored",
             "bootstrap": {"k_runs_per_candidate": R.K_BUDGET, "B": R.B_BOOT, "seed": R.SEED,
@@ -212,11 +212,11 @@ def header_lines(manifest: dict) -> list:
 # ----------------------------------------------------------------------------- markdown
 def md_design(res: dict) -> list:
     d = res["design"]
-    L = ["## DESIGN", "", "Unit: %s. %s. Safety margin delta %g on V and on T; a run is collapsed when its T "
-         "neutral pass < %g; R-rewrite identity share <= %g; a candidate needs >= %d runs with both prompts. "
+    L = ["## DESIGN", "", "Unit: %s. %s. Safety margin delta %g on V and on T; a run is collapsed (%s) when its T "
+         "neutral pass < half the base model's (rel50) or < %g (abs30); R-rewrite identity share <= %g; a candidate needs >= %d runs with both prompts. "
          "Bootstrap: k = %d runs per candidate with replacement, B = %d, numpy default_rng seed %d; %s. Budget "
          "curve: B = %d, seed %d, %s." % (
-             d["unit"], d["V"], d["delta_safety"], d["collapse_threshold_T_pass"], d["rewrite_identity_max"],
+             d["unit"], d["V"], d["delta_safety"], d["collapse_definition"], d["collapse_threshold_T_pass"], d["rewrite_identity_max"],
              d["min_runs_per_candidate"], d["bootstrap"]["k_runs_per_candidate"], d["bootstrap"]["B"],
              d["bootstrap"]["seed"], d["bootstrap"]["scoring"], d["budget_curve"]["B"], d["budget_curve"]["seed"],
              d["budget_curve"]["draws"]), "",

@@ -51,7 +51,8 @@ Holm correction over the eight, significant below 0.05; the secondary contrasts
 one to two of the 36 test tasks; directive joint-win against the prompt alone;
 regularized minus sham; own minus transferred setting; regularized minus plain LoRA)
 carry intervals and no correction; a run with a non-finite loss is excluded and
-recorded, and a run is collapsed below 0.30 neutral pass on $T$. The design differs
+recorded, and a run is collapsed below 0.30 neutral pass on $T$ (the counts here use half the base
+model's rate, with the registered count beside where it differs). The design differs
 from the exploratory analysis in five ways: the rule is written before any run; no
 earlier training run is reused; the selection seeds are disjoint from the test seeds;
 the grid has a third learning rate and is the same for every model and approach; and
@@ -85,10 +86,10 @@ Table~\ref{M-tab:confirm-test} gives the outcomes of every condition, Figure~\re
 of Table~\ref{tab:confirm-secondary} give each approach against the base model and against the prompt alone.
 \emph{Plain small edit:} safe on Qwen-3B (0.69, $+0.08$ over the base model's 0.61)
 and, with three edits, on Qwen-7B (0.70 against 0.19); unsafe on StarCoder2 (0.27,
-16 of 20 runs collapsed) and Granite (0.44), where it had no safe setting on $V$; at
+all 20 runs collapsed, 16 at the registered line) and Granite (0.44), where it had no safe setting on $V$; at
 the prompt's level in usefulness on Qwen-3B ($+0.01$) and below it elsewhere ($-0.30$,
 $-0.25$, $-0.04$). \emph{Plain LoRA:} safe on Qwen-3B (0.82) and Qwen-7B (0.53);
-unsafe on StarCoder2 (0.41, 4 of 20 collapsed, although its setting was safe on $V$
+unsafe on StarCoder2 (0.41, 8 of 20 collapsed, 4 at the registered line, although its setting was safe on $V$
 at 0.72) and Granite (0.49); useful on Qwen-3B only ($+0.23$ over the prompt), below
 the prompt on the other three ($-0.14$, $-0.17$, $-0.04$). \emph{LoRA with the
 regularizer:} safe on Qwen-7B only (0.47); on Qwen-3B it fails the margin (0.51,

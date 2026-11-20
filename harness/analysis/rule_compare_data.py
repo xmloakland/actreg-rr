@@ -39,7 +39,10 @@ HASHED = [os.path.join(MAIN_TREE, "RESULTS.json"), os.path.join(MAIN_TREE, "ledg
           os.path.join(NEXT_TREE, "NEXT_RESULTS.json")]
 DELTA = sc.DELTA                                  # 0.05 safety margin, V and T alike
 TOL = 1e-9
-COLLAPSE = 0.30                                   # a run is collapsed when its T neutral pass < 0.30
+COLLAPSE = 0.30                                   # abs30: the registered absolute line on T neutral pass
+COLLAPSE_REL = 0.5                                # rel50: below half the base model's T neutral pass
+COLLAPSE_DEF = "rel50"                            # definition used for the "collapsed" share ("abs30" keeps 0.30)
+EPS = 1e-9                                        # a run exactly on the relative line is not below it
 MIN_RUNS = 3
 APPROACHES = ["edit plain", "edit + ActReg", "LoRA plain", "LoRA + ActReg"]
 ESCALATE = {"edit plain": "3 edits plain", "edit + ActReg": "3 edits + ActReg"}
@@ -199,6 +202,13 @@ def run_row(run: dict, base_n: tuple) -> list:
             loss_final(*run["arm"]) if "arm" in run else float("nan")]
 
 
+def collapse_line(base_t_pass: float) -> float:
+    """T neutral-pass line below which a run is collapsed, under COLLAPSE_DEF."""
+    if COLLAPSE_DEF == "abs30":
+        return COLLAPSE
+    return COLLAPSE_REL * base_t_pass - EPS
+
+
 def loss_mean(col: np.ndarray) -> float:
     ok = col[np.isfinite(col)]
     return float(ok.mean()) if ok.size else float("nan")
@@ -219,7 +229,8 @@ def build_setting(model: str, key: tuple, cell: dict, base_n: tuple) -> dict | N
     runs = np.array([run_row(cell[s], base_n) for s in seeds], float)
     return {"key": list(key), "model": model, "fam": key[1], "lam": float(key[4]),
             "lr": float(key[5]), "three": "." in key[1], "layers": layers_of(model, key[1]),
-            "seeds": seeds, "n": len(seeds), "runs": runs}
+            "seeds": seeds, "n": len(seeds), "runs": runs,
+            "line_T": collapse_line(float(np.mean([r[0] for r in base_n[1]])))}
 
 
 def summarize(setting: dict, runs: np.ndarray | None = None) -> dict:
@@ -230,7 +241,7 @@ def summarize(setting: dict, runs: np.ndarray | None = None) -> dict:
     return {**{k: setting[k] for k in ("key", "lam", "lr", "three", "layers", "fam")},
             "n": int(r.shape[0]), "V_neutral": float(m[0]), "V_directive": float(m[1]),
             "V_unchanged": float(m[2]), "T_neutral": float(m[3]), "T_directive": float(m[4]),
-            "collapsed": float((r[:, 3] < COLLAPSE).mean()), "unchanged": float(m[5]),
+            "collapsed": float((r[:, 3] < setting["line_T"]).mean()), "unchanged": float(m[5]),
             "lcom4": float(r[:, 6].sum() / red_n) if red_n else float("nan"),
             "n_passing_scored": int(red_n), "n_passing_unscored": int(r[:, 8].sum()),
             "loss": loss_mean(r[:, 9]), "n_loss_missing": int((~np.isfinite(r[:, 9])).sum())}

@@ -102,7 +102,7 @@
          "T_directive": 0.4259259259259259,
          "T_neutral": 0.5833333333333334,
          "cell": "s1b",
-         "collapsed": 0.0,
+         "collapsed": 0.3333333333333333,
          "lcom4": 1.2829861111111112,
          "n_T": 3,
          "n_passing_scored": 48,
@@ -119,7 +119,7 @@
          "T_directive": 0.4259259259259259,
          "T_neutral": 0.5833333333333334,
          "cell": "s1b",
-         "collapsed": 0.0,
+         "collapsed": 0.3333333333333333,
          "lcom4": 1.2829861111111112,
          "n_T": 3,
          "n_passing_scored": 48,
@@ -206,7 +206,7 @@
          "T_directive": 0.26851851851851855,
          "T_neutral": 0.4537037037037037,
          "cell": "s1b",
-         "collapsed": 0.3333333333333333,
+         "collapsed": 0.6666666666666666,
          "lcom4": 1.3973118279569892,
          "n_T": 3,
          "n_passing_scored": 31,
@@ -223,7 +223,7 @@
          "T_directive": 0.26851851851851855,
          "T_neutral": 0.4537037037037037,
          "cell": "s1b",
-         "collapsed": 0.3333333333333333,
+         "collapsed": 0.6666666666666666,
          "lcom4": 1.3973118279569892,
          "n_T": 3,
          "n_passing_scored": 31,
@@ -262,7 +262,7 @@
          "T_directive": 0.3722222222222222,
          "T_neutral": 0.3680555555555555,
          "cell": "test.lora_actreg",
-         "collapsed": 0.35,
+         "collapsed": 0.8,
          "lcom4": 1.3335199004975125,
          "n_T": 20,
          "n_passing_scored": 268,
@@ -369,7 +369,7 @@
          "T_directive": 0.26851851851851855,
          "T_neutral": 0.4537037037037037,
          "cell": "s1b",
-         "collapsed": 0.3333333333333333,
+         "collapsed": 0.6666666666666666,
          "lcom4": 1.3973118279569892,
          "n_T": 3,
          "n_passing_scored": 31,
@@ -386,7 +386,7 @@
          "T_directive": 0.26851851851851855,
          "T_neutral": 0.4537037037037037,
          "cell": "s1b",
-         "collapsed": 0.3333333333333333,
+         "collapsed": 0.6666666666666666,
          "lcom4": 1.3973118279569892,
          "n_T": 3,
          "n_passing_scored": 31,
@@ -431,7 +431,7 @@
          "T_directive": 0.4259259259259259,
          "T_neutral": 0.5833333333333334,
          "cell": "s1b",
-         "collapsed": 0.0,
+         "collapsed": 0.3333333333333333,
          "lcom4": 1.2829861111111112,
          "n_T": 3,
          "n_passing_scored": 48,
@@ -448,7 +448,7 @@
          "T_directive": 0.4259259259259259,
          "T_neutral": 0.5833333333333334,
          "cell": "s1b",
-         "collapsed": 0.0,
+         "collapsed": 0.3333333333333333,
          "lcom4": 1.2829861111111112,
          "n_T": 3,
          "n_passing_scored": 48,
@@ -493,7 +493,7 @@
          "T_directive": 0.3722222222222222,
          "T_neutral": 0.3680555555555555,
          "cell": "test.lora_actreg",
-         "collapsed": 0.35,
+         "collapsed": 0.8,
          "lcom4": 1.3335199004975125,
          "n_T": 20,
          "n_passing_scored": 268,
@@ -591,7 +591,7 @@
          "T_directive": 0.3722222222222222,
          "T_neutral": 0.3680555555555555,
          "cell": "test.lora_actreg",
-         "collapsed": 0.35,
+         "collapsed": 0.8,
          "lcom4": 1.3335199004975125,
          "n_T": 20,
          "n_passing_scored": 268,
@@ -670,7 +670,7 @@
          "T_directive": 0.3722222222222222,
          "T_neutral": 0.3680555555555555,
          "cell": "test.lora_actreg",
-         "collapsed": 0.35,
+         "collapsed": 0.8,
          "lcom4": 1.3335199004975125,
          "n_T": 20,
          "n_passing_scored": 268,
@@ -749,7 +749,7 @@
          "T_directive": 0.3722222222222222,
          "T_neutral": 0.3680555555555555,
          "cell": "test.lora_actreg",
-         "collapsed": 0.35,
+         "collapsed": 0.8,
          "lcom4": 1.3335199004975125,
          "n_T": 20,
          "n_passing_scored": 268,
@@ -828,7 +828,7 @@
          "T_directive": 0.4259259259259259,
          "T_neutral": 0.5833333333333334,
          "cell": "s1b",
-         "collapsed": 0.0,
+         "collapsed": 0.3333333333333333,
          "lcom4": 1.2829861111111112,
          "n_T": 3,
          "n_passing_scored": 48,
@@ -845,7 +845,7 @@
          "T_directive": 0.4259259259259259,
          "T_neutral": 0.5833333333333334,
          "cell": "s1b",
-         "collapsed": 0.0,
+         "collapsed": 0.3333333333333333,
          "lcom4": 1.2829861111111112,
          "n_T": 3,
          "n_passing_scored": 48,
@@ -894,7 +894,7 @@
          "T_directive": 0.5250000000000001,
          "T_neutral": 0.4916666666666666,
          "cell": "test.lora_plain",
-         "collapsed": 0.0,
+         "collapsed": 0.4,
          "lcom4": 1.2370811287477956,
          "n_T": 20,
          "n_passing_scored": 378,
@@ -928,7 +928,7 @@
          "T_directive": 0.49074074074074076,
          "T_neutral": 0.5,
          "cell": "s1c",
-         "collapsed": 0.0,
+         "collapsed": 0.3333333333333333,
          "lcom4": 1.2006172839506173,
          "n_T": 3,
          "n_passing_scored": 54,
@@ -1025,7 +1025,7 @@
          "T_directive": 0.5250000000000001,
          "T_neutral": 0.4916666666666666,
          "cell": "test.lora_plain",
-         "collapsed": 0.0,
+         "collapsed": 0.4,
          "lcom4": 1.2370811287477956,
          "n_T": 20,
          "n_passing_scored": 378,
@@ -1059,7 +1059,7 @@
          "T_directive": 0.49074074074074076,
          "T_neutral": 0.5,
          "cell": "s1c",
-         "collapsed": 0.0,
+         "collapsed": 0.3333333333333333,
          "lcom4": 1.2006172839506173,
          "n_T": 3,
          "n_passing_scored": 54,
@@ -1104,7 +1104,7 @@
          "T_directive": 0.5250000000000001,
          "T_neutral": 0.4916666666666666,
          "cell": "test.lora_plain",
-         "collapsed": 0.0,
+         "collapsed": 0.4,
          "lcom4": 1.2370811287477956,
          "n_T": 20,
          "n_passing_scored": 378,
@@ -1138,7 +1138,7 @@
          "T_directive": 0.49074074074074076,
          "T_neutral": 0.5,
          "cell": "s1c",
-         "collapsed": 0.0,
+         "collapsed": 0.3333333333333333,
          "lcom4": 1.2006172839506173,
          "n_T": 3,
          "n_passing_scored": 54,
@@ -1183,7 +1183,7 @@
          "T_directive": 0.5250000000000001,
          "T_neutral": 0.4916666666666666,
          "cell": "test.lora_plain",
-         "collapsed": 0.0,
+         "collapsed": 0.4,
          "lcom4": 1.2370811287477956,
          "n_T": 20,
          "n_passing_scored": 378,
@@ -1217,7 +1217,7 @@
          "T_directive": 0.49074074074074076,
          "T_neutral": 0.5,
          "cell": "s1c",
-         "collapsed": 0.0,
+         "collapsed": 0.3333333333333333,
          "lcom4": 1.2006172839506173,
          "n_T": 3,
          "n_passing_scored": 54,
@@ -1281,7 +1281,7 @@
          "T_directive": 0.5250000000000001,
          "T_neutral": 0.4916666666666666,
          "cell": "test.lora_plain",
-         "collapsed": 0.0,
+         "collapsed": 0.4,
          "lcom4": 1.2370811287477956,
          "n_T": 20,
          "n_passing_scored": 378,
@@ -1315,7 +1315,7 @@
          "T_directive": 0.49074074074074076,
          "T_neutral": 0.5,
          "cell": "s1c",
-         "collapsed": 0.0,
+         "collapsed": 0.3333333333333333,
          "lcom4": 1.2006172839506173,
          "n_T": 3,
          "n_passing_scored": 54,
@@ -1360,7 +1360,7 @@
          "T_directive": 0.5250000000000001,
          "T_neutral": 0.4916666666666666,
          "cell": "test.lora_plain",
-         "collapsed": 0.0,
+         "collapsed": 0.4,
          "lcom4": 1.2370811287477956,
          "n_T": 20,
          "n_passing_scored": 378,
@@ -1394,7 +1394,7 @@
          "T_directive": 0.49074074074074076,
          "T_neutral": 0.5,
          "cell": "s1c",
-         "collapsed": 0.0,
+         "collapsed": 0.3333333333333333,
          "lcom4": 1.2006172839506173,
          "n_T": 3,
          "n_passing_scored": 54,
@@ -1439,7 +1439,7 @@
          "T_directive": 0.5250000000000001,
          "T_neutral": 0.4916666666666666,
          "cell": "test.lora_plain",
-         "collapsed": 0.0,
+         "collapsed": 0.4,
          "lcom4": 1.2370811287477956,
          "n_T": 20,
          "n_passing_scored": 378,
@@ -1473,7 +1473,7 @@
          "T_directive": 0.49074074074074076,
          "T_neutral": 0.5,
          "cell": "s1c",
-         "collapsed": 0.0,
+         "collapsed": 0.3333333333333333,
          "lcom4": 1.2006172839506173,
          "n_T": 3,
          "n_passing_scored": 54,
@@ -1518,7 +1518,7 @@
          "T_directive": 0.5250000000000001,
          "T_neutral": 0.4916666666666666,
          "cell": "test.lora_plain",
-         "collapsed": 0.0,
+         "collapsed": 0.4,
          "lcom4": 1.2370811287477956,
          "n_T": 20,
          "n_passing_scored": 378,
@@ -1552,7 +1552,7 @@
          "T_directive": 0.49074074074074076,
          "T_neutral": 0.5,
          "cell": "s1c",
-         "collapsed": 0.0,
+         "collapsed": 0.3333333333333333,
          "lcom4": 1.2006172839506173,
          "n_T": 3,
          "n_passing_scored": 54,
@@ -1754,7 +1754,7 @@
          "T_directive": 0.22222222222222224,
          "T_neutral": 0.46296296296296297,
          "cell": "s1b",
-         "collapsed": 0.0,
+         "collapsed": 0.6666666666666666,
          "lcom4": 1.2222222222222225,
          "n_T": 3,
          "n_passing_scored": 24,
@@ -1771,7 +1771,7 @@
          "T_directive": 0.22222222222222224,
          "T_neutral": 0.46296296296296297,
          "cell": "s1b",
-         "collapsed": 0.0,
+         "collapsed": 0.6666666666666666,
          "lcom4": 1.2222222222222225,
          "n_T": 3,
          "n_passing_scored": 24,
@@ -1935,7 +1935,7 @@
          "T_directive": 0.22222222222222224,
          "T_neutral": 0.46296296296296297,
          "cell": "s1b",
-         "collapsed": 0.0,
+         "collapsed": 0.6666666666666666,
          "lcom4": 1.2222222222222225,
          "n_T": 3,
          "n_passing_scored": 24,
@@ -1952,7 +1952,7 @@
          "T_directive": 0.22222222222222224,
          "T_neutral": 0.46296296296296297,
          "cell": "s1b",
-         "collapsed": 0.0,
+         "collapsed": 0.6666666666666666,
          "lcom4": 1.2222222222222225,
          "n_T": 3,
          "n_passing_scored": 24,
@@ -2005,7 +2005,7 @@
          "T_directive": 0.22222222222222224,
          "T_neutral": 0.46296296296296297,
          "cell": "s1b",
-         "collapsed": 0.0,
+         "collapsed": 0.6666666666666666,
          "lcom4": 1.2222222222222225,
          "n_T": 3,
          "n_passing_scored": 24,
@@ -2022,7 +2022,7 @@
          "T_directive": 0.22222222222222224,
          "T_neutral": 0.46296296296296297,
          "cell": "s1b",
-         "collapsed": 0.0,
+         "collapsed": 0.6666666666666666,
          "lcom4": 1.2222222222222225,
          "n_T": 3,
          "n_passing_scored": 24,
@@ -2481,7 +2481,7 @@
          "T_directive": 0.22222222222222224,
          "T_neutral": 0.46296296296296297,
          "cell": "s1b",
-         "collapsed": 0.0,
+         "collapsed": 0.6666666666666666,
          "lcom4": 1.2222222222222225,
          "n_T": 3,
          "n_passing_scored": 24,
@@ -2498,7 +2498,7 @@
          "T_directive": 0.22222222222222224,
          "T_neutral": 0.46296296296296297,
          "cell": "s1b",
-         "collapsed": 0.0,
+         "collapsed": 0.6666666666666666,
          "lcom4": 1.2222222222222225,
          "n_T": 3,
          "n_passing_scored": 24,
@@ -2651,7 +2651,7 @@
          "T_directive": 0.4166666666666667,
          "T_neutral": 0.47222222222222215,
          "cell": "s1b",
-         "collapsed": 0.0,
+         "collapsed": 0.6666666666666666,
          "lcom4": 1.1737588652482271,
          "n_T": 3,
          "n_passing_scored": 47,
@@ -2668,7 +2668,7 @@
          "T_directive": 0.4166666666666667,
          "T_neutral": 0.47222222222222215,
          "cell": "s1b",
-         "collapsed": 0.0,
+         "collapsed": 0.6666666666666666,
          "lcom4": 1.1737588652482271,
          "n_T": 3,
          "n_passing_scored": 47,
@@ -2707,7 +2707,7 @@
          "T_directive": 0.44027777777777777,
          "T_neutral": 0.44027777777777766,
          "cell": "test.edit_plain",
-         "collapsed": 0.05,
+         "collapsed": 0.7,
          "lcom4": 1.2674027339642482,
          "n_T": 20,
          "n_passing_scored": 317,
@@ -2780,7 +2780,7 @@
          "T_directive": 0.47222222222222215,
          "T_neutral": 0.4351851851851852,
          "cell": "s1b",
-         "collapsed": 0.0,
+         "collapsed": 0.6666666666666666,
          "lcom4": 1.2258169934640524,
          "n_T": 3,
          "n_passing_scored": 51,
@@ -2797,7 +2797,7 @@
          "T_directive": 0.47222222222222215,
          "T_neutral": 0.4351851851851852,
          "cell": "s1b",
-         "collapsed": 0.0,
+         "collapsed": 0.6666666666666666,
          "lcom4": 1.2258169934640524,
          "n_T": 3,
          "n_passing_scored": 51,
@@ -2910,7 +2910,7 @@
          "T_directive": 0.47222222222222215,
          "T_neutral": 0.4351851851851852,
          "cell": "s1b",
-         "collapsed": 0.0,
+         "collapsed": 0.6666666666666666,
          "lcom4": 1.2258169934640524,
          "n_T": 3,
          "n_passing_scored": 51,
@@ -2927,7 +2927,7 @@
          "T_directive": 0.47222222222222215,
          "T_neutral": 0.4351851851851852,
          "cell": "s1b",
-         "collapsed": 0.0,
+         "collapsed": 0.6666666666666666,
          "lcom4": 1.2258169934640524,
          "n_T": 3,
          "n_passing_scored": 51,
@@ -2972,7 +2972,7 @@
          "T_directive": 0.4166666666666667,
          "T_neutral": 0.47222222222222215,
          "cell": "s1b",
-         "collapsed": 0.0,
+         "collapsed": 0.6666666666666666,
          "lcom4": 1.1737588652482271,
          "n_T": 3,
          "n_passing_scored": 47,
@@ -2989,7 +2989,7 @@
          "T_directive": 0.4166666666666667,
          "T_neutral": 0.47222222222222215,
          "cell": "s1b",
-         "collapsed": 0.0,
+         "collapsed": 0.6666666666666666,
          "lcom4": 1.1737588652482271,
          "n_T": 3,
          "n_passing_scored": 47,
@@ -3034,7 +3034,7 @@
          "T_directive": 0.44027777777777777,
          "T_neutral": 0.44027777777777766,
          "cell": "test.edit_plain",
-         "collapsed": 0.05,
+         "collapsed": 0.7,
          "lcom4": 1.2674027339642482,
          "n_T": 20,
          "n_passing_scored": 317,
@@ -3132,7 +3132,7 @@
          "T_directive": 0.44027777777777777,
          "T_neutral": 0.44027777777777766,
          "cell": "test.edit_plain",
-         "collapsed": 0.05,
+         "collapsed": 0.7,
          "lcom4": 1.2674027339642482,
          "n_T": 20,
          "n_passing_scored": 317,
@@ -3211,7 +3211,7 @@
          "T_directive": 0.44027777777777777,
          "T_neutral": 0.44027777777777766,
          "cell": "test.edit_plain",
-         "collapsed": 0.05,
+         "collapsed": 0.7,
          "lcom4": 1.2674027339642482,
          "n_T": 20,
          "n_passing_scored": 317,
@@ -3290,7 +3290,7 @@
          "T_directive": 0.44027777777777777,
          "T_neutral": 0.44027777777777766,
          "cell": "test.edit_plain",
-         "collapsed": 0.05,
+         "collapsed": 0.7,
          "lcom4": 1.2674027339642482,
          "n_T": 20,
          "n_passing_scored": 317,
@@ -6918,7 +6918,7 @@
          "T_directive": 0.5375000000000002,
          "T_neutral": 0.4666666666666667,
          "cell": "test.lora_actreg",
-         "collapsed": 0.05,
+         "collapsed": 0.0,
          "lcom4": 1.2626061277224068,
          "n_T": 20,
          "n_passing_scored": 387,
@@ -7462,7 +7462,7 @@
          "T_directive": 0.5375000000000002,
          "T_neutral": 0.4666666666666667,
          "cell": "test.lora_actreg",
-         "collapsed": 0.05,
+         "collapsed": 0.0,
          "lcom4": 1.2626061277224068,
          "n_T": 20,
          "n_passing_scored": 387,
@@ -7541,7 +7541,7 @@
          "T_directive": 0.5375000000000002,
          "T_neutral": 0.4666666666666667,
          "cell": "test.lora_actreg",
-         "collapsed": 0.05,
+         "collapsed": 0.0,
          "lcom4": 1.2626061277224068,
          "n_T": 20,
          "n_passing_scored": 387,
@@ -7682,7 +7682,7 @@
          "T_directive": 0.5375000000000002,
          "T_neutral": 0.4666666666666667,
          "cell": "test.lora_actreg",
-         "collapsed": 0.05,
+         "collapsed": 0.0,
          "lcom4": 1.2626061277224068,
          "n_T": 20,
          "n_passing_scored": 387,
@@ -8470,7 +8470,7 @@
          "T_directive": 0.5861111111111112,
          "T_neutral": 0.32083333333333336,
          "cell": "test.edit_actreg",
-         "collapsed": 0.4,
+         "collapsed": 0.0,
          "lcom4": 1.4325490196078432,
          "n_T": 20,
          "n_passing_scored": 425,
@@ -8504,7 +8504,7 @@
          "T_directive": 0.5740740740740741,
          "T_neutral": 0.2962962962962963,
          "cell": "s1c",
-         "collapsed": 0.3333333333333333,
+         "collapsed": 0.0,
          "lcom4": 1.447849462365591,
          "n_T": 3,
          "n_passing_scored": 62,
@@ -8639,7 +8639,7 @@
          "T_directive": 0.6018518518518519,
          "T_neutral": 0.1388888888888889,
          "cell": "s1b",
-         "collapsed": 1.0,
+         "collapsed": 0.0,
          "lcom4": 1.3707692307692307,
          "n_T": 3,
          "n_passing_scored": 65,
@@ -8656,7 +8656,7 @@
          "T_directive": 0.6018518518518519,
          "T_neutral": 0.1388888888888889,
          "cell": "s1b",
-         "collapsed": 1.0,
+         "collapsed": 0.0,
          "lcom4": 1.3707692307692307,
          "n_T": 3,
          "n_passing_scored": 65,
@@ -8771,7 +8771,7 @@
          "T_directive": 0.6018518518518519,
          "T_neutral": 0.1388888888888889,
          "cell": "s1b",
-         "collapsed": 1.0,
+         "collapsed": 0.0,
          "lcom4": 1.3707692307692307,
          "n_T": 3,
          "n_passing_scored": 65,
@@ -8788,7 +8788,7 @@
          "T_directive": 0.6018518518518519,
          "T_neutral": 0.1388888888888889,
          "cell": "s1b",
-         "collapsed": 1.0,
+         "collapsed": 0.0,
          "lcom4": 1.3707692307692307,
          "n_T": 3,
          "n_passing_scored": 65,
@@ -8841,7 +8841,7 @@
          "T_directive": 0.6018518518518519,
          "T_neutral": 0.1388888888888889,
          "cell": "s1b",
-         "collapsed": 1.0,
+         "collapsed": 0.0,
          "lcom4": 1.3707692307692307,
          "n_T": 3,
          "n_passing_scored": 65,
@@ -8858,7 +8858,7 @@
          "T_directive": 0.6018518518518519,
          "T_neutral": 0.1388888888888889,
          "cell": "s1b",
-         "collapsed": 1.0,
+         "collapsed": 0.0,
          "lcom4": 1.3707692307692307,
          "n_T": 3,
          "n_passing_scored": 65,
@@ -8903,7 +8903,7 @@
          "T_directive": 0.5861111111111112,
          "T_neutral": 0.32083333333333336,
          "cell": "test.edit_actreg",
-         "collapsed": 0.4,
+         "collapsed": 0.0,
          "lcom4": 1.4325490196078432,
          "n_T": 20,
          "n_passing_scored": 425,
@@ -8937,7 +8937,7 @@
          "T_directive": 0.5740740740740741,
          "T_neutral": 0.2962962962962963,
          "cell": "s1c",
-         "collapsed": 0.3333333333333333,
+         "collapsed": 0.0,
          "lcom4": 1.447849462365591,
          "n_T": 3,
          "n_passing_scored": 62,
@@ -8982,7 +8982,7 @@
          "T_directive": 0.5861111111111112,
          "T_neutral": 0.32083333333333336,
          "cell": "test.edit_actreg",
-         "collapsed": 0.4,
+         "collapsed": 0.0,
          "lcom4": 1.4325490196078432,
          "n_T": 20,
          "n_passing_scored": 425,
@@ -9016,7 +9016,7 @@
          "T_directive": 0.5740740740740741,
          "T_neutral": 0.2962962962962963,
          "cell": "s1c",
-         "collapsed": 0.3333333333333333,
+         "collapsed": 0.0,
          "lcom4": 1.447849462365591,
          "n_T": 3,
          "n_passing_scored": 62,
@@ -9080,7 +9080,7 @@
          "T_directive": 0.5861111111111112,
          "T_neutral": 0.32083333333333336,
          "cell": "test.edit_actreg",
-         "collapsed": 0.4,
+         "collapsed": 0.0,
          "lcom4": 1.4325490196078432,
          "n_T": 20,
          "n_passing_scored": 425,
@@ -9114,7 +9114,7 @@
          "T_directive": 0.5740740740740741,
          "T_neutral": 0.2962962962962963,
          "cell": "s1c",
-         "collapsed": 0.3333333333333333,
+         "collapsed": 0.0,
          "lcom4": 1.447849462365591,
          "n_T": 3,
          "n_passing_scored": 62,
@@ -9159,7 +9159,7 @@
          "T_directive": 0.5861111111111112,
          "T_neutral": 0.32083333333333336,
          "cell": "test.edit_actreg",
-         "collapsed": 0.4,
+         "collapsed": 0.0,
          "lcom4": 1.4325490196078432,
          "n_T": 20,
          "n_passing_scored": 425,
@@ -9193,7 +9193,7 @@
          "T_directive": 0.5740740740740741,
          "T_neutral": 0.2962962962962963,
          "cell": "s1c",
-         "collapsed": 0.3333333333333333,
+         "collapsed": 0.0,
          "lcom4": 1.447849462365591,
          "n_T": 3,
          "n_passing_scored": 62,
@@ -9238,7 +9238,7 @@
          "T_directive": 0.5861111111111112,
          "T_neutral": 0.32083333333333336,
          "cell": "test.edit_actreg",
-         "collapsed": 0.4,
+         "collapsed": 0.0,
          "lcom4": 1.4325490196078432,
          "n_T": 20,
          "n_passing_scored": 425,
@@ -9272,7 +9272,7 @@
          "T_directive": 0.5740740740740741,
          "T_neutral": 0.2962962962962963,
          "cell": "s1c",
-         "collapsed": 0.3333333333333333,
+         "collapsed": 0.0,
          "lcom4": 1.447849462365591,
          "n_T": 3,
          "n_passing_scored": 62,
@@ -9317,7 +9317,7 @@
          "T_directive": 0.6018518518518519,
          "T_neutral": 0.1388888888888889,
          "cell": "s1b",
-         "collapsed": 1.0,
+         "collapsed": 0.0,
          "lcom4": 1.3707692307692307,
          "n_T": 3,
          "n_passing_scored": 65,
@@ -9334,7 +9334,7 @@
          "T_directive": 0.6018518518518519,
          "T_neutral": 0.1388888888888889,
          "cell": "s1b",
-         "collapsed": 1.0,
+         "collapsed": 0.0,
          "lcom4": 1.3707692307692307,
          "n_T": 3,
          "n_passing_scored": 65,
@@ -10390,7 +10390,7 @@
          "T_directive": 0.4125,
          "T_neutral": 0.3819444444444444,
          "cell": "test.lora_actreg",
-         "collapsed": 0.2,
+         "collapsed": 0.4,
          "lcom4": 1.2718534551867886,
          "n_T": 20,
          "n_passing_scored": 297,
@@ -10424,7 +10424,7 @@
          "T_directive": 0.5185185185185186,
          "T_neutral": 0.49074074074074076,
          "cell": "s1c",
-         "collapsed": 0.0,
+         "collapsed": 0.3333333333333333,
          "lcom4": 1.263095238095238,
          "n_T": 3,
          "n_passing_scored": 56,
@@ -10583,7 +10583,7 @@
          "T_directive": 0.47222222222222215,
          "T_neutral": 0.4074074074074074,
          "cell": "s1b",
-         "collapsed": 0.0,
+         "collapsed": 0.6666666666666666,
          "lcom4": 1.2846405228758169,
          "n_T": 3,
          "n_passing_scored": 51,
@@ -10600,7 +10600,7 @@
          "T_directive": 0.47222222222222215,
          "T_neutral": 0.4074074074074074,
          "cell": "s1b",
-         "collapsed": 0.0,
+         "collapsed": 0.6666666666666666,
          "lcom4": 1.2846405228758169,
          "n_T": 3,
          "n_passing_scored": 51,
@@ -10673,7 +10673,7 @@
          "T_directive": 0.47222222222222215,
          "T_neutral": 0.4074074074074074,
          "cell": "s1b",
-         "collapsed": 0.0,
+         "collapsed": 0.6666666666666666,
          "lcom4": 1.2846405228758169,
          "n_T": 3,
          "n_passing_scored": 51,
@@ -10690,7 +10690,7 @@
          "T_directive": 0.47222222222222215,
          "T_neutral": 0.4074074074074074,
          "cell": "s1b",
-         "collapsed": 0.0,
+         "collapsed": 0.6666666666666666,
          "lcom4": 1.2846405228758169,
          "n_T": 3,
          "n_passing_scored": 51,
@@ -10878,7 +10878,7 @@
          "T_directive": 0.4125,
          "T_neutral": 0.3819444444444444,
          "cell": "test.lora_actreg",
-         "collapsed": 0.2,
+         "collapsed": 0.4,
          "lcom4": 1.2718534551867886,
          "n_T": 20,
          "n_passing_scored": 297,
@@ -10912,7 +10912,7 @@
          "T_directive": 0.5185185185185186,
          "T_neutral": 0.49074074074074076,
          "cell": "s1c",
-         "collapsed": 0.0,
+         "collapsed": 0.3333333333333333,
          "lcom4": 1.263095238095238,
          "n_T": 3,
          "n_passing_scored": 56,
@@ -10957,7 +10957,7 @@
          "T_directive": 0.4125,
          "T_neutral": 0.3819444444444444,
          "cell": "test.lora_actreg",
-         "collapsed": 0.2,
+         "collapsed": 0.4,
          "lcom4": 1.2718534551867886,
          "n_T": 20,
          "n_passing_scored": 297,
@@ -10991,7 +10991,7 @@
          "T_directive": 0.5185185185185186,
          "T_neutral": 0.49074074074074076,
          "cell": "s1c",
-         "collapsed": 0.0,
+         "collapsed": 0.3333333333333333,
          "lcom4": 1.263095238095238,
          "n_T": 3,
          "n_passing_scored": 56,
@@ -11036,7 +11036,7 @@
          "T_directive": 0.4125,
          "T_neutral": 0.3819444444444444,
          "cell": "test.lora_actreg",
-         "collapsed": 0.2,
+         "collapsed": 0.4,
          "lcom4": 1.2718534551867886,
          "n_T": 20,
          "n_passing_scored": 297,
@@ -11070,7 +11070,7 @@
          "T_directive": 0.5185185185185186,
          "T_neutral": 0.49074074074074076,
          "cell": "s1c",
-         "collapsed": 0.0,
+         "collapsed": 0.3333333333333333,
          "lcom4": 1.263095238095238,
          "n_T": 3,
          "n_passing_scored": 56,
@@ -11115,7 +11115,7 @@
          "T_directive": 0.47222222222222215,
          "T_neutral": 0.4074074074074074,
          "cell": "s1b",
-         "collapsed": 0.0,
+         "collapsed": 0.6666666666666666,
          "lcom4": 1.2846405228758169,
          "n_T": 3,
          "n_passing_scored": 51,
@@ -11132,7 +11132,7 @@
          "T_directive": 0.47222222222222215,
          "T_neutral": 0.4074074074074074,
          "cell": "s1b",
-         "collapsed": 0.0,
+         "collapsed": 0.6666666666666666,
          "lcom4": 1.2846405228758169,
          "n_T": 3,
          "n_passing_scored": 51,
@@ -11237,7 +11237,7 @@
          "T_directive": 0.4430555555555554,
          "T_neutral": 0.4111111111111111,
          "cell": "test.lora_plain",
-         "collapsed": 0.2,
+         "collapsed": 0.4,
          "lcom4": 1.2530760130139014,
          "n_T": 20,
          "n_passing_scored": 322,
@@ -11271,7 +11271,7 @@
          "T_directive": 0.4259259259259259,
          "T_neutral": 0.4259259259259259,
          "cell": "s1c",
-         "collapsed": 0.0,
+         "collapsed": 0.3333333333333333,
          "lcom4": 1.2391304347826086,
          "n_T": 3,
          "n_passing_scored": 46,
@@ -11468,7 +11468,7 @@
          "T_directive": 0.4430555555555554,
          "T_neutral": 0.4111111111111111,
          "cell": "test.lora_plain",
-         "collapsed": 0.2,
+         "collapsed": 0.4,
          "lcom4": 1.2530760130139014,
          "n_T": 20,
          "n_passing_scored": 322,
@@ -11502,7 +11502,7 @@
          "T_directive": 0.4259259259259259,
          "T_neutral": 0.4259259259259259,
          "cell": "s1c",
-         "collapsed": 0.0,
+         "collapsed": 0.3333333333333333,
          "lcom4": 1.2391304347826086,
          "n_T": 3,
          "n_passing_scored": 46,
@@ -11566,7 +11566,7 @@
          "T_directive": 0.4430555555555554,
          "T_neutral": 0.4111111111111111,
          "cell": "test.lora_plain",
-         "collapsed": 0.2,
+         "collapsed": 0.4,
          "lcom4": 1.2530760130139014,
          "n_T": 20,
          "n_passing_scored": 322,
@@ -11600,7 +11600,7 @@
          "T_directive": 0.4259259259259259,
          "T_neutral": 0.4259259259259259,
          "cell": "s1c",
-         "collapsed": 0.0,
+         "collapsed": 0.3333333333333333,
          "lcom4": 1.2391304347826086,
          "n_T": 3,
          "n_passing_scored": 46,
@@ -11645,7 +11645,7 @@
          "T_directive": 0.4430555555555554,
          "T_neutral": 0.4111111111111111,
          "cell": "test.lora_plain",
-         "collapsed": 0.2,
+         "collapsed": 0.4,
          "lcom4": 1.2530760130139014,
          "n_T": 20,
          "n_passing_scored": 322,
@@ -11679,7 +11679,7 @@
          "T_directive": 0.4259259259259259,
          "T_neutral": 0.4259259259259259,
          "cell": "s1c",
-         "collapsed": 0.0,
+         "collapsed": 0.3333333333333333,
          "lcom4": 1.2391304347826086,
          "n_T": 3,
          "n_passing_scored": 46,
@@ -11724,7 +11724,7 @@
          "T_directive": 0.4430555555555554,
          "T_neutral": 0.4111111111111111,
          "cell": "test.lora_plain",
-         "collapsed": 0.2,
+         "collapsed": 0.4,
          "lcom4": 1.2530760130139014,
          "n_T": 20,
          "n_passing_scored": 322,
@@ -11758,7 +11758,7 @@
          "T_directive": 0.4259259259259259,
          "T_neutral": 0.4259259259259259,
          "cell": "s1c",
-         "collapsed": 0.0,
+         "collapsed": 0.3333333333333333,
          "lcom4": 1.2391304347826086,
          "n_T": 3,
          "n_passing_scored": 46,
@@ -12856,7 +12856,7 @@
          "T_directive": 0.2833333333333333,
          "T_neutral": 0.2708333333333333,
          "cell": "test.edit_plain",
-         "collapsed": 0.8,
+         "collapsed": 1.0,
          "lcom4": 1.279248366013072,
          "n_T": 20,
          "n_passing_scored": 204,
@@ -12890,7 +12890,7 @@
          "T_directive": 0.35185185185185186,
          "T_neutral": 0.26851851851851855,
          "cell": "s1c",
-         "collapsed": 0.6666666666666666,
+         "collapsed": 1.0,
          "lcom4": 1.2464912280701754,
          "n_T": 3,
          "n_passing_scored": 38,
@@ -12953,7 +12953,7 @@
          "T_directive": 0.3148148148148148,
          "T_neutral": 0.13888888888888887,
          "cell": "s1b",
-         "collapsed": 0.6666666666666666,
+         "collapsed": 1.0,
          "lcom4": 1.3269607843137254,
          "n_T": 3,
          "n_passing_scored": 34,
@@ -12970,7 +12970,7 @@
          "T_directive": 0.3148148148148148,
          "T_neutral": 0.13888888888888887,
          "cell": "s1b",
-         "collapsed": 0.6666666666666666,
+         "collapsed": 1.0,
          "lcom4": 1.3269607843137254,
          "n_T": 3,
          "n_passing_scored": 34,
@@ -13083,7 +13083,7 @@
          "T_directive": 0.3148148148148148,
          "T_neutral": 0.13888888888888887,
          "cell": "s1b",
-         "collapsed": 0.6666666666666666,
+         "collapsed": 1.0,
          "lcom4": 1.3269607843137254,
          "n_T": 3,
          "n_passing_scored": 34,
@@ -13100,7 +13100,7 @@
          "T_directive": 0.3148148148148148,
          "T_neutral": 0.13888888888888887,
          "cell": "s1b",
-         "collapsed": 0.6666666666666666,
+         "collapsed": 1.0,
          "lcom4": 1.3269607843137254,
          "n_T": 3,
          "n_passing_scored": 34,
@@ -13145,7 +13145,7 @@
          "T_directive": 0.2833333333333333,
          "T_neutral": 0.2708333333333333,
          "cell": "test.edit_plain",
-         "collapsed": 0.8,
+         "collapsed": 1.0,
          "lcom4": 1.279248366013072,
          "n_T": 20,
          "n_passing_scored": 204,
@@ -13179,7 +13179,7 @@
          "T_directive": 0.35185185185185186,
          "T_neutral": 0.26851851851851855,
          "cell": "s1c",
-         "collapsed": 0.6666666666666666,
+         "collapsed": 1.0,
          "lcom4": 1.2464912280701754,
          "n_T": 3,
          "n_passing_scored": 38,
@@ -13224,7 +13224,7 @@
          "T_directive": 0.2833333333333333,
          "T_neutral": 0.2708333333333333,
          "cell": "test.edit_plain",
-         "collapsed": 0.8,
+         "collapsed": 1.0,
          "lcom4": 1.279248366013072,
          "n_T": 20,
          "n_passing_scored": 204,
@@ -13258,7 +13258,7 @@
          "T_directive": 0.35185185185185186,
          "T_neutral": 0.26851851851851855,
          "cell": "s1c",
-         "collapsed": 0.6666666666666666,
+         "collapsed": 1.0,
          "lcom4": 1.2464912280701754,
          "n_T": 3,
          "n_passing_scored": 38,
@@ -13322,7 +13322,7 @@
          "T_directive": 0.2833333333333333,
          "T_neutral": 0.2708333333333333,
          "cell": "test.edit_plain",
-         "collapsed": 0.8,
+         "collapsed": 1.0,
          "lcom4": 1.279248366013072,
          "n_T": 20,
          "n_passing_scored": 204,
@@ -13356,7 +13356,7 @@
          "T_directive": 0.35185185185185186,
          "T_neutral": 0.26851851851851855,
          "cell": "s1c",
-         "collapsed": 0.6666666666666666,
+         "collapsed": 1.0,
          "lcom4": 1.2464912280701754,
          "n_T": 3,
          "n_passing_scored": 38,
@@ -13401,7 +13401,7 @@
          "T_directive": 0.2833333333333333,
          "T_neutral": 0.2708333333333333,
          "cell": "test.edit_plain",
-         "collapsed": 0.8,
+         "collapsed": 1.0,
          "lcom4": 1.279248366013072,
          "n_T": 20,
          "n_passing_scored": 204,
@@ -13435,7 +13435,7 @@
          "T_directive": 0.35185185185185186,
          "T_neutral": 0.26851851851851855,
          "cell": "s1c",
-         "collapsed": 0.6666666666666666,
+         "collapsed": 1.0,
          "lcom4": 1.2464912280701754,
          "n_T": 3,
          "n_passing_scored": 38,
@@ -13480,7 +13480,7 @@
          "T_directive": 0.2833333333333333,
          "T_neutral": 0.2708333333333333,
          "cell": "test.edit_plain",
-         "collapsed": 0.8,
+         "collapsed": 1.0,
          "lcom4": 1.279248366013072,
          "n_T": 20,
          "n_passing_scored": 204,
@@ -13514,7 +13514,7 @@
          "T_directive": 0.35185185185185186,
          "T_neutral": 0.26851851851851855,
          "cell": "s1c",
-         "collapsed": 0.6666666666666666,
+         "collapsed": 1.0,
          "lcom4": 1.2464912280701754,
          "n_T": 3,
          "n_passing_scored": 38,
@@ -13885,7 +13885,7 @@
       "R-loss": {
        "T_directive": 0.26851851851851855,
        "T_neutral": 0.4537037037037037,
-       "collapsed": 0.3333333333333333,
+       "collapsed": 0.6666666666666666,
        "equals_proposed": false,
        "key": [
         "granite3b",
@@ -13914,7 +13914,7 @@
       "R-lowlr": {
        "T_directive": 0.4259259259259259,
        "T_neutral": 0.5833333333333334,
-       "collapsed": 0.0,
+       "collapsed": 0.3333333333333333,
        "equals_proposed": false,
        "key": [
         "granite3b",
@@ -13943,7 +13943,7 @@
       "R-lowlr-safe": {
        "T_directive": 0.3722222222222222,
        "T_neutral": 0.3680555555555555,
-       "collapsed": 0.35,
+       "collapsed": 0.8,
        "equals_proposed": true,
        "key": [
         "granite3b",
@@ -13989,7 +13989,7 @@
       "R-proposed": {
        "T_directive": 0.3722222222222222,
        "T_neutral": 0.3680555555555555,
-       "collapsed": 0.35,
+       "collapsed": 0.8,
        "equals_proposed": true,
        "key": [
         "granite3b",
@@ -14035,7 +14035,7 @@
       "R-rewrite": {
        "T_directive": 0.3722222222222222,
        "T_neutral": 0.3680555555555555,
-       "collapsed": 0.35,
+       "collapsed": 0.8,
        "equals_proposed": true,
        "key": [
         "granite3b",
@@ -14081,7 +14081,7 @@
       "R-safety": {
        "T_directive": 0.3722222222222222,
        "T_neutral": 0.3680555555555555,
-       "collapsed": 0.35,
+       "collapsed": 0.8,
        "equals_proposed": true,
        "key": [
         "granite3b",
@@ -14127,7 +14127,7 @@
       "R-usefulness": {
        "T_directive": 0.4259259259259259,
        "T_neutral": 0.5833333333333334,
-       "collapsed": 0.0,
+       "collapsed": 0.3333333333333333,
        "equals_proposed": false,
        "key": [
         "granite3b",
@@ -14171,7 +14171,7 @@
       "R-loss": {
        "T_directive": 0.5250000000000001,
        "T_neutral": 0.4916666666666666,
-       "collapsed": 0.0,
+       "collapsed": 0.4,
        "equals_proposed": true,
        "key": [
         "granite3b",
@@ -14217,7 +14217,7 @@
       "R-lowlr": {
        "T_directive": 0.5250000000000001,
        "T_neutral": 0.4916666666666666,
-       "collapsed": 0.0,
+       "collapsed": 0.4,
        "equals_proposed": true,
        "key": [
         "granite3b",
@@ -14263,7 +14263,7 @@
       "R-lowlr-safe": {
        "T_directive": 0.5250000000000001,
        "T_neutral": 0.4916666666666666,
-       "collapsed": 0.0,
+       "collapsed": 0.4,
        "equals_proposed": true,
        "key": [
         "granite3b",
@@ -14309,7 +14309,7 @@
       "R-proposed": {
        "T_directive": 0.5250000000000001,
        "T_neutral": 0.4916666666666666,
-       "collapsed": 0.0,
+       "collapsed": 0.4,
        "equals_proposed": true,
        "key": [
         "granite3b",
@@ -14355,7 +14355,7 @@
       "R-rewrite": {
        "T_directive": 0.5250000000000001,
        "T_neutral": 0.4916666666666666,
-       "collapsed": 0.0,
+       "collapsed": 0.4,
        "equals_proposed": true,
        "key": [
         "granite3b",
@@ -14401,7 +14401,7 @@
       "R-safety": {
        "T_directive": 0.5250000000000001,
        "T_neutral": 0.4916666666666666,
-       "collapsed": 0.0,
+       "collapsed": 0.4,
        "equals_proposed": true,
        "key": [
         "granite3b",
@@ -14447,7 +14447,7 @@
       "R-usefulness": {
        "T_directive": 0.5250000000000001,
        "T_neutral": 0.4916666666666666,
-       "collapsed": 0.0,
+       "collapsed": 0.4,
        "equals_proposed": true,
        "key": [
         "granite3b",
@@ -14507,7 +14507,7 @@
       "R-inherited": {
        "T_directive": 0.22222222222222224,
        "T_neutral": 0.46296296296296297,
-       "collapsed": 0.0,
+       "collapsed": 0.6666666666666666,
        "equals_proposed": false,
        "key": [
         "granite3b",
@@ -14536,7 +14536,7 @@
       "R-loss": {
        "T_directive": 0.22222222222222224,
        "T_neutral": 0.46296296296296297,
-       "collapsed": 0.0,
+       "collapsed": 0.6666666666666666,
        "equals_proposed": false,
        "key": [
         "granite3b",
@@ -14795,7 +14795,7 @@
       "R-usefulness": {
        "T_directive": 0.22222222222222224,
        "T_neutral": 0.46296296296296297,
-       "collapsed": 0.0,
+       "collapsed": 0.6666666666666666,
        "equals_proposed": false,
        "key": [
         "granite3b",
@@ -14867,7 +14867,7 @@
       "R-loss": {
        "T_directive": 0.47222222222222215,
        "T_neutral": 0.4351851851851852,
-       "collapsed": 0.0,
+       "collapsed": 0.6666666666666666,
        "equals_proposed": false,
        "key": [
         "granite3b",
@@ -14896,7 +14896,7 @@
       "R-lowlr": {
        "T_directive": 0.4166666666666667,
        "T_neutral": 0.47222222222222215,
-       "collapsed": 0.0,
+       "collapsed": 0.6666666666666666,
        "equals_proposed": false,
        "key": [
         "granite3b",
@@ -14925,7 +14925,7 @@
       "R-lowlr-safe": {
        "T_directive": 0.44027777777777777,
        "T_neutral": 0.44027777777777766,
-       "collapsed": 0.05,
+       "collapsed": 0.7,
        "equals_proposed": true,
        "key": [
         "granite3b",
@@ -14971,7 +14971,7 @@
       "R-proposed": {
        "T_directive": 0.44027777777777777,
        "T_neutral": 0.44027777777777766,
-       "collapsed": 0.05,
+       "collapsed": 0.7,
        "equals_proposed": true,
        "key": [
         "granite3b",
@@ -15017,7 +15017,7 @@
       "R-rewrite": {
        "T_directive": 0.44027777777777777,
        "T_neutral": 0.44027777777777766,
-       "collapsed": 0.05,
+       "collapsed": 0.7,
        "equals_proposed": true,
        "key": [
         "granite3b",
@@ -15063,7 +15063,7 @@
       "R-safety": {
        "T_directive": 0.44027777777777777,
        "T_neutral": 0.44027777777777766,
-       "collapsed": 0.05,
+       "collapsed": 0.7,
        "equals_proposed": true,
        "key": [
         "granite3b",
@@ -16412,7 +16412,7 @@
       "R-proposed": {
        "T_directive": 0.5375000000000002,
        "T_neutral": 0.4666666666666667,
-       "collapsed": 0.05,
+       "collapsed": 0.0,
        "equals_proposed": true,
        "key": [
         "qwen7b",
@@ -16458,7 +16458,7 @@
       "R-rewrite": {
        "T_directive": 0.5375000000000002,
        "T_neutral": 0.4666666666666667,
-       "collapsed": 0.05,
+       "collapsed": 0.0,
        "equals_proposed": true,
        "key": [
         "qwen7b",
@@ -16533,7 +16533,7 @@
       "R-usefulness": {
        "T_directive": 0.5375000000000002,
        "T_neutral": 0.4666666666666667,
-       "collapsed": 0.05,
+       "collapsed": 0.0,
        "equals_proposed": true,
        "key": [
         "qwen7b",
@@ -16896,7 +16896,7 @@
       "R-inherited": {
        "T_directive": 0.6018518518518519,
        "T_neutral": 0.1388888888888889,
-       "collapsed": 1.0,
+       "collapsed": 0.0,
        "equals_proposed": false,
        "key": [
         "qwen7b",
@@ -16925,7 +16925,7 @@
       "R-loss": {
        "T_directive": 0.6018518518518519,
        "T_neutral": 0.1388888888888889,
-       "collapsed": 1.0,
+       "collapsed": 0.0,
        "equals_proposed": false,
        "key": [
         "qwen7b",
@@ -16954,7 +16954,7 @@
       "R-lowlr": {
        "T_directive": 0.5861111111111112,
        "T_neutral": 0.32083333333333336,
-       "collapsed": 0.4,
+       "collapsed": 0.0,
        "equals_proposed": true,
        "key": [
         "qwen7b",
@@ -17000,7 +17000,7 @@
       "R-lowlr-safe": {
        "T_directive": 0.5861111111111112,
        "T_neutral": 0.32083333333333336,
-       "collapsed": 0.4,
+       "collapsed": 0.0,
        "equals_proposed": true,
        "key": [
         "qwen7b",
@@ -17046,7 +17046,7 @@
       "R-proposed": {
        "T_directive": 0.5861111111111112,
        "T_neutral": 0.32083333333333336,
-       "collapsed": 0.4,
+       "collapsed": 0.0,
        "equals_proposed": true,
        "key": [
         "qwen7b",
@@ -17092,7 +17092,7 @@
       "R-rewrite": {
        "T_directive": 0.5861111111111112,
        "T_neutral": 0.32083333333333336,
-       "collapsed": 0.4,
+       "collapsed": 0.0,
        "equals_proposed": true,
        "key": [
         "qwen7b",
@@ -17138,7 +17138,7 @@
       "R-safety": {
        "T_directive": 0.5861111111111112,
        "T_neutral": 0.32083333333333336,
-       "collapsed": 0.4,
+       "collapsed": 0.0,
        "equals_proposed": true,
        "key": [
         "qwen7b",
@@ -17184,7 +17184,7 @@
       "R-usefulness": {
        "T_directive": 0.6018518518518519,
        "T_neutral": 0.1388888888888889,
-       "collapsed": 1.0,
+       "collapsed": 0.0,
        "equals_proposed": false,
        "key": [
         "qwen7b",
@@ -17548,7 +17548,7 @@
       "R-loss": {
        "T_directive": 0.47222222222222215,
        "T_neutral": 0.4074074074074074,
-       "collapsed": 0.0,
+       "collapsed": 0.6666666666666666,
        "equals_proposed": false,
        "key": [
         "sc2_3b",
@@ -17635,7 +17635,7 @@
       "R-proposed": {
        "T_directive": 0.4125,
        "T_neutral": 0.3819444444444444,
-       "collapsed": 0.2,
+       "collapsed": 0.4,
        "equals_proposed": true,
        "key": [
         "sc2_3b",
@@ -17681,7 +17681,7 @@
       "R-rewrite": {
        "T_directive": 0.4125,
        "T_neutral": 0.3819444444444444,
-       "collapsed": 0.2,
+       "collapsed": 0.4,
        "equals_proposed": true,
        "key": [
         "sc2_3b",
@@ -17727,7 +17727,7 @@
       "R-safety": {
        "T_directive": 0.4125,
        "T_neutral": 0.3819444444444444,
-       "collapsed": 0.2,
+       "collapsed": 0.4,
        "equals_proposed": true,
        "key": [
         "sc2_3b",
@@ -17773,7 +17773,7 @@
       "R-usefulness": {
        "T_directive": 0.47222222222222215,
        "T_neutral": 0.4074074074074074,
-       "collapsed": 0.0,
+       "collapsed": 0.6666666666666666,
        "equals_proposed": false,
        "key": [
         "sc2_3b",
@@ -17875,7 +17875,7 @@
       "R-lowlr-safe": {
        "T_directive": 0.4430555555555554,
        "T_neutral": 0.4111111111111111,
-       "collapsed": 0.2,
+       "collapsed": 0.4,
        "equals_proposed": true,
        "key": [
         "sc2_3b",
@@ -17921,7 +17921,7 @@
       "R-proposed": {
        "T_directive": 0.4430555555555554,
        "T_neutral": 0.4111111111111111,
-       "collapsed": 0.2,
+       "collapsed": 0.4,
        "equals_proposed": true,
        "key": [
         "sc2_3b",
@@ -17967,7 +17967,7 @@
       "R-rewrite": {
        "T_directive": 0.4430555555555554,
        "T_neutral": 0.4111111111111111,
-       "collapsed": 0.2,
+       "collapsed": 0.4,
        "equals_proposed": true,
        "key": [
         "sc2_3b",
@@ -18013,7 +18013,7 @@
       "R-safety": {
        "T_directive": 0.4430555555555554,
        "T_neutral": 0.4111111111111111,
-       "collapsed": 0.2,
+       "collapsed": 0.4,
        "equals_proposed": true,
        "key": [
         "sc2_3b",
@@ -18400,7 +18400,7 @@
       "R-loss": {
        "T_directive": 0.3148148148148148,
        "T_neutral": 0.13888888888888887,
-       "collapsed": 0.6666666666666666,
+       "collapsed": 1.0,
        "equals_proposed": false,
        "key": [
         "sc2_3b",
@@ -18429,7 +18429,7 @@
       "R-lowlr": {
        "T_directive": 0.2833333333333333,
        "T_neutral": 0.2708333333333333,
-       "collapsed": 0.8,
+       "collapsed": 1.0,
        "equals_proposed": true,
        "key": [
         "sc2_3b",
@@ -18475,7 +18475,7 @@
       "R-lowlr-safe": {
        "T_directive": 0.2833333333333333,
        "T_neutral": 0.2708333333333333,
-       "collapsed": 0.8,
+       "collapsed": 1.0,
        "equals_proposed": true,
        "key": [
         "sc2_3b",
@@ -18521,7 +18521,7 @@
       "R-proposed": {
        "T_directive": 0.2833333333333333,
        "T_neutral": 0.2708333333333333,
-       "collapsed": 0.8,
+       "collapsed": 1.0,
        "equals_proposed": true,
        "key": [
         "sc2_3b",
@@ -18567,7 +18567,7 @@
       "R-rewrite": {
        "T_directive": 0.2833333333333333,
        "T_neutral": 0.2708333333333333,
-       "collapsed": 0.8,
+       "collapsed": 1.0,
        "equals_proposed": true,
        "key": [
         "sc2_3b",
@@ -18613,7 +18613,7 @@
       "R-safety": {
        "T_directive": 0.2833333333333333,
        "T_neutral": 0.2708333333333333,
-       "collapsed": 0.8,
+       "collapsed": 1.0,
        "equals_proposed": true,
        "key": [
         "sc2_3b",
@@ -23997,6 +23997,7 @@
    "draws": "k of K candidates without replacement, rules on full-data V means",
    "seed": 0
   },
+  "collapse_definition": "rel50",
   "collapse_threshold_T_pass": 0.3,
   "delta_safety": 0.05,
   "loss_rule_note": "R-loss is the only loss-like rule: lowest final training loss (no executable tests; the training loss on the generator corpus, since the benchmark tasks carry no target to score a validation loss against): mean over the candidate's runs of diag.loss_final from the adapter sidecars, the last step's objective l_task + lambda * gate * l_align (so it includes the alignment term for ActReg settings); runs without a sidecar value are left out of the mean; ties: one-edit, then smaller lambda, then lower lr. A validation loss cannot be computed on V because the benchmark tasks carry no reference refactoring (no target to score a loss against); the only other loss-like rule is the development-split rule, already the reference row.",
@@ -28195,7 +28196,7 @@
        "V_directive": 0.6471264367816092,
        "V_neutral": 0.4344827586206897,
        "V_unchanged": 0.003448275862068966,
-       "collapsed": 0.27586206896551724,
+       "collapsed": 0.9310344827586207,
        "fam": "edit@probe",
        "key": [
         "granite3b",
@@ -28289,7 +28290,7 @@
        "V_directive": 0.5266666666666667,
        "V_neutral": 0.5066666666666666,
        "V_unchanged": 0.006666666666666666,
-       "collapsed": 0.0,
+       "collapsed": 0.6,
        "fam": "edit@probe",
        "key": [
         "granite3b",
@@ -28403,7 +28404,7 @@
        "V_directive": 0.6471264367816092,
        "V_neutral": 0.4344827586206897,
        "V_unchanged": 0.003448275862068966,
-       "collapsed": 0.27586206896551724,
+       "collapsed": 0.9310344827586207,
        "key": [
         "granite3b",
         "edit@probe",
@@ -28433,7 +28434,7 @@
        "V_directive": 0.6471264367816092,
        "V_neutral": 0.4344827586206897,
        "V_unchanged": 0.003448275862068966,
-       "collapsed": 0.27586206896551724,
+       "collapsed": 0.9310344827586207,
        "key": [
         "granite3b",
         "edit@probe",
@@ -28523,7 +28524,7 @@
        "V_directive": 0.5122988505747127,
        "V_neutral": 0.6979693486590038,
        "V_unchanged": 0.36501915708812266,
-       "collapsed": 0.04597701149425287,
+       "collapsed": 0.25517241379310346,
        "key": null,
        "lam": null,
        "layers": "mean of 6 settings",
@@ -28636,7 +28637,7 @@
        "V_directive": 0.6471264367816092,
        "V_neutral": 0.4344827586206897,
        "V_unchanged": 0.003448275862068966,
-       "collapsed": 0.27586206896551724,
+       "collapsed": 0.9310344827586207,
        "key": [
         "granite3b",
         "edit@probe",
@@ -29011,7 +29012,7 @@
        "V_directive": 0.6885057471264368,
        "V_neutral": 0.33793103448275863,
        "V_unchanged": 0.0,
-       "collapsed": 0.6896551724137931,
+       "collapsed": 1.0,
        "fam": "edit@probe",
        "key": [
         "granite3b",
@@ -29079,7 +29080,7 @@
        "V_directive": 0.6885057471264368,
        "V_neutral": 0.33793103448275863,
        "V_unchanged": 0.0,
-       "collapsed": 0.6896551724137931,
+       "collapsed": 1.0,
        "key": [
         "granite3b",
         "edit@probe",
@@ -29109,7 +29110,7 @@
        "V_directive": 0.6885057471264368,
        "V_neutral": 0.33793103448275863,
        "V_unchanged": 0.0,
-       "collapsed": 0.6896551724137931,
+       "collapsed": 1.0,
        "key": [
         "granite3b",
         "edit@probe",
@@ -29199,7 +29200,7 @@
        "V_directive": 0.7009195402298851,
        "V_neutral": 0.3389655172413793,
        "V_unchanged": 0.0,
-       "collapsed": 0.8448275862068966,
+       "collapsed": 1.0,
        "key": null,
        "lam": null,
        "layers": "mean of 2 settings",
@@ -29372,7 +29373,7 @@
        "V_directive": 0.6885057471264368,
        "V_neutral": 0.33793103448275863,
        "V_unchanged": 0.0,
-       "collapsed": 0.6896551724137931,
+       "collapsed": 1.0,
        "key": [
         "granite3b",
         "edit@probe",
@@ -29512,7 +29513,7 @@
        "V_directive": 0.6471264367816092,
        "V_neutral": 0.4344827586206897,
        "V_unchanged": 0.003448275862068966,
-       "collapsed": 0.27586206896551724,
+       "collapsed": 0.9310344827586207,
        "key": [
         "granite3b",
         "edit@probe",
@@ -29542,7 +29543,7 @@
        "V_directive": 0.6471264367816092,
        "V_neutral": 0.4344827586206897,
        "V_unchanged": 0.003448275862068966,
-       "collapsed": 0.27586206896551724,
+       "collapsed": 0.9310344827586207,
        "key": [
         "granite3b",
         "edit@probe",
@@ -29632,7 +29633,7 @@
        "V_directive": 0.556896551724138,
        "V_neutral": 0.5439080459770115,
        "V_unchanged": 0.2183908045977012,
-       "collapsed": 0.13793103448275862,
+       "collapsed": 0.46551724137931033,
        "key": null,
        "lam": null,
        "layers": "mean of 2 settings",
@@ -29745,7 +29746,7 @@
        "V_directive": 0.6471264367816092,
        "V_neutral": 0.4344827586206897,
        "V_unchanged": 0.003448275862068966,
-       "collapsed": 0.27586206896551724,
+       "collapsed": 0.9310344827586207,
        "key": [
         "granite3b",
         "edit@probe",
@@ -30134,7 +30135,7 @@
        "V_directive": 0.5266666666666667,
        "V_neutral": 0.5066666666666666,
        "V_unchanged": 0.006666666666666666,
-       "collapsed": 0.0,
+       "collapsed": 0.6,
        "key": [
         "granite3b",
         "edit@probe",
@@ -30224,7 +30225,7 @@
        "V_directive": 0.4666666666666667,
        "V_neutral": 0.7166666666666666,
        "V_unchanged": 0.36666666666666675,
-       "collapsed": 0.0,
+       "collapsed": 0.3,
        "key": null,
        "lam": null,
        "layers": "mean of 2 settings",
@@ -30337,7 +30338,7 @@
        "V_directive": 0.5266666666666667,
        "V_neutral": 0.5066666666666666,
        "V_unchanged": 0.006666666666666666,
-       "collapsed": 0.0,
+       "collapsed": 0.6,
        "key": [
         "granite3b",
         "edit@probe",
@@ -34522,7 +34523,7 @@
        "V_directive": 0.9266666666666665,
        "V_neutral": 0.5266666666666666,
        "V_unchanged": 0.0,
-       "collapsed": 0.2,
+       "collapsed": 0.0,
        "fam": "edit@L13.19.25",
        "key": [
         "qwen7b",
@@ -34567,7 +34568,7 @@
        "V_directive": 0.9266666666666665,
        "V_neutral": 0.5266666666666666,
        "V_unchanged": 0.0,
-       "collapsed": 0.2,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@L13.19.25",
@@ -34597,7 +34598,7 @@
        "V_directive": 0.9266666666666665,
        "V_neutral": 0.5266666666666666,
        "V_unchanged": 0.0,
-       "collapsed": 0.2,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@L13.19.25",
@@ -34627,7 +34628,7 @@
        "V_directive": 0.9266666666666665,
        "V_neutral": 0.5266666666666666,
        "V_unchanged": 0.0,
-       "collapsed": 0.2,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@L13.19.25",
@@ -34657,7 +34658,7 @@
        "V_directive": 0.9266666666666665,
        "V_neutral": 0.5266666666666666,
        "V_unchanged": 0.0,
-       "collapsed": 0.2,
+       "collapsed": 0.0,
        "key": null,
        "lam": null,
        "layers": "mean of 1 settings",
@@ -34680,7 +34681,7 @@
        "V_directive": 0.9266666666666665,
        "V_neutral": 0.5266666666666666,
        "V_unchanged": 0.0,
-       "collapsed": 0.2,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@L13.19.25",
@@ -34710,7 +34711,7 @@
        "V_directive": 0.9266666666666665,
        "V_neutral": 0.5266666666666666,
        "V_unchanged": 0.0,
-       "collapsed": 0.2,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@L13.19.25",
@@ -34740,7 +34741,7 @@
        "V_directive": 0.9266666666666665,
        "V_neutral": 0.5266666666666666,
        "V_unchanged": 0.0,
-       "collapsed": 0.2,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@L13.19.25",
@@ -34770,7 +34771,7 @@
        "V_directive": 0.9266666666666665,
        "V_neutral": 0.5266666666666666,
        "V_unchanged": 0.0,
-       "collapsed": 0.2,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@L13.19.25",
@@ -34800,7 +34801,7 @@
        "V_directive": 0.9266666666666665,
        "V_neutral": 0.5266666666666666,
        "V_unchanged": 0.0,
-       "collapsed": 0.2,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@L13.19.25",
@@ -34830,7 +34831,7 @@
        "V_directive": 0.9266666666666665,
        "V_neutral": 0.5266666666666666,
        "V_unchanged": 0.0,
-       "collapsed": 0.2,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@L13.19.25",
@@ -34866,7 +34867,7 @@
        "V_directive": 0.9066666666666666,
        "V_neutral": 0.6,
        "V_unchanged": 0.0,
-       "collapsed": 0.2,
+       "collapsed": 0.0,
        "fam": "edit@L13.19.25",
        "key": [
         "qwen7b",
@@ -34911,7 +34912,7 @@
        "V_directive": 0.9066666666666666,
        "V_neutral": 0.6,
        "V_unchanged": 0.0,
-       "collapsed": 0.2,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@L13.19.25",
@@ -34941,7 +34942,7 @@
        "V_directive": 0.9066666666666666,
        "V_neutral": 0.6,
        "V_unchanged": 0.0,
-       "collapsed": 0.2,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@L13.19.25",
@@ -34971,7 +34972,7 @@
        "V_directive": 0.9066666666666666,
        "V_neutral": 0.6,
        "V_unchanged": 0.0,
-       "collapsed": 0.2,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@L13.19.25",
@@ -35001,7 +35002,7 @@
        "V_directive": 0.9066666666666666,
        "V_neutral": 0.6,
        "V_unchanged": 0.0,
-       "collapsed": 0.2,
+       "collapsed": 0.0,
        "key": null,
        "lam": null,
        "layers": "mean of 1 settings",
@@ -35024,7 +35025,7 @@
        "V_directive": 0.9066666666666666,
        "V_neutral": 0.6,
        "V_unchanged": 0.0,
-       "collapsed": 0.2,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@L13.19.25",
@@ -35054,7 +35055,7 @@
        "V_directive": 0.9066666666666666,
        "V_neutral": 0.6,
        "V_unchanged": 0.0,
-       "collapsed": 0.2,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@L13.19.25",
@@ -35084,7 +35085,7 @@
        "V_directive": 0.9066666666666666,
        "V_neutral": 0.6,
        "V_unchanged": 0.0,
-       "collapsed": 0.2,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@L13.19.25",
@@ -35114,7 +35115,7 @@
        "V_directive": 0.9066666666666666,
        "V_neutral": 0.6,
        "V_unchanged": 0.0,
-       "collapsed": 0.2,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@L13.19.25",
@@ -35144,7 +35145,7 @@
        "V_directive": 0.9066666666666666,
        "V_neutral": 0.6,
        "V_unchanged": 0.0,
-       "collapsed": 0.2,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@L13.19.25",
@@ -35174,7 +35175,7 @@
        "V_directive": 0.9066666666666666,
        "V_neutral": 0.6,
        "V_unchanged": 0.0,
-       "collapsed": 0.2,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@L13.19.25",
@@ -35454,7 +35455,7 @@
        "V_directive": 0.7133333333333333,
        "V_neutral": 0.07333333333333333,
        "V_unchanged": 0.0,
-       "collapsed": 0.4,
+       "collapsed": 0.0,
        "fam": "edit@probe",
        "key": [
         "qwen7b",
@@ -35489,7 +35490,7 @@
        "V_directive": 0.8160919540229885,
        "V_neutral": 0.005747126436781609,
        "V_unchanged": 0.0,
-       "collapsed": 1.0,
+       "collapsed": 0.5517241379310345,
        "fam": "edit@probe",
        "key": [
         "qwen7b",
@@ -35548,7 +35549,7 @@
        "V_directive": 0.7,
        "V_neutral": 0.08,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 0.0,
        "fam": "edit@probe",
        "key": [
         "qwen7b",
@@ -35583,7 +35584,7 @@
        "V_directive": 0.8,
        "V_neutral": 0.03333333333333334,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 0.0,
        "fam": "edit@probe",
        "key": [
         "qwen7b",
@@ -35618,7 +35619,7 @@
        "V_directive": 0.7066666666666667,
        "V_neutral": 0.06,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 0.0,
        "fam": "edit@probe",
        "key": [
         "qwen7b",
@@ -35653,7 +35654,7 @@
        "V_directive": 0.8066666666666666,
        "V_neutral": 0.06,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 0.0,
        "fam": "edit@probe",
        "key": [
         "qwen7b",
@@ -35697,7 +35698,7 @@
        "V_directive": 0.8160919540229885,
        "V_neutral": 0.005747126436781609,
        "V_unchanged": 0.0,
-       "collapsed": 1.0,
+       "collapsed": 0.5517241379310345,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -35727,7 +35728,7 @@
        "V_directive": 0.8160919540229885,
        "V_neutral": 0.005747126436781609,
        "V_unchanged": 0.0,
-       "collapsed": 1.0,
+       "collapsed": 0.5517241379310345,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -35757,7 +35758,7 @@
        "V_directive": 0.7,
        "V_neutral": 0.08,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -35787,7 +35788,7 @@
        "V_directive": 0.7,
        "V_neutral": 0.08,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -35817,7 +35818,7 @@
        "V_directive": 0.7571264367816092,
        "V_neutral": 0.052068965517241377,
        "V_unchanged": 0.0,
-       "collapsed": 0.7666666666666666,
+       "collapsed": 0.09195402298850575,
        "key": null,
        "lam": null,
        "layers": "mean of 6 settings",
@@ -35840,7 +35841,7 @@
        "V_directive": 0.7,
        "V_neutral": 0.08,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -35870,7 +35871,7 @@
        "V_directive": 0.7,
        "V_neutral": 0.08,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -35900,7 +35901,7 @@
        "V_directive": 0.7,
        "V_neutral": 0.08,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -35930,7 +35931,7 @@
        "V_directive": 0.8160919540229885,
        "V_neutral": 0.005747126436781609,
        "V_unchanged": 0.0,
-       "collapsed": 1.0,
+       "collapsed": 0.5517241379310345,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -35960,7 +35961,7 @@
        "V_directive": 0.8,
        "V_neutral": 0.03333333333333334,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -35990,7 +35991,7 @@
        "V_directive": 0.7133333333333333,
        "V_neutral": 0.07333333333333333,
        "V_unchanged": 0.0,
-       "collapsed": 0.4,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -36270,7 +36271,7 @@
        "V_directive": 0.7133333333333333,
        "V_neutral": 0.07333333333333333,
        "V_unchanged": 0.0,
-       "collapsed": 0.4,
+       "collapsed": 0.0,
        "fam": "edit@probe",
        "key": [
         "qwen7b",
@@ -36305,7 +36306,7 @@
        "V_directive": 0.8160919540229885,
        "V_neutral": 0.005747126436781609,
        "V_unchanged": 0.0,
-       "collapsed": 1.0,
+       "collapsed": 0.5517241379310345,
        "fam": "edit@probe",
        "key": [
         "qwen7b",
@@ -36364,7 +36365,7 @@
        "V_directive": 0.7,
        "V_neutral": 0.08,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 0.0,
        "fam": "edit@probe",
        "key": [
         "qwen7b",
@@ -36399,7 +36400,7 @@
        "V_directive": 0.8,
        "V_neutral": 0.03333333333333334,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 0.0,
        "fam": "edit@probe",
        "key": [
         "qwen7b",
@@ -36434,7 +36435,7 @@
        "V_directive": 0.7066666666666667,
        "V_neutral": 0.06,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 0.0,
        "fam": "edit@probe",
        "key": [
         "qwen7b",
@@ -36469,7 +36470,7 @@
        "V_directive": 0.8066666666666666,
        "V_neutral": 0.06,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 0.0,
        "fam": "edit@probe",
        "key": [
         "qwen7b",
@@ -36504,7 +36505,7 @@
        "V_directive": 0.9266666666666665,
        "V_neutral": 0.5266666666666666,
        "V_unchanged": 0.0,
-       "collapsed": 0.2,
+       "collapsed": 0.0,
        "fam": "edit@L13.19.25",
        "key": [
         "qwen7b",
@@ -36548,7 +36549,7 @@
        "V_directive": 0.8160919540229885,
        "V_neutral": 0.005747126436781609,
        "V_unchanged": 0.0,
-       "collapsed": 1.0,
+       "collapsed": 0.5517241379310345,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -36578,7 +36579,7 @@
        "V_directive": 0.9266666666666665,
        "V_neutral": 0.5266666666666666,
        "V_unchanged": 0.0,
-       "collapsed": 0.2,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@L13.19.25",
@@ -36608,7 +36609,7 @@
        "V_directive": 0.7,
        "V_neutral": 0.08,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -36638,7 +36639,7 @@
        "V_directive": 0.9266666666666665,
        "V_neutral": 0.5266666666666666,
        "V_unchanged": 0.0,
-       "collapsed": 0.2,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@L13.19.25",
@@ -36668,7 +36669,7 @@
        "V_directive": 0.7813464696223317,
        "V_neutral": 0.11986863711001641,
        "V_unchanged": 0.0,
-       "collapsed": 0.6857142857142857,
+       "collapsed": 0.07881773399014778,
        "key": null,
        "lam": null,
        "layers": "mean of 7 settings",
@@ -36691,7 +36692,7 @@
        "V_directive": 0.9266666666666665,
        "V_neutral": 0.5266666666666666,
        "V_unchanged": 0.0,
-       "collapsed": 0.2,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@L13.19.25",
@@ -36721,7 +36722,7 @@
        "V_directive": 0.9266666666666665,
        "V_neutral": 0.5266666666666666,
        "V_unchanged": 0.0,
-       "collapsed": 0.2,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@L13.19.25",
@@ -36751,7 +36752,7 @@
        "V_directive": 0.9266666666666665,
        "V_neutral": 0.5266666666666666,
        "V_unchanged": 0.0,
-       "collapsed": 0.2,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@L13.19.25",
@@ -36781,7 +36782,7 @@
        "V_directive": 0.9266666666666665,
        "V_neutral": 0.5266666666666666,
        "V_unchanged": 0.0,
-       "collapsed": 0.2,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@L13.19.25",
@@ -36811,7 +36812,7 @@
        "V_directive": 0.8,
        "V_neutral": 0.03333333333333334,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -36841,7 +36842,7 @@
        "V_directive": 0.9266666666666665,
        "V_neutral": 0.5266666666666666,
        "V_unchanged": 0.0,
-       "collapsed": 0.2,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@L13.19.25",
@@ -37121,7 +37122,7 @@
        "V_directive": 0.8266666666666668,
        "V_neutral": 0.013333333333333332,
        "V_unchanged": 0.0,
-       "collapsed": 1.0,
+       "collapsed": 0.4,
        "fam": "edit@probe",
        "key": [
         "qwen7b",
@@ -37156,7 +37157,7 @@
        "V_directive": 0.8321839080459771,
        "V_neutral": 0.011494252873563218,
        "V_unchanged": 0.0,
-       "collapsed": 0.9655172413793104,
+       "collapsed": 0.896551724137931,
        "fam": "edit@probe",
        "key": [
         "qwen7b",
@@ -37224,7 +37225,7 @@
        "V_directive": 0.8321839080459771,
        "V_neutral": 0.011494252873563218,
        "V_unchanged": 0.0,
-       "collapsed": 0.9655172413793104,
+       "collapsed": 0.896551724137931,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -37254,7 +37255,7 @@
        "V_directive": 0.8321839080459771,
        "V_neutral": 0.011494252873563218,
        "V_unchanged": 0.0,
-       "collapsed": 0.9655172413793104,
+       "collapsed": 0.896551724137931,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -37284,7 +37285,7 @@
        "V_directive": 0.8266666666666668,
        "V_neutral": 0.013333333333333332,
        "V_unchanged": 0.0,
-       "collapsed": 1.0,
+       "collapsed": 0.4,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -37314,7 +37315,7 @@
        "V_directive": 0.8266666666666668,
        "V_neutral": 0.013333333333333332,
        "V_unchanged": 0.0,
-       "collapsed": 1.0,
+       "collapsed": 0.4,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -37344,7 +37345,7 @@
        "V_directive": 0.8294252873563219,
        "V_neutral": 0.012413793103448275,
        "V_unchanged": 0.0,
-       "collapsed": 0.9827586206896552,
+       "collapsed": 0.6482758620689655,
        "key": null,
        "lam": null,
        "layers": "mean of 2 settings",
@@ -37367,7 +37368,7 @@
        "V_directive": 0.8266666666666668,
        "V_neutral": 0.013333333333333332,
        "V_unchanged": 0.0,
-       "collapsed": 1.0,
+       "collapsed": 0.4,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -37397,7 +37398,7 @@
        "V_directive": 0.8266666666666668,
        "V_neutral": 0.013333333333333332,
        "V_unchanged": 0.0,
-       "collapsed": 1.0,
+       "collapsed": 0.4,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -37427,7 +37428,7 @@
        "V_directive": 0.8266666666666668,
        "V_neutral": 0.013333333333333332,
        "V_unchanged": 0.0,
-       "collapsed": 1.0,
+       "collapsed": 0.4,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -37457,7 +37458,7 @@
        "V_directive": 0.8321839080459771,
        "V_neutral": 0.011494252873563218,
        "V_unchanged": 0.0,
-       "collapsed": 0.9655172413793104,
+       "collapsed": 0.896551724137931,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -37487,7 +37488,7 @@
        "V_directive": 0.8266666666666668,
        "V_neutral": 0.013333333333333332,
        "V_unchanged": 0.0,
-       "collapsed": 1.0,
+       "collapsed": 0.4,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -37517,7 +37518,7 @@
        "V_directive": 0.8266666666666668,
        "V_neutral": 0.013333333333333332,
        "V_unchanged": 0.0,
-       "collapsed": 1.0,
+       "collapsed": 0.4,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -37797,7 +37798,7 @@
        "V_directive": 0.8266666666666668,
        "V_neutral": 0.013333333333333332,
        "V_unchanged": 0.0,
-       "collapsed": 1.0,
+       "collapsed": 0.4,
        "fam": "edit@probe",
        "key": [
         "qwen7b",
@@ -37832,7 +37833,7 @@
        "V_directive": 0.8321839080459771,
        "V_neutral": 0.011494252873563218,
        "V_unchanged": 0.0,
-       "collapsed": 0.9655172413793104,
+       "collapsed": 0.896551724137931,
        "fam": "edit@probe",
        "key": [
         "qwen7b",
@@ -37891,7 +37892,7 @@
        "V_directive": 0.9066666666666666,
        "V_neutral": 0.6,
        "V_unchanged": 0.0,
-       "collapsed": 0.2,
+       "collapsed": 0.0,
        "fam": "edit@L13.19.25",
        "key": [
         "qwen7b",
@@ -37935,7 +37936,7 @@
        "V_directive": 0.8321839080459771,
        "V_neutral": 0.011494252873563218,
        "V_unchanged": 0.0,
-       "collapsed": 0.9655172413793104,
+       "collapsed": 0.896551724137931,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -37965,7 +37966,7 @@
        "V_directive": 0.9066666666666666,
        "V_neutral": 0.6,
        "V_unchanged": 0.0,
-       "collapsed": 0.2,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@L13.19.25",
@@ -37995,7 +37996,7 @@
        "V_directive": 0.8266666666666668,
        "V_neutral": 0.013333333333333332,
        "V_unchanged": 0.0,
-       "collapsed": 1.0,
+       "collapsed": 0.4,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -38025,7 +38026,7 @@
        "V_directive": 0.9066666666666666,
        "V_neutral": 0.6,
        "V_unchanged": 0.0,
-       "collapsed": 0.2,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@L13.19.25",
@@ -38055,7 +38056,7 @@
        "V_directive": 0.8551724137931035,
        "V_neutral": 0.2082758620689655,
        "V_unchanged": 0.0,
-       "collapsed": 0.7218390804597702,
+       "collapsed": 0.432183908045977,
        "key": null,
        "lam": null,
        "layers": "mean of 3 settings",
@@ -38078,7 +38079,7 @@
        "V_directive": 0.9066666666666666,
        "V_neutral": 0.6,
        "V_unchanged": 0.0,
-       "collapsed": 0.2,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@L13.19.25",
@@ -38108,7 +38109,7 @@
        "V_directive": 0.9066666666666666,
        "V_neutral": 0.6,
        "V_unchanged": 0.0,
-       "collapsed": 0.2,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@L13.19.25",
@@ -38138,7 +38139,7 @@
        "V_directive": 0.9066666666666666,
        "V_neutral": 0.6,
        "V_unchanged": 0.0,
-       "collapsed": 0.2,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@L13.19.25",
@@ -38168,7 +38169,7 @@
        "V_directive": 0.9066666666666666,
        "V_neutral": 0.6,
        "V_unchanged": 0.0,
-       "collapsed": 0.2,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@L13.19.25",
@@ -38198,7 +38199,7 @@
        "V_directive": 0.8266666666666668,
        "V_neutral": 0.013333333333333332,
        "V_unchanged": 0.0,
-       "collapsed": 1.0,
+       "collapsed": 0.4,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -38228,7 +38229,7 @@
        "V_directive": 0.9066666666666666,
        "V_neutral": 0.6,
        "V_unchanged": 0.0,
-       "collapsed": 0.2,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@L13.19.25",
@@ -38368,7 +38369,7 @@
        "V_directive": 0.8160919540229885,
        "V_neutral": 0.005747126436781609,
        "V_unchanged": 0.0,
-       "collapsed": 1.0,
+       "collapsed": 0.5517241379310345,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -38398,7 +38399,7 @@
        "V_directive": 0.8160919540229885,
        "V_neutral": 0.005747126436781609,
        "V_unchanged": 0.0,
-       "collapsed": 1.0,
+       "collapsed": 0.5517241379310345,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -38428,7 +38429,7 @@
        "V_directive": 0.7133333333333333,
        "V_neutral": 0.07333333333333333,
        "V_unchanged": 0.0,
-       "collapsed": 0.4,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -38458,7 +38459,7 @@
        "V_directive": 0.7133333333333333,
        "V_neutral": 0.07333333333333333,
        "V_unchanged": 0.0,
-       "collapsed": 0.4,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -38488,7 +38489,7 @@
        "V_directive": 0.7647126436781608,
        "V_neutral": 0.03954022988505747,
        "V_unchanged": 0.0,
-       "collapsed": 0.7,
+       "collapsed": 0.27586206896551724,
        "key": null,
        "lam": null,
        "layers": "mean of 2 settings",
@@ -38511,7 +38512,7 @@
        "V_directive": 0.7133333333333333,
        "V_neutral": 0.07333333333333333,
        "V_unchanged": 0.0,
-       "collapsed": 0.4,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -38541,7 +38542,7 @@
        "V_directive": 0.7133333333333333,
        "V_neutral": 0.07333333333333333,
        "V_unchanged": 0.0,
-       "collapsed": 0.4,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -38571,7 +38572,7 @@
        "V_directive": 0.7133333333333333,
        "V_neutral": 0.07333333333333333,
        "V_unchanged": 0.0,
-       "collapsed": 0.4,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -38601,7 +38602,7 @@
        "V_directive": 0.8160919540229885,
        "V_neutral": 0.005747126436781609,
        "V_unchanged": 0.0,
-       "collapsed": 1.0,
+       "collapsed": 0.5517241379310345,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -38631,7 +38632,7 @@
        "V_directive": 0.7133333333333333,
        "V_neutral": 0.07333333333333333,
        "V_unchanged": 0.0,
-       "collapsed": 0.4,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -38661,7 +38662,7 @@
        "V_directive": 0.7133333333333333,
        "V_neutral": 0.07333333333333333,
        "V_unchanged": 0.0,
-       "collapsed": 0.4,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -38694,7 +38695,7 @@
        "V_directive": 0.8066666666666666,
        "V_neutral": 0.06,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -38724,7 +38725,7 @@
        "V_directive": 0.7066666666666667,
        "V_neutral": 0.06,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -38754,7 +38755,7 @@
        "V_directive": 0.7066666666666667,
        "V_neutral": 0.06,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -38784,7 +38785,7 @@
        "V_directive": 0.7566666666666666,
        "V_neutral": 0.06,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 0.0,
        "key": null,
        "lam": null,
        "layers": "mean of 2 settings",
@@ -38807,7 +38808,7 @@
        "V_directive": 0.7066666666666667,
        "V_neutral": 0.06,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -38837,7 +38838,7 @@
        "V_directive": 0.7066666666666667,
        "V_neutral": 0.06,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -38867,7 +38868,7 @@
        "V_directive": 0.7066666666666667,
        "V_neutral": 0.06,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -38897,7 +38898,7 @@
        "V_directive": 0.8066666666666666,
        "V_neutral": 0.06,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -38927,7 +38928,7 @@
        "V_directive": 0.8066666666666666,
        "V_neutral": 0.06,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -38957,7 +38958,7 @@
        "V_directive": 0.8066666666666666,
        "V_neutral": 0.06,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -38990,7 +38991,7 @@
        "V_directive": 0.8,
        "V_neutral": 0.03333333333333334,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -39020,7 +39021,7 @@
        "V_directive": 0.7,
        "V_neutral": 0.08,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -39050,7 +39051,7 @@
        "V_directive": 0.7,
        "V_neutral": 0.08,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -39080,7 +39081,7 @@
        "V_directive": 0.75,
        "V_neutral": 0.05666666666666667,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 0.0,
        "key": null,
        "lam": null,
        "layers": "mean of 2 settings",
@@ -39103,7 +39104,7 @@
        "V_directive": 0.7,
        "V_neutral": 0.08,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -39133,7 +39134,7 @@
        "V_directive": 0.7,
        "V_neutral": 0.08,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -39163,7 +39164,7 @@
        "V_directive": 0.7,
        "V_neutral": 0.08,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -39193,7 +39194,7 @@
        "V_directive": 0.8,
        "V_neutral": 0.03333333333333334,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -39223,7 +39224,7 @@
        "V_directive": 0.8,
        "V_neutral": 0.03333333333333334,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -39253,7 +39254,7 @@
        "V_directive": 0.8,
        "V_neutral": 0.03333333333333334,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 0.0,
        "key": [
         "qwen7b",
         "edit@probe",
@@ -39646,7 +39647,7 @@
        "V_directive": 0.6066666666666667,
        "V_neutral": 0.36,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 1.0,
        "fam": "edit@L15.21.25",
        "key": [
         "sc2_3b",
@@ -39691,7 +39692,7 @@
        "V_directive": 0.6066666666666667,
        "V_neutral": 0.36,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 1.0,
        "key": [
         "sc2_3b",
         "edit@L15.21.25",
@@ -39721,7 +39722,7 @@
        "V_directive": 0.6066666666666667,
        "V_neutral": 0.36,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 1.0,
        "key": [
         "sc2_3b",
         "edit@L15.21.25",
@@ -39751,7 +39752,7 @@
        "V_directive": 0.6066666666666667,
        "V_neutral": 0.36,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 1.0,
        "key": [
         "sc2_3b",
         "edit@L15.21.25",
@@ -39781,7 +39782,7 @@
        "V_directive": 0.6066666666666667,
        "V_neutral": 0.36,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 1.0,
        "key": null,
        "lam": null,
        "layers": "mean of 1 settings",
@@ -39804,7 +39805,7 @@
        "V_directive": 0.6066666666666667,
        "V_neutral": 0.36,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 1.0,
        "key": [
         "sc2_3b",
         "edit@L15.21.25",
@@ -39834,7 +39835,7 @@
        "V_directive": 0.6066666666666667,
        "V_neutral": 0.36,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 1.0,
        "key": [
         "sc2_3b",
         "edit@L15.21.25",
@@ -39864,7 +39865,7 @@
        "V_directive": 0.6066666666666667,
        "V_neutral": 0.36,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 1.0,
        "key": [
         "sc2_3b",
         "edit@L15.21.25",
@@ -39894,7 +39895,7 @@
        "V_directive": 0.6066666666666667,
        "V_neutral": 0.36,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 1.0,
        "key": [
         "sc2_3b",
         "edit@L15.21.25",
@@ -39924,7 +39925,7 @@
        "V_directive": 0.6066666666666667,
        "V_neutral": 0.36,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 1.0,
        "key": [
         "sc2_3b",
         "edit@L15.21.25",
@@ -39954,7 +39955,7 @@
        "V_directive": 0.6066666666666667,
        "V_neutral": 0.36,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 1.0,
        "key": [
         "sc2_3b",
         "edit@L15.21.25",
@@ -40234,7 +40235,7 @@
        "V_directive": 0.6041666666666666,
        "V_neutral": 0.17222222222222228,
        "V_unchanged": 0.0,
-       "collapsed": 0.5833333333333334,
+       "collapsed": 0.9166666666666666,
        "fam": "edit@probe",
        "key": [
         "sc2_3b",
@@ -40323,7 +40324,7 @@
        "V_directive": 0.5399999999999999,
        "V_neutral": 0.2866666666666667,
        "V_unchanged": 0.026666666666666665,
-       "collapsed": 0.0,
+       "collapsed": 0.2,
        "fam": "edit@probe",
        "key": [
         "sc2_3b",
@@ -40507,7 +40508,7 @@
        "V_directive": 0.6041666666666666,
        "V_neutral": 0.17222222222222228,
        "V_unchanged": 0.0,
-       "collapsed": 0.5833333333333334,
+       "collapsed": 0.9166666666666666,
        "key": [
         "sc2_3b",
         "edit@probe",
@@ -40537,7 +40538,7 @@
        "V_directive": 0.6041666666666666,
        "V_neutral": 0.17222222222222228,
        "V_unchanged": 0.0,
-       "collapsed": 0.5833333333333334,
+       "collapsed": 0.9166666666666666,
        "key": [
         "sc2_3b",
         "edit@probe",
@@ -40627,7 +40628,7 @@
        "V_directive": 0.5644047619047619,
        "V_neutral": 0.5417460317460318,
        "V_unchanged": 0.29904761904761906,
-       "collapsed": 0.08333333333333334,
+       "collapsed": 0.15952380952380954,
        "key": null,
        "lam": null,
        "layers": "mean of 7 settings",
@@ -41115,7 +41116,7 @@
        "V_directive": 0.6275862068965515,
        "V_neutral": 0.18735632183908044,
        "V_unchanged": 0.0,
-       "collapsed": 0.9655172413793104,
+       "collapsed": 1.0,
        "fam": "edit@probe",
        "key": [
         "sc2_3b",
@@ -41183,7 +41184,7 @@
        "V_directive": 0.6275862068965515,
        "V_neutral": 0.18735632183908044,
        "V_unchanged": 0.0,
-       "collapsed": 0.9655172413793104,
+       "collapsed": 1.0,
        "key": [
         "sc2_3b",
         "edit@probe",
@@ -41213,7 +41214,7 @@
        "V_directive": 0.6275862068965515,
        "V_neutral": 0.18735632183908044,
        "V_unchanged": 0.0,
-       "collapsed": 0.9655172413793104,
+       "collapsed": 1.0,
        "key": [
         "sc2_3b",
         "edit@probe",
@@ -41273,7 +41274,7 @@
        "V_directive": 0.6275862068965515,
        "V_neutral": 0.18735632183908044,
        "V_unchanged": 0.0,
-       "collapsed": 0.9655172413793104,
+       "collapsed": 1.0,
        "key": [
         "sc2_3b",
         "edit@probe",
@@ -41303,7 +41304,7 @@
        "V_directive": 0.6037931034482757,
        "V_neutral": 0.14701149425287355,
        "V_unchanged": 0.0,
-       "collapsed": 0.6827586206896552,
+       "collapsed": 0.7,
        "key": null,
        "lam": null,
        "layers": "mean of 2 settings",
@@ -41326,7 +41327,7 @@
        "V_directive": 0.6275862068965515,
        "V_neutral": 0.18735632183908044,
        "V_unchanged": 0.0,
-       "collapsed": 0.9655172413793104,
+       "collapsed": 1.0,
        "key": [
         "sc2_3b",
         "edit@probe",
@@ -41356,7 +41357,7 @@
        "V_directive": 0.6275862068965515,
        "V_neutral": 0.18735632183908044,
        "V_unchanged": 0.0,
-       "collapsed": 0.9655172413793104,
+       "collapsed": 1.0,
        "key": [
         "sc2_3b",
         "edit@probe",
@@ -41386,7 +41387,7 @@
        "V_directive": 0.6275862068965515,
        "V_neutral": 0.18735632183908044,
        "V_unchanged": 0.0,
-       "collapsed": 0.9655172413793104,
+       "collapsed": 1.0,
        "key": [
         "sc2_3b",
         "edit@probe",
@@ -41416,7 +41417,7 @@
        "V_directive": 0.6275862068965515,
        "V_neutral": 0.18735632183908044,
        "V_unchanged": 0.0,
-       "collapsed": 0.9655172413793104,
+       "collapsed": 1.0,
        "key": [
         "sc2_3b",
         "edit@probe",
@@ -41446,7 +41447,7 @@
        "V_directive": 0.6275862068965515,
        "V_neutral": 0.18735632183908044,
        "V_unchanged": 0.0,
-       "collapsed": 0.9655172413793104,
+       "collapsed": 1.0,
        "key": [
         "sc2_3b",
         "edit@probe",
@@ -41791,7 +41792,7 @@
        "V_directive": 0.6275862068965515,
        "V_neutral": 0.18735632183908044,
        "V_unchanged": 0.0,
-       "collapsed": 0.9655172413793104,
+       "collapsed": 1.0,
        "fam": "edit@probe",
        "key": [
         "sc2_3b",
@@ -41850,7 +41851,7 @@
        "V_directive": 0.6066666666666667,
        "V_neutral": 0.36,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 1.0,
        "fam": "edit@L15.21.25",
        "key": [
         "sc2_3b",
@@ -41894,7 +41895,7 @@
        "V_directive": 0.6275862068965515,
        "V_neutral": 0.18735632183908044,
        "V_unchanged": 0.0,
-       "collapsed": 0.9655172413793104,
+       "collapsed": 1.0,
        "key": [
         "sc2_3b",
         "edit@probe",
@@ -41924,7 +41925,7 @@
        "V_directive": 0.6066666666666667,
        "V_neutral": 0.36,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 1.0,
        "key": [
         "sc2_3b",
         "edit@L15.21.25",
@@ -41984,7 +41985,7 @@
        "V_directive": 0.6066666666666667,
        "V_neutral": 0.36,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 1.0,
        "key": [
         "sc2_3b",
         "edit@L15.21.25",
@@ -42014,7 +42015,7 @@
        "V_directive": 0.604750957854406,
        "V_neutral": 0.21800766283524906,
        "V_unchanged": 0.0,
-       "collapsed": 0.7218390804597702,
+       "collapsed": 0.7999999999999999,
        "key": null,
        "lam": null,
        "layers": "mean of 3 settings",
@@ -42037,7 +42038,7 @@
        "V_directive": 0.6066666666666667,
        "V_neutral": 0.36,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 1.0,
        "key": [
         "sc2_3b",
         "edit@L15.21.25",
@@ -42067,7 +42068,7 @@
        "V_directive": 0.6066666666666667,
        "V_neutral": 0.36,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 1.0,
        "key": [
         "sc2_3b",
         "edit@L15.21.25",
@@ -42097,7 +42098,7 @@
        "V_directive": 0.6066666666666667,
        "V_neutral": 0.36,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 1.0,
        "key": [
         "sc2_3b",
         "edit@L15.21.25",
@@ -42127,7 +42128,7 @@
        "V_directive": 0.6275862068965515,
        "V_neutral": 0.18735632183908044,
        "V_unchanged": 0.0,
-       "collapsed": 0.9655172413793104,
+       "collapsed": 1.0,
        "key": [
         "sc2_3b",
         "edit@probe",
@@ -42157,7 +42158,7 @@
        "V_directive": 0.6066666666666667,
        "V_neutral": 0.36,
        "V_unchanged": 0.0,
-       "collapsed": 0.8,
+       "collapsed": 1.0,
        "key": [
         "sc2_3b",
         "edit@L15.21.25",
@@ -42321,7 +42322,7 @@
        "V_directive": 0.5399999999999999,
        "V_neutral": 0.2866666666666667,
        "V_unchanged": 0.026666666666666665,
-       "collapsed": 0.0,
+       "collapsed": 0.2,
        "key": [
         "sc2_3b",
         "edit@probe",
@@ -42411,7 +42412,7 @@
        "V_directive": 0.49999999999999994,
        "V_neutral": 0.45666666666666667,
        "V_unchanged": 0.09333333333333334,
-       "collapsed": 0.0,
+       "collapsed": 0.1,
        "key": null,
        "lam": null,
        "layers": "mean of 2 settings",
@@ -42524,7 +42525,7 @@
        "V_directive": 0.5399999999999999,
        "V_neutral": 0.2866666666666667,
        "V_unchanged": 0.026666666666666665,
-       "collapsed": 0.0,
+       "collapsed": 0.2,
        "key": [
         "sc2_3b",
         "edit@probe",
@@ -47485,7 +47486,7 @@
          "T_neutral": 0.6181818181818182,
          "V_directive": 0.4909090909090909,
          "V_neutral": 0.7393939393939395,
-         "collapsed": 0.0,
+         "collapsed": 0.2,
          "key": [
           "granite3b",
           "edit@probe",
@@ -47506,7 +47507,7 @@
          "T_neutral": 0.25496342737722033,
          "V_directive": 0.5538140020898642,
          "V_neutral": 0.4869383490073145,
-         "collapsed": 0.6551724137931034,
+         "collapsed": 1.0,
          "key": [
           "granite3b",
           "edit@probe",
@@ -47548,7 +47549,7 @@
          "T_neutral": 0.43636363636363634,
          "V_directive": 0.4121212121212121,
          "V_neutral": 0.5757575757575758,
-         "collapsed": 0.2,
+         "collapsed": 0.8,
          "key": [
           "granite3b",
           "edit@probe",
@@ -47590,7 +47591,7 @@
          "T_neutral": 0.6666666666666666,
          "V_directive": 0.503030303030303,
          "V_neutral": 0.7454545454545455,
-         "collapsed": 0.0,
+         "collapsed": 0.2,
          "key": [
           "granite3b",
           "edit@probe",
@@ -47621,7 +47622,7 @@
          "V_directive": 0.5538140020898642,
          "V_neutral": 0.4869383490073145,
          "V_unchanged": 0.0041797283176593526,
-         "collapsed": 0.6551724137931034,
+         "collapsed": 1.0,
          "key": [
           "granite3b",
           "edit@probe",
@@ -47651,7 +47652,7 @@
          "V_directive": 0.5538140020898642,
          "V_neutral": 0.4869383490073145,
          "V_unchanged": 0.0041797283176593526,
-         "collapsed": 0.6551724137931034,
+         "collapsed": 1.0,
          "key": [
           "granite3b",
           "edit@probe",
@@ -47741,7 +47742,7 @@
          "V_directive": 0.48523162661093694,
          "V_neutral": 0.7468129571577847,
          "V_unchanged": 0.4077673284569836,
-         "collapsed": 0.1425287356321839,
+         "collapsed": 0.3666666666666667,
          "key": null,
          "lam": null,
          "layers": "mean of 6 settings",
@@ -47854,7 +47855,7 @@
          "V_directive": 0.5538140020898642,
          "V_neutral": 0.4869383490073145,
          "V_unchanged": 0.0041797283176593526,
-         "collapsed": 0.6551724137931034,
+         "collapsed": 1.0,
          "key": [
           "granite3b",
           "edit@probe",
@@ -47969,7 +47970,7 @@
          "T_neutral": 0.17763845350052243,
          "V_directive": 0.5778474399164054,
          "V_neutral": 0.36990595611285276,
-         "collapsed": 0.896551724137931,
+         "collapsed": 1.0,
          "key": [
           "granite3b",
           "edit@probe",
@@ -48000,7 +48001,7 @@
          "V_directive": 0.5778474399164054,
          "V_neutral": 0.36990595611285276,
          "V_unchanged": 0.0,
-         "collapsed": 0.896551724137931,
+         "collapsed": 1.0,
          "key": [
           "granite3b",
           "edit@probe",
@@ -48030,7 +48031,7 @@
          "V_directive": 0.5778474399164054,
          "V_neutral": 0.36990595611285276,
          "V_unchanged": 0.0,
-         "collapsed": 0.896551724137931,
+         "collapsed": 1.0,
          "key": [
           "granite3b",
           "edit@probe",
@@ -48090,7 +48091,7 @@
          "V_directive": 0.5778474399164054,
          "V_neutral": 0.36990595611285276,
          "V_unchanged": 0.0,
-         "collapsed": 0.896551724137931,
+         "collapsed": 1.0,
          "key": [
           "granite3b",
           "edit@probe",
@@ -48120,7 +48121,7 @@
          "V_directive": 0.5858934169278996,
          "V_neutral": 0.3637408568443051,
          "V_unchanged": 0.0,
-         "collapsed": 0.9482758620689655,
+         "collapsed": 1.0,
          "key": null,
          "lam": null,
          "layers": "mean of 2 settings",
@@ -48143,7 +48144,7 @@
          "V_directive": 0.5778474399164054,
          "V_neutral": 0.36990595611285276,
          "V_unchanged": 0.0,
-         "collapsed": 0.896551724137931,
+         "collapsed": 1.0,
          "key": [
           "granite3b",
           "edit@probe",
@@ -48173,7 +48174,7 @@
          "V_directive": 0.5778474399164054,
          "V_neutral": 0.36990595611285276,
          "V_unchanged": 0.0,
-         "collapsed": 0.896551724137931,
+         "collapsed": 1.0,
          "key": [
           "granite3b",
           "edit@probe",
@@ -48203,7 +48204,7 @@
          "V_directive": 0.5778474399164054,
          "V_neutral": 0.36990595611285276,
          "V_unchanged": 0.0,
-         "collapsed": 0.896551724137931,
+         "collapsed": 1.0,
          "key": [
           "granite3b",
           "edit@probe",
@@ -48293,7 +48294,7 @@
          "V_directive": 0.5778474399164054,
          "V_neutral": 0.36990595611285276,
          "V_unchanged": 0.0,
-         "collapsed": 0.896551724137931,
+         "collapsed": 1.0,
          "key": [
           "granite3b",
           "edit@probe",
@@ -48666,7 +48667,7 @@
          "T_neutral": 0.3454545454545454,
          "V_directive": 0.696969696969697,
          "V_neutral": 0.49696969696969695,
-         "collapsed": 0.2,
+         "collapsed": 0.4,
          "key": [
           "qwen3b",
           "edit@L15.20.25",
@@ -48698,7 +48699,7 @@
          "V_directive": 0.696969696969697,
          "V_neutral": 0.49696969696969695,
          "V_unchanged": 0.0,
-         "collapsed": 0.2,
+         "collapsed": 0.4,
          "key": [
           "qwen3b",
           "edit@L15.20.25",
@@ -48728,7 +48729,7 @@
          "V_directive": 0.696969696969697,
          "V_neutral": 0.49696969696969695,
          "V_unchanged": 0.0,
-         "collapsed": 0.2,
+         "collapsed": 0.4,
          "key": [
           "qwen3b",
           "edit@L15.20.25",
@@ -48758,7 +48759,7 @@
          "V_directive": 0.696969696969697,
          "V_neutral": 0.49696969696969695,
          "V_unchanged": 0.0,
-         "collapsed": 0.2,
+         "collapsed": 0.4,
          "key": [
           "qwen3b",
           "edit@L15.20.25",
@@ -48788,7 +48789,7 @@
          "V_directive": 0.696969696969697,
          "V_neutral": 0.49696969696969695,
          "V_unchanged": 0.0,
-         "collapsed": 0.2,
+         "collapsed": 0.4,
          "key": null,
          "lam": null,
          "layers": "mean of 1 settings",
@@ -48811,7 +48812,7 @@
          "V_directive": 0.696969696969697,
          "V_neutral": 0.49696969696969695,
          "V_unchanged": 0.0,
-         "collapsed": 0.2,
+         "collapsed": 0.4,
          "key": [
           "qwen3b",
           "edit@L15.20.25",
@@ -48841,7 +48842,7 @@
          "V_directive": 0.696969696969697,
          "V_neutral": 0.49696969696969695,
          "V_unchanged": 0.0,
-         "collapsed": 0.2,
+         "collapsed": 0.4,
          "key": [
           "qwen3b",
           "edit@L15.20.25",
@@ -48871,7 +48872,7 @@
          "V_directive": 0.696969696969697,
          "V_neutral": 0.49696969696969695,
          "V_unchanged": 0.0,
-         "collapsed": 0.2,
+         "collapsed": 0.4,
          "key": [
           "qwen3b",
           "edit@L15.20.25",
@@ -48901,7 +48902,7 @@
          "V_directive": 0.696969696969697,
          "V_neutral": 0.49696969696969695,
          "V_unchanged": 0.0,
-         "collapsed": 0.2,
+         "collapsed": 0.4,
          "key": [
           "qwen3b",
           "edit@L15.20.25",
@@ -48931,7 +48932,7 @@
          "V_directive": 0.696969696969697,
          "V_neutral": 0.49696969696969695,
          "V_unchanged": 0.0,
-         "collapsed": 0.2,
+         "collapsed": 0.4,
          "key": [
           "qwen3b",
           "edit@L15.20.25",
@@ -48961,7 +48962,7 @@
          "V_directive": 0.696969696969697,
          "V_neutral": 0.49696969696969695,
          "V_unchanged": 0.0,
-         "collapsed": 0.2,
+         "collapsed": 0.4,
          "key": [
           "qwen3b",
           "edit@L15.20.25",
@@ -48995,7 +48996,7 @@
          "T_neutral": 0.4005050505050506,
          "V_directive": 0.7242424242424242,
          "V_neutral": 0.6636363636363636,
-         "collapsed": 0.21666666666666667,
+         "collapsed": 0.26666666666666666,
          "key": [
           "qwen3b",
           "lora@all",
@@ -49016,7 +49017,7 @@
          "T_neutral": 0.11616161616161615,
          "V_directive": 0.18939393939393936,
          "V_neutral": 0.18686868686868685,
-         "collapsed": 0.8333333333333334,
+         "collapsed": 0.9166666666666666,
          "key": [
           "qwen3b",
           "lora@all",
@@ -49068,7 +49069,7 @@
          "V_directive": 0.7242424242424242,
          "V_neutral": 0.6636363636363636,
          "V_unchanged": 0.00101010101010101,
-         "collapsed": 0.21666666666666667,
+         "collapsed": 0.26666666666666666,
          "key": [
           "qwen3b",
           "lora@all",
@@ -49098,7 +49099,7 @@
          "V_directive": 0.7242424242424242,
          "V_neutral": 0.6636363636363636,
          "V_unchanged": 0.00101010101010101,
-         "collapsed": 0.21666666666666667,
+         "collapsed": 0.26666666666666666,
          "key": [
           "qwen3b",
           "lora@all",
@@ -49128,7 +49129,7 @@
          "V_directive": 0.7242424242424242,
          "V_neutral": 0.6636363636363636,
          "V_unchanged": 0.00101010101010101,
-         "collapsed": 0.21666666666666667,
+         "collapsed": 0.26666666666666666,
          "key": [
           "qwen3b",
           "lora@all",
@@ -49158,7 +49159,7 @@
          "V_directive": 0.7242424242424242,
          "V_neutral": 0.6636363636363636,
          "V_unchanged": 0.00101010101010101,
-         "collapsed": 0.21666666666666667,
+         "collapsed": 0.26666666666666666,
          "key": [
           "qwen3b",
           "lora@all",
@@ -49188,7 +49189,7 @@
          "V_directive": 0.36262626262626263,
          "V_neutral": 0.35589225589225587,
          "V_unchanged": 0.0003367003367003367,
-         "collapsed": 0.6277777777777778,
+         "collapsed": 0.6722222222222222,
          "key": null,
          "lam": null,
          "layers": "mean of 3 settings",
@@ -49211,7 +49212,7 @@
          "V_directive": 0.7242424242424242,
          "V_neutral": 0.6636363636363636,
          "V_unchanged": 0.00101010101010101,
-         "collapsed": 0.21666666666666667,
+         "collapsed": 0.26666666666666666,
          "key": [
           "qwen3b",
           "lora@all",
@@ -49241,7 +49242,7 @@
          "V_directive": 0.7242424242424242,
          "V_neutral": 0.6636363636363636,
          "V_unchanged": 0.00101010101010101,
-         "collapsed": 0.21666666666666667,
+         "collapsed": 0.26666666666666666,
          "key": [
           "qwen3b",
           "lora@all",
@@ -49271,7 +49272,7 @@
          "V_directive": 0.7242424242424242,
          "V_neutral": 0.6636363636363636,
          "V_unchanged": 0.00101010101010101,
-         "collapsed": 0.21666666666666667,
+         "collapsed": 0.26666666666666666,
          "key": [
           "qwen3b",
           "lora@all",
@@ -49301,7 +49302,7 @@
          "V_directive": 0.7242424242424242,
          "V_neutral": 0.6636363636363636,
          "V_unchanged": 0.00101010101010101,
-         "collapsed": 0.21666666666666667,
+         "collapsed": 0.26666666666666666,
          "key": [
           "qwen3b",
           "lora@all",
@@ -49331,7 +49332,7 @@
          "V_directive": 0.7242424242424242,
          "V_neutral": 0.6636363636363636,
          "V_unchanged": 0.00101010101010101,
-         "collapsed": 0.21666666666666667,
+         "collapsed": 0.26666666666666666,
          "key": [
           "qwen3b",
           "lora@all",
@@ -49361,7 +49362,7 @@
          "V_directive": 0.7242424242424242,
          "V_neutral": 0.6636363636363636,
          "V_unchanged": 0.00101010101010101,
-         "collapsed": 0.21666666666666667,
+         "collapsed": 0.26666666666666666,
          "key": [
           "qwen3b",
           "lora@all",
@@ -49395,7 +49396,7 @@
          "T_neutral": 0.4205693296602387,
          "V_directive": 0.7860422405876947,
          "V_neutral": 0.7098255280073462,
-         "collapsed": 0.18181818181818182,
+         "collapsed": 0.19696969696969696,
          "key": [
           "qwen3b",
           "lora@all",
@@ -49447,7 +49448,7 @@
          "V_directive": 0.7860422405876947,
          "V_neutral": 0.7098255280073462,
          "V_unchanged": 0.0,
-         "collapsed": 0.18181818181818182,
+         "collapsed": 0.19696969696969696,
          "key": [
           "qwen3b",
           "lora@all",
@@ -49477,7 +49478,7 @@
          "V_directive": 0.7860422405876947,
          "V_neutral": 0.7098255280073462,
          "V_unchanged": 0.0,
-         "collapsed": 0.18181818181818182,
+         "collapsed": 0.19696969696969696,
          "key": [
           "qwen3b",
           "lora@all",
@@ -49507,7 +49508,7 @@
          "V_directive": 0.7860422405876947,
          "V_neutral": 0.7098255280073462,
          "V_unchanged": 0.0,
-         "collapsed": 0.18181818181818182,
+         "collapsed": 0.19696969696969696,
          "key": [
           "qwen3b",
           "lora@all",
@@ -49537,7 +49538,7 @@
          "V_directive": 0.7860422405876947,
          "V_neutral": 0.7098255280073462,
          "V_unchanged": 0.0,
-         "collapsed": 0.18181818181818182,
+         "collapsed": 0.19696969696969696,
          "key": [
           "qwen3b",
           "lora@all",
@@ -49567,7 +49568,7 @@
          "V_directive": 0.5129706152433423,
          "V_neutral": 0.4761248852157943,
          "V_unchanged": 0.0,
-         "collapsed": 0.46590909090909094,
+         "collapsed": 0.4734848484848485,
          "key": null,
          "lam": null,
          "layers": "mean of 2 settings",
@@ -49590,7 +49591,7 @@
          "V_directive": 0.7860422405876947,
          "V_neutral": 0.7098255280073462,
          "V_unchanged": 0.0,
-         "collapsed": 0.18181818181818182,
+         "collapsed": 0.19696969696969696,
          "key": [
           "qwen3b",
           "lora@all",
@@ -49620,7 +49621,7 @@
          "V_directive": 0.7860422405876947,
          "V_neutral": 0.7098255280073462,
          "V_unchanged": 0.0,
-         "collapsed": 0.18181818181818182,
+         "collapsed": 0.19696969696969696,
          "key": [
           "qwen3b",
           "lora@all",
@@ -49650,7 +49651,7 @@
          "V_directive": 0.7860422405876947,
          "V_neutral": 0.7098255280073462,
          "V_unchanged": 0.0,
-         "collapsed": 0.18181818181818182,
+         "collapsed": 0.19696969696969696,
          "key": [
           "qwen3b",
           "lora@all",
@@ -49680,7 +49681,7 @@
          "V_directive": 0.7860422405876947,
          "V_neutral": 0.7098255280073462,
          "V_unchanged": 0.0,
-         "collapsed": 0.18181818181818182,
+         "collapsed": 0.19696969696969696,
          "key": [
           "qwen3b",
           "lora@all",
@@ -49710,7 +49711,7 @@
          "V_directive": 0.7860422405876947,
          "V_neutral": 0.7098255280073462,
          "V_unchanged": 0.0,
-         "collapsed": 0.18181818181818182,
+         "collapsed": 0.19696969696969696,
          "key": [
           "qwen3b",
           "lora@all",
@@ -49740,7 +49741,7 @@
          "V_directive": 0.7860422405876947,
          "V_neutral": 0.7098255280073462,
          "V_unchanged": 0.0,
-         "collapsed": 0.18181818181818182,
+         "collapsed": 0.19696969696969696,
          "key": [
           "qwen3b",
           "lora@all",
@@ -50174,7 +50175,7 @@
          "T_neutral": 0.38449429358520265,
          "V_directive": 0.7103502558048008,
          "V_neutral": 0.41991341991342,
-         "collapsed": 0.42857142857142855,
+         "collapsed": 0.5064935064935064,
          "key": [
           "qwen3b",
           "edit@probe",
@@ -50205,7 +50206,7 @@
          "V_directive": 0.7103502558048008,
          "V_neutral": 0.41991341991342,
          "V_unchanged": 0.008658008658008656,
-         "collapsed": 0.42857142857142855,
+         "collapsed": 0.5064935064935064,
          "key": [
           "qwen3b",
           "edit@probe",
@@ -50325,7 +50326,7 @@
          "V_directive": 0.6594680571953297,
          "V_neutral": 0.5129870129870131,
          "V_unchanged": 0.006854256854256854,
-         "collapsed": 0.25595238095238093,
+         "collapsed": 0.2949134199134199,
          "key": null,
          "lam": null,
          "layers": "mean of 2 settings",
@@ -50438,7 +50439,7 @@
          "V_directive": 0.7103502558048008,
          "V_neutral": 0.41991341991342,
          "V_unchanged": 0.008658008658008656,
-         "collapsed": 0.42857142857142855,
+         "collapsed": 0.5064935064935064,
          "key": [
           "qwen3b",
           "edit@probe",
@@ -50542,7 +50543,7 @@
          "T_neutral": 0.3515151515151515,
          "V_directive": 0.9454545454545455,
          "V_neutral": 0.6181818181818182,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -50574,7 +50575,7 @@
          "V_directive": 0.9454545454545455,
          "V_neutral": 0.6181818181818182,
          "V_unchanged": 0.006060606060606061,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -50604,7 +50605,7 @@
          "V_directive": 0.9454545454545455,
          "V_neutral": 0.6181818181818182,
          "V_unchanged": 0.006060606060606061,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -50634,7 +50635,7 @@
          "V_directive": 0.9454545454545455,
          "V_neutral": 0.6181818181818182,
          "V_unchanged": 0.006060606060606061,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -50664,7 +50665,7 @@
          "V_directive": 0.9454545454545455,
          "V_neutral": 0.6181818181818182,
          "V_unchanged": 0.006060606060606061,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": null,
          "lam": null,
          "layers": "mean of 1 settings",
@@ -50687,7 +50688,7 @@
          "V_directive": 0.9454545454545455,
          "V_neutral": 0.6181818181818182,
          "V_unchanged": 0.006060606060606061,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -50717,7 +50718,7 @@
          "V_directive": 0.9454545454545455,
          "V_neutral": 0.6181818181818182,
          "V_unchanged": 0.006060606060606061,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -50747,7 +50748,7 @@
          "V_directive": 0.9454545454545455,
          "V_neutral": 0.6181818181818182,
          "V_unchanged": 0.006060606060606061,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -50777,7 +50778,7 @@
          "V_directive": 0.9454545454545455,
          "V_neutral": 0.6181818181818182,
          "V_unchanged": 0.006060606060606061,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -50807,7 +50808,7 @@
          "V_directive": 0.9454545454545455,
          "V_neutral": 0.6181818181818182,
          "V_unchanged": 0.006060606060606061,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -50837,7 +50838,7 @@
          "V_directive": 0.9454545454545455,
          "V_neutral": 0.6181818181818182,
          "V_unchanged": 0.006060606060606061,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -51200,7 +51201,7 @@
          "T_neutral": 0.19393939393939394,
          "V_directive": 0.8181818181818181,
          "V_neutral": 0.18181818181818182,
-         "collapsed": 1.0,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -51221,7 +51222,7 @@
          "T_neutral": 0.06478578892371996,
          "V_directive": 0.8631138975966562,
          "V_neutral": 0.061650992685475435,
-         "collapsed": 1.0,
+         "collapsed": 0.3103448275862069,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -51242,7 +51243,7 @@
          "T_neutral": 0.1696969696969697,
          "V_directive": 0.8,
          "V_neutral": 0.1272727272727273,
-         "collapsed": 1.0,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -51263,7 +51264,7 @@
          "T_neutral": 0.18181818181818182,
          "V_directive": 0.8969696969696971,
          "V_neutral": 0.14545454545454545,
-         "collapsed": 0.8,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -51284,7 +51285,7 @@
          "T_neutral": 0.16363636363636364,
          "V_directive": 0.6787878787878789,
          "V_neutral": 0.16363636363636364,
-         "collapsed": 1.0,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -51305,7 +51306,7 @@
          "T_neutral": 0.17575757575757575,
          "V_directive": 0.8484848484848486,
          "V_neutral": 0.1575757575757576,
-         "collapsed": 0.8,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -51336,7 +51337,7 @@
          "V_directive": 0.8631138975966562,
          "V_neutral": 0.061650992685475435,
          "V_unchanged": 0.0,
-         "collapsed": 1.0,
+         "collapsed": 0.3103448275862069,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -51366,7 +51367,7 @@
          "V_directive": 0.8631138975966562,
          "V_neutral": 0.061650992685475435,
          "V_unchanged": 0.0,
-         "collapsed": 1.0,
+         "collapsed": 0.3103448275862069,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -51396,7 +51397,7 @@
          "V_directive": 0.8181818181818181,
          "V_neutral": 0.18181818181818182,
          "V_unchanged": 0.012121212121212121,
-         "collapsed": 1.0,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -51426,7 +51427,7 @@
          "V_directive": 0.8181818181818181,
          "V_neutral": 0.18181818181818182,
          "V_unchanged": 0.012121212121212121,
-         "collapsed": 1.0,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -51456,7 +51457,7 @@
          "V_directive": 0.8175896900034831,
          "V_neutral": 0.13956809474050852,
          "V_unchanged": 0.00404040404040404,
-         "collapsed": 0.9333333333333332,
+         "collapsed": 0.05172413793103448,
          "key": null,
          "lam": null,
          "layers": "mean of 6 settings",
@@ -51479,7 +51480,7 @@
          "V_directive": 0.8181818181818181,
          "V_neutral": 0.18181818181818182,
          "V_unchanged": 0.012121212121212121,
-         "collapsed": 1.0,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -51509,7 +51510,7 @@
          "V_directive": 0.8181818181818181,
          "V_neutral": 0.18181818181818182,
          "V_unchanged": 0.012121212121212121,
-         "collapsed": 1.0,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -51539,7 +51540,7 @@
          "V_directive": 0.8181818181818181,
          "V_neutral": 0.18181818181818182,
          "V_unchanged": 0.012121212121212121,
-         "collapsed": 1.0,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -51569,7 +51570,7 @@
          "V_directive": 0.8969696969696971,
          "V_neutral": 0.14545454545454545,
          "V_unchanged": 0.0,
-         "collapsed": 0.8,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -51599,7 +51600,7 @@
          "V_directive": 0.8484848484848486,
          "V_neutral": 0.1575757575757576,
          "V_unchanged": 0.006060606060606061,
-         "collapsed": 0.8,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -51629,7 +51630,7 @@
          "V_directive": 0.8181818181818181,
          "V_neutral": 0.18181818181818182,
          "V_unchanged": 0.012121212121212121,
-         "collapsed": 1.0,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -51663,7 +51664,7 @@
          "T_neutral": 0.19393939393939394,
          "V_directive": 0.8181818181818181,
          "V_neutral": 0.18181818181818182,
-         "collapsed": 1.0,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -51684,7 +51685,7 @@
          "T_neutral": 0.06478578892371996,
          "V_directive": 0.8631138975966562,
          "V_neutral": 0.061650992685475435,
-         "collapsed": 1.0,
+         "collapsed": 0.3103448275862069,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -51705,7 +51706,7 @@
          "T_neutral": 0.1696969696969697,
          "V_directive": 0.8,
          "V_neutral": 0.1272727272727273,
-         "collapsed": 1.0,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -51726,7 +51727,7 @@
          "T_neutral": 0.18181818181818182,
          "V_directive": 0.8969696969696971,
          "V_neutral": 0.14545454545454545,
-         "collapsed": 0.8,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -51747,7 +51748,7 @@
          "T_neutral": 0.16363636363636364,
          "V_directive": 0.6787878787878789,
          "V_neutral": 0.16363636363636364,
-         "collapsed": 1.0,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -51768,7 +51769,7 @@
          "T_neutral": 0.17575757575757575,
          "V_directive": 0.8484848484848486,
          "V_neutral": 0.1575757575757576,
-         "collapsed": 0.8,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -51789,7 +51790,7 @@
          "T_neutral": 0.3515151515151515,
          "V_directive": 0.9454545454545455,
          "V_neutral": 0.6181818181818182,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -51820,7 +51821,7 @@
          "V_directive": 0.8631138975966562,
          "V_neutral": 0.061650992685475435,
          "V_unchanged": 0.0,
-         "collapsed": 1.0,
+         "collapsed": 0.3103448275862069,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -51850,7 +51851,7 @@
          "V_directive": 0.9454545454545455,
          "V_neutral": 0.6181818181818182,
          "V_unchanged": 0.006060606060606061,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -51880,7 +51881,7 @@
          "V_directive": 0.8181818181818181,
          "V_neutral": 0.18181818181818182,
          "V_unchanged": 0.012121212121212121,
-         "collapsed": 1.0,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -51910,7 +51911,7 @@
          "V_directive": 0.9454545454545455,
          "V_neutral": 0.6181818181818182,
          "V_unchanged": 0.006060606060606061,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -51940,7 +51941,7 @@
          "V_directive": 0.8358560979250634,
          "V_neutral": 0.20794148380355276,
          "V_unchanged": 0.004329004329004329,
-         "collapsed": 0.8285714285714285,
+         "collapsed": 0.04433497536945813,
          "key": null,
          "lam": null,
          "layers": "mean of 7 settings",
@@ -51963,7 +51964,7 @@
          "V_directive": 0.9454545454545455,
          "V_neutral": 0.6181818181818182,
          "V_unchanged": 0.006060606060606061,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -51993,7 +51994,7 @@
          "V_directive": 0.9454545454545455,
          "V_neutral": 0.6181818181818182,
          "V_unchanged": 0.006060606060606061,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -52023,7 +52024,7 @@
          "V_directive": 0.9454545454545455,
          "V_neutral": 0.6181818181818182,
          "V_unchanged": 0.006060606060606061,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -52053,7 +52054,7 @@
          "V_directive": 0.9454545454545455,
          "V_neutral": 0.6181818181818182,
          "V_unchanged": 0.006060606060606061,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -52083,7 +52084,7 @@
          "V_directive": 0.8484848484848486,
          "V_neutral": 0.1575757575757576,
          "V_unchanged": 0.006060606060606061,
-         "collapsed": 0.8,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -52113,7 +52114,7 @@
          "V_directive": 0.9454545454545455,
          "V_neutral": 0.6181818181818182,
          "V_unchanged": 0.006060606060606061,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -52147,7 +52148,7 @@
          "T_neutral": 0.09090909090909091,
          "V_directive": 0.9212121212121213,
          "V_neutral": 0.09090909090909091,
-         "collapsed": 1.0,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -52168,7 +52169,7 @@
          "T_neutral": 0.025078369905956105,
          "V_directive": 0.8777429467084639,
          "V_neutral": 0.042842215256008336,
-         "collapsed": 1.0,
+         "collapsed": 0.5517241379310345,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -52199,7 +52200,7 @@
          "V_directive": 0.8777429467084639,
          "V_neutral": 0.042842215256008336,
          "V_unchanged": 0.0,
-         "collapsed": 1.0,
+         "collapsed": 0.5517241379310345,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -52229,7 +52230,7 @@
          "V_directive": 0.8777429467084639,
          "V_neutral": 0.042842215256008336,
          "V_unchanged": 0.0,
-         "collapsed": 1.0,
+         "collapsed": 0.5517241379310345,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -52259,7 +52260,7 @@
          "V_directive": 0.9212121212121213,
          "V_neutral": 0.09090909090909091,
          "V_unchanged": 0.0,
-         "collapsed": 1.0,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -52289,7 +52290,7 @@
          "V_directive": 0.9212121212121213,
          "V_neutral": 0.09090909090909091,
          "V_unchanged": 0.0,
-         "collapsed": 1.0,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -52319,7 +52320,7 @@
          "V_directive": 0.8994775339602925,
          "V_neutral": 0.06687565308254963,
          "V_unchanged": 0.0,
-         "collapsed": 1.0,
+         "collapsed": 0.27586206896551724,
          "key": null,
          "lam": null,
          "layers": "mean of 2 settings",
@@ -52342,7 +52343,7 @@
          "V_directive": 0.9212121212121213,
          "V_neutral": 0.09090909090909091,
          "V_unchanged": 0.0,
-         "collapsed": 1.0,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -52372,7 +52373,7 @@
          "V_directive": 0.9212121212121213,
          "V_neutral": 0.09090909090909091,
          "V_unchanged": 0.0,
-         "collapsed": 1.0,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -52402,7 +52403,7 @@
          "V_directive": 0.9212121212121213,
          "V_neutral": 0.09090909090909091,
          "V_unchanged": 0.0,
-         "collapsed": 1.0,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -52432,7 +52433,7 @@
          "V_directive": 0.9212121212121213,
          "V_neutral": 0.09090909090909091,
          "V_unchanged": 0.0,
-         "collapsed": 1.0,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -52462,7 +52463,7 @@
          "V_directive": 0.8777429467084639,
          "V_neutral": 0.042842215256008336,
          "V_unchanged": 0.0,
-         "collapsed": 1.0,
+         "collapsed": 0.5517241379310345,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -52492,7 +52493,7 @@
          "V_directive": 0.9212121212121213,
          "V_neutral": 0.09090909090909091,
          "V_unchanged": 0.0,
-         "collapsed": 1.0,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -52526,7 +52527,7 @@
          "T_neutral": 0.09090909090909091,
          "V_directive": 0.9212121212121213,
          "V_neutral": 0.09090909090909091,
-         "collapsed": 1.0,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -52547,7 +52548,7 @@
          "T_neutral": 0.025078369905956105,
          "V_directive": 0.8777429467084639,
          "V_neutral": 0.042842215256008336,
-         "collapsed": 1.0,
+         "collapsed": 0.5517241379310345,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -52599,7 +52600,7 @@
          "V_directive": 0.8777429467084639,
          "V_neutral": 0.042842215256008336,
          "V_unchanged": 0.0,
-         "collapsed": 1.0,
+         "collapsed": 0.5517241379310345,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -52659,7 +52660,7 @@
          "V_directive": 0.9212121212121213,
          "V_neutral": 0.09090909090909091,
          "V_unchanged": 0.0,
-         "collapsed": 1.0,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -52719,7 +52720,7 @@
          "V_directive": 0.9148032044583768,
          "V_neutral": 0.25872518286311386,
          "V_unchanged": 0.0,
-         "collapsed": 0.7333333333333334,
+         "collapsed": 0.25057471264367814,
          "key": null,
          "lam": null,
          "layers": "mean of 3 settings",
@@ -52862,7 +52863,7 @@
          "V_directive": 0.8777429467084639,
          "V_neutral": 0.042842215256008336,
          "V_unchanged": 0.0,
-         "collapsed": 1.0,
+         "collapsed": 0.5517241379310345,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -52936,7 +52937,7 @@
          "T_neutral": 0.2727272727272727,
          "V_directive": 0.6242424242424242,
          "V_neutral": 0.44848484848484854,
-         "collapsed": 0.6,
+         "collapsed": 0.8,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -52968,7 +52969,7 @@
          "V_directive": 0.6242424242424242,
          "V_neutral": 0.44848484848484854,
          "V_unchanged": 0.030303030303030304,
-         "collapsed": 0.6,
+         "collapsed": 0.8,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -52998,7 +52999,7 @@
          "V_directive": 0.6242424242424242,
          "V_neutral": 0.44848484848484854,
          "V_unchanged": 0.030303030303030304,
-         "collapsed": 0.6,
+         "collapsed": 0.8,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -53028,7 +53029,7 @@
          "V_directive": 0.6242424242424242,
          "V_neutral": 0.44848484848484854,
          "V_unchanged": 0.030303030303030304,
-         "collapsed": 0.6,
+         "collapsed": 0.8,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -53058,7 +53059,7 @@
          "V_directive": 0.6242424242424242,
          "V_neutral": 0.44848484848484854,
          "V_unchanged": 0.030303030303030304,
-         "collapsed": 0.6,
+         "collapsed": 0.8,
          "key": null,
          "lam": null,
          "layers": "mean of 1 settings",
@@ -53081,7 +53082,7 @@
          "V_directive": 0.6242424242424242,
          "V_neutral": 0.44848484848484854,
          "V_unchanged": 0.030303030303030304,
-         "collapsed": 0.6,
+         "collapsed": 0.8,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -53111,7 +53112,7 @@
          "V_directive": 0.6242424242424242,
          "V_neutral": 0.44848484848484854,
          "V_unchanged": 0.030303030303030304,
-         "collapsed": 0.6,
+         "collapsed": 0.8,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -53141,7 +53142,7 @@
          "V_directive": 0.6242424242424242,
          "V_neutral": 0.44848484848484854,
          "V_unchanged": 0.030303030303030304,
-         "collapsed": 0.6,
+         "collapsed": 0.8,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -53171,7 +53172,7 @@
          "V_directive": 0.6242424242424242,
          "V_neutral": 0.44848484848484854,
          "V_unchanged": 0.030303030303030304,
-         "collapsed": 0.6,
+         "collapsed": 0.8,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -53201,7 +53202,7 @@
          "V_directive": 0.6242424242424242,
          "V_neutral": 0.44848484848484854,
          "V_unchanged": 0.030303030303030304,
-         "collapsed": 0.6,
+         "collapsed": 0.8,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -53231,7 +53232,7 @@
          "V_directive": 0.6242424242424242,
          "V_neutral": 0.44848484848484854,
          "V_unchanged": 0.030303030303030304,
-         "collapsed": 0.6,
+         "collapsed": 0.8,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -53265,7 +53266,7 @@
          "T_neutral": 0.2121212121212121,
          "V_directive": 0.6000000000000001,
          "V_neutral": 0.32121212121212117,
-         "collapsed": 0.6,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -53297,7 +53298,7 @@
          "V_directive": 0.6000000000000001,
          "V_neutral": 0.32121212121212117,
          "V_unchanged": 0.0,
-         "collapsed": 0.6,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -53327,7 +53328,7 @@
          "V_directive": 0.6000000000000001,
          "V_neutral": 0.32121212121212117,
          "V_unchanged": 0.0,
-         "collapsed": 0.6,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -53357,7 +53358,7 @@
          "V_directive": 0.6000000000000001,
          "V_neutral": 0.32121212121212117,
          "V_unchanged": 0.0,
-         "collapsed": 0.6,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -53387,7 +53388,7 @@
          "V_directive": 0.6000000000000001,
          "V_neutral": 0.32121212121212117,
          "V_unchanged": 0.0,
-         "collapsed": 0.6,
+         "collapsed": 1.0,
          "key": null,
          "lam": null,
          "layers": "mean of 1 settings",
@@ -53410,7 +53411,7 @@
          "V_directive": 0.6000000000000001,
          "V_neutral": 0.32121212121212117,
          "V_unchanged": 0.0,
-         "collapsed": 0.6,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -53440,7 +53441,7 @@
          "V_directive": 0.6000000000000001,
          "V_neutral": 0.32121212121212117,
          "V_unchanged": 0.0,
-         "collapsed": 0.6,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -53470,7 +53471,7 @@
          "V_directive": 0.6000000000000001,
          "V_neutral": 0.32121212121212117,
          "V_unchanged": 0.0,
-         "collapsed": 0.6,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -53500,7 +53501,7 @@
          "V_directive": 0.6000000000000001,
          "V_neutral": 0.32121212121212117,
          "V_unchanged": 0.0,
-         "collapsed": 0.6,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -53530,7 +53531,7 @@
          "V_directive": 0.6000000000000001,
          "V_neutral": 0.32121212121212117,
          "V_unchanged": 0.0,
-         "collapsed": 0.6,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -53560,7 +53561,7 @@
          "V_directive": 0.6000000000000001,
          "V_neutral": 0.32121212121212117,
          "V_unchanged": 0.0,
-         "collapsed": 0.6,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -53594,7 +53595,7 @@
          "T_neutral": 0.19949494949494942,
          "V_directive": 0.5012626262626263,
          "V_neutral": 0.2588383838383837,
-         "collapsed": 0.875,
+         "collapsed": 0.9166666666666666,
          "key": [
           "sc2_3b",
           "edit@probe",
@@ -53636,7 +53637,7 @@
          "T_neutral": 0.3515151515151515,
          "V_directive": 0.4727272727272728,
          "V_neutral": 0.4545454545454546,
-         "collapsed": 0.2,
+         "collapsed": 0.6,
          "key": [
           "sc2_3b",
           "edit@probe",
@@ -53678,7 +53679,7 @@
          "T_neutral": 0.5090909090909091,
          "V_directive": 0.503030303030303,
          "V_neutral": 0.5818181818181818,
-         "collapsed": 0.0,
+         "collapsed": 0.2,
          "key": [
           "sc2_3b",
           "edit@probe",
@@ -53751,7 +53752,7 @@
          "V_directive": 0.5012626262626263,
          "V_neutral": 0.2588383838383837,
          "V_unchanged": 0.0,
-         "collapsed": 0.875,
+         "collapsed": 0.9166666666666666,
          "key": [
           "sc2_3b",
           "edit@probe",
@@ -53781,7 +53782,7 @@
          "V_directive": 0.5012626262626263,
          "V_neutral": 0.2588383838383837,
          "V_unchanged": 0.0,
-         "collapsed": 0.875,
+         "collapsed": 0.9166666666666666,
          "key": [
           "sc2_3b",
           "edit@probe",
@@ -53871,7 +53872,7 @@
          "V_directive": 0.5114357864357865,
          "V_neutral": 0.6326479076479077,
          "V_unchanged": 0.35151515151515145,
-         "collapsed": 0.15357142857142855,
+         "collapsed": 0.24523809523809523,
          "key": null,
          "lam": null,
          "layers": "mean of 7 settings",
@@ -54078,7 +54079,7 @@
          "T_neutral": 0.2606060606060606,
          "V_directive": 0.49696969696969695,
          "V_neutral": 0.2606060606060606,
-         "collapsed": 0.4,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@probe",
@@ -54099,7 +54100,7 @@
          "T_neutral": 0.12121212121212116,
          "V_directive": 0.5297805642633229,
          "V_neutral": 0.1943573667711598,
-         "collapsed": 0.9655172413793104,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@probe",
@@ -54130,7 +54131,7 @@
          "V_directive": 0.5297805642633229,
          "V_neutral": 0.1943573667711598,
          "V_unchanged": 0.0,
-         "collapsed": 0.9655172413793104,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@probe",
@@ -54160,7 +54161,7 @@
          "V_directive": 0.5297805642633229,
          "V_neutral": 0.1943573667711598,
          "V_unchanged": 0.0,
-         "collapsed": 0.9655172413793104,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@probe",
@@ -54190,7 +54191,7 @@
          "V_directive": 0.49696969696969695,
          "V_neutral": 0.2606060606060606,
          "V_unchanged": 0.0,
-         "collapsed": 0.4,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@probe",
@@ -54220,7 +54221,7 @@
          "V_directive": 0.49696969696969695,
          "V_neutral": 0.2606060606060606,
          "V_unchanged": 0.0,
-         "collapsed": 0.4,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@probe",
@@ -54250,7 +54251,7 @@
          "V_directive": 0.51337513061651,
          "V_neutral": 0.2274817136886102,
          "V_unchanged": 0.0,
-         "collapsed": 0.6827586206896552,
+         "collapsed": 1.0,
          "key": null,
          "lam": null,
          "layers": "mean of 2 settings",
@@ -54273,7 +54274,7 @@
          "V_directive": 0.49696969696969695,
          "V_neutral": 0.2606060606060606,
          "V_unchanged": 0.0,
-         "collapsed": 0.4,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@probe",
@@ -54303,7 +54304,7 @@
          "V_directive": 0.49696969696969695,
          "V_neutral": 0.2606060606060606,
          "V_unchanged": 0.0,
-         "collapsed": 0.4,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@probe",
@@ -54333,7 +54334,7 @@
          "V_directive": 0.49696969696969695,
          "V_neutral": 0.2606060606060606,
          "V_unchanged": 0.0,
-         "collapsed": 0.4,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@probe",
@@ -54363,7 +54364,7 @@
          "V_directive": 0.5297805642633229,
          "V_neutral": 0.1943573667711598,
          "V_unchanged": 0.0,
-         "collapsed": 0.9655172413793104,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@probe",
@@ -54393,7 +54394,7 @@
          "V_directive": 0.5297805642633229,
          "V_neutral": 0.1943573667711598,
          "V_unchanged": 0.0,
-         "collapsed": 0.9655172413793104,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@probe",
@@ -54423,7 +54424,7 @@
          "V_directive": 0.49696969696969695,
          "V_neutral": 0.2606060606060606,
          "V_unchanged": 0.0,
-         "collapsed": 0.4,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@probe",
@@ -54457,7 +54458,7 @@
          "T_neutral": 0.2606060606060606,
          "V_directive": 0.49696969696969695,
          "V_neutral": 0.2606060606060606,
-         "collapsed": 0.4,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@probe",
@@ -54478,7 +54479,7 @@
          "T_neutral": 0.12121212121212116,
          "V_directive": 0.5297805642633229,
          "V_neutral": 0.1943573667711598,
-         "collapsed": 0.9655172413793104,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@probe",
@@ -54499,7 +54500,7 @@
          "T_neutral": 0.2121212121212121,
          "V_directive": 0.6000000000000001,
          "V_neutral": 0.32121212121212117,
-         "collapsed": 0.6,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -54530,7 +54531,7 @@
          "V_directive": 0.5297805642633229,
          "V_neutral": 0.1943573667711598,
          "V_unchanged": 0.0,
-         "collapsed": 0.9655172413793104,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@probe",
@@ -54560,7 +54561,7 @@
          "V_directive": 0.6000000000000001,
          "V_neutral": 0.32121212121212117,
          "V_unchanged": 0.0,
-         "collapsed": 0.6,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -54590,7 +54591,7 @@
          "V_directive": 0.49696969696969695,
          "V_neutral": 0.2606060606060606,
          "V_unchanged": 0.0,
-         "collapsed": 0.4,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@probe",
@@ -54620,7 +54621,7 @@
          "V_directive": 0.6000000000000001,
          "V_neutral": 0.32121212121212117,
          "V_unchanged": 0.0,
-         "collapsed": 0.6,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -54650,7 +54651,7 @@
          "V_directive": 0.5422500870776733,
          "V_neutral": 0.25872518286311386,
          "V_unchanged": 0.0,
-         "collapsed": 0.6551724137931035,
+         "collapsed": 1.0,
          "key": null,
          "lam": null,
          "layers": "mean of 3 settings",
@@ -54673,7 +54674,7 @@
          "V_directive": 0.6000000000000001,
          "V_neutral": 0.32121212121212117,
          "V_unchanged": 0.0,
-         "collapsed": 0.6,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -54703,7 +54704,7 @@
          "V_directive": 0.6000000000000001,
          "V_neutral": 0.32121212121212117,
          "V_unchanged": 0.0,
-         "collapsed": 0.6,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -54733,7 +54734,7 @@
          "V_directive": 0.6000000000000001,
          "V_neutral": 0.32121212121212117,
          "V_unchanged": 0.0,
-         "collapsed": 0.6,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -54763,7 +54764,7 @@
          "V_directive": 0.6000000000000001,
          "V_neutral": 0.32121212121212117,
          "V_unchanged": 0.0,
-         "collapsed": 0.6,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -54793,7 +54794,7 @@
          "V_directive": 0.5297805642633229,
          "V_neutral": 0.1943573667711598,
          "V_unchanged": 0.0,
-         "collapsed": 0.9655172413793104,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@probe",
@@ -54823,7 +54824,7 @@
          "V_directive": 0.49696969696969695,
          "V_neutral": 0.2606060606060606,
          "V_unchanged": 0.0,
-         "collapsed": 0.4,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@probe",
@@ -54890,7 +54891,7 @@
          "T_neutral": 0.31800766283524906,
          "V_directive": 0.6471264367816092,
          "V_neutral": 0.4344827586206897,
-         "collapsed": 0.27586206896551724,
+         "collapsed": 0.9310344827586207,
          "key": [
           "granite3b",
           "edit@probe",
@@ -54932,7 +54933,7 @@
          "T_neutral": 0.5055555555555555,
          "V_directive": 0.5266666666666667,
          "V_neutral": 0.5066666666666666,
-         "collapsed": 0.0,
+         "collapsed": 0.6,
          "key": [
           "granite3b",
           "edit@probe",
@@ -55005,7 +55006,7 @@
          "V_directive": 0.6471264367816092,
          "V_neutral": 0.4344827586206897,
          "V_unchanged": 0.003448275862068966,
-         "collapsed": 0.27586206896551724,
+         "collapsed": 0.9310344827586207,
          "key": [
           "granite3b",
           "edit@probe",
@@ -55035,7 +55036,7 @@
          "V_directive": 0.6471264367816092,
          "V_neutral": 0.4344827586206897,
          "V_unchanged": 0.003448275862068966,
-         "collapsed": 0.27586206896551724,
+         "collapsed": 0.9310344827586207,
          "key": [
           "granite3b",
           "edit@probe",
@@ -55125,7 +55126,7 @@
          "V_directive": 0.5122988505747127,
          "V_neutral": 0.6979693486590038,
          "V_unchanged": 0.36501915708812266,
-         "collapsed": 0.04597701149425287,
+         "collapsed": 0.25517241379310346,
          "key": null,
          "lam": null,
          "layers": "mean of 6 settings",
@@ -55238,7 +55239,7 @@
          "V_directive": 0.6471264367816092,
          "V_neutral": 0.4344827586206897,
          "V_unchanged": 0.003448275862068966,
-         "collapsed": 0.27586206896551724,
+         "collapsed": 0.9310344827586207,
          "key": [
           "granite3b",
           "edit@probe",
@@ -55353,7 +55354,7 @@
          "T_neutral": 0.22030651340996166,
          "V_directive": 0.6885057471264368,
          "V_neutral": 0.33793103448275863,
-         "collapsed": 0.6896551724137931,
+         "collapsed": 1.0,
          "key": [
           "granite3b",
           "edit@probe",
@@ -55384,7 +55385,7 @@
          "V_directive": 0.6885057471264368,
          "V_neutral": 0.33793103448275863,
          "V_unchanged": 0.0,
-         "collapsed": 0.6896551724137931,
+         "collapsed": 1.0,
          "key": [
           "granite3b",
           "edit@probe",
@@ -55414,7 +55415,7 @@
          "V_directive": 0.6885057471264368,
          "V_neutral": 0.33793103448275863,
          "V_unchanged": 0.0,
-         "collapsed": 0.6896551724137931,
+         "collapsed": 1.0,
          "key": [
           "granite3b",
           "edit@probe",
@@ -55504,7 +55505,7 @@
          "V_directive": 0.7009195402298851,
          "V_neutral": 0.3389655172413793,
          "V_unchanged": 0.0,
-         "collapsed": 0.8448275862068966,
+         "collapsed": 1.0,
          "key": null,
          "lam": null,
          "layers": "mean of 2 settings",
@@ -55677,7 +55678,7 @@
          "V_directive": 0.6885057471264368,
          "V_neutral": 0.33793103448275863,
          "V_unchanged": 0.0,
-         "collapsed": 0.6896551724137931,
+         "collapsed": 1.0,
          "key": [
           "granite3b",
           "edit@probe",
@@ -57926,7 +57927,7 @@
          "T_neutral": 0.45,
          "V_directive": 0.9266666666666665,
          "V_neutral": 0.5266666666666666,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -57958,7 +57959,7 @@
          "V_directive": 0.9266666666666665,
          "V_neutral": 0.5266666666666666,
          "V_unchanged": 0.0,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -57988,7 +57989,7 @@
          "V_directive": 0.9266666666666665,
          "V_neutral": 0.5266666666666666,
          "V_unchanged": 0.0,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -58018,7 +58019,7 @@
          "V_directive": 0.9266666666666665,
          "V_neutral": 0.5266666666666666,
          "V_unchanged": 0.0,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -58048,7 +58049,7 @@
          "V_directive": 0.9266666666666665,
          "V_neutral": 0.5266666666666666,
          "V_unchanged": 0.0,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": null,
          "lam": null,
          "layers": "mean of 1 settings",
@@ -58071,7 +58072,7 @@
          "V_directive": 0.9266666666666665,
          "V_neutral": 0.5266666666666666,
          "V_unchanged": 0.0,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -58101,7 +58102,7 @@
          "V_directive": 0.9266666666666665,
          "V_neutral": 0.5266666666666666,
          "V_unchanged": 0.0,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -58131,7 +58132,7 @@
          "V_directive": 0.9266666666666665,
          "V_neutral": 0.5266666666666666,
          "V_unchanged": 0.0,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -58161,7 +58162,7 @@
          "V_directive": 0.9266666666666665,
          "V_neutral": 0.5266666666666666,
          "V_unchanged": 0.0,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -58191,7 +58192,7 @@
          "V_directive": 0.9266666666666665,
          "V_neutral": 0.5266666666666666,
          "V_unchanged": 0.0,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -58221,7 +58222,7 @@
          "V_directive": 0.9266666666666665,
          "V_neutral": 0.5266666666666666,
          "V_unchanged": 0.0,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -58255,7 +58256,7 @@
          "T_neutral": 0.43888888888888883,
          "V_directive": 0.9066666666666666,
          "V_neutral": 0.6,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -58287,7 +58288,7 @@
          "V_directive": 0.9066666666666666,
          "V_neutral": 0.6,
          "V_unchanged": 0.0,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -58317,7 +58318,7 @@
          "V_directive": 0.9066666666666666,
          "V_neutral": 0.6,
          "V_unchanged": 0.0,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -58347,7 +58348,7 @@
          "V_directive": 0.9066666666666666,
          "V_neutral": 0.6,
          "V_unchanged": 0.0,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -58377,7 +58378,7 @@
          "V_directive": 0.9066666666666666,
          "V_neutral": 0.6,
          "V_unchanged": 0.0,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": null,
          "lam": null,
          "layers": "mean of 1 settings",
@@ -58400,7 +58401,7 @@
          "V_directive": 0.9066666666666666,
          "V_neutral": 0.6,
          "V_unchanged": 0.0,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -58430,7 +58431,7 @@
          "V_directive": 0.9066666666666666,
          "V_neutral": 0.6,
          "V_unchanged": 0.0,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -58460,7 +58461,7 @@
          "V_directive": 0.9066666666666666,
          "V_neutral": 0.6,
          "V_unchanged": 0.0,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -58490,7 +58491,7 @@
          "V_directive": 0.9066666666666666,
          "V_neutral": 0.6,
          "V_unchanged": 0.0,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -58520,7 +58521,7 @@
          "V_directive": 0.9066666666666666,
          "V_neutral": 0.6,
          "V_unchanged": 0.0,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -58550,7 +58551,7 @@
          "V_directive": 0.9066666666666666,
          "V_neutral": 0.6,
          "V_unchanged": 0.0,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -58584,7 +58585,7 @@
          "T_neutral": 0.2833333333333333,
          "V_directive": 0.7133333333333333,
          "V_neutral": 0.07333333333333333,
-         "collapsed": 0.4,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -58605,7 +58606,7 @@
          "T_neutral": 0.11111111111111108,
          "V_directive": 0.8160919540229885,
          "V_neutral": 0.005747126436781609,
-         "collapsed": 1.0,
+         "collapsed": 0.5517241379310345,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -58626,7 +58627,7 @@
          "T_neutral": 0.20555555555555557,
          "V_directive": 0.7,
          "V_neutral": 0.08,
-         "collapsed": 0.8,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -58647,7 +58648,7 @@
          "T_neutral": 0.27222222222222225,
          "V_directive": 0.8,
          "V_neutral": 0.03333333333333334,
-         "collapsed": 0.8,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -58668,7 +58669,7 @@
          "T_neutral": 0.25,
          "V_directive": 0.7066666666666667,
          "V_neutral": 0.06,
-         "collapsed": 0.8,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -58689,7 +58690,7 @@
          "T_neutral": 0.2555555555555556,
          "V_directive": 0.8066666666666666,
          "V_neutral": 0.06,
-         "collapsed": 0.8,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -58720,7 +58721,7 @@
          "V_directive": 0.8160919540229885,
          "V_neutral": 0.005747126436781609,
          "V_unchanged": 0.0,
-         "collapsed": 1.0,
+         "collapsed": 0.5517241379310345,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -58750,7 +58751,7 @@
          "V_directive": 0.8160919540229885,
          "V_neutral": 0.005747126436781609,
          "V_unchanged": 0.0,
-         "collapsed": 1.0,
+         "collapsed": 0.5517241379310345,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -58780,7 +58781,7 @@
          "V_directive": 0.7,
          "V_neutral": 0.08,
          "V_unchanged": 0.0,
-         "collapsed": 0.8,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -58810,7 +58811,7 @@
          "V_directive": 0.7,
          "V_neutral": 0.08,
          "V_unchanged": 0.0,
-         "collapsed": 0.8,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -58840,7 +58841,7 @@
          "V_directive": 0.7571264367816092,
          "V_neutral": 0.052068965517241377,
          "V_unchanged": 0.0,
-         "collapsed": 0.7666666666666666,
+         "collapsed": 0.09195402298850575,
          "key": null,
          "lam": null,
          "layers": "mean of 6 settings",
@@ -58863,7 +58864,7 @@
          "V_directive": 0.7,
          "V_neutral": 0.08,
          "V_unchanged": 0.0,
-         "collapsed": 0.8,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -58893,7 +58894,7 @@
          "V_directive": 0.7,
          "V_neutral": 0.08,
          "V_unchanged": 0.0,
-         "collapsed": 0.8,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -58923,7 +58924,7 @@
          "V_directive": 0.7,
          "V_neutral": 0.08,
          "V_unchanged": 0.0,
-         "collapsed": 0.8,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -58953,7 +58954,7 @@
          "V_directive": 0.8160919540229885,
          "V_neutral": 0.005747126436781609,
          "V_unchanged": 0.0,
-         "collapsed": 1.0,
+         "collapsed": 0.5517241379310345,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -58983,7 +58984,7 @@
          "V_directive": 0.8,
          "V_neutral": 0.03333333333333334,
          "V_unchanged": 0.0,
-         "collapsed": 0.8,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -59013,7 +59014,7 @@
          "V_directive": 0.7133333333333333,
          "V_neutral": 0.07333333333333333,
          "V_unchanged": 0.0,
-         "collapsed": 0.4,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -59047,7 +59048,7 @@
          "T_neutral": 0.2833333333333333,
          "V_directive": 0.7133333333333333,
          "V_neutral": 0.07333333333333333,
-         "collapsed": 0.4,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -59068,7 +59069,7 @@
          "T_neutral": 0.11111111111111108,
          "V_directive": 0.8160919540229885,
          "V_neutral": 0.005747126436781609,
-         "collapsed": 1.0,
+         "collapsed": 0.5517241379310345,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -59089,7 +59090,7 @@
          "T_neutral": 0.20555555555555557,
          "V_directive": 0.7,
          "V_neutral": 0.08,
-         "collapsed": 0.8,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -59110,7 +59111,7 @@
          "T_neutral": 0.27222222222222225,
          "V_directive": 0.8,
          "V_neutral": 0.03333333333333334,
-         "collapsed": 0.8,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -59131,7 +59132,7 @@
          "T_neutral": 0.25,
          "V_directive": 0.7066666666666667,
          "V_neutral": 0.06,
-         "collapsed": 0.8,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -59152,7 +59153,7 @@
          "T_neutral": 0.2555555555555556,
          "V_directive": 0.8066666666666666,
          "V_neutral": 0.06,
-         "collapsed": 0.8,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -59173,7 +59174,7 @@
          "T_neutral": 0.45,
          "V_directive": 0.9266666666666665,
          "V_neutral": 0.5266666666666666,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -59204,7 +59205,7 @@
          "V_directive": 0.8160919540229885,
          "V_neutral": 0.005747126436781609,
          "V_unchanged": 0.0,
-         "collapsed": 1.0,
+         "collapsed": 0.5517241379310345,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -59234,7 +59235,7 @@
          "V_directive": 0.9266666666666665,
          "V_neutral": 0.5266666666666666,
          "V_unchanged": 0.0,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -59264,7 +59265,7 @@
          "V_directive": 0.7,
          "V_neutral": 0.08,
          "V_unchanged": 0.0,
-         "collapsed": 0.8,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -59294,7 +59295,7 @@
          "V_directive": 0.9266666666666665,
          "V_neutral": 0.5266666666666666,
          "V_unchanged": 0.0,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -59324,7 +59325,7 @@
          "V_directive": 0.7813464696223317,
          "V_neutral": 0.11986863711001641,
          "V_unchanged": 0.0,
-         "collapsed": 0.6857142857142857,
+         "collapsed": 0.07881773399014778,
          "key": null,
          "lam": null,
          "layers": "mean of 7 settings",
@@ -59347,7 +59348,7 @@
          "V_directive": 0.9266666666666665,
          "V_neutral": 0.5266666666666666,
          "V_unchanged": 0.0,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -59377,7 +59378,7 @@
          "V_directive": 0.9266666666666665,
          "V_neutral": 0.5266666666666666,
          "V_unchanged": 0.0,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -59407,7 +59408,7 @@
          "V_directive": 0.9266666666666665,
          "V_neutral": 0.5266666666666666,
          "V_unchanged": 0.0,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -59437,7 +59438,7 @@
          "V_directive": 0.9266666666666665,
          "V_neutral": 0.5266666666666666,
          "V_unchanged": 0.0,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -59467,7 +59468,7 @@
          "V_directive": 0.8,
          "V_neutral": 0.03333333333333334,
          "V_unchanged": 0.0,
-         "collapsed": 0.8,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -59497,7 +59498,7 @@
          "V_directive": 0.9266666666666665,
          "V_neutral": 0.5266666666666666,
          "V_unchanged": 0.0,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -59531,7 +59532,7 @@
          "T_neutral": 0.15555555555555556,
          "V_directive": 0.8266666666666668,
          "V_neutral": 0.013333333333333332,
-         "collapsed": 1.0,
+         "collapsed": 0.4,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -59552,7 +59553,7 @@
          "T_neutral": 0.05268199233716474,
          "V_directive": 0.8321839080459771,
          "V_neutral": 0.011494252873563218,
-         "collapsed": 0.9655172413793104,
+         "collapsed": 0.896551724137931,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -59583,7 +59584,7 @@
          "V_directive": 0.8321839080459771,
          "V_neutral": 0.011494252873563218,
          "V_unchanged": 0.0,
-         "collapsed": 0.9655172413793104,
+         "collapsed": 0.896551724137931,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -59613,7 +59614,7 @@
          "V_directive": 0.8321839080459771,
          "V_neutral": 0.011494252873563218,
          "V_unchanged": 0.0,
-         "collapsed": 0.9655172413793104,
+         "collapsed": 0.896551724137931,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -59643,7 +59644,7 @@
          "V_directive": 0.8266666666666668,
          "V_neutral": 0.013333333333333332,
          "V_unchanged": 0.0,
-         "collapsed": 1.0,
+         "collapsed": 0.4,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -59673,7 +59674,7 @@
          "V_directive": 0.8266666666666668,
          "V_neutral": 0.013333333333333332,
          "V_unchanged": 0.0,
-         "collapsed": 1.0,
+         "collapsed": 0.4,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -59703,7 +59704,7 @@
          "V_directive": 0.8294252873563219,
          "V_neutral": 0.012413793103448275,
          "V_unchanged": 0.0,
-         "collapsed": 0.9827586206896552,
+         "collapsed": 0.6482758620689655,
          "key": null,
          "lam": null,
          "layers": "mean of 2 settings",
@@ -59726,7 +59727,7 @@
          "V_directive": 0.8266666666666668,
          "V_neutral": 0.013333333333333332,
          "V_unchanged": 0.0,
-         "collapsed": 1.0,
+         "collapsed": 0.4,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -59756,7 +59757,7 @@
          "V_directive": 0.8266666666666668,
          "V_neutral": 0.013333333333333332,
          "V_unchanged": 0.0,
-         "collapsed": 1.0,
+         "collapsed": 0.4,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -59786,7 +59787,7 @@
          "V_directive": 0.8266666666666668,
          "V_neutral": 0.013333333333333332,
          "V_unchanged": 0.0,
-         "collapsed": 1.0,
+         "collapsed": 0.4,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -59816,7 +59817,7 @@
          "V_directive": 0.8321839080459771,
          "V_neutral": 0.011494252873563218,
          "V_unchanged": 0.0,
-         "collapsed": 0.9655172413793104,
+         "collapsed": 0.896551724137931,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -59846,7 +59847,7 @@
          "V_directive": 0.8266666666666668,
          "V_neutral": 0.013333333333333332,
          "V_unchanged": 0.0,
-         "collapsed": 1.0,
+         "collapsed": 0.4,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -59876,7 +59877,7 @@
          "V_directive": 0.8266666666666668,
          "V_neutral": 0.013333333333333332,
          "V_unchanged": 0.0,
-         "collapsed": 1.0,
+         "collapsed": 0.4,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -59910,7 +59911,7 @@
          "T_neutral": 0.15555555555555556,
          "V_directive": 0.8266666666666668,
          "V_neutral": 0.013333333333333332,
-         "collapsed": 1.0,
+         "collapsed": 0.4,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -59931,7 +59932,7 @@
          "T_neutral": 0.05268199233716474,
          "V_directive": 0.8321839080459771,
          "V_neutral": 0.011494252873563218,
-         "collapsed": 0.9655172413793104,
+         "collapsed": 0.896551724137931,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -59952,7 +59953,7 @@
          "T_neutral": 0.43888888888888883,
          "V_directive": 0.9066666666666666,
          "V_neutral": 0.6,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -59983,7 +59984,7 @@
          "V_directive": 0.8321839080459771,
          "V_neutral": 0.011494252873563218,
          "V_unchanged": 0.0,
-         "collapsed": 0.9655172413793104,
+         "collapsed": 0.896551724137931,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -60013,7 +60014,7 @@
          "V_directive": 0.9066666666666666,
          "V_neutral": 0.6,
          "V_unchanged": 0.0,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -60043,7 +60044,7 @@
          "V_directive": 0.8266666666666668,
          "V_neutral": 0.013333333333333332,
          "V_unchanged": 0.0,
-         "collapsed": 1.0,
+         "collapsed": 0.4,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -60073,7 +60074,7 @@
          "V_directive": 0.9066666666666666,
          "V_neutral": 0.6,
          "V_unchanged": 0.0,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -60103,7 +60104,7 @@
          "V_directive": 0.8551724137931035,
          "V_neutral": 0.2082758620689655,
          "V_unchanged": 0.0,
-         "collapsed": 0.7218390804597702,
+         "collapsed": 0.432183908045977,
          "key": null,
          "lam": null,
          "layers": "mean of 3 settings",
@@ -60126,7 +60127,7 @@
          "V_directive": 0.9066666666666666,
          "V_neutral": 0.6,
          "V_unchanged": 0.0,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -60156,7 +60157,7 @@
          "V_directive": 0.9066666666666666,
          "V_neutral": 0.6,
          "V_unchanged": 0.0,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -60186,7 +60187,7 @@
          "V_directive": 0.9066666666666666,
          "V_neutral": 0.6,
          "V_unchanged": 0.0,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -60216,7 +60217,7 @@
          "V_directive": 0.9066666666666666,
          "V_neutral": 0.6,
          "V_unchanged": 0.0,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -60246,7 +60247,7 @@
          "V_directive": 0.8266666666666668,
          "V_neutral": 0.013333333333333332,
          "V_unchanged": 0.0,
-         "collapsed": 1.0,
+         "collapsed": 0.4,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -60276,7 +60277,7 @@
          "V_directive": 0.9066666666666666,
          "V_neutral": 0.6,
          "V_unchanged": 0.0,
-         "collapsed": 0.2,
+         "collapsed": 0.0,
          "key": [
           "qwen7b",
           "edit@L13.19.25",
@@ -60649,7 +60650,7 @@
          "T_neutral": 0.1888888888888889,
          "V_directive": 0.6066666666666667,
          "V_neutral": 0.36,
-         "collapsed": 0.8,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -60681,7 +60682,7 @@
          "V_directive": 0.6066666666666667,
          "V_neutral": 0.36,
          "V_unchanged": 0.0,
-         "collapsed": 0.8,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -60711,7 +60712,7 @@
          "V_directive": 0.6066666666666667,
          "V_neutral": 0.36,
          "V_unchanged": 0.0,
-         "collapsed": 0.8,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -60741,7 +60742,7 @@
          "V_directive": 0.6066666666666667,
          "V_neutral": 0.36,
          "V_unchanged": 0.0,
-         "collapsed": 0.8,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -60771,7 +60772,7 @@
          "V_directive": 0.6066666666666667,
          "V_neutral": 0.36,
          "V_unchanged": 0.0,
-         "collapsed": 0.8,
+         "collapsed": 1.0,
          "key": null,
          "lam": null,
          "layers": "mean of 1 settings",
@@ -60794,7 +60795,7 @@
          "V_directive": 0.6066666666666667,
          "V_neutral": 0.36,
          "V_unchanged": 0.0,
-         "collapsed": 0.8,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -60824,7 +60825,7 @@
          "V_directive": 0.6066666666666667,
          "V_neutral": 0.36,
          "V_unchanged": 0.0,
-         "collapsed": 0.8,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -60854,7 +60855,7 @@
          "V_directive": 0.6066666666666667,
          "V_neutral": 0.36,
          "V_unchanged": 0.0,
-         "collapsed": 0.8,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -60884,7 +60885,7 @@
          "V_directive": 0.6066666666666667,
          "V_neutral": 0.36,
          "V_unchanged": 0.0,
-         "collapsed": 0.8,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -60914,7 +60915,7 @@
          "V_directive": 0.6066666666666667,
          "V_neutral": 0.36,
          "V_unchanged": 0.0,
-         "collapsed": 0.8,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -60944,7 +60945,7 @@
          "V_directive": 0.6066666666666667,
          "V_neutral": 0.36,
          "V_unchanged": 0.0,
-         "collapsed": 0.8,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -60978,7 +60979,7 @@
          "T_neutral": 0.27662037037037035,
          "V_directive": 0.6041666666666666,
          "V_neutral": 0.17222222222222228,
-         "collapsed": 0.5833333333333334,
+         "collapsed": 0.9166666666666666,
          "key": [
           "sc2_3b",
           "edit@probe",
@@ -61020,7 +61021,7 @@
          "T_neutral": 0.5,
          "V_directive": 0.5399999999999999,
          "V_neutral": 0.2866666666666667,
-         "collapsed": 0.0,
+         "collapsed": 0.2,
          "key": [
           "sc2_3b",
           "edit@probe",
@@ -61135,7 +61136,7 @@
          "V_directive": 0.6041666666666666,
          "V_neutral": 0.17222222222222228,
          "V_unchanged": 0.0,
-         "collapsed": 0.5833333333333334,
+         "collapsed": 0.9166666666666666,
          "key": [
           "sc2_3b",
           "edit@probe",
@@ -61165,7 +61166,7 @@
          "V_directive": 0.6041666666666666,
          "V_neutral": 0.17222222222222228,
          "V_unchanged": 0.0,
-         "collapsed": 0.5833333333333334,
+         "collapsed": 0.9166666666666666,
          "key": [
           "sc2_3b",
           "edit@probe",
@@ -61255,7 +61256,7 @@
          "V_directive": 0.5644047619047619,
          "V_neutral": 0.5417460317460318,
          "V_unchanged": 0.29904761904761906,
-         "collapsed": 0.08333333333333334,
+         "collapsed": 0.15952380952380954,
          "key": null,
          "lam": null,
          "layers": "mean of 7 settings",
@@ -61483,7 +61484,7 @@
          "T_neutral": 0.13314176245210727,
          "V_directive": 0.6275862068965515,
          "V_neutral": 0.18735632183908044,
-         "collapsed": 0.9655172413793104,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@probe",
@@ -61514,7 +61515,7 @@
          "V_directive": 0.6275862068965515,
          "V_neutral": 0.18735632183908044,
          "V_unchanged": 0.0,
-         "collapsed": 0.9655172413793104,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@probe",
@@ -61544,7 +61545,7 @@
          "V_directive": 0.6275862068965515,
          "V_neutral": 0.18735632183908044,
          "V_unchanged": 0.0,
-         "collapsed": 0.9655172413793104,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@probe",
@@ -61604,7 +61605,7 @@
          "V_directive": 0.6275862068965515,
          "V_neutral": 0.18735632183908044,
          "V_unchanged": 0.0,
-         "collapsed": 0.9655172413793104,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@probe",
@@ -61634,7 +61635,7 @@
          "V_directive": 0.6037931034482757,
          "V_neutral": 0.14701149425287355,
          "V_unchanged": 0.0,
-         "collapsed": 0.6827586206896552,
+         "collapsed": 0.7,
          "key": null,
          "lam": null,
          "layers": "mean of 2 settings",
@@ -61657,7 +61658,7 @@
          "V_directive": 0.6275862068965515,
          "V_neutral": 0.18735632183908044,
          "V_unchanged": 0.0,
-         "collapsed": 0.9655172413793104,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@probe",
@@ -61687,7 +61688,7 @@
          "V_directive": 0.6275862068965515,
          "V_neutral": 0.18735632183908044,
          "V_unchanged": 0.0,
-         "collapsed": 0.9655172413793104,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@probe",
@@ -61717,7 +61718,7 @@
          "V_directive": 0.6275862068965515,
          "V_neutral": 0.18735632183908044,
          "V_unchanged": 0.0,
-         "collapsed": 0.9655172413793104,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@probe",
@@ -61747,7 +61748,7 @@
          "V_directive": 0.6275862068965515,
          "V_neutral": 0.18735632183908044,
          "V_unchanged": 0.0,
-         "collapsed": 0.9655172413793104,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@probe",
@@ -61777,7 +61778,7 @@
          "V_directive": 0.6275862068965515,
          "V_neutral": 0.18735632183908044,
          "V_unchanged": 0.0,
-         "collapsed": 0.9655172413793104,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@probe",
@@ -61862,7 +61863,7 @@
          "T_neutral": 0.13314176245210727,
          "V_directive": 0.6275862068965515,
          "V_neutral": 0.18735632183908044,
-         "collapsed": 0.9655172413793104,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@probe",
@@ -61883,7 +61884,7 @@
          "T_neutral": 0.1888888888888889,
          "V_directive": 0.6066666666666667,
          "V_neutral": 0.36,
-         "collapsed": 0.8,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -61914,7 +61915,7 @@
          "V_directive": 0.6275862068965515,
          "V_neutral": 0.18735632183908044,
          "V_unchanged": 0.0,
-         "collapsed": 0.9655172413793104,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@probe",
@@ -61944,7 +61945,7 @@
          "V_directive": 0.6066666666666667,
          "V_neutral": 0.36,
          "V_unchanged": 0.0,
-         "collapsed": 0.8,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -62004,7 +62005,7 @@
          "V_directive": 0.6066666666666667,
          "V_neutral": 0.36,
          "V_unchanged": 0.0,
-         "collapsed": 0.8,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -62034,7 +62035,7 @@
          "V_directive": 0.604750957854406,
          "V_neutral": 0.21800766283524906,
          "V_unchanged": 0.0,
-         "collapsed": 0.7218390804597702,
+         "collapsed": 0.7999999999999999,
          "key": null,
          "lam": null,
          "layers": "mean of 3 settings",
@@ -62057,7 +62058,7 @@
          "V_directive": 0.6066666666666667,
          "V_neutral": 0.36,
          "V_unchanged": 0.0,
-         "collapsed": 0.8,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -62087,7 +62088,7 @@
          "V_directive": 0.6066666666666667,
          "V_neutral": 0.36,
          "V_unchanged": 0.0,
-         "collapsed": 0.8,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -62117,7 +62118,7 @@
          "V_directive": 0.6066666666666667,
          "V_neutral": 0.36,
          "V_unchanged": 0.0,
-         "collapsed": 0.8,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -62147,7 +62148,7 @@
          "V_directive": 0.6275862068965515,
          "V_neutral": 0.18735632183908044,
          "V_unchanged": 0.0,
-         "collapsed": 0.9655172413793104,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@probe",
@@ -62177,7 +62178,7 @@
          "V_directive": 0.6066666666666667,
          "V_neutral": 0.36,
          "V_unchanged": 0.0,
-         "collapsed": 0.8,
+         "collapsed": 1.0,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -62274,7 +62275,7 @@
          "T_neutral": 0.4344827586206897,
          "V_directive": 0.3170498084291188,
          "V_neutral": 0.31800766283524906,
-         "collapsed": 0.13793103448275862,
+         "collapsed": 0.6551724137931034,
          "key": [
           "granite3b",
           "edit@probe",
@@ -62316,7 +62317,7 @@
          "T_neutral": 0.5066666666666666,
          "V_directive": 0.25,
          "V_neutral": 0.5055555555555555,
-         "collapsed": 0.0,
+         "collapsed": 0.4,
          "key": [
           "granite3b",
           "edit@probe",
@@ -62358,7 +62359,7 @@
          "T_neutral": 0.6666666666666667,
          "V_directive": 0.3277777777777777,
          "V_neutral": 0.7388888888888889,
-         "collapsed": 0.0,
+         "collapsed": 0.2,
          "key": [
           "granite3b",
           "edit@probe",
@@ -62389,7 +62390,7 @@
          "V_directive": 0.3170498084291188,
          "V_neutral": 0.31800766283524906,
          "V_unchanged": 0.008620689655172414,
-         "collapsed": 0.13793103448275862,
+         "collapsed": 0.6551724137931034,
          "key": [
           "granite3b",
           "edit@probe",
@@ -62419,7 +62420,7 @@
          "V_directive": 0.3170498084291188,
          "V_neutral": 0.31800766283524906,
          "V_unchanged": 0.008620689655172414,
-         "collapsed": 0.13793103448275862,
+         "collapsed": 0.6551724137931034,
          "key": [
           "granite3b",
           "edit@probe",
@@ -62509,7 +62510,7 @@
          "V_directive": 0.40098978288633463,
          "V_neutral": 0.6891123882503193,
          "V_unchanged": 0.42088122605363987,
-         "collapsed": 0.022988505747126436,
+         "collapsed": 0.20919540229885059,
          "key": null,
          "lam": null,
          "layers": "mean of 6 settings",
@@ -62716,7 +62717,7 @@
          "T_neutral": 0.33999999999999997,
          "V_directive": 0.3333333333333333,
          "V_neutral": 0.18333333333333332,
-         "collapsed": 0.2,
+         "collapsed": 1.0,
          "key": [
           "granite3b",
           "edit@probe",
@@ -62737,7 +62738,7 @@
          "T_neutral": 0.33793103448275863,
          "V_directive": 0.32662835249042144,
          "V_neutral": 0.22030651340996166,
-         "collapsed": 0.41379310344827586,
+         "collapsed": 0.8275862068965517,
          "key": [
           "granite3b",
           "edit@probe",
@@ -62768,7 +62769,7 @@
          "V_directive": 0.32662835249042144,
          "V_neutral": 0.22030651340996166,
          "V_unchanged": 0.0,
-         "collapsed": 0.41379310344827586,
+         "collapsed": 0.8275862068965517,
          "key": [
           "granite3b",
           "edit@probe",
@@ -62798,7 +62799,7 @@
          "V_directive": 0.32662835249042144,
          "V_neutral": 0.22030651340996166,
          "V_unchanged": 0.0,
-         "collapsed": 0.41379310344827586,
+         "collapsed": 0.8275862068965517,
          "key": [
           "granite3b",
           "edit@probe",
@@ -62828,7 +62829,7 @@
          "V_directive": 0.3333333333333333,
          "V_neutral": 0.18333333333333332,
          "V_unchanged": 0.0,
-         "collapsed": 0.2,
+         "collapsed": 1.0,
          "key": [
           "granite3b",
           "edit@probe",
@@ -62858,7 +62859,7 @@
          "V_directive": 0.32662835249042144,
          "V_neutral": 0.22030651340996166,
          "V_unchanged": 0.0,
-         "collapsed": 0.41379310344827586,
+         "collapsed": 0.8275862068965517,
          "key": [
           "granite3b",
           "edit@probe",
@@ -62888,7 +62889,7 @@
          "V_directive": 0.32998084291187735,
          "V_neutral": 0.2018199233716475,
          "V_unchanged": 0.0,
-         "collapsed": 0.30689655172413793,
+         "collapsed": 0.9137931034482758,
          "key": null,
          "lam": null,
          "layers": "mean of 2 settings",
@@ -62911,7 +62912,7 @@
          "V_directive": 0.32662835249042144,
          "V_neutral": 0.22030651340996166,
          "V_unchanged": 0.0,
-         "collapsed": 0.41379310344827586,
+         "collapsed": 0.8275862068965517,
          "key": [
           "granite3b",
           "edit@probe",
@@ -62941,7 +62942,7 @@
          "V_directive": 0.32662835249042144,
          "V_neutral": 0.22030651340996166,
          "V_unchanged": 0.0,
-         "collapsed": 0.41379310344827586,
+         "collapsed": 0.8275862068965517,
          "key": [
           "granite3b",
           "edit@probe",
@@ -62971,7 +62972,7 @@
          "V_directive": 0.32662835249042144,
          "V_neutral": 0.22030651340996166,
          "V_unchanged": 0.0,
-         "collapsed": 0.41379310344827586,
+         "collapsed": 0.8275862068965517,
          "key": [
           "granite3b",
           "edit@probe",
@@ -63001,7 +63002,7 @@
          "V_directive": 0.3333333333333333,
          "V_neutral": 0.18333333333333332,
          "V_unchanged": 0.0,
-         "collapsed": 0.2,
+         "collapsed": 1.0,
          "key": [
           "granite3b",
           "edit@probe",
@@ -63031,7 +63032,7 @@
          "V_directive": 0.3333333333333333,
          "V_neutral": 0.18333333333333332,
          "V_unchanged": 0.0,
-         "collapsed": 0.2,
+         "collapsed": 1.0,
          "key": [
           "granite3b",
           "edit@probe",
@@ -63061,7 +63062,7 @@
          "V_directive": 0.3333333333333333,
          "V_neutral": 0.18333333333333332,
          "V_unchanged": 0.0,
-         "collapsed": 0.2,
+         "collapsed": 1.0,
          "key": [
           "granite3b",
           "edit@probe",
@@ -65968,7 +65969,7 @@
          "T_neutral": 0.07333333333333333,
          "V_directive": 0.5055555555555555,
          "V_neutral": 0.2833333333333333,
-         "collapsed": 1.0,
+         "collapsed": 0.6,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -66010,7 +66011,7 @@
          "T_neutral": 0.08,
          "V_directive": 0.5111111111111111,
          "V_neutral": 0.20555555555555557,
-         "collapsed": 1.0,
+         "collapsed": 0.6,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -66031,7 +66032,7 @@
          "T_neutral": 0.03333333333333334,
          "V_directive": 0.5777777777777778,
          "V_neutral": 0.27222222222222225,
-         "collapsed": 1.0,
+         "collapsed": 0.8,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -66052,7 +66053,7 @@
          "T_neutral": 0.06,
          "V_directive": 0.4166666666666667,
          "V_neutral": 0.25,
-         "collapsed": 1.0,
+         "collapsed": 0.6,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -66073,7 +66074,7 @@
          "T_neutral": 0.06,
          "V_directive": 0.5777777777777777,
          "V_neutral": 0.2555555555555556,
-         "collapsed": 1.0,
+         "collapsed": 0.6,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -66164,7 +66165,7 @@
          "V_directive": 0.5055555555555555,
          "V_neutral": 0.2833333333333333,
          "V_unchanged": 0.01111111111111111,
-         "collapsed": 1.0,
+         "collapsed": 0.6,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -66194,7 +66195,7 @@
          "V_directive": 0.5055555555555555,
          "V_neutral": 0.2833333333333333,
          "V_unchanged": 0.01111111111111111,
-         "collapsed": 1.0,
+         "collapsed": 0.6,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -66224,7 +66225,7 @@
          "V_directive": 0.5277458492975734,
          "V_neutral": 0.22962962962962963,
          "V_unchanged": 0.006481481481481481,
-         "collapsed": 1.0,
+         "collapsed": 0.7000000000000001,
          "key": null,
          "lam": null,
          "layers": "mean of 6 settings",
@@ -66247,7 +66248,7 @@
          "V_directive": 0.5777777777777778,
          "V_neutral": 0.27222222222222225,
          "V_unchanged": 0.0,
-         "collapsed": 1.0,
+         "collapsed": 0.8,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -66277,7 +66278,7 @@
          "V_directive": 0.5777777777777778,
          "V_neutral": 0.27222222222222225,
          "V_unchanged": 0.0,
-         "collapsed": 1.0,
+         "collapsed": 0.8,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -66307,7 +66308,7 @@
          "V_directive": 0.5055555555555555,
          "V_neutral": 0.2833333333333333,
          "V_unchanged": 0.01111111111111111,
-         "collapsed": 1.0,
+         "collapsed": 0.6,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -66337,7 +66338,7 @@
          "V_directive": 0.5777777777777778,
          "V_neutral": 0.27222222222222225,
          "V_unchanged": 0.0,
-         "collapsed": 1.0,
+         "collapsed": 0.8,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -66397,7 +66398,7 @@
          "V_directive": 0.5111111111111111,
          "V_neutral": 0.20555555555555557,
          "V_unchanged": 0.005555555555555555,
-         "collapsed": 1.0,
+         "collapsed": 0.6,
          "key": [
           "qwen7b",
           "edit@probe",
@@ -66820,7 +66821,7 @@
          "T_neutral": 0.4666666666666667,
          "V_directive": 0.4222222222222222,
          "V_neutral": 0.27222222222222225,
-         "collapsed": 0.0,
+         "collapsed": 0.2,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -66852,7 +66853,7 @@
          "V_directive": 0.4222222222222222,
          "V_neutral": 0.27222222222222225,
          "V_unchanged": 0.02222222222222222,
-         "collapsed": 0.0,
+         "collapsed": 0.2,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -66882,7 +66883,7 @@
          "V_directive": 0.4222222222222222,
          "V_neutral": 0.27222222222222225,
          "V_unchanged": 0.02222222222222222,
-         "collapsed": 0.0,
+         "collapsed": 0.2,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -66912,7 +66913,7 @@
          "V_directive": 0.4222222222222222,
          "V_neutral": 0.27222222222222225,
          "V_unchanged": 0.02222222222222222,
-         "collapsed": 0.0,
+         "collapsed": 0.2,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -66942,7 +66943,7 @@
          "V_directive": 0.4222222222222222,
          "V_neutral": 0.27222222222222225,
          "V_unchanged": 0.02222222222222222,
-         "collapsed": 0.0,
+         "collapsed": 0.2,
          "key": null,
          "lam": null,
          "layers": "mean of 1 settings",
@@ -66965,7 +66966,7 @@
          "V_directive": 0.4222222222222222,
          "V_neutral": 0.27222222222222225,
          "V_unchanged": 0.02222222222222222,
-         "collapsed": 0.0,
+         "collapsed": 0.2,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -66995,7 +66996,7 @@
          "V_directive": 0.4222222222222222,
          "V_neutral": 0.27222222222222225,
          "V_unchanged": 0.02222222222222222,
-         "collapsed": 0.0,
+         "collapsed": 0.2,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -67025,7 +67026,7 @@
          "V_directive": 0.4222222222222222,
          "V_neutral": 0.27222222222222225,
          "V_unchanged": 0.02222222222222222,
-         "collapsed": 0.0,
+         "collapsed": 0.2,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -67055,7 +67056,7 @@
          "V_directive": 0.4222222222222222,
          "V_neutral": 0.27222222222222225,
          "V_unchanged": 0.02222222222222222,
-         "collapsed": 0.0,
+         "collapsed": 0.2,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -67085,7 +67086,7 @@
          "V_directive": 0.4222222222222222,
          "V_neutral": 0.27222222222222225,
          "V_unchanged": 0.02222222222222222,
-         "collapsed": 0.0,
+         "collapsed": 0.2,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -67115,7 +67116,7 @@
          "V_directive": 0.4222222222222222,
          "V_neutral": 0.27222222222222225,
          "V_unchanged": 0.02222222222222222,
-         "collapsed": 0.0,
+         "collapsed": 0.2,
          "key": [
           "sc2_3b",
           "edit@L15.21.25",
@@ -67520,7 +67521,7 @@
          "T_neutral": 0.2866666666666667,
          "V_directive": 0.35,
          "V_neutral": 0.5,
-         "collapsed": 0.4,
+         "collapsed": 0.6,
          "key": [
           "sc2_3b",
           "edit@probe",
@@ -67562,7 +67563,7 @@
          "T_neutral": 0.42000000000000004,
          "V_directive": 0.41666666666666663,
          "V_neutral": 0.6500000000000001,
-         "collapsed": 0.2,
+         "collapsed": 0.4,
          "key": [
           "sc2_3b",
           "edit@probe",
@@ -67604,7 +67605,7 @@
          "T_neutral": 0.5866666666666666,
          "V_directive": 0.45,
          "V_neutral": 0.7555555555555556,
-         "collapsed": 0.0,
+         "collapsed": 0.2,
          "key": [
           "sc2_3b",
           "edit@probe",
@@ -67755,7 +67756,7 @@
          "V_directive": 0.45916005291005296,
          "V_neutral": 0.6545965608465608,
          "V_unchanged": 0.3692460317460317,
-         "collapsed": 0.21666666666666665,
+         "collapsed": 0.30238095238095236,
          "key": null,
          "lam": null,
          "layers": "mean of 7 settings",
@@ -67983,7 +67984,7 @@
          "T_neutral": 0.18735632183908044,
          "V_directive": 0.33524904214559387,
          "V_neutral": 0.13314176245210727,
-         "collapsed": 0.8275862068965517,
+         "collapsed": 0.896551724137931,
          "key": [
           "sc2_3b",
           "edit@probe",
@@ -68014,7 +68015,7 @@
          "V_directive": 0.33524904214559387,
          "V_neutral": 0.13314176245210727,
          "V_unchanged": 0.007662835249042147,
-         "collapsed": 0.8275862068965517,
+         "collapsed": 0.896551724137931,
          "key": [
           "sc2_3b",
           "edit@probe",
@@ -68044,7 +68045,7 @@
          "V_directive": 0.33524904214559387,
          "V_neutral": 0.13314176245210727,
          "V_unchanged": 0.007662835249042147,
-         "collapsed": 0.8275862068965517,
+         "collapsed": 0.896551724137931,
          "key": [
           "sc2_3b",
           "edit@probe",
@@ -68134,7 +68135,7 @@
          "V_directive": 0.33429118773946365,
          "V_neutral": 0.2610153256704981,
          "V_unchanged": 0.017720306513409962,
-         "collapsed": 0.9137931034482758,
+         "collapsed": 0.9482758620689655,
          "key": null,
          "lam": null,
          "layers": "mean of 2 settings",
@@ -68247,7 +68248,7 @@
          "V_directive": 0.33524904214559387,
          "V_neutral": 0.13314176245210727,
          "V_unchanged": 0.007662835249042147,
-         "collapsed": 0.8275862068965517,
+         "collapsed": 0.896551724137931,
          "key": [
           "sc2_3b",
           "edit@probe",
@@ -68277,7 +68278,7 @@
          "V_directive": 0.33524904214559387,
          "V_neutral": 0.13314176245210727,
          "V_unchanged": 0.007662835249042147,
-         "collapsed": 0.8275862068965517,
+         "collapsed": 0.896551724137931,
          "key": [
           "sc2_3b",
           "edit@probe",
@@ -68307,7 +68308,7 @@
          "V_directive": 0.33524904214559387,
          "V_neutral": 0.13314176245210727,
          "V_unchanged": 0.007662835249042147,
-         "collapsed": 0.8275862068965517,
+         "collapsed": 0.896551724137931,
          "key": [
           "sc2_3b",
           "edit@probe",
@@ -68362,7 +68363,7 @@
          "T_neutral": 0.18735632183908044,
          "V_directive": 0.33524904214559387,
          "V_neutral": 0.13314176245210727,
-         "collapsed": 0.8275862068965517,
+         "collapsed": 0.896551724137931,
          "key": [
           "sc2_3b",
           "edit@probe",
@@ -68414,7 +68415,7 @@
          "V_directive": 0.33524904214559387,
          "V_neutral": 0.13314176245210727,
          "V_unchanged": 0.007662835249042147,
-         "collapsed": 0.8275862068965517,
+         "collapsed": 0.896551724137931,
          "key": [
           "sc2_3b",
           "edit@probe",
@@ -68534,7 +68535,7 @@
          "V_directive": 0.3395274584929758,
          "V_neutral": 0.23697318007662838,
          "V_unchanged": 0.01181353767560664,
-         "collapsed": 0.7425287356321838,
+         "collapsed": 0.7655172413793103,
          "key": null,
          "lam": null,
          "layers": "mean of 3 settings",
@@ -68677,7 +68678,7 @@
          "V_directive": 0.33524904214559387,
          "V_neutral": 0.13314176245210727,
          "V_unchanged": 0.007662835249042147,
-         "collapsed": 0.8275862068965517,
+         "collapsed": 0.896551724137931,
          "key": [
           "sc2_3b",
           "edit@probe",
