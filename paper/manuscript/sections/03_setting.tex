@@ -54,6 +54,13 @@ four methods, 33 three clusters and six methods. The generator's names share not
 with the benchmark tasks. The earlier study selected its settings on a development
 split of 24 further pairs from the same generator, by the highest joint-win under the
 neutral prompt; we use this split only for that criterion, the \emph{inherited rule}.
+Every target lists the helper classes first and the public class last. A companion
+study \citep{collapse} found that this order is a cause of the collapse and that its
+effect depends on the learning rate: listing the public class first raises the neutral
+pass rate by 51 percentage points at $10^{-3}$ (24 of 24 paired runs) and by 23 points at
+$3\times10^{-4}$, and lowers it on two models at $10^{-4}$. We therefore hold the training
+data fixed in their original order, the condition under which the earlier study's
+setting was chosen, and the safe rates found here are conditional on it.
 
 \paragraph{Benchmark.}
 The benchmark has 66 refactoring tasks. Each is a self-contained Python class whose

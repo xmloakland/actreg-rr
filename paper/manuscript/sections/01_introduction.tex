@@ -31,7 +31,10 @@ that calibration as a general question about configuring code-model fine-tuning.
 limit the configuration to the two quantities that a practitioner must set for every run:
 the learning rate and, for a regularized method, the regularization strength. Everything
 else (the edited layer, the rank, the training length) is fixed by design and its reasons
-stated. The cause and the mechanism of the collapse are outside our scope. The stored
+stated. The cause of the collapse is studied separately \citep{collapse}: the class order
+of the training targets is one cause, and its effect depends on the learning rate. Here
+the training data are held fixed, so that the rate and the strength are the only
+quantities that vary. The stored
 training runs are also analyzed in a separate study; here they serve only as candidates
 and evidence for configuring the fine-tuning.
 

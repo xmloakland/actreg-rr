@@ -62,7 +62,10 @@ other authors, ClassEval, covers only the neutral prompt and the two rules' pick
 second part (the StarCoder2 and Qwen-7B groups and the safety hypothesis) was designed
 after the Qwen-3B results were known, 22 of
 its 41 tasks are classes we merged, and its pass rates depend in part on the 1,024-token
-budget. All adapters train on one corpus of 90 synthetic refactorings, and the benchmark
+budget. All adapters train on one corpus of 90 synthetic refactorings whose targets list the
+public class last; since that order changes how the collapse depends on the learning rate
+\citep{collapse}, the safe rates found here may not carry over to training data in another
+form. The benchmark
 has 66 self-contained Python classes; data from real projects, refactoring inside a
 repository, and parameter-efficient methods other than LoRA are open.
 

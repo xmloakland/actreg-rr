@@ -1013,3 +1013,9 @@ of that JSON; each entry holds `abs30` and `rel50`. Generated tables are regener
 | tab:confirm-test Collapsed column, "rel50 (abs30)" where they differ | CONFIRM.json `models.<m>.test.<c>.runs.neutral_pass`, base `selected.base.T_neutral_pass`; abs30 = `n_collapsed` | `python -X utf8 harness/analysis/fill_confirm.py D:/actreg_rr_locus/runs_confirm/CONFIRM_RESULTS.json` (COLLAPSE_DEF = "rel50") |
 | tab:confirm2 Collapsed: plain edit 0/20 (was 3/20), LoRA 0/20 (was 2/20), others 0/20 | runs_confirm2/qwen7b/cells cfT*__neutral.json by `meta.job.cell`; `confirm2.qwen7b.*` | `python -X utf8 harness/analysis/fill_confirm2.py` (COLLAPSE_DEF = "rel50") |
 | S-tab:rules-* Collapsed share (StarCoder2, Granite, Qwen-7B rows change; Qwen-3B unchanged) | harness/analysis/rule_compare.json `collapsed` (705 values changed, nothing else; design.collapse_definition "rel50") | `python -X utf8 harness/analysis/rule_compare.py` (rule_compare_data.COLLAPSE_DEF = "rel50") |
+
+## Round 12 (2026-11-19): training-data condition from the companion collapse study (Dr. Kim, 2026-11-13)
+
+| Number (where) | Source | Command |
+|---|---|---|
+| +51 pp at 1e-3, 24 of 24 pairs; +23 pp at 3e-4; lowers two models at 1e-4 (03_setting.tex Training data; cited, not this study's result) | companion paper D:\actreg3\paper\manuscript\sections\05_cause.tex lines 14-16 (51.4, [44.3, 57.9]) and 63-64 (8.8 at 1e-4, lower on Qwen-3B and StarCoder2; 23.4 at 3e-4) | quoted; the companion repository's NUMBERS_C.md traces them |
