@@ -112,7 +112,7 @@ At 03:01 a CUDA "unknown error" stopped the qwen3b validation stage, and the dri
 evaluation, no other model. Nothing has been read for a decision. After a reboot the study resumes
 where it stopped (finished jobs are never repeated):
 
-    D:\actreg_rr\indep_runs\chain5.cmd     (order of amendment A3, each step retried up to 3 times)
+    D:\actreg_rr\harness\run_indep.cmd    (order of amendment A3, each step retried up to 3 times)
 
 Estimated remaining GPU time at the October rates: qwen3b and qwen7b about 5 hours, all four models
 and the sweeps about 13 hours.
