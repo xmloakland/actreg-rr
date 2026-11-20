@@ -103,3 +103,16 @@ job runs 1.5 to 3 times slower than in October. To finish what matters most with
 order qwen3b, qwen7b, sc2_3b, granite3b (core, then sweep, per model); the number-of-edits sweep is
 restricted to the regularized three-edit group (the alignment term is the method under study). Models
 or phases not reached are reported as not run, and H1-H3 are evaluated over the groups that finished.
+
+## Status 2026-11-20 03:05: stopped by a GPU failure
+
+At 03:01 a CUDA "unknown error" stopped the qwen3b validation stage, and the driver then reported
+"GPU is lost. Reboot the system to recover this GPU". Stored at that point: the qwen3b base model and
+63 of the 72 validation evaluations of its three-edit grid (seeds 800-802); no decision, no test
+evaluation, no other model. Nothing has been read for a decision. After a reboot the study resumes
+where it stopped (finished jobs are never repeated):
+
+    D:\actreg_rr\indep_runs\chain5.cmd     (order of amendment A3, each step retried up to 3 times)
+
+Estimated remaining GPU time at the October rates: qwen3b and qwen7b about 5 hours, all four models
+and the sweeps about 13 hours.
