@@ -1019,3 +1019,5 @@ of that JSON; each entry holds `abs30` and `rel50`. Generated tables are regener
 | Number (where) | Source | Command |
 |---|---|---|
 | +51 pp at 1e-3, 24 of 24 pairs; +23 pp at 3e-4; lowers two models at 1e-4 (03_setting.tex Training data; cited, not this study's result) | companion paper D:\actreg3\paper\manuscript\sections\05_cause.tex lines 13-16 (51.4, [44.3, 57.9]), 62-64 and 71-76 (descriptive order x rate pattern) (8.8 at 1e-4, lower on Qwen-3B and StarCoder2; 23.4 at 3e-4) | quoted; the companion repository's NUMBERS_C.md traces them |
+
+| 'on the 66 tasks the pass rates of the stored runs spread from zero up to the base model's rate without a gap' (03_setting.tex, collapse definition) | neutral-pass deciles of the stored grid per model, D:\actreg3\runs\collapse_def\report.md section 'Pass-rate distribution' (every decile below the base rate occupied on each model); recounted on this paper's main and follow-up trees by the independent verifier 2026-11-20 (e.g. StarCoder2 18/46/22/14/8/3/3/6/12/0). On T alone there are gaps (Granite 0.6-0.9; Qwen-7B none below 0.1), hence 'on the 66 tasks' | `python -m actreg3.collapse_def` (repo B) |

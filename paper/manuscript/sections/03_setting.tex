@@ -101,9 +101,9 @@ pass rate by changing nothing, as the Granite base model does. A training run is
 tasks. A fixed line would call a weak base model collapsed: Qwen-7B's base model passes
 20\%, below a line of 30\%. On the 66 tasks the line is 30\%, 38\%, 50\% and 10\% for
 Qwen-3B, StarCoder2, Granite and Qwen-7B, and on $T$ 31\%, 39\%, 50\% and 10\%. Half
-is a convention: the pass rates of the runs spread over the whole range without a gap, so
-any line is arbitrary, and the line only counts runs; every comparison in this paper is a
-difference in pass rate or the safety margin. The
+is a convention: on the 66 tasks the pass rates of the stored runs spread from zero up to
+the base model's rate without a gap, so any line there is arbitrary. The line describes
+runs; no test, selection or safety decision uses it. The
 replication's design fixed a line of 30\%; where its count differs, it is given beside.
 The \emph{protection} is the
 difference in neutral pass rate between training with the alignment term and plain
