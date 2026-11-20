@@ -129,7 +129,7 @@ def ksweep() -> list:
         if sel is None:
             continue
         b = base_T(m)
-        for g in ("edit3_plain", "edit3_actreg"):
+        for g in I.KGROUPS:
             k3 = sel["groups"][g]["picks"]["R-proposed"]
             if not k3:
                 continue

@@ -95,3 +95,11 @@ about 25 s), so the second lane was stopped at 00:10 before it finished any job;
 were not written. Single lane from then on, in this order: qwen3b and sc2_3b core (running), qwen7b
 core, the sweeps for qwen7b, qwen3b and sc2_3b, then granite3b core and sweep last. Whatever has not
 finished when the night ends is reported as not run.
+
+## Amendment A3 (2026-11-20 00:45; no decision or test outcome seen; 8 validation cells of qwen3b scored)
+
+The machine is shared tonight (another project's browser tests take about 13 of 24 CPU cores), so every
+job runs 1.5 to 3 times slower than in October. To finish what matters most within the night:
+order qwen3b, qwen7b, sc2_3b, granite3b (core, then sweep, per model); the number-of-edits sweep is
+restricted to the regularized three-edit group (the alignment term is the method under study). Models
+or phases not reached are reported as not run, and H1-H3 are evaluated over the groups that finished.

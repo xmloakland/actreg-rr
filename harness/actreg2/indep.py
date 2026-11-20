@@ -42,6 +42,7 @@ N_VAL, DELTA = C.N_VAL, C.DELTA
 RULES = ["R-proposed", "R-rewrite", "R-safety", "R-usefulness", "R-lowlr", "R-lowlr-safe", "R-loss"]
 GROUPS = ("edit3_plain", "edit3_actreg")          # amendment A1: three edits only
 KSEEDS = [800, 801]                                 # amendment A1: number-of-edits sweep
+KGROUPS = ("edit3_actreg",)                         # amendment A3: sweep on the regularized group
 K_HIDDEN = {  # number of edits -> hidden indices, same spacing, ending at the probe layer
     "qwen3b": {2: (21, 26), 4: (11, 16, 21, 26)},
     "sc2_3b": {2: (22, 26), 4: (10, 16, 22, 26)},
@@ -182,7 +183,7 @@ def picked_cells(model: str, sel: dict) -> list:
 def ksweep_cells(model: str, sel: dict) -> tuple:
     """(V+T cells with 2 and 4 edits, T-only one-edit cells) at the R-proposed three-edit picks."""
     by, vt, t1 = dict(grid_cells(model)), [], []
-    for g in ("edit3_plain", "edit3_actreg"):
+    for g in KGROUPS:
         k3 = sel["groups"][g]["picks"]["R-proposed"]
         if not k3:
             continue
