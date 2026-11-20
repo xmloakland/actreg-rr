@@ -74,7 +74,7 @@ rate), R-lowlr-safe (lowest safe rate), R-loss (lowest final training loss). Saf
 
 About 15 GPU-hours for phase 1, about 6 for phase 2, about 6 for phase 3 (RTX 3090).
 
-## Amendment A1 (2026-11-20 00:25, before any candidate run; only the qwen3b base model had been scored)
+## Amendment A1 (2026-11-19 23:40, before any candidate run; only the qwen3b base model had been scored)
 
 The run must finish within one night (about 10 GPU-hours); the design above needs about 27. Changes:
 
