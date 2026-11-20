@@ -23,9 +23,9 @@ def base_T(model: str) -> dict:
             "T_directive": float(np.mean([r["joint"] for r in b["directive"][1]]))}
 
 
-def _summ(model: str, name: str, base: dict) -> dict | None:
-    sp = dict(I.all_cells(model) + _extra_cells(model)).get(name)
-    return None if sp is None else I.summary(model, name, sp, I.base_parts(model), True)
+def _summ(model: str, name: str, base: dict, seeds=None) -> dict | None:
+    sp = dict(I.grid_cells(model) + _extra_cells(model)).get(name)
+    return None if sp is None else I.summary(model, name, sp, I.base_parts(model), True, seeds)
 
 
 def _extra_cells(model: str) -> list:
@@ -109,24 +109,16 @@ def hypotheses(gs: list, pool: dict) -> dict:
 
 
 def approaches(gs: list) -> list:
-    """R-proposed picks of one and three edits per model and variant, paired by seed on T."""
-    out, by = [], {(g["model"], g["group"]): g for g in gs}
-    for m in I.MODELS:
-        for v in ("plain", "actreg"):
-            a, b = by.get((m, "edit1_" + v)), by.get((m, "edit3_" + v))
-            if not (a and b):
-                continue
-            p1, p3 = a["picks"]["R-proposed"], b["picks"]["R-proposed"]
-            row = {"model": m, "variant": v, "n_safe_V_1": a["n_safe_V"], "n_safe_V_3": b["n_safe_V"],
-                   "pick_1": p1 and p1["key"], "pick_3": p3 and p3["key"], "base_T": a["base"]["T_neutral"]}
-            if p1 and p3 and "T_runs_pass" in p1 and "T_runs_pass" in p3:
-                dp = np.subtract(p3["T_runs_pass"], p1["T_runs_pass"])
-                dj = np.subtract(p3["T_runs_joint"], p1["T_runs_joint"])
-                row.update({"T_pass_1": p1["T_neutral"], "T_pass_3": p3["T_neutral"],
-                            "T_joint_1": p1["T_directive"], "T_joint_3": p3["T_directive"],
-                            "d_pass": float(dp.mean()), "d_joint": float(dj.mean()),
-                            "unsafe_1": p1["unsafe_T"], "unsafe_3": p3["unsafe_T"]})
-            out.append(row)
+    """Per model and variant: does the independently configured three-edit approach have a safe
+    setting on V, and its R-proposed pick on T. (One edit was configured on its own in the
+    replication; the same-setting comparison of 1-4 edits is in ksweep().)"""
+    out = []
+    for g in gs:
+        p = g["picks"]["R-proposed"]
+        out.append({"model": g["model"], "variant": g["group"].split("_")[1], "n_cands": g["n_cands"],
+                    "n_safe_V": g["n_safe_V"], "pick": p and p["key"], "base_T": g["base"]["T_neutral"],
+                    "T_pass": p and p.get("T_neutral"), "T_joint": p and p.get("T_directive"),
+                    "unsafe_T": p and p.get("unsafe_T"), "collapse": p and p.get("collapse")})
     return out
 
 
@@ -143,7 +135,7 @@ def ksweep() -> list:
                 continue
             row = {"model": m, "group": g, "setting": k3[3:], "base_T": b["T_neutral"]}
             for k in (1, 2, 3, 4):
-                s = _summ(m, ("e%d." % k if k in (1, 3) else "k%d." % k) + k3[3:], b)
+                s = _summ(m, ("e%d." % k if k in (1, 3) else "k%d." % k) + k3[3:], b, I.KSEEDS)
                 row["k%d" % k] = s and {x: s.get(x) for x in ("V_neutral", "V_directive", "T_neutral",
                                                              "T_directive")}
             out.append(row)
@@ -192,15 +184,15 @@ def to_md(o: dict) -> str:
                                                          " U" if p.get("unsafe_T") else ""))
         L.append("| %s | %s | %d | %d | %s |" % (g["model"], g["group"], g["n_cands"], g["n_safe_V"],
                                                  " | ".join(cells)))
-    L += ["", "## One edit against three, each configured on its own (R-proposed picks, T)", "",
-          "| model | variant | safe V (1/3) | pick 1 | pick 3 | T pass 1 / 3 | T joint 1 / 3 | base T |",
-          "|---|---|---|---|---|---|---|---|"]
+    L += ["", "## Three edits configured on their own (R-proposed pick, T)", "",
+          "| model | variant | candidates | safe on V | pick | T pass | T joint-win | unsafe T | collapsed rel50/abs30 | base T |",
+          "|---|---|---|---|---|---|---|---|---|---|"]
     for a in o["approaches"]:
-        L.append("| %s | %s | %d/%d | %s | %s | %s / %s | %s / %s | %s |" % (
-            a["model"], a["variant"], a["n_safe_V_1"], a["n_safe_V_3"], a["pick_1"], a["pick_3"],
-            f(a.get("T_pass_1")), f(a.get("T_pass_3")), f(a.get("T_joint_1")), f(a.get("T_joint_3")),
-            f(a["base_T"])))
-    L += ["", "## Number of edits at the three-edit pick (T pass / T joint-win)", "",
+        c = a["collapse"] or {}
+        L.append("| %s | %s | %d | %d | %s | %s | %s | %s | %s/%s of %s | %s |" % (
+            a["model"], a["variant"], a["n_cands"], a["n_safe_V"], a["pick"], f(a["T_pass"]),
+            f(a["T_joint"]), a["unsafe_T"], c.get("rel50"), c.get("abs30"), c.get("n"), f(a["base_T"])))
+    L += ["", "## Number of edits at the three-edit pick, seeds 800-801 (T pass / T joint-win)", "",
           "| model | group | setting | 1 | 2 | 3 | 4 | base T |", "|---|---|---|---|---|---|---|---|"]
     for k in o["ksweep"]:
         c = [("%s / %s" % (f(k[x]["T_neutral"]), f(k[x]["T_directive"])) if k[x] else "-")

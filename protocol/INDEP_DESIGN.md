@@ -73,3 +73,17 @@ rate), R-lowlr-safe (lowest safe rate), R-loss (lowest final training loss). Saf
 ## Estimated cost
 
 About 15 GPU-hours for phase 1, about 6 for phase 2, about 6 for phase 3 (RTX 3090).
+
+## Amendment A1 (2026-11-20 00:25, before any candidate run; only the qwen3b base model had been scored)
+
+The run must finish within one night (about 10 GPU-hours); the design above needs about 27. Changes:
+
+- Groups: the three-edit approach only, plain and regularized, on all four models (8 groups). One edit is
+  not re-run: it was already configured on its own, on the same grid and rule, in the replication.
+  H1-H3 are evaluated over these 8 groups; with 8 groups H1 has little power, and this is reported.
+- The number-of-edits sweep (phase 3) runs last, on seeds 800 and 801: 1, 2 and 4 edits at the
+  setting the objective picks for each three-edit group, scored on V and T; 3 edits on the same two seeds
+  come from phases 1-2. If the night ends first, the sweep is reported as incomplete for those models.
+- Execution: two processes share the GPU for the 3B models (one holds E:\gpu_lock, the other runs with
+  --no-lock); Qwen-7B runs alone. Everything else (grid, seeds 800-802, rules, hypotheses, tests) is
+  unchanged.

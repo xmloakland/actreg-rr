@@ -40,7 +40,8 @@ SEEDS = [800, 801, 802]
 LRS, LAMS = C.LRS, C.LAMS
 N_VAL, DELTA = C.N_VAL, C.DELTA
 RULES = ["R-proposed", "R-rewrite", "R-safety", "R-usefulness", "R-lowlr", "R-lowlr-safe", "R-loss"]
-GROUPS = ("edit1_plain", "edit1_actreg", "edit3_plain", "edit3_actreg")
+GROUPS = ("edit3_plain", "edit3_actreg")          # amendment A1: three edits only
+KSEEDS = [800, 801]                                 # amendment A1: number-of-edits sweep
 K_HIDDEN = {  # number of edits -> hidden indices, same spacing, ending at the probe layer
     "qwen3b": {2: (21, 26), 4: (11, 16, 21, 26)},
     "sc2_3b": {2: (22, 26), 4: (10, 16, 22, 26)},
@@ -70,7 +71,14 @@ def group_cells(model: str) -> dict:
 
 
 def all_cells(model: str) -> list:
+    """The candidates of the study's groups (three edits, plain and regularized)."""
     return [c for g in GROUPS for c in group_cells(model)[g]]
+
+
+def grid_cells(model: str) -> list:
+    """Every grid cell of one and three edits (names resolvable for the sweep)."""
+    gc = group_cells(model)
+    return [c for g in gc for c in gc[g]]
 
 
 # =========================================================================== outcomes
@@ -115,10 +123,11 @@ def run_metrics(model: str, spec, seed: int, base: dict, part: str) -> dict | No
             "red_sum": float(sum(red)), "red_n": len(red), "loss": _loss(t)}
 
 
-def summary(model: str, name: str, spec, base: dict, with_t: bool) -> dict | None:
+def summary(model: str, name: str, spec, base: dict, with_t: bool, seeds=None) -> dict | None:
     """A candidate in the form rule_compare_rules expects (V means, optional T means)."""
-    v = [m for s in SEEDS if (m := run_metrics(model, spec, s, base, "V"))]
-    if len(v) < len(SEEDS):
+    seeds = seeds or SEEDS
+    v = [m for s in seeds if (m := run_metrics(model, spec, s, base, "V"))]
+    if len(v) < len(seeds):
         return None
     losses = np.array([m["loss"] for m in v])
     out = {"key": name, "lam": spec.lam, "lr": spec.lr, "three": bool(spec.edit_layers),
@@ -129,8 +138,8 @@ def summary(model: str, name: str, spec, base: dict, with_t: bool) -> dict | Non
            "loss": float(losses[np.isfinite(losses)].mean()) if np.isfinite(losses).any()
            else float("nan")}
     if with_t:
-        t = [m for s in SEEDS if (m := run_metrics(model, spec, s, base, "T"))]
-        if len(t) == len(SEEDS):
+        t = [m for s in seeds if (m := run_metrics(model, spec, s, base, "T"))]
+        if len(t) == len(seeds):
             rn = sum(m["red_n"] for m in t)
             out.update({"T_neutral": float(np.mean([m["pass"] for m in t])),
                         "T_directive": float(np.mean([m["joint"] for m in t])),
@@ -150,7 +159,8 @@ def decide(model: str) -> dict:
     base = base_parts(model)
     bv = float(np.mean([r["test_pass"] for r in base["neutral"][0]]))
     out = {"model": model, "base_V_neutral": bv, "delta": DELTA, "seeds": SEEDS, "groups": {}}
-    for g, cells in group_cells(model).items():
+    for g in GROUPS:
+        cells = group_cells(model)[g]
         cands = [s for n, sp in cells if (s := summary(model, n, sp, base, False))]
         picks = {r: (p["key"] if (p := RR.FUNCS[r](cands, {"bV": bv})) else None) for r in RULES}
         safe = [c["key"] for c in cands if c["V_neutral"] >= bv - DELTA - 1e-9]
@@ -171,7 +181,7 @@ def picked_cells(model: str, sel: dict) -> list:
 
 def ksweep_cells(model: str, sel: dict) -> tuple:
     """(V+T cells with 2 and 4 edits, T-only one-edit cells) at the R-proposed three-edit picks."""
-    by, vt, t1 = dict(all_cells(model)), [], []
+    by, vt, t1 = dict(grid_cells(model)), [], []
     for g in ("edit3_plain", "edit3_actreg"):
         k3 = sel["groups"][g]["picks"]["R-proposed"]
         if not k3:
@@ -185,7 +195,14 @@ def ksweep_cells(model: str, sel: dict) -> tuple:
 
 
 # =========================================================================== orchestration
-def run_model(model: str, session, budget) -> bool:
+def run_model(model: str, session, budget, phase: str = "core") -> bool:
+    if phase == "ksweep":
+        sel = load_selected(model)
+        if sel is None:
+            print("[indep] %s: no decision yet; sweep skipped" % model, flush=True)
+            return True
+        vt, t1 = ksweep_cells(model, sel)
+        return C.execute(C.stage_jobs(model, vt + t1, KSEEDS, "V"), session, budget) and             C.execute(C.stage_jobs(model, vt + t1, KSEEDS, "T"), session, budget)
     if not C.execute(C.base_jobs(model), session, budget):
         return False
     if not C.execute(C.stage_jobs(model, all_cells(model), SEEDS, "V"), session, budget):
@@ -198,18 +215,13 @@ def run_model(model: str, session, budget) -> bool:
         S.write_json(selected_path(model), sel)
         S.ledger({"kind": "indep_selected", "model": model,
                   "picks": {g: v["picks"] for g, v in sel["groups"].items()}})
-    if not C.execute(C.stage_jobs(model, picked_cells(model, sel), SEEDS, "T"), session, budget):
-        return False
-    vt, t1 = ksweep_cells(model, sel)
-    if not C.execute(C.stage_jobs(model, vt, SEEDS, "V"), session, budget):
-        return False
-    return C.execute(C.stage_jobs(model, vt + t1, SEEDS, "T"), session, budget)
+    return C.execute(C.stage_jobs(model, picked_cells(model, sel), SEEDS, "T"), session, budget)
 
 
-def run_all(frozen: dict, max_hours: float | None, models) -> int:
+def run_all(frozen: dict, max_hours: float | None, models, phase: str = "core") -> int:
     session, budget = C.ConfirmSession(frozen), C.Budget(max_hours)
     for m in models:
-        if not run_model(m, session, budget):
+        if not run_model(m, session, budget, phase):
             return 3
     print("[indep] ALL DONE", flush=True)
     return 0
@@ -221,6 +233,21 @@ def dry_run() -> dict:
         js = C.base_jobs(m) + C.stage_jobs(m, all_cells(m), SEEDS, "V")
         out[m] = {"phase1": C.estimate(js), "cells": len(all_cells(m))}
     return out
+
+
+def _take_stale_lock() -> None:
+    """Remove the GPU lock only when it was left by an earlier indep process that no longer runs."""
+    from .gap_rank import LOCK_DIR
+    own = os.path.join(LOCK_DIR, "owner.txt")
+    if not os.path.exists(own):
+        return
+    txt = open(own, encoding="utf-8").read()
+    pid = int(txt.split()[1]) if txt.startswith("pid ") else -1
+    alive = os.system('tasklist /FI "PID eq %d" | find "%d" >NUL' % (pid, pid)) == 0
+    if "actreg_rr indep" in txt and not alive:
+        os.remove(own)
+        os.rmdir(LOCK_DIR)
+        print("[indep] removed the stale lock of pid %d" % pid, flush=True)
 
 
 def _commit() -> str:
@@ -239,6 +266,9 @@ def main(argv=None):
     ap.add_argument("--report", action="store_true")
     ap.add_argument("--models", nargs="+", choices=MODELS)
     ap.add_argument("--max-hours", type=float)
+    ap.add_argument("--phase", choices=("core", "ksweep"), default="core")
+    ap.add_argument("--no-lock", action="store_true",
+                    help="second lane: runs while another indep lane holds the GPU lock")
     a = ap.parse_args(argv)
     print("[indep] output %s" % K.OUT, flush=True)
     if a.dry_run:
@@ -252,8 +282,13 @@ def main(argv=None):
         from .gap_rank import gpu_lock
         frozen = D.load_frozen(required=True)
         print("[indep] start %s commit %s" % (time.strftime("%Y-%m-%d %H:%M:%S"), _commit()), flush=True)
-        with gpu_lock("actreg_rr indep"):
-            rc = run_all(frozen, a.max_hours, tuple(a.models) if a.models else MODELS)
+        models = tuple(a.models) if a.models else MODELS
+        if a.no_lock:
+            rc = run_all(frozen, a.max_hours, models, a.phase)
+        else:
+            _take_stale_lock()
+            with gpu_lock("actreg_rr indep"):
+                rc = run_all(frozen, a.max_hours, models, a.phase)
         print("=== end %s exit %d" % (time.strftime("%Y-%m-%d %H:%M:%S"), rc), flush=True)
         sys.exit(rc)
     ap.error("nothing to do")

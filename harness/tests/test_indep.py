@@ -25,8 +25,8 @@ def test_decide_and_report(tmp_path, monkeypatch):
     for pr in ("neutral", "directive"):
         S.write_json(N.cell_path(C.CEval(model, "base", pr, "A")), {"meta": {}, "recs": _recs(66, 0.6, rng, "b")})
 
-    def store(spec, parts):
-        for s in I.SEEDS:
+    def store(spec, parts, seeds=None):
+        for s in seeds or I.SEEDS:
             t = N.XTrain(model, spec, s)
             p = 0.9 if spec.lr == 1e-4 else (0.6 if spec.lr == 3e-4 else 0.2)
             S.write_json(N.sidecar(t), {"diag": {"loss_final": spec.lr * 10 + s * 1e-6}})
@@ -45,20 +45,19 @@ def test_decide_and_report(tmp_path, monkeypatch):
         assert len(g["candidates"]) in (3, 9)
         assert all(g["picks"][r] for r in I.RULES)
         assert g["picks"]["R-lowlr"].endswith("lr0.0001")
+    assert set(sel["groups"]) == {"edit3_plain", "edit3_actreg"}
     for _, sp in I.picked_cells(model, sel):
         store(sp, ("T",))
     vt, t1 = I.ksweep_cells(model, sel)
     assert len(vt) == 4 and len(t1) == 2
     assert {len(sp.edit_layers) for _, sp in vt} == {2, 4}
-    for _, sp in vt:
-        store(sp, ("V", "T"))
-    for _, sp in t1:
-        store(sp, ("T",))
+    for _, sp in vt + t1:
+        store(sp, ("V", "T"), I.KSEEDS)
     o = IR.build()
-    assert o["pooled"]["n_groups"] == 4
+    assert o["pooled"]["n_groups"] == 2
     assert o["hypotheses"]["H1"]["diff"]["ci"] is not None
     assert len(o["ksweep"]) == 2 and all(r["k2"] and r["k4"] for r in o["ksweep"])
-    assert len(o["approaches"]) == 2
+    assert len(o["approaches"]) == 2 and all(a["T_pass"] is not None for a in o["approaches"])
     md = IR.to_md(o)
     assert "Number of edits" in md
     os.makedirs(I.K.OUT, exist_ok=True)
