@@ -87,3 +87,11 @@ The run must finish within one night (about 10 GPU-hours); the design above need
 - Execution: two processes share the GPU for the 3B models (one holds E:\gpu_lock, the other runs with
   --no-lock); Qwen-7B runs alone. Everything else (grid, seeds 800-802, rules, hypotheses, tests) is
   unchanged.
+
+## Amendment A2 (2026-11-20 00:12; execution only, no outcome seen)
+
+Two processes on the GPU filled its 24 GB and ran far slower than one (a training took 440 s instead of
+about 25 s), so the second lane was stopped at 00:10 before it finished any job; its Granite base cells
+were not written. Single lane from then on, in this order: qwen3b and sc2_3b core (running), qwen7b
+core, the sweeps for qwen7b, qwen3b and sc2_3b, then granite3b core and sweep last. Whatever has not
+finished when the night ends is reported as not run.
