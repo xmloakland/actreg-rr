@@ -116,3 +116,13 @@ where it stopped (finished jobs are never repeated):
 
 Estimated remaining GPU time at the October rates: qwen3b and qwen7b about 5 hours, all four models
 and the sweeps about 13 hours.
+
+## Status 2026-11-21 08:33: finished
+
+The GPU was back at 10:11 on 2026-11-20 (after a restart of the machine at 09:55) and the study resumed
+where it stopped, in the order of amendment A3, with nothing repeated. All 8 steps (core and sweep for
+each model) ended with exit 0. Two steps (granite3b core and granite3b sweep) were stopped by the operator
+when the process filled the GPU's memory and stalled, and were restarted by the chain's retry; finished
+jobs were kept, and only the unfinished job was redone. No decision file was written twice. The analysis
+ran once, after the end line: `python -m actreg2.indep --report` -> indep_runs/report.json and report.md.
+Groups complete: 8 of 8. H1 not supported, H2 supported, H3 supported.

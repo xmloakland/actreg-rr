@@ -13,7 +13,7 @@ echo chain5 finished >> D:\actreg_rr\indep_runs\chain5.log
 goto :eof
 :step
 for /L %%i in (1,1,3) do (
-  python -u -m actreg2.indep --run %~1 >> D:\actreg_rr\indep_runs\chain5.log 2>&1 && goto :eof
+  C:\Users\yangx\miniconda3\python.exe -u -m actreg2.indep --run %~1 >> D:\actreg_rr\indep_runs\chain5.log 2>&1 && goto :eof
   echo [chain5] step %~1 failed, attempt %%i >> D:\actreg_rr\indep_runs\chain5.log
   timeout /t 30 /nobreak >NUL
 )

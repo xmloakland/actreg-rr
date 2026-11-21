@@ -15,7 +15,11 @@ lowest safe learning rate. The lowest rate without the check does as well on ave
 but only the check reveals the 4 groups in which no searched
 setting is safe and the approach must change. That the lowest safe rate also beat the
 pre-specified objective on mean test pass rate, by 3.5 points, is a re-analysis; on
-ClassEval the difference points the same way with an interval that includes zero.
+ClassEval and on new runs with the hypothesis fixed beforehand ($+4.2$ points) the
+difference points the same way with an interval that includes zero, so it is not
+established. On those new runs, three edits configured on their own have a safe
+regularized setting on every model, but the number of edits that keeps the code working
+differs by model: fewer than three break the code on Qwen-7B, and four on Qwen-3B.
 Configured per approach in the pre-specified replication, the regularized one-layer edit
 is non-inferior to the base model on all four models, on StarCoder2 and Granite while
 mostly returning the base model's output; plain LoRA is safe on the two Qwen models, and
@@ -23,8 +27,8 @@ adding the regularizer to LoRA helps on none. The results were replicated with n
 training runs; on new tasks only the ClassEval check was run.
 
 \paragraph{Future work.}
-A prospective test of the lowest safe rate on new runs and tasks; each approach configured
-independently, three edits included, rather than through the transition policy; the
-layer and the number of edits as searched quantities; a repaired rule (an absolute pass
+A test of the lowest safe rate with enough groups to resolve a difference of a few
+points, and on new tasks; the layer and the number of edits as searched quantities, per
+model; a repaired rule (an absolute pass
 rate, the tie rule, validation tasks of the deployment's difficulty); more models, methods
 and real projects.

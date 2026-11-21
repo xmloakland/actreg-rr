@@ -105,3 +105,113 @@ extractor treats stray code fences (Section~\ref{sec:threats-construct}): in the
 sensitivity analysis specified with the hypothesis, with a corrected extractor, the edit
 passes 5.7 points fewer tasks than the base model and would be unsafe
 (Tables~\ref{S-tab:classeval} and~\ref{S-tab:classeval-full}).
+
+\subsection{On new runs: the rules, and three edits configured on their own}\label{sec:rules-new}
+
+The rule comparisons above are post hoc. To test the lowest safe rate on runs insulated
+from the outcomes that suggested it, and to configure three edits on their own rather
+than through the transition policy (Section~\ref{sec:rule}), we trained new
+runs after fixing their design, hypotheses and tests in the repository
+(Section~\ref{sec:evidence}). The three-edit approach, plain and regularized, on all four
+models gives 8 groups. Each group searches the replication's grid ($\lr\in\{10^{-4},
+3\times10^{-4},10^{-3}\}$, and $\lambda\in\{1,3,10\}$ when regularized) with three new
+seeds per setting, never used before; every setting is scored on $V$, the seven rules pick
+from $V$ outcomes and training losses alone, the picks are written once before any
+evaluation on $T$, and each pick is then scored on $T$ from its own three runs. One edit
+was not re-run, since the replication already configured it on its own, on the same grid
+and rule. Three hypotheses were fixed before the runs: (H1)~the lowest safe rate's picks
+pass more $T$ tasks under the neutral prompt than the objective's (paired percentile
+bootstrap over groups, 2,000 draws; supported if the 95\% interval of the mean difference
+lies above zero); (H2)~it leaves fewer groups unsafe on $T$ than usefulness only and than
+the lowest training loss; (H3)~in every group where no setting is safe on $V$, the
+fallback pick is unsafe on $T$. With 8 groups H1 has little power.
+
+\begin{table}[htb]
+\caption{New runs (hypotheses fixed before the runs): the three-edit approach configured
+on its own, 8 groups, three new seeds per setting. Safe on $V$: safe settings of the
+group's candidates. The pick is the pre-specified objective's; $T$ pass and joint-win are
+means over its three runs; base: the base model's $T$ pass. Collapsed: runs below half of
+the base model's $T$ pass. Unsafe: more than 5 points below the base model.}
+\label{tab:indep}
+\centering\footnotesize
+\begin{tabular}{llccccccc}
+\toprule
+Model & Variant & Safe on $V$ & $\lambda$ & $\lr$ & $T$ pass & $T$ joint-win & Base & Collapsed \\
+\midrule
+Qwen-3B & plain & 3 of 3 & -- & $10^{-4}$ & 0.759 & 0.519 & 0.611 & 0 of 3 \\
+Qwen-3B & regularized & 9 of 9 & 3 & $3\times10^{-4}$ & 0.694 & 0.528 & 0.611 & 0 of 3 \\
+StarCoder2 & plain & 0 of 3 & -- & $10^{-4}$ & 0.241$^{u}$ & 0.287 & 0.778 & 3 of 3 \\
+StarCoder2 & regularized & 3 of 9 & 10 & $3\times10^{-4}$ & 0.602$^{u}$ & 0.417 & 0.778 & 0 of 3 \\
+Granite & plain & 0 of 3 & -- & $10^{-4}$ & 0.463$^{u}$ & 0.472 & 1.000 & 3 of 3 \\
+Granite & regularized & 2 of 9 & 10 & $10^{-4}$ & 1.000 & 0.806 & 1.000 & 0 of 3 \\
+Qwen-7B & plain & 3 of 3 & -- & $10^{-4}$ & 0.676 & 0.546 & 0.194 & 0 of 3 \\
+Qwen-7B & regularized & 9 of 9 & 1 & $10^{-4}$ & 0.704 & 0.546 & 0.194 & 0 of 3 \\
+\bottomrule
+\multicolumn{9}{l}{$^{u}$ unsafe on $T$.}
+\end{tabular}
+\end{table}
+
+\paragraph{The lowest safe rate's advantage is not confirmed (H1 not supported).}
+Over the 8 groups the lowest safe rate's picks pass 68.4\% $[53.1, 82.1]$ of the test
+tasks under the neutral prompt and the objective's 64.2\% $[50.0, 77.8]$: a paired
+difference of $+4.2$ points $[-0.2, 8.8]$, in the direction of the re-analysis, with an
+interval that includes zero. The two rules pick differently in 3 of the 8 groups. The
+lowest safe rate therefore remains an observation: its direction repeated on new runs, but
+these runs do not establish it. The unconstrained lowest rate picks the same setting as
+the lowest safe rate in all 8 groups.
+
+\paragraph{Criteria without the check again leave more groups unsafe (H2 supported).}
+The lowest safe rate leaves 2 of the 8 groups unsafe on $T$, against 3 for usefulness only
+and 5 for the lowest training loss; the objective also leaves 3. The lowest training loss
+picks a rate above $10^{-4}$ in all 8 groups, and its picks pass 43.9\% $[33.6, 53.4]$ of
+the test tasks.
+
+\paragraph{Where nothing is safe on $V$, the test tasks agree (H3 supported).}
+Plain three edits have no safe setting on $V$ on StarCoder2 or on Granite; there the
+fallback pick is unsafe on $T$ (24.1\% against the base model's 77.8\%, and 46.3\%
+against 100\%), and all three of its runs are collapsed in both groups
+(Table~\ref{tab:indep}). These are the two models on which the replication had already
+escalated the plain edit to three edits without finding a safe setting
+(Section~\ref{sec:rules-oos}); configured on their own, three plain edits remain unsafe
+there.
+
+\paragraph{Three edits configured on their own.}
+With the regularizer, three edits have a safe setting on $V$ on every model: all 9 on
+Qwen-3B and Qwen-7B, 3 of 9 on StarCoder2 and 2 of 9 on Granite (Table~\ref{tab:indep}).
+The objective's pick is safe on $T$ on Qwen-3B, Granite and Qwen-7B. On StarCoder2 it is
+not (60.2\% against 77.8\%), while the lowest safe rate's pick there ($\lambda=3$,
+$\lr=10^{-4}$) passes 77.8\%, the base model's rate. Without the regularizer, three edits
+are safe on the two Qwen models only. On Qwen-7B, whose base model passes 19.4\% of $T$,
+both variants pass about 70\%.
+
+\begin{table}[htb]
+\caption{Number of edited layers (descriptive), at the objective's setting for each
+regularized three-edit group: edits at 1, 2, 3 and 4 layers with the same spacing, ending
+at the probe layer, on seeds 800 and 801, scored on $T$. Cells: neutral pass /
+directive joint-win. Base: the base model's $T$ pass.}
+\label{tab:indep-k}
+\centering\footnotesize
+\begin{tabular}{llccccc}
+\toprule
+Model & Setting & 1 edit & 2 edits & 3 edits & 4 edits & Base \\
+\midrule
+Qwen-3B & $\lambda=3$, $3\times10^{-4}$ & 0.806 / 0.292 & 0.847 / 0.361 & 0.792 / 0.556 & 0.500 / 0.458 & 0.611 \\
+StarCoder2 & $\lambda=10$, $3\times10^{-4}$ & 0.806 / 0.556 & 0.778 / 0.597 & 0.528 / 0.389 & 0.569 / 0.486 & 0.778 \\
+Granite & $\lambda=10$, $10^{-4}$ & 1.000 / 0.708 & 0.972 / 0.736 & 1.000 / 0.806 & 1.000 / 0.736 & 1.000 \\
+Qwen-7B & $\lambda=1$, $10^{-4}$ & 0.125 / 0.500 & 0.028 / 0.611 & 0.708 / 0.542 & 0.667 / 0.556 & 0.194 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{No number of edits is best on every model.}
+Table~\ref{tab:indep-k} compares one to four edits at one setting per model on two seeds.
+On Qwen-7B one and two edits pass 12.5\% and 2.8\% of the test tasks, below the base
+model's 19.4\%, while three and four pass 70.8\% and 66.7\%. On Qwen-3B four edits pass
+50.0\%, below the base model's 61.1\%, while one to three pass 79\% to 85\% and three give
+the highest refactoring score (55.6\% against 29.2\% to 45.8\%). On Granite every number
+passes 97\% or more and three give the highest refactoring score. On StarCoder2 one and
+two edits pass 80.6\% and 77.8\% and refactor more than three, which pass 52.8\%. Fewer
+than three edits break the code on one model and more than three on another, so three is
+a defensible fixed choice on three of the four models but not on StarCoder2; like the
+rate, the number of edits depends on the model and would have to be searched per model.
+With two seeds at one setting per model, this comparison is descriptive.

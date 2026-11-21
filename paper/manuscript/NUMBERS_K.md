@@ -1021,3 +1021,14 @@ of that JSON; each entry holds `abs30` and `rel50`. Generated tables are regener
 | +51 pp at 1e-3, 24 of 24 pairs; +23 pp at 3e-4; lowers two models at 1e-4 (03_setting.tex Training data; cited, not this study's result) | companion paper D:\actreg3\paper\manuscript\sections\05_cause.tex lines 13-16 (51.4, [44.3, 57.9]), 62-64 and 71-76 (descriptive order x rate pattern) (8.8 at 1e-4, lower on Qwen-3B and StarCoder2; 23.4 at 3e-4) | quoted; the companion repository's NUMBERS_C.md traces them |
 
 | 'on the 66 tasks the pass rates of the stored runs spread from zero up to the base model's rate without a gap' (03_setting.tex, collapse definition) | neutral-pass deciles of the stored grid per model, D:\actreg3\runs\collapse_def\report.md section 'Pass-rate distribution' (every decile below the base rate occupied on each model); recounted on this paper's main and follow-up trees by the independent verifier 2026-11-20 (e.g. StarCoder2 18/46/22/14/8/3/3/6/12/0). On T alone there are gaps (Granite 0.6-0.9; Qwen-7B none below 0.1), hence 'on the 66 tasks' | `python -m actreg3.collapse_def` (repo B) |
+
+## Round 13 (2026-11-21): test on new runs (Section 4a "On new runs", Tables indep and indep-k; abstract, 01, 03, 05, 07, 08, 09)
+
+| Number (where) | Source | Command |
+|---|---|---|
+| H1: lowest safe rate 68.4% [53.1, 82.1] vs objective 64.2% [50.0, 77.8]; +4.2 pp [-0.2, 8.8]; picks differ in 3 of 8 groups; unconstrained lowest rate = lowest safe rate in all 8 | indep_runs/report.json `hypotheses.H1`, `pooled` (R-lowlr-safe, R-proposed, R-lowlr); report.md | `python -m actreg2.indep --report` (harness) |
+| H2: unsafe on T 2 (lowest safe) vs 3 (usefulness), 3 (objective), 5 (loss); loss picks lr > 1e-4 in 8 of 8, T pass 43.9% [33.6, 53.4] | report.json `hypotheses.H2`, `pooled` | same |
+| H3: plain three edits on StarCoder2 and Granite have no safe setting on V; fallback T pass 24.1% (base 77.8%) and 46.3% (base 100%); 3 of 3 runs collapsed (half-of-base line) in both | report.json `hypotheses.H3`, `approaches` | same |
+| Table indep (safe on V, picks, T pass, joint-win, base, collapsed) and "StarCoder2 lowest safe pick lambda=3, lr=1e-4 passes 77.8%" | report.json `approaches`, `groups` (sc2_3b/edit3_actreg R-lowlr-safe) | same |
+| Table indep-k (1-4 edits, seeds 800-801) and the prose numbers 12.5/2.8/70.8/66.7, 50.0/79-85/55.6 vs 29.2-45.8, 97+/80.6, 80.6/77.8/52.8 | report.json `ksweep` | same |
+| Design, hypotheses, amendments A1-A3 | protocol/INDEP_DESIGN.md (tags indep-design-v1, indep-design-a1) | -- |

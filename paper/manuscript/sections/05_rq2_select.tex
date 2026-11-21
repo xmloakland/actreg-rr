@@ -99,6 +99,10 @@ sample (post hoc), criteria without the safety check leave 10 or 11 of the 16 gr
 unsafe on $T$, against 6 for the lowest safe learning rate. That the lowest safe rate
 passed more test tasks than the pre-specified objective is an observation from a
 re-analysis, not a validated rule: the unconstrained lowest rate does as well on
-average, and on ClassEval the difference is not resolved. What only the check provides
+average, on ClassEval the difference is not resolved, and on new runs with the hypothesis
+fixed beforehand it is $+4.2$ points $[-0.2, 8.8]$ (Section~\ref{sec:rules-new}). On those
+runs the criteria without the check again leave more groups unsafe (5 for the lowest
+training loss and 3 for usefulness only, against 2 of 8), and the two groups with no safe
+setting on $V$ are unsafe on $T$. What only the check provides
 is the evidence that no searched setting is safe, in 4 of the 16 groups. Selection on
 $V$ misses the loss on hard tasks and is unstable between near-tied settings.

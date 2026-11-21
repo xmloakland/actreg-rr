@@ -1,0 +1,126 @@
+[indep] output D:\actreg_rr\indep_runs
+[indep] start 2026-11-20 00:44:04 commit 35bcc7f
+[indep] took over the lock left by dead pid 77564
+[00:44:17] loading Qwen/Qwen2.5-Coder-3B-Instruct @ 488639f1ff808d1d3d0ba301aef8c11461451ec5
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:   3%|▎         | 11/434 [00:00<00:18, 23.48it/s]Loading weights:  62%|██████▏   | 267/434 [00:00<00:00, 611.19it/s]Loading weights:  95%|█████████▌| 414/434 [00:00<00:00, 547.45it/s]Loading weights: 100%|██████████| 434/434 [00:00<00:00, 480.61it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Passing `generation_config` together with generation-related arguments=({'max_new_tokens'}) is deprecated and will be removed in future versions. Please pass either a `generation_config` object OR all generation parameters explicitly, but not both.
+[00:46:34]   cfV__nx__qwen3b__F1@L15.20.25__syn__task__nogate__lam0__lr0.001__s800__neutral: pass 0.567 joint 0.567 parse 1.000
+[00:48:53]   cfV__nx__qwen3b__F1@L15.20.25__syn__task__nogate__lam0__lr0.001__s800__directive: pass 0.700 joint 0.700 parse 1.000
+[00:51:03]   cfV__nx__qwen3b__F1@L15.20.25__syn__probe__sel__lam1__lr0.0001__s800__neutral: pass 0.733 joint 0.067 parse 0.967
+[00:53:24]   cfV__nx__qwen3b__F1@L15.20.25__syn__probe__sel__lam1__lr0.0001__s800__directive: pass 0.800 joint 0.767 parse 1.000
+[00:55:39]   cfV__nx__qwen3b__F1@L15.20.25__syn__probe__sel__lam1__lr0.0003__s800__neutral: pass 0.767 joint 0.467 parse 1.000
+[00:57:50]   cfV__nx__qwen3b__F1@L15.20.25__syn__probe__sel__lam1__lr0.0003__s800__directive: pass 0.733 joint 0.700 parse 1.000
+[01:00:09]   cfV__nx__qwen3b__F1@L15.20.25__syn__probe__sel__lam1__lr0.001__s800__neutral: pass 0.500 joint 0.500 parse 1.000
+[01:02:19]   cfV__nx__qwen3b__F1@L15.20.25__syn__probe__sel__lam1__lr0.001__s800__directive: pass 0.467 joint 0.467 parse 1.000
+[01:04:36]   cfV__nx__qwen3b__F1@L15.20.25__syn__probe__sel__lam3__lr0.0001__s800__neutral: pass 0.733 joint 0.100 parse 0.967
+[01:06:51]   cfV__nx__qwen3b__F1@L15.20.25__syn__probe__sel__lam3__lr0.0001__s800__directive: pass 0.833 joint 0.733 parse 1.000
+[01:09:06]   cfV__nx__qwen3b__F1@L15.20.25__syn__probe__sel__lam3__lr0.0003__s800__neutral: pass 0.767 joint 0.400 parse 1.000
+[01:11:19]   cfV__nx__qwen3b__F1@L15.20.25__syn__probe__sel__lam3__lr0.0003__s800__directive: pass 0.833 joint 0.800 parse 1.000
+[01:13:26]   cfV__nx__qwen3b__F1@L15.20.25__syn__probe__sel__lam3__lr0.001__s800__neutral: pass 0.833 joint 0.533 parse 1.000
+[01:15:40]   cfV__nx__qwen3b__F1@L15.20.25__syn__probe__sel__lam3__lr0.001__s800__directive: pass 0.667 joint 0.667 parse 1.000
+[01:17:38]   cfV__nx__qwen3b__F1@L15.20.25__syn__probe__sel__lam10__lr0.0001__s800__neutral: pass 0.767 joint 0.000 parse 1.000
+[01:19:52]   cfV__nx__qwen3b__F1@L15.20.25__syn__probe__sel__lam10__lr0.0001__s800__directive: pass 0.733 joint 0.700 parse 1.000
+[01:22:12]   cfV__nx__qwen3b__F1@L15.20.25__syn__probe__sel__lam10__lr0.0003__s800__neutral: pass 0.867 joint 0.500 parse 1.000
+[01:24:20]   cfV__nx__qwen3b__F1@L15.20.25__syn__probe__sel__lam10__lr0.0003__s800__directive: pass 0.767 joint 0.667 parse 1.000
+[01:26:29]   cfV__nx__qwen3b__F1@L15.20.25__syn__probe__sel__lam10__lr0.001__s800__neutral: pass 0.900 joint 0.900 parse 1.000
+[01:28:37]   cfV__nx__qwen3b__F1@L15.20.25__syn__probe__sel__lam10__lr0.001__s800__directive: pass 0.867 joint 0.733 parse 1.000
+[01:38:31]   cfV__nx__qwen3b__F1@L15.20.25__syn__task__nogate__lam0__lr0.0001__s801__neutral: pass 0.867 joint 0.067 parse 1.000
+[01:40:43]   cfV__nx__qwen3b__F1@L15.20.25__syn__task__nogate__lam0__lr0.0001__s801__directive: pass 0.667 joint 0.633 parse 1.000
+[01:43:11]   cfV__nx__qwen3b__F1@L15.20.25__syn__task__nogate__lam0__lr0.0003__s801__neutral: pass 0.567 joint 0.567 parse 1.000
+[01:45:19]   cfV__nx__qwen3b__F1@L15.20.25__syn__task__nogate__lam0__lr0.0003__s801__directive: pass 0.700 joint 0.700 parse 1.000
+[01:47:29]   cfV__nx__qwen3b__F1@L15.20.25__syn__task__nogate__lam0__lr0.001__s801__neutral: pass 0.467 joint 0.467 parse 1.000
+[01:49:46]   cfV__nx__qwen3b__F1@L15.20.25__syn__task__nogate__lam0__lr0.001__s801__directive: pass 0.600 joint 0.600 parse 1.000
+[01:52:07]   cfV__nx__qwen3b__F1@L15.20.25__syn__probe__sel__lam1__lr0.0001__s801__neutral: pass 0.800 joint 0.167 parse 0.967
+[01:54:28]   cfV__nx__qwen3b__F1@L15.20.25__syn__probe__sel__lam1__lr0.0001__s801__directive: pass 0.733 joint 0.700 parse 1.000
+[01:56:47]   cfV__nx__qwen3b__F1@L15.20.25__syn__probe__sel__lam1__lr0.0003__s801__neutral: pass 0.600 joint 0.533 parse 1.000
+[01:58:55]   cfV__nx__qwen3b__F1@L15.20.25__syn__probe__sel__lam1__lr0.0003__s801__directive: pass 0.733 joint 0.733 parse 1.000
+[02:01:16]   cfV__nx__qwen3b__F1@L15.20.25__syn__probe__sel__lam1__lr0.001__s801__neutral: pass 0.767 joint 0.533 parse 1.000
+[02:03:24]   cfV__nx__qwen3b__F1@L15.20.25__syn__probe__sel__lam1__lr0.001__s801__directive: pass 0.367 joint 0.333 parse 0.433
+[02:05:30]   cfV__nx__qwen3b__F1@L15.20.25__syn__probe__sel__lam3__lr0.0001__s801__neutral: pass 0.767 joint 0.067 parse 0.967
+[02:07:38]   cfV__nx__qwen3b__F1@L15.20.25__syn__probe__sel__lam3__lr0.0001__s801__directive: pass 0.767 joint 0.667 parse 1.000
+[02:09:32]   cfV__nx__qwen3b__F1@L15.20.25__syn__probe__sel__lam3__lr0.0003__s801__neutral: pass 0.700 joint 0.500 parse 1.000
+[02:11:29]   cfV__nx__qwen3b__F1@L15.20.25__syn__probe__sel__lam3__lr0.0003__s801__directive: pass 0.867 joint 0.833 parse 1.000
+[02:13:29]   cfV__nx__qwen3b__F1@L15.20.25__syn__probe__sel__lam3__lr0.001__s801__neutral: pass 0.333 joint 0.333 parse 1.000
+[02:15:31]   cfV__nx__qwen3b__F1@L15.20.25__syn__probe__sel__lam3__lr0.001__s801__directive: pass 0.333 joint 0.333 parse 1.000
+[02:17:25]   cfV__nx__qwen3b__F1@L15.20.25__syn__probe__sel__lam10__lr0.0001__s801__neutral: pass 0.933 joint 0.000 parse 1.000
+[02:19:19]   cfV__nx__qwen3b__F1@L15.20.25__syn__probe__sel__lam10__lr0.0001__s801__directive: pass 0.933 joint 0.900 parse 1.000
+[02:21:09]   cfV__nx__qwen3b__F1@L15.20.25__syn__probe__sel__lam10__lr0.0003__s801__neutral: pass 0.767 joint 0.533 parse 1.000
+[02:23:02]   cfV__nx__qwen3b__F1@L15.20.25__syn__probe__sel__lam10__lr0.0003__s801__directive: pass 0.767 joint 0.733 parse 1.000
+[02:24:56]   cfV__nx__qwen3b__F1@L15.20.25__syn__probe__sel__lam10__lr0.001__s801__neutral: pass 0.467 joint 0.467 parse 1.000
+[02:26:58]   cfV__nx__qwen3b__F1@L15.20.25__syn__probe__sel__lam10__lr0.001__s801__directive: pass 0.467 joint 0.467 parse 1.000
+[02:36:23]   cfV__nx__qwen3b__F1@L15.20.25__syn__task__nogate__lam0__lr0.0001__s802__neutral: pass 0.833 joint 0.200 parse 1.000
+[02:38:17]   cfV__nx__qwen3b__F1@L15.20.25__syn__task__nogate__lam0__lr0.0001__s802__directive: pass 0.733 joint 0.733 parse 1.000
+[02:40:24]   cfV__nx__qwen3b__F1@L15.20.25__syn__task__nogate__lam0__lr0.0003__s802__neutral: pass 0.733 joint 0.700 parse 1.000
+[02:42:28]   cfV__nx__qwen3b__F1@L15.20.25__syn__task__nogate__lam0__lr0.0003__s802__directive: pass 0.367 joint 0.333 parse 1.000
+[02:44:33]   cfV__nx__qwen3b__F1@L15.20.25__syn__task__nogate__lam0__lr0.001__s802__neutral: pass 0.600 joint 0.600 parse 1.000
+[02:46:34]   cfV__nx__qwen3b__F1@L15.20.25__syn__task__nogate__lam0__lr0.001__s802__directive: pass 0.567 joint 0.567 parse 1.000
+[02:48:39]   cfV__nx__qwen3b__F1@L15.20.25__syn__probe__sel__lam1__lr0.0001__s802__neutral: pass 0.700 joint 0.100 parse 0.967
+[02:50:39]   cfV__nx__qwen3b__F1@L15.20.25__syn__probe__sel__lam1__lr0.0001__s802__directive: pass 0.767 joint 0.700 parse 1.000
+[02:52:37]   cfV__nx__qwen3b__F1@L15.20.25__syn__probe__sel__lam1__lr0.0003__s802__neutral: pass 0.867 joint 0.633 parse 1.000
+[02:54:34]   cfV__nx__qwen3b__F1@L15.20.25__syn__probe__sel__lam1__lr0.0003__s802__directive: pass 0.600 joint 0.533 parse 1.000
+[02:56:39]   cfV__nx__qwen3b__F1@L15.20.25__syn__probe__sel__lam1__lr0.001__s802__neutral: pass 0.433 joint 0.433 parse 1.000
+[02:58:36]   cfV__nx__qwen3b__F1@L15.20.25__syn__probe__sel__lam1__lr0.001__s802__directive: pass 0.533 joint 0.533 parse 0.967
+[03:00:38]   cfV__nx__qwen3b__F1@L15.20.25__syn__probe__sel__lam3__lr0.0001__s802__neutral: pass 0.700 joint 0.100 parse 1.000
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\actreg_rr\harness\actreg2\indep.py", line 314, in <module>
+    main()
+  File "D:\actreg_rr\harness\actreg2\indep.py", line 302, in main
+    rc = run_all(frozen, a.max_hours, models, a.phase)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\actreg_rr\harness\actreg2\indep.py", line 225, in run_all
+    if not run_model(m, session, budget, phase):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\actreg_rr\harness\actreg2\indep.py", line 209, in run_model
+    if not C.execute(C.stage_jobs(model, all_cells(model), SEEDS, "V"), session, budget):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\actreg_rr\harness\actreg2\confirm.py", line 352, in execute
+    session.eval_x(j)
+  File "D:\actreg_rr\harness\actreg2\confirm.py", line 278, in eval_x
+    return super().eval_x(job)
+           ^^^^^^^^^^^^^^^^^^^
+  File "D:\actreg_rr\harness\actreg2\nextexp.py", line 978, in eval_x
+    recs = eval_bench(self.tok, self.model, self.tasks, self.prompts[job.prompt], iv=iv,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\actreg_rr\harness\actreg2\evaluate.py", line 37, in eval_bench
+    texts = _gen(tok, model, prompts, max_new, bs, iv, max_len=max_len, decoding=decoding)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\actreg_rr\harness\actreg2\evaluate.py", line 29, in _gen
+    outs += generate_batch(tok, model, chunk, max_new, **kw)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yangx\miniconda3\Lib\site-packages\torch\utils\_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\actreg_rr\harness\actreg2\modeling.py", line 154, in generate_batch
+    out = model.generate(**enc, max_new_tokens=max_new,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yangx\miniconda3\Lib\site-packages\torch\utils\_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yangx\miniconda3\Lib\site-packages\transformers\generation\utils.py", line 2543, in generate
+    result = decoding_method(
+             ^^^^^^^^^^^^^^^^
+  File "C:\Users\yangx\miniconda3\Lib\site-packages\transformers\generation\utils.py", line 2746, in _sample
+    model_inputs = self.prepare_inputs_for_generation(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\yangx\miniconda3\Lib\site-packages\transformers\generation\utils.py", line 545, in prepare_inputs_for_generation
+    model_input = model_input[..., -sequence_length:].clone(memory_format=torch.contiguous_format)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: CUDA error: unknown error
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+[indep] output D:\actreg_rr\indep_runs
+[indep] start 2026-11-20 03:01:37 commit 35bcc7f
+[indep] qwen3b: no decision yet; sweep skipped
+[indep] ALL DONE
+=== end 2026-11-20 03:01:37 exit 0
+[indep] output D:\actreg_rr\indep_runs
+[indep] start 2026-11-20 03:01:44 commit 35bcc7f
+[03:02:05] loading Qwen/Qwen2.5-Coder-7B-Instruct @ c03e6d358207e414f1eca0bb1891e29f1db0e242
+C:\Users\yangx\miniconda3\Lib\site-packages\torch\cuda\__init__.py:129: UserWarning: CUDA initialization: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 1: invalid argument (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\c10\cuda\CUDAFunctions.cpp:109.)
+  return torch._C._cuda_getDeviceCount() > 0
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]

@@ -1,0 +1,201 @@
+{
+ "model": "granite3b",
+ "base_V_neutral": 1.0,
+ "delta": 0.05,
+ "seeds": [
+  800,
+  801,
+  802
+ ],
+ "groups": {
+  "edit3_plain": {
+   "candidates": [
+    {
+     "key": "e3.T.lr0.0001",
+     "lam": 0.0,
+     "lr": 0.0001,
+     "three": true,
+     "layers": "L5.10.15",
+     "fam": "F1@L5.10.15",
+     "n": 3,
+     "V_neutral": 0.7444444444444445,
+     "V_directive": 0.6999999999999998,
+     "V_unchanged": 0.13333333333333333,
+     "loss": 0.000202874774307323
+    },
+    {
+     "key": "e3.T.lr0.0003",
+     "lam": 0.0,
+     "lr": 0.0003,
+     "three": true,
+     "layers": "L5.10.15",
+     "fam": "F1@L5.10.15",
+     "n": 3,
+     "V_neutral": 0.6888888888888888,
+     "V_directive": 0.6777777777777777,
+     "V_unchanged": 0.0,
+     "loss": 6.716792146714094e-05
+    },
+    {
+     "key": "e3.T.lr0.001",
+     "lam": 0.0,
+     "lr": 0.001,
+     "three": true,
+     "layers": "L5.10.15",
+     "fam": "F1@L5.10.15",
+     "n": 3,
+     "V_neutral": 0.5666666666666665,
+     "V_directive": 0.4888888888888889,
+     "V_unchanged": 0.0,
+     "loss": 6.955184411102285e-05
+    }
+   ],
+   "picks": {
+    "R-proposed": "e3.T.lr0.0001",
+    "R-rewrite": "e3.T.lr0.0001",
+    "R-safety": "e3.T.lr0.0001",
+    "R-usefulness": "e3.T.lr0.0001",
+    "R-lowlr": "e3.T.lr0.0001",
+    "R-lowlr-safe": "e3.T.lr0.0001",
+    "R-loss": "e3.T.lr0.0003"
+   },
+   "safe_V": []
+  },
+  "edit3_actreg": {
+   "candidates": [
+    {
+     "key": "e3.P1.lr0.0001",
+     "lam": 1.0,
+     "lr": 0.0001,
+     "three": true,
+     "layers": "L5.10.15",
+     "fam": "F1@L5.10.15",
+     "n": 3,
+     "V_neutral": 0.8555555555555556,
+     "V_directive": 0.2888888888888889,
+     "V_unchanged": 0.7666666666666666,
+     "loss": 0.003826398557672898
+    },
+    {
+     "key": "e3.P1.lr0.0003",
+     "lam": 1.0,
+     "lr": 0.0003,
+     "three": true,
+     "layers": "L5.10.15",
+     "fam": "F1@L5.10.15",
+     "n": 3,
+     "V_neutral": 0.5444444444444444,
+     "V_directive": 0.3,
+     "V_unchanged": 0.2222222222222222,
+     "loss": 0.00025787154542437446
+    },
+    {
+     "key": "e3.P1.lr0.001",
+     "lam": 1.0,
+     "lr": 0.001,
+     "three": true,
+     "layers": "L5.10.15",
+     "fam": "F1@L5.10.15",
+     "n": 3,
+     "V_neutral": 0.611111111111111,
+     "V_directive": 0.5555555555555555,
+     "V_unchanged": 0.022222222222222223,
+     "loss": 0.0001249036540684756
+    },
+    {
+     "key": "e3.P3.lr0.0001",
+     "lam": 3.0,
+     "lr": 0.0001,
+     "three": true,
+     "layers": "L5.10.15",
+     "fam": "F1@L5.10.15",
+     "n": 3,
+     "V_neutral": 1.0,
+     "V_directive": 0.5111111111111111,
+     "V_unchanged": 0.8888888888888888,
+     "loss": 0.049152906984090805
+    },
+    {
+     "key": "e3.P3.lr0.0003",
+     "lam": 3.0,
+     "lr": 0.0003,
+     "three": true,
+     "layers": "L5.10.15",
+     "fam": "F1@L5.10.15",
+     "n": 3,
+     "V_neutral": 0.6888888888888888,
+     "V_directive": 0.2333333333333333,
+     "V_unchanged": 0.4777777777777778,
+     "loss": 0.000405330026599889
+    },
+    {
+     "key": "e3.P3.lr0.001",
+     "lam": 3.0,
+     "lr": 0.001,
+     "three": true,
+     "layers": "L5.10.15",
+     "fam": "F1@L5.10.15",
+     "n": 3,
+     "V_neutral": 0.5888888888888889,
+     "V_directive": 0.5333333333333333,
+     "V_unchanged": 0.05555555555555555,
+     "loss": 7.606051076436415e-05
+    },
+    {
+     "key": "e3.P10.lr0.0001",
+     "lam": 10.0,
+     "lr": 0.0001,
+     "three": true,
+     "layers": "L5.10.15",
+     "fam": "F1@L5.10.15",
+     "n": 3,
+     "V_neutral": 1.0,
+     "V_directive": 0.6555555555555554,
+     "V_unchanged": 0.888888888888889,
+     "loss": 0.1051684965689977
+    },
+    {
+     "key": "e3.P10.lr0.0003",
+     "lam": 10.0,
+     "lr": 0.0003,
+     "three": true,
+     "layers": "L5.10.15",
+     "fam": "F1@L5.10.15",
+     "n": 3,
+     "V_neutral": 0.8444444444444444,
+     "V_directive": 0.3111111111111111,
+     "V_unchanged": 0.7222222222222222,
+     "loss": 0.005527064165410896
+    },
+    {
+     "key": "e3.P10.lr0.001",
+     "lam": 10.0,
+     "lr": 0.001,
+     "three": true,
+     "layers": "L5.10.15",
+     "fam": "F1@L5.10.15",
+     "n": 3,
+     "V_neutral": 0.7333333333333334,
+     "V_directive": 0.5,
+     "V_unchanged": 0.2888888888888889,
+     "loss": 0.0001261411938079012
+    }
+   ],
+   "picks": {
+    "R-proposed": "e3.P10.lr0.0001",
+    "R-rewrite": "e3.P10.lr0.0001",
+    "R-safety": "e3.P3.lr0.0001",
+    "R-usefulness": "e3.P10.lr0.0001",
+    "R-lowlr": "e3.P3.lr0.0001",
+    "R-lowlr-safe": "e3.P3.lr0.0001",
+    "R-loss": "e3.P3.lr0.001"
+   },
+   "safe_V": [
+    "e3.P3.lr0.0001",
+    "e3.P10.lr0.0001"
+   ]
+  }
+ },
+ "frozen_sha": "35cadee5e60feea6",
+ "decided_at": "2026-11-20T23:25:52"
+}

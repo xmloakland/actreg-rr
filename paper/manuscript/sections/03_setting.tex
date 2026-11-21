@@ -213,8 +213,9 @@ hurt on others. In the follow-up experiments, three edits raised the plain edit'
 neutral pass rate on Qwen-7B from 2\% to 51\%, where no one-edit setting reached the base
 model's 20\%, while on Qwen-3B and StarCoder2 three regularized edits passed fewer tasks
 than one (Section~\ref{S-sec:layer}). The number three was fixed by design when the
-follow-up experiments were planned and was not searched; whether two edits, or more than
-three, would do better is not known. Ties between a one-edit and a three-edit setting go
+follow-up experiments were planned and was not searched in the replication; new runs
+configure three edits on their own and compare one to four edits
+(Section~\ref{sec:rules-new}). Ties between a one-edit and a three-edit setting go
 to the one-edit setting. Because the policy runs only where one edit fails,
 it can leave two approaches with different numbers of edits on one model; the
 replication then adds a comparison with three edits each (Section~\ref{sec:confirm-res-primary}).
@@ -266,6 +267,16 @@ Every rule except the pre-specified objective was defined after the replication'
 outcomes for the objective's picks were known (Sections~\ref{sec:rules-summary}
 and~\ref{sec:rules-oos}).
 
+\paragraph{Test on new runs (hypotheses fixed in advance).}
+After the comparison of selection rules, we fixed a design, three hypotheses and their
+tests in the repository before any run: the three-edit approach, plain and regularized,
+configured on its own on all four models with three new seeds per setting, the seven
+rules applied to its validation outcomes, and the picks scored on $T$; then edits at one,
+two and four layers at the setting picked for each regularized group, on two of those
+seeds (Section~\ref{sec:rules-new}). Three amendments, each made before any decision or
+test outcome had been seen, restricted the runs to the three-edit approach and the
+sweep to the regularized groups so that they fit the available compute.
+
 \paragraph{Learning-rate studies and ClassEval check (hypotheses fixed in advance).}\label{sec:factors-design}
 A learning-rate grid and a route test (Section~\ref{sec:lr-sens}) and a check on
 ClassEval tasks (Section~\ref{sec:rules-classeval}) had their hypotheses, criteria and
@@ -290,7 +301,8 @@ They are labelled where they are reported.
 
 All runs used one NVIDIA RTX~3090 (24\,GB). The main study, the follow-up
 experiments and the replication with its post hoc additions took 267.6 GPU-hours
-(Table~\ref{S-tab:compute}); the learning-rate studies are not included in this total.
+(Table~\ref{S-tab:compute}); the learning-rate studies and the test on new runs are not
+included in this total.
 
 \paragraph{Use of AI tools in the conduct of this research.}
 Generative AI assistants were used under the authors' direction to propose design

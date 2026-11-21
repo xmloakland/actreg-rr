@@ -36,7 +36,8 @@ of the training targets is one cause, and reordering them helps less at lower le
 rates. Here the training data are kept as inherited, and the configuration consists of the
 rate and the strength. The stored
 training runs were produced for this study: the main study, the follow-up experiments, the
-replication and the learning-rate studies (Section~\ref{sec:evidence}). The separate collapse study reanalyzes them for a different
+replication, the learning-rate studies and a test of the selection rules on new runs
+(Section~\ref{sec:evidence}). The separate collapse study reanalyzes them for a different
 question and adds its own retraining on changed training targets; none of its runs is used here.
 
 \paragraph{Research questions.}
@@ -74,10 +75,17 @@ criteria without the safety check pick higher rates and leave 10, 11 and 5 (of 5
 of 16 candidate groups unsafe on $T$, against 6 for the lowest learning rate among the
 settings safe on $V$, and the lowest rate without the check also leaves 6; only the
 check reveals the 4 groups in which nothing searched is safe. That the lowest safe rate also passed more test tasks than our pre-specified
-objective (62.2\% against 58.7\%) is an observation, not a validated rule.
+objective (62.2\% against 58.7\%) is an observation, not a validated rule: on new runs
+with the hypothesis fixed beforehand, the difference points the same way ($+4.2$ points)
+with an interval that includes zero, while the check again identifies the groups where
+nothing is safe.
 \item \emph{Configured per approach, only the regularized one-layer edit is safe on all
 four models} (pre-specified replication, RQ3); plain LoRA is safe on two, and the
 regularizer helps LoRA on none.
+\item \emph{The number of edited layers depends on the model} (new runs, descriptive):
+configured on their own, three regularized edits have a safe setting on every model, but
+fewer than three edits break the code on Qwen-7B and four on Qwen-3B, and on StarCoder2
+fewer than three do better.
 \item \emph{Safe can mean inert} (post hoc, RQ3): on StarCoder2 and Granite the selected
 edit returns the base model's own output for 89\% and 97\% of the prompts not asking for
 refactoring.
