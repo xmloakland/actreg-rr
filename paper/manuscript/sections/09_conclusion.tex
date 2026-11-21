@@ -17,9 +17,11 @@ setting is safe and the approach must change. That the lowest safe rate also bea
 pre-specified objective on mean test pass rate, by 3.5 points, is a re-analysis; on
 ClassEval and on new runs with the hypothesis fixed beforehand ($+4.2$ points) the
 difference points the same way with an interval that includes zero, so it is not
-established. On those new runs, three edits configured on their own have a safe
-regularized setting on every model, but the number of edits that keeps the code working
-differs by model: fewer than three break the code on Qwen-7B, and four on Qwen-3B.
+established. On those new runs, three regularized edits configured on their own have a
+setting safe on the validation tasks on every model (on StarCoder2 the pick is unsafe on
+the test tasks), and at the setting picked for three edits, on two seeds, the number of
+edits that keeps the code working differs by model: one and two edits fall below the base
+model on Qwen-7B at that setting, and on StarCoder2 they pass more tasks than three.
 Configured per approach in the pre-specified replication, the regularized one-layer edit
 is non-inferior to the base model on all four models, on StarCoder2 and Granite while
 mostly returning the base model's output; plain LoRA is safe on the two Qwen models, and

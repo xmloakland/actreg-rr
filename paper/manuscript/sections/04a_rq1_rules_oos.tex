@@ -117,9 +117,10 @@ models gives 8 groups. Each group searches the replication's grid ($\lr\in\{10^{
 3\times10^{-4},10^{-3}\}$, and $\lambda\in\{1,3,10\}$ when regularized) with three new
 seeds per setting, never used before; every setting is scored on $V$, the seven rules pick
 from $V$ outcomes and training losses alone, the picks are written once before any
-evaluation on $T$, and each pick is then scored on $T$ from its own three runs. One edit
-was not re-run, since the replication already configured it on its own, on the same grid
-and rule. Three hypotheses were fixed before the runs: (H1)~the lowest safe rate's picks
+evaluation on $T$, and each pick is then scored on $T$ from its own three runs. The one-edit
+approach was not configured again, since the replication already configured it on its
+own, on the same grid and rule; one-edit runs appear only in the comparison of the number
+of edits below. Three hypotheses were fixed before the runs: (H1)~the lowest safe rate's picks
 pass more $T$ tasks under the neutral prompt than the objective's (paired percentile
 bootstrap over groups, 2,000 draws; supported if the 95\% interval of the mean difference
 lies above zero); (H2)~it leaves fewer groups unsafe on $T$ than usefulness only and than
@@ -131,7 +132,8 @@ fallback pick is unsafe on $T$. With 8 groups H1 has little power.
 on its own, 8 groups, three new seeds per setting. Safe on $V$: safe settings of the
 group's candidates. The pick is the pre-specified objective's; $T$ pass and joint-win are
 means over its three runs; base: the base model's $T$ pass. Collapsed: runs below half of
-the base model's $T$ pass. Unsafe: more than 5 points below the base model.}
+the base model's $T$ pass; in parentheses, the count at the earlier line of 0.30 where it
+differs. Unsafe: more than 5 points below the base model.}
 \label{tab:indep}
 \centering\footnotesize
 \begin{tabular}{llccccccc}
@@ -142,7 +144,7 @@ Qwen-3B & plain & 3 of 3 & -- & $10^{-4}$ & 0.759 & 0.519 & 0.611 & 0 of 3 \\
 Qwen-3B & regularized & 9 of 9 & 3 & $3\times10^{-4}$ & 0.694 & 0.528 & 0.611 & 0 of 3 \\
 StarCoder2 & plain & 0 of 3 & -- & $10^{-4}$ & 0.241$^{u}$ & 0.287 & 0.778 & 3 of 3 \\
 StarCoder2 & regularized & 3 of 9 & 10 & $3\times10^{-4}$ & 0.602$^{u}$ & 0.417 & 0.778 & 0 of 3 \\
-Granite & plain & 0 of 3 & -- & $10^{-4}$ & 0.463$^{u}$ & 0.472 & 1.000 & 3 of 3 \\
+Granite & plain & 0 of 3 & -- & $10^{-4}$ & 0.463$^{u}$ & 0.472 & 1.000 & 3 (0) of 3 \\
 Granite & regularized & 2 of 9 & 10 & $10^{-4}$ & 1.000 & 0.806 & 1.000 & 0 of 3 \\
 Qwen-7B & plain & 3 of 3 & -- & $10^{-4}$ & 0.676 & 0.546 & 0.194 & 0 of 3 \\
 Qwen-7B & regularized & 9 of 9 & 1 & $10^{-4}$ & 0.704 & 0.546 & 0.194 & 0 of 3 \\
@@ -169,8 +171,8 @@ the test tasks.
 \paragraph{Where nothing is safe on $V$, the test tasks agree (H3 supported).}
 Plain three edits have no safe setting on $V$ on StarCoder2 or on Granite; there the
 fallback pick is unsafe on $T$ (24.1\% against the base model's 77.8\%, and 46.3\%
-against 100\%), and all three of its runs are collapsed in both groups
-(Table~\ref{tab:indep}). These are the two models on which the replication had already
+against 100\%), and all three of its runs are collapsed in both groups under the half-of-base line
+(on Granite none under the earlier 30\% line; Table~\ref{tab:indep}). These are the two models on which the replication had already
 escalated the plain edit to three edits without finding a safe setting
 (Section~\ref{sec:rules-oos}); configured on their own, three plain edits remain unsafe
 there.
@@ -204,14 +206,19 @@ Qwen-7B & $\lambda=1$, $10^{-4}$ & 0.125 / 0.500 & 0.028 / 0.611 & 0.708 / 0.542
 \end{table}
 
 \paragraph{No number of edits is best on every model.}
-Table~\ref{tab:indep-k} compares one to four edits at one setting per model on two seeds.
-On Qwen-7B one and two edits pass 12.5\% and 2.8\% of the test tasks, below the base
-model's 19.4\%, while three and four pass 70.8\% and 66.7\%. On Qwen-3B four edits pass
-50.0\%, below the base model's 61.1\%, while one to three pass 79\% to 85\% and three give
-the highest refactoring score (55.6\% against 29.2\% to 45.8\%). On Granite every number
+Table~\ref{tab:indep-k} compares one to four edits at one setting per model, the
+setting picked for three regularized edits, on two seeds (800 and 801; the three-edit
+values therefore differ from Table~\ref{tab:indep}, which uses three seeds). On Qwen-7B
+one and two edits pass 12.5\% and 2.8\% of the test tasks at this setting, below the base
+model's 19.4\%, while three and four pass 70.8\% and 66.7\%; the replication's one-edit
+setting on Qwen-7B ($\lambda=10$) is safe (Section~\ref{sec:confirm-res-primary}), so
+this shows the number of edits interacting with the setting, not that one edit cannot be
+safe there. On Qwen-3B one to three edits pass 79\% to 85\% and three give the highest
+refactoring score (55.6\% against 29.2\% to 45.8\%); four pass 50.0\% on average, below
+the base model's 61.1\%, but their two runs pass 25\% and 75\%. On Granite every number
 passes 97\% or more and three give the highest refactoring score. On StarCoder2 one and
-two edits pass 80.6\% and 77.8\% and refactor more than three, which pass 52.8\%. Fewer
-than three edits break the code on one model and more than three on another, so three is
-a defensible fixed choice on three of the four models but not on StarCoder2; like the
-rate, the number of edits depends on the model and would have to be searched per model.
-With two seeds at one setting per model, this comparison is descriptive.
+two edits pass 80.6\% and 77.8\% and refactor more than three, which pass 52.8\%. No
+number of edits is best on every model, and at this setting three is a reasonable choice on
+Qwen-3B, Granite and Qwen-7B but not on StarCoder2. With two seeds at one setting per
+model, this comparison is descriptive: it shows that the number of edits matters, not
+which number to choose; that would require searching it per model.

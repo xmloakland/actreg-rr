@@ -109,6 +109,12 @@ the freeze commit, in the pre-rewrite history. In the current history the freeze
   harness at their start; at the completion's launch these were two untracked log files,
   and the code the rank runs import was that of the tags.
 - **Extractor audit**: `runs_gap/extract_audit/report.md`.
+- **Test on new runs** in `indep_runs/`: frozen design `protocol/INDEP_DESIGN.md` (tags
+  `indep-design-v1`, `indep-design-a1`, `indep-design-a2`, `indep-design-a3`); module
+  `harness/actreg2/indep.py` (runs; `run_indep.cmd` resumes them) and
+  `harness/actreg2/indep_report.py` (analysis); decisions `indep_runs/<model>/selected.json`, written
+  once before any test evaluation; report `indep_runs/report.json` and `report.md`
+  (`python -m actreg2.indep --report`, in `harness/`). Adapters (`*.pt`) are not committed.
 - **Number sources**: `paper/manuscript/NUMBERS_K.md` lists the source of every number in
   the text of the paper, by section and revision round.
 
@@ -128,6 +134,8 @@ Generated table bodies are in `paper/manuscript/sections/gen/`; the paper inputs
 | Configuration studies | `tab:factors` | hand-set | `runs_factors/` designs and reports (`NUMBERS_K.md`, Round 3) |
 | Replication: selection | `tab:confirm-select` | `harness/analysis/fill_confirm.py` (`gen/confirm_select.tex`) | `runs_confirm/CONFIRM_RESULTS.json` |
 | Replication: test | `tab:confirm-test` | `harness/analysis/fill_confirm.py` / `effectiveness.py` (`gen/confirm_test.tex`) | `runs_confirm/CONFIRM_RESULTS.json`, per-task records |
+| New runs: three edits on their own | `tab:indep` | hand-set | `indep_runs/report.json` (`approaches`, `groups`); `NUMBERS_K.md`, Round 13 |
+| New runs: number of edits | `tab:indep-k` | hand-set | `indep_runs/report.json` (`ksweep`); `NUMBERS_K.md`, Round 13 |
 
 ### Supplement
 

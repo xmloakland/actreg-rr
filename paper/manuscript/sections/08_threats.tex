@@ -50,7 +50,7 @@ four, Qwen-3B, and on Qwen-7B a single regularized edit passes 20\% of $V$ at th
 layer, the base model's rate, against 62\% at a quarter of the depth
 (Table~\ref{S-tab:layer}). In the replication the transition to three edits is a policy, not a search: three
 edits were trained only where one edit had no safe setting. The new runs configure three
-edits on their own and vary their number, but with 8 groups, three seeds per setting and a
+edits on their own and vary their number for the regularized edit only, but with 8 groups, three seeds per setting and a
 number-of-edits comparison at one setting on two seeds, they are small: H1 has little
 power, and the number of edits is described, not tested. $V$ holds the inherited easy tasks and $T$ the new ones, so a difference between
 them mixes held-out status with difficulty and provenance. The replication's rule,

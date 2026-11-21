@@ -14,7 +14,10 @@ activations, are outside its scope; where it touches them
 (Section~\ref{M-sec:repl-changes}), it reports associations over four models and
 labels them as such. The configuration is limited to the learning rate and the
 regularization strength; the layer, the rank, the number of edits and the training length
-are fixed by design, so the paper makes no claim about how they should be chosen. The rule is empirical and its settings differ
+are fixed by design, so the paper makes no claim about how they should be chosen; the one
+exception is descriptive: new runs vary the number of edits at one setting per model and
+find that it matters, differently per model (Section~\ref{M-sec:rules-new}), without
+establishing which number to choose. The rule is empirical and its settings differ
 by model; an
 account that would predict the setting from the model before any run is not claimed.
 

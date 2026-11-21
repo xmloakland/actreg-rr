@@ -82,10 +82,11 @@ nothing is safe.
 \item \emph{Configured per approach, only the regularized one-layer edit is safe on all
 four models} (pre-specified replication, RQ3); plain LoRA is safe on two, and the
 regularizer helps LoRA on none.
-\item \emph{The number of edited layers depends on the model} (new runs, descriptive):
-configured on their own, three regularized edits have a safe setting on every model, but
-fewer than three edits break the code on Qwen-7B and four on Qwen-3B, and on StarCoder2
-fewer than three do better.
+\item \emph{The number of edited layers matters, and differently per model} (new runs,
+descriptive): configured on their own, three regularized edits have a setting safe on $V$
+on every model, though on StarCoder2 the pick is unsafe on $T$; and at the setting picked
+for three edits, on two seeds, one and two edits fall below the base model on Qwen-7B,
+while on StarCoder2 they pass more tasks than three.
 \item \emph{Safe can mean inert} (post hoc, RQ3): on StarCoder2 and Granite the selected
 edit returns the base model's own output for 89\% and 97\% of the prompts not asking for
 refactoring.
