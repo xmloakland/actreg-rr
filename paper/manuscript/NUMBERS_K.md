@@ -1032,3 +1032,5 @@ of that JSON; each entry holds `abs30` and `rel50`. Generated tables are regener
 | Table indep (safe on V, picks, T pass, joint-win, base, collapsed) and "StarCoder2 lowest safe pick lambda=3, lr=1e-4 passes 77.8%" | report.json `approaches`, `groups` (sc2_3b/edit3_actreg R-lowlr-safe) | same |
 | Table indep-k (1-4 edits, seeds 800-801) and the prose numbers 12.5/2.8/70.8/66.7, 50.0/79-85/55.6 vs 29.2-45.8, 97+/80.6, 80.6/77.8/52.8 | report.json `ksweep` | same |
 | Design, hypotheses, amendments A1-A3 | protocol/INDEP_DESIGN.md (tags indep-design-v1, indep-design-a1) | -- |
+| Qwen-3B four edits: two runs pass 25% and 75% (04a, number of edits) | indep_runs/qwen3b/cells/cfT__nx__qwen3b__F1@L10.15.20.25__syn__probe__sel__lam3__lr0.0003__s800__neutral.json and __s801__neutral.json (9 and 27 of 36); `actreg2.indep.run_metrics` | read-only |
+| Granite plain three edits '3 (0) of 3' collapsed, half line vs 30% line (Table indep, H3 paragraph) | indep_runs/report.json `approaches`, granite3b plain, `collapse` rel50=3, abs30=0 | `python -m actreg2.indep --report` |
