@@ -8,8 +8,8 @@ in-sample here, and its prospective application in the confirmatory tree is its 
 out-of-sample evidence. Design, rule definitions and data layer: rule_compare_rules.py and
 rule_compare_data.py.
 
-Usage, from D:/actreg_rr:
-    C:/Users/yangx/miniconda3/envs/actreg2/python.exe -X utf8 harness/analysis/rule_compare.py
+Usage, from <root>/actreg_rr:
+    <home>/miniconda3/envs/actreg2/python.exe -X utf8 harness/analysis/rule_compare.py
 Writes harness/analysis/rule_compare.{json,md}, rule_compare_curve_<model>.csv and the LaTeX
 bodies paper/manuscript/sections/gen/rule_compare_<model>.tex, rule_compare_summary.tex,
 rule_compare_lowlr.tex (lowest safe lr, rule_compare_lowlr.py), rule_compare_hardv.tex (split

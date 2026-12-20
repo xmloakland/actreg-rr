@@ -273,7 +273,7 @@
  "n_params": 1543714304,
  "weights_kept": false,
  "cells": [
-  "D:\\actreg_rr\\runs_factors\\smoke\\qwen1p5b\\cells\\fxT__fx__qwen1p5b__full@all__bs1__st200__lr1e-05__s700__neutral.json",
-  "D:\\actreg_rr\\runs_factors\\smoke\\qwen1p5b\\cells\\fxT__fx__qwen1p5b__full@all__bs1__st200__lr1e-05__s700__directive.json"
+  "<root>\\actreg_rr\\runs_factors\\smoke\\qwen1p5b\\cells\\fxT__fx__qwen1p5b__full@all__bs1__st200__lr1e-05__s700__neutral.json",
+  "<root>\\actreg_rr\\runs_factors\\smoke\\qwen1p5b\\cells\\fxT__fx__qwen1p5b__full@all__bs1__st200__lr1e-05__s700__directive.json"
  ]
 }

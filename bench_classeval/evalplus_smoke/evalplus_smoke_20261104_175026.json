@@ -40,7 +40,7 @@
   "\n```"
  ],
  "adapter": {
-  "path": "D:\\actreg_rr\\runs\\qwen3b\\adapters\\qwen3b__F1__task__nogate__lam0__lr0.001__s100.pt",
+  "path": "<root>\\actreg_rr\\runs\\qwen3b\\adapters\\qwen3b__F1__task__nogate__lam0__lr0.001__s100.pt",
   "sha256": "7bb818fae0cca46ed078fc91f899304ea1c64d91c1e3bea95b20088bd40a36b9",
   "job": {
    "model": "qwen3b",

@@ -6,7 +6,7 @@ reproduces select_config.json on every model and group, the oracles bound the ru
 axis, R-none is the plain mean, the inherited simulation equals the calibration files'
 own choice, and the outputs are deterministic.
 
-Run: cd D:/actreg_rr && C:/Users/yangx/miniconda3/envs/actreg2/python.exe -m pytest -q harness/tests/test_rule_compare.py
+Run: cd <root>/actreg_rr && <home>/miniconda3/envs/actreg2/python.exe -m pytest -q harness/tests/test_rule_compare.py
 """
 import contextlib
 import io

@@ -558,7 +558,7 @@
    "n_classes": 4,
    "test_pass": false,
    "raw_pass": false,
-   "test_err": "ImportError: cannot import name 'Test' from 'test' (C:\\Users\\yangx\\miniconda3\\envs\\actreg2\\Lib\\test\\__init__.py)",
+   "test_err": "ImportError: cannot import name 'Test' from 'test' (<home>\\miniconda3\\envs\\actreg2\\Lib\\test\\__init__.py)",
    "prim_red": 0.0,
    "mean_red": 0.75,
    "joint": false,

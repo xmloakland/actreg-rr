@@ -7,7 +7,7 @@ truncated completions, verdicts): `evalplus_smoke_20261104_175026.json`.
 
 * Data: `evalplus/humanevalplus` (HF), revision `d32357cf319e50e9c8d8dab5ea876c72b0fd321b`,
   `test.jsonl`, SHA-256 `908377f1daf28dcb36846db73a5662b2e05a9907407c2696c89ad9d3b0b04492`
-  (checked at load), stored in `D:\bench_data\evalplus\`. The first 20 problems
+  (checked at load), stored in `<root>\bench_data\evalplus\`. The first 20 problems
   (HumanEval/0 to /19), with the EvalPlus `plus` tests in each problem's `check`.
 * Model: Qwen/Qwen2.5-Coder-3B-Instruct, revision `488639f1…` (the adapters' training
   revision), fp16, harness greedy decoding, raw completion of the problem prompt, 512 new

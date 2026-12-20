@@ -6,11 +6,11 @@ the prose, the captions and the inline tables is listed with the results file it
 read from. Generated table bodies (`sections/gen/*.tex`) are written by the analysis
 scripts named in their headers and are not repeated here.
 
-Abbreviations (paths relative to `D:\actreg_rr` unless given):
+Abbreviations (paths relative to `<root>\actreg_rr` unless given):
 - `RESULTS.json` = `runs/RESULTS.json`; `RESULTS.md` = `runs/RESULTS.md` (main study,
   pre-specified; hypothesis table, main-study table, development-split table, LoRA
   collapse check).
-- `NEXT.md` = `D:\actreg_rr_locus\runs_next\NEXT_RESULTS.md` (follow-up experiments:
+- `NEXT.md` = `<root>\actreg_rr_locus\runs_next\NEXT_RESULTS.md` (follow-up experiments:
   cell list, D-block learning-rate swap, L-block layer experiment, E2 per-model grid,
   E3d/E3m depth and three-edit blocks, contrast table).
 - `select.json` = `harness/analysis/select_config.json` (validation/test analysis of the
@@ -25,7 +25,7 @@ Abbreviations (paths relative to `D:\actreg_rr` unless given):
 - `eff.md` = `harness/analysis/effectiveness.md` (+ `effectiveness.json`);
   `sens.md` = `harness/analysis/rule_sensitivity.md`; `cost.md` =
   `harness/analysis/cost.md`.
-- `profile` = `D:\actreg3\runs\profile.md`; `RESULTS3` = `D:\actreg3\RESULTS.md`
+- `profile` = `<root>\actreg3\runs\profile.md`; `RESULTS3` = `<root>\actreg3\RESULTS.md`
   (Paper C, a separate manuscript that this paper does not cite; working results,
   sections 2 and 6; historical rows only, see below).
 - `design.json` = `harness/frozen/design.json` (main study: seeds, grids, taus, gate
@@ -78,7 +78,7 @@ Abbreviations (paths relative to `D:\actreg_rr` unless given):
 | 0.30 (collapse threshold) | confirm.py / select_config.py COLLAPSE |
 | parameters 3.3×10^4, 9.8×10^4, ≈1.5×10^7; rank 8, α = 16 | harness parameter counts (edit: 2rd; three edits: 3×2rd; LoRA: peft `trainable parameters` as recorded in RESULTS.md design section) |
 | 200 steps; batch size one; gate rate 0.19 and 0.93 | design.json |
-| 60 runs, seeds 100--159; λ = 3, lr = 1e-3; LoRA λ = 0.3, lr = 3e-4; grid λ ∈ {0.3, 1, 3, 10}, lr ∈ {1e-4, 3e-4, 1e-3}; five settings tied; 24 runs, seeds 100--123; five hypotheses, four checks; commit 9d7439e, tag design-freeze-2026-09-30, pre-rewrite hash 07e9609 (2026-10-24: 75536cb named the pre-rewrite commit and no longer resolves; `git cat-file -t 9d7439e` = commit, `git tag -n` lists the tag, pushed); 0.15; 0.56 vs 0.59; seeds 50--55 | design.json (`commit` field 07e9609e...); `git log` of D:\actreg_rr (9d7439e, 2026-09-30 10:52:59 -0400, "feat: freeze the paper-2 design from the pilot"); RESULTS.md (design and hypothesis table, LoRA collapse check, development-split table for the tie) |
+| 60 runs, seeds 100--159; λ = 3, lr = 1e-3; LoRA λ = 0.3, lr = 3e-4; grid λ ∈ {0.3, 1, 3, 10}, lr ∈ {1e-4, 3e-4, 1e-3}; five settings tied; 24 runs, seeds 100--123; five hypotheses, four checks; commit 9d7439e, tag design-freeze-2026-09-30, pre-rewrite hash 07e9609 (2026-10-24: 75536cb named the pre-rewrite commit and no longer resolves; `git cat-file -t 9d7439e` = commit, `git tag -n` lists the tag, pushed); 0.15; 0.56 vs 0.59; seeds 50--55 | design.json (`commit` field 07e9609e...); `git log` of <root>\actreg_rr (9d7439e, 2026-09-30 10:52:59 -0400, "feat: freeze the paper-2 design from the pilot"); RESULTS.md (design and hypothesis table, LoRA collapse check, development-split table for the tie) |
 | follow-up blocks: seeds 200--211, 300--304; 12, 6, 5 runs; layers 5, 15, 25, 35; λ ∈ {0, 1, 3, 10}; lr ∈ {3e-4, 1e-3}; 72% depth | NEXT.md cell list (REF1/L1/L2 12 and 6 runs; E2.* 5 runs; E3d/E3m 5 runs) |
 | δ = 0.05 | select_config.py DELTA; confirm.py |
 | 267.6 GPU-hours; tab:compute body | cost.md "Grand total GPU hours over the four ledgers: 267.63"; gen/cost |
@@ -93,7 +93,7 @@ Abbreviations (paths relative to `D:\actreg_rr` unless given):
 | plain LoRA 0.21, 9 of 12; 0.56, 7 of 60, 0.61; −0.35 [−0.51, −0.19]; plain edit 0.64, 1 of 12; 0.38, 7 of 12; +0.26 [0.04, 0.47]; ActReg 0.82, 0 collapsed; +0.19 [0.06, 0.31]; 0.56 vs 0.48, +0.08 [0.05, 0.12]; 0.74, 1 of 60; −0.06 [−0.25, 0.13]; −0.03 [−0.27, 0.20] | RESULTS.md main-study table (60-run rows); NEXT.md D-block cells and contrast table (12-run rows) |
 | tab:grid (all cells) | NEXT.md E2 cells (neutral pass / directive joint-win / collapsed per cell) |
 | 0.26, 0.09, 0.25; 0.82 vs 0.26, +0.56 [0.48, 0.65]; 0.25 → 0.90, +0.64 [0.52, 0.76]; 1.00; 0.02 (neutral joint-win) | NEXT.md E2 cells and contrasts |
-| layer experiment: +0.18 [0.04, 0.31], −0.09 [−0.25, 0.08], −0.32 [−0.55, −0.09]; 0.68, 0.62, 0.57, 0.51; 0.61 | NEXT.md L-block contrasts and cells. The layer-25 plain value 0.57 was recomputed on 2026-10-18 as the mean of `summary.pass` over `D:\actreg_rr_locus\runs_next\qwen3b\cells\nxbench__nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.001__s20[0-5]__neutral.json` (0.7576, 0.8182, 0.1667, 0.7576, 0.4091, 0.5152; mean 0.5707) |
+| layer experiment: +0.18 [0.04, 0.31], −0.09 [−0.25, 0.08], −0.32 [−0.55, −0.09]; 0.68, 0.62, 0.57, 0.51; 0.61 | NEXT.md L-block contrasts and cells. The layer-25 plain value 0.57 was recomputed on 2026-10-18 as the mean of `summary.pass` over `<root>\actreg_rr_locus\runs_next\qwen3b\cells\nxbench__nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.001__s20[0-5]__neutral.json` (0.7576, 0.8182, 0.1667, 0.7576, 0.4091, 0.5152; mean 0.5707) |
 | three edits: 0.02 → 0.51, +0.49 [0.18, 0.81]; 0.72 vs 0.59; 0.48, −0.03 [−0.21, 0.16]; layers 13, 19, 25; 0.37 vs 0.75 (15, 20, 25); 0.36 vs 0.55 (15, 21, 25) | NEXT.md E3m rows and contrast table (E3m.qwen7b.T 0.512, E3m.qwen7b.P3 0.485, E3m.qwen3b.P3 0.370, E3m.sc2_3b.P3 0.361; references E3r/E2 0.752, 0.545) |
 | tab:select (p0 0.57/0.73/1.00/0.20; selections; safe/tried 2/2, 2/7, 1/6, 0/6, 1/1; 0.69 vs 0.68); 5 to 83 runs | select.json picks, n_safe/n_settings, base V_pass, V_directive, n_runs |
 | 64 settings, 1,194 runs; 50 subsets; sizes 10, 15, 20, 25; δ ∈ {0, 0.025, 0.05, 0.1}; 74% to 100%; 0.81, 1.00; 46% to 64%; 0.73 vs 0.86; 0.61; 20% to 56%; 48% to 62%; 0.18, 0.22 | sens.md header and tables (gen/rule_sensitivity) |
@@ -172,7 +172,7 @@ None. Every number in the text was read from a results file named above or from 
 - The probe-score shift (+27 vs +0.6, RESULTS3 section 3) was removed from the text in
   the length revision.
 
-| 07 ablation sentence: 18 pairs protected, 0.864 vs 0.758; 9 of 18 vs 8 collapsed (historical, not in the text since 2026-10-19) | `D:\actreg3\runs\ablate.md` collapse regime (2026-10-19) |
+| 07 ablation sentence: 18 pairs protected, 0.864 vs 0.758; 9 of 18 vs 8 collapsed (historical, not in the text since 2026-10-19) | `<root>\actreg3\runs\ablate.md` collapse regime (2026-10-19) |
 
 Rows sourced from RESULTS3 in the Discussion table above (+0.07 beside the matched-size control and p = 0.13; protections at 1e-4 / 1e-3; norm ratios; 0.35 to 0.72 and 0.005 to 0.020; 0.765 vs 0.788, 0 of 12, 0.538; operator norm about 0.8, 19 of 20) are historical: the numbers left the text in the independence pass of 2026-10-19 (Part A below) and the rows are kept only as the audit trail.
 
@@ -505,7 +505,7 @@ the Answer to RQ1.
 | LoRA on Qwen-3B: V pass 0.689 (plain) and 0.611 (ActReg) vs base V 0.567, safe on V; T-hard pass 0.071 and 0.108 vs base T-hard 0.667; proposed, safety and lowlr-safe: 3 picks safe on V but unsafe on hard (qwen3b LoRA plain, LoRA + ActReg, qwen7b edit plain (escalated)); mean hard regret 0.104 (13 groups); unconstrained 2 picks, 0.022 | rule_compare.md "Per candidate: V pass (30 easy) against pass on the easy, medium and hard tasks of T" (summary table; qwen3b LoRA plain, LoRA + ActReg, qwen7b edit plain (escalated) blocks); gen/rule_compare_hardv.tex last two columns |
 | ties: in-sample 13 groups, 7 with a margin, 4 within 0.03 (granite3b edit plain 0.002, qwen7b edit plain 0.002, qwen7b edit + ActReg 0.007, qwen3b edit + ActReg 0.009), 0 picks changed; OOS 16 groups, 14 with a margin, 5 within 0.03, 4 picks changed, all to 1e-4 (qwen3b edit plain; qwen3b LoRA + ActReg lam 10; sc2_3b edit + ActReg lam 1; granite3b edit plain (escalated)), 0 with a T outcome; tie rule = lowest lr among candidates within 0.03 of the best | rule_compare.md "Ties (K6)" in-sample and out-of-sample tables; gen/rule_compare_ties.tex |
 | out of sample re-counted with 7 rules: 16 groups x 7 rules = 112 picks, 70 scored on T, 42 not; alternatives 6 x 16 = 96 picks, 54 scored = 44 of 80 (five earlier rules: rewrite 16, safety 10, usefulness 8, unconstrained lowlr 7, loss 3) + 10 of 16 (lowlr-safe); lowlr-safe differs from the proposed pick in 6 of 16 groups (qwen3b edit plain, edit + ActReg, LoRA + ActReg; sc2_3b edit + ActReg, LoRA + ActReg; qwen7b LoRA + ActReg), none scored; 24 settings to score | rule_compare.md "Out of sample" closing lines ("Picks scored on T: 70; not scored on T: 42 (over 16 models x approaches x 7 rules, R-none excluded)"; "Settings to score for S1b ...: 24"), per-model tables columns "= proposed" and "scored on T", rows R-lowlr-safe |
-| "about 7 GPU-hours" for scoring the 24 unselected settings on the stored selection-stage adapters (evaluation only) | NOT in rule_compare.md/json: D:\actreg3\.claude\work\2026-10-25-advisor-round2\subtasks\07-K-analysis2\NOTES.md ("S1b: 24 settings, 144 cells, 6.93 GPU-h (ledger means per model x family)"); the "(20 test seeds each)" of the earlier text is dropped because the stored adapters are the three selection-stage seeds |
+| "about 7 GPU-hours" for scoring the 24 unselected settings on the stored selection-stage adapters (evaluation only) | NOT in rule_compare.md/json: <root>\actreg3\.claude\work\2026-10-25-advisor-round2\subtasks\07-K-analysis2\NOTES.md ("S1b: 24 settings, 144 cells, 6.93 GPU-h (ledger means per model x family)"); the "(20 test seeds each)" of the earlier text is dropped because the stored adapters are the three selection-stage seeds |
 | layer: fixed per model in advance (probe layers 25/25/15/25, tab:models); layer check: fixed layer best on one model of four; Qwen-7B 0.62 at a quarter depth vs 0.20 at the fixed layer; Granite quarter depth joint-win 0.74 vs 0.57 | gen/confirm_layer.tex (Table S7); 5.2.5 text unchanged |
 | 01 Findings RQ2: plain edit safe on V on Qwen-3B (2/3) and, with three edits, Qwen-7B (3/6); none on StarCoder2 (0/6) and Granite (0/6); plain LoRA safe on V on Qwen-3B (2/3), StarCoder2 (1/3, 0.72 vs p0 0.73) and Qwen-7B (2/3), none on Granite (0/3); StarCoder2 plain LoRA on T 0.41 vs 0.78 | gen/confirm_select.tex (Table 8, safe/tried column); gen/confirm_test.tex |
 | plain edit on StarCoder2 and Granite tested with three edits (L 15, 21, 25 and L 5, 10, 15) | gen/confirm_select.tex Edits column (3); rule_compare.md OOS headers test.edit_plain |
@@ -592,7 +592,7 @@ conclusion validity; 09 new paragraph and future work; 10 data availability; sup
 (tab:factors-s4, -diag, -s5, -s6, -s7) and the main-paper table numbers it hardcodes (eff 11->12, confirm-test 10->11,
 confirm-select 9->10, because tab:factors is now Table 9).
 
-Abbreviations (paths relative to `D:\actreg_rr\runs_factors`):
+Abbreviations (paths relative to `<root>\actreg_rr\runs_factors`):
 - `DESIGN` = `DESIGN.md` (S4, diag, S5, fullft; K1-K8; selection rule; third-seed rule; tag `factors-design-v1`,
   commit f0fd789); `DESIGN_s6` = `DESIGN_s6.md` (tag `s6-design-v2`, 039b4b6); `DESIGN_s7` = `DESIGN_s7.md` (tag
   `s7-design-v1`, d9c3802).
@@ -620,7 +620,7 @@ Abbreviations (paths relative to `D:\actreg_rr\runs_factors`):
 | s6 third seed only for S6-2 if its CI straddles 0 after 700-701 | DESIGN_s6 "Third seed rule (v2)"; s6.md "Third-seed rule (v2)" (fires: True) |
 | missing cell fx__qwen1p5b__full@all__bs1__st200__lr0.0001__s702, non-finite gradient, not imputed | kr.md "Missing"; kr.missing_third_seed |
 | bootstrap: 95% percentile over the 36 T tasks, B = 10000, seed 20261103, paired across cells; s6 hierarchical (draws, seeds, tasks) | kr.md "Readings"; kr.inputs.bootstrap; s6.md "Readings" |
-| tags factors-design-v1, s6-design-v2, s7-design-v1 committed before any cell | `git log -1 <tag>` in D:\actreg_rr (f0fd789 2026-10-30 22:46 -0400; 039b4b6 2026-10-31 19:26 -0400; d9c3802 2026-11-02 15:20 -0500); DESIGN headers "frozen ... before any study cell" |
+| tags factors-design-v1, s6-design-v2, s7-design-v1 committed before any cell | `git log -1 <tag>` in <root>\actreg_rr (f0fd789 2026-10-30 22:46 -0400; 039b4b6 2026-10-31 19:26 -0400; d9c3802 2026-11-02 15:20 -0500); DESIGN headers "frozen ... before any study cell" |
 | S4: F1 7 lrs 3e-5..2e-3 on 4 models; F2 6 lrs 3e-5..1e-3 on qwen3b, sc2_3b; T only | DESIGN "S4 dense learning rate" |
 | diag: F1, qwen3b and sc2_3b, lr {2.5e-4, 5e-4, 1e-3, 2e-3}, 800-step run evaluated at 100/200/400/800; diagonal (2e-3,100), (1e-3,200), (5e-4,400), (2.5e-4,800); two seeds | DESIGN "diag route test"; kr.md Readings ("diag has no third seed") |
 | S5 levels and lrs; batch {4,8} at 200 examples seen, lr x sqrt(b); locus probe-3, probe+3, last; LoRA all/probe/last {1e-4,3e-4,1e-3}; one-layer full FT {3e-6,1e-5,3e-5,1e-4} | DESIGN "S5 factors" |
@@ -807,7 +807,7 @@ tag `practice-design-v1`, report commit 08da0e9); `ex4` = `runs_gap/extract_audi
 
 ## Round 5 (2026-11-05): the rule comparison on ClassEval (K-G1, K-G1-NI, K-G3)
 
-Sources, all at commit 147e13c (paths relative to `D:\actreg_rr`): `ce` = `runs_gap/classeval/heldout/report.json`
+Sources, all at commit 147e13c (paths relative to `<root>\actreg_rr`): `ce` = `runs_gap/classeval/heldout/report.json`
 (+ `report.md`); `ce448` = `runs_gap/classeval/heldout/report_trunc448.json` (+ `report_trunc448.md`); `celed` =
 `runs_gap/classeval/heldout/ledger.jsonl` (31 cells; `run.log` ends `END exit_code=0`); `ceD` =
 `runs_gap/classeval/DESIGN.md` (tag `classeval-confirm-design-v1`, commit 2080f0d; unchanged at 147e13c); `ceB` =
@@ -957,7 +957,7 @@ log run_full.log END exit_code=0).
 | simulation P(held) 0.005 for the 16-group prediction | ad simulation table (conditional) |
 | StarCoder2 per-model [+0.030, +0.152] corrected; +0.037 [+0.008, +0.065] at 448 | cfa, cft per-model tables |
 | Qwen-3B four-group K-G1 +0.012 -> -0.016 at 448 (sign change), supp_threats | report.json / report_trunc448.json (round 5), unchanged in cf |
-| Qwen-7B edit passes the same 4 tasks on every run, 3 of them the base model's | ad-hoc check of the per-task records on E:\actreg_gap\classeval\heldout\qwen7b (NC licence, not in git; checked by the round-7 verifier): base {mrg_35_91, nat_70, nat_72, nat_99}, edit {mrg_35_91, nat_29, nat_70, nat_72} |
+| Qwen-7B edit passes the same 4 tasks on every run, 3 of them the base model's | ad-hoc check of the per-task records on <root>\actreg_gap\classeval\heldout\qwen7b (NC licence, not in git; checked by the round-7 verifier): base {mrg_35_91, nat_70, nat_72, nat_99}, edit {mrg_35_91, nat_29, nat_70, nat_72} |
 
 ## Round 8 (2026-11-05): readiness edits after an internal review
 
@@ -989,8 +989,8 @@ check is now a threat). Every kept number moved unchanged. Pre-revision state: t
 ## Round 11 (2026-11-19): relative collapse line (Dr. Kim)
 
 A run is collapsed when its neutral pass rate is below half its base model's on the same task set (rel50), as in the
-companion paper. Command for every row: `C:/Users/yangx/miniconda3/envs/actreg2/python.exe -X utf8 harness/analysis/collapse_rel50_k.py`
-(from D:/actreg_rr; reads stored cells only; writes `paper/manuscript/collapse_rel50_k.json`). Keys below are under `counts`
+companion paper. Command for every row: `<home>/miniconda3/envs/actreg2/python.exe -X utf8 harness/analysis/collapse_rel50_k.py`
+(from <root>/actreg_rr; reads stored cells only; writes `paper/manuscript/collapse_rel50_k.json`). Keys below are under `counts`
 of that JSON; each entry holds `abs30` and `rel50`. Generated tables are regenerated by their own scripts (last rows).
 
 | number | source file and key | command |
@@ -1010,7 +1010,7 @@ of that JSON; each entry holds `abs30` and `rel50`. Generated tables are regener
 | supp_rq23: Qwen-3B regularized LoRA 2 of 20 (unchanged) | `confirm.qwen3b.lora_actreg` 2 | collapse_rel50_k.py |
 | supp_rq23: regularized edit, none of 60 runs on the 3B models (unchanged) | `confirm.{qwen3b,sc2_3b,granite3b}.edit_actreg` rel50 0 each | collapse_rel50_k.py |
 | 06 RQ3 answer: Qwen-7B regularized edit "none of its 20 runs collapsed, 8 at the registered 30% line" | `confirm.qwen7b.edit_actreg` rel50 0, abs30 8 | collapse_rel50_k.py |
-| tab:confirm-test Collapsed column, "rel50 (abs30)" where they differ | CONFIRM.json `models.<m>.test.<c>.runs.neutral_pass`, base `selected.base.T_neutral_pass`; abs30 = `n_collapsed` | `python -X utf8 harness/analysis/fill_confirm.py D:/actreg_rr_locus/runs_confirm/CONFIRM_RESULTS.json` (COLLAPSE_DEF = "rel50") |
+| tab:confirm-test Collapsed column, "rel50 (abs30)" where they differ | CONFIRM.json `models.<m>.test.<c>.runs.neutral_pass`, base `selected.base.T_neutral_pass`; abs30 = `n_collapsed` | `python -X utf8 harness/analysis/fill_confirm.py <root>/actreg_rr_locus/runs_confirm/CONFIRM_RESULTS.json` (COLLAPSE_DEF = "rel50") |
 | tab:confirm2 Collapsed: plain edit 0/20 (was 3/20), LoRA 0/20 (was 2/20), others 0/20 | runs_confirm2/qwen7b/cells cfT*__neutral.json by `meta.job.cell`; `confirm2.qwen7b.*` | `python -X utf8 harness/analysis/fill_confirm2.py` (COLLAPSE_DEF = "rel50") |
 | S-tab:rules-* Collapsed share (StarCoder2, Granite, Qwen-7B rows change; Qwen-3B unchanged) | harness/analysis/rule_compare.json `collapsed` (705 values changed, nothing else; design.collapse_definition "rel50") | `python -X utf8 harness/analysis/rule_compare.py` (rule_compare_data.COLLAPSE_DEF = "rel50") |
 
@@ -1018,9 +1018,9 @@ of that JSON; each entry holds `abs30` and `rel50`. Generated tables are regener
 
 | Number (where) | Source | Command |
 |---|---|---|
-| +51 pp at 1e-3, 24 of 24 pairs; +23 pp at 3e-4; lowers two models at 1e-4 (03_setting.tex Training data; cited, not this study's result) | companion paper D:\actreg3\paper\manuscript\sections\05_cause.tex lines 13-16 (51.4, [44.3, 57.9]), 62-64 and 71-76 (descriptive order x rate pattern) (8.8 at 1e-4, lower on Qwen-3B and StarCoder2; 23.4 at 3e-4) | quoted; the companion repository's NUMBERS_C.md traces them |
+| +51 pp at 1e-3, 24 of 24 pairs; +23 pp at 3e-4; lowers two models at 1e-4 (03_setting.tex Training data; cited, not this study's result) | companion paper <root>\actreg3\paper\manuscript\sections\05_cause.tex lines 13-16 (51.4, [44.3, 57.9]), 62-64 and 71-76 (descriptive order x rate pattern) (8.8 at 1e-4, lower on Qwen-3B and StarCoder2; 23.4 at 3e-4) | quoted; the companion repository's NUMBERS_C.md traces them |
 
-| 'on the 66 tasks the pass rates of the stored runs spread from zero up to the base model's rate without a gap' (03_setting.tex, collapse definition) | neutral-pass deciles of the stored grid per model, D:\actreg3\runs\collapse_def\report.md section 'Pass-rate distribution' (every decile below the base rate occupied on each model); recounted on this paper's main and follow-up trees by the independent verifier 2026-11-20 (e.g. StarCoder2 18/46/22/14/8/3/3/6/12/0). On T alone there are gaps (Granite 0.6-0.9; Qwen-7B none below 0.1), hence 'on the 66 tasks' | `python -m actreg3.collapse_def` (repo B) |
+| 'on the 66 tasks the pass rates of the stored runs spread from zero up to the base model's rate without a gap' (03_setting.tex, collapse definition) | neutral-pass deciles of the stored grid per model, <root>\actreg3\runs\collapse_def\report.md section 'Pass-rate distribution' (every decile below the base rate occupied on each model); recounted on this paper's main and follow-up trees by the independent verifier 2026-11-20 (e.g. StarCoder2 18/46/22/14/8/3/3/6/12/0). On T alone there are gaps (Granite 0.6-0.9; Qwen-7B none below 0.1), hence 'on the 66 tasks' | `python -m actreg3.collapse_def` (repo B) |
 
 ## Round 13 (2026-11-21): test on new runs (Section 4a "On new runs", Tables indep and indep-k; abstract, 01, 03, 05, 07, 08, 09)
 

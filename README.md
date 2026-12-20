@@ -65,6 +65,10 @@ The pre-registered design of the replication is frozen at the tag `design-freeze
 | `protocol/` | The confirmatory protocol announced in the earlier paper and its amendment. |
 | `stage1/` | The plan of the study and the planning statistics the pilot's report uses. |
 
+## Paths in logs and scripts
+
+Absolute paths of the machine the runs were made on are written as placeholders: `<root>` is the drive or folder holding the working directories (for example `<root>/actreg_rr` is this repository and `<root>/actreg_gap` the folder of the follow-up runs), and `<home>` is the user's home folder. Set them to your own locations before re-running a script that names one. No value in any result file was changed.
+
 ## Reproducing the analyses
 
 The analyses need only a CPU and the stored per-task records. Everything is on the single

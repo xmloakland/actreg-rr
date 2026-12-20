@@ -1,7 +1,7 @@
 # G3 rank study: deviations and run record
 
 Run: `python -m actreg2.gap_rank --run --max-hours 3`, tag rank-design-v1 (04f6bed); log
-logs/gap_rank_20261105-011102.log. Started on the GPU 2026-11-05 08:01 after G1 released E:\gpu_lock.
+logs/gap_rank_20261105-011102.log. Started on the GPU 2026-11-05 08:01 after G1 released <root>\gpu_lock.
 END exit=3 (stopped on budget, the designed clean stop): 76 of 82 new jobs done, 6 not run, 21 shared.
 Report: `python -m actreg2.gap_rank_report --out ../runs_gap/rank/report.json` (code unchanged since the
 tag), report.json/.md.

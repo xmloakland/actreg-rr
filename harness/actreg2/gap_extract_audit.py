@@ -42,7 +42,7 @@ ROOTS = {"runs": os.path.join(K.REPO, "runs"),
          "runs_confirm2": os.path.join(K.REPO, "runs_confirm2"),
          "runs_s1b": os.path.join(K.REPO, "runs_s1b"),
          "runs_factors": os.path.join(K.REPO, "runs_factors"),
-         "runs_next": os.environ.get("ACTREG_RR_NEXT", r"D:\actreg_rr_locus\runs_next")}
+         "runs_next": os.environ.get("ACTREG_RR_NEXT", r"<root>\actreg_rr_locus\runs_next")}
 OUT_DIR = os.path.join(K.REPO, "runs_gap", "extract_audit")
 SMOKE_GLOB = os.path.join(K.REPO, "bench_classeval", "smoke", "smoke_*.json")
 SHORT = 40                       # a non-empty extraction this short is reported as "short"

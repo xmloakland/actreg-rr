@@ -1,7 +1,7 @@
-[2026-11-02 11:00:08] START command: C:\Users\yangx\miniconda3\envs\actreg2\python.exe -m actreg2.factors --study s5 --seeds 702 --cells-from ../runs_factors/third_seed/s5_cells.json
+[2026-11-02 11:00:08] START command: <home>\miniconda3\envs\actreg2\python.exe -m actreg2.factors --study s5 --seeds 702 --cells-from ../runs_factors/third_seed/s5_cells.json
 [2026-11-02 11:00:09] commit: 713bb6ce9b3f1012211f35cd477be026b9c7ada7 (harness has uncommitted changes)
 [2026-11-02 11:00:13] env: {"python": "3.11.16", "platform": "Windows-10-10.0.26300-SP0", "torch": "2.6.0+cu124", "transformers": "5.5.4", "cuda": "12.4", "gpu": "NVIDIA GeForce RTX 3090", "bitsandbytes": "0.50.2"}
-[2026-11-02 11:00:13] output: D:\actreg_rr\runs_factors
+[2026-11-02 11:00:13] output: <root>\actreg_rr\runs_factors
 [2026-11-02 11:00:13] study s5 seeds [702]: 259 jobs, 249 remaining (49 train, 200 eval), about 6.2 GPU-h
 [2026-11-02 11:00:57] TRAIN fx__qwen3b__F1@L25__bs1__st200__lr0.0001__s702 sec 32.6 vram 7.97 loss 0.1628->0.0001 n_params 32768 edit_norm 1.034
 [2026-11-02 11:01:27] TRAIN fx__qwen3b__F1@L25__bs1__st200__lr0.0003__s702 sec 30.0 vram 7.97 loss 0.1628->0.0001 n_params 32768 edit_norm 1.394

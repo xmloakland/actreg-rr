@@ -30,7 +30,7 @@ from . import gap_classeval_stats as ST
 from .gap_classeval_plan import ACTREG3_SRC, C_SEEDS, OUT_ROOT, check_write, k_differing
 
 V3_S1B = os.path.join(K.REPO, "runs_s1b")
-V3_CT = "D:/actreg3/runs/corpus_test"
+V3_CT = "<root>/actreg3/runs/corpus_test"
 SIM_SEED, N_SIM = 20261105, 400
 
 

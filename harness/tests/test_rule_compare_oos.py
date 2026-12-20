@@ -8,7 +8,7 @@ the merged 16 x 7 outcome table has no missing cell, that every outcome carries 
 n, that score_s1b.py still plans the same 144 cells from the JSON, and that a second run is
 byte-identical.
 
-Run: cd D:/actreg_rr && C:/Users/yangx/miniconda3/envs/actreg2/python.exe -m pytest -q harness/tests/test_rule_compare_oos.py
+Run: cd <root>/actreg_rr && <home>/miniconda3/envs/actreg2/python.exe -m pytest -q harness/tests/test_rule_compare_oos.py
 """
 import json
 import os

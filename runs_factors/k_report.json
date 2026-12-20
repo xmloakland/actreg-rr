@@ -3117,7 +3117,7 @@
   }
  ],
  "inputs": {
-  "out_dir": "D:\\actreg_rr\\runs_factors",
+  "out_dir": "<root>\\actreg_rr\\runs_factors",
   "seeds": [
    700,
    701,
@@ -3133,7 +3133,7 @@
    "level": 0.95,
    "kind": "percentile, over the 36 T tasks, paired across cells"
   },
-  "actreg3_src": "D:\\actreg3\\src",
+  "actreg3_src": "<root>\\actreg3\\src",
   "actreg3_commit": "b9865d1efd89b95cf7ba2febe8919560c6a2ef78",
   "harness_commit": "69244f6b1748e600a6b06603ed8f1cd448a571dc"
  }

@@ -1,6 +1,6 @@
 # K1-K8: configuration-factor predictions (DESIGN.md, frozen 2026-10-31)
 
-Command: `python -m actreg2.k_report --out ../runs_factors/k_report.json` (CPU only). Harness HEAD at run time 69244f6b1748e600a6b06603ed8f1cd448a571dc (the report code is committed together with this report); actreg3 classifiers at b9865d1efd89b95cf7ba2febe8919560c6a2ef78 (D:\actreg3\src). Inputs: D:\actreg_rr\runs_factors.
+Command: `python -m actreg2.k_report --out ../runs_factors/k_report.json` (CPU only). Harness HEAD at run time 69244f6b1748e600a6b06603ed8f1cd448a571dc (the report code is committed together with this report); actreg3 classifiers at b9865d1efd89b95cf7ba2febe8919560c6a2ef78 (<root>\actreg3\src). Inputs: <root>\actreg_rr\runs_factors.
 
 Everything here is exploratory with respect to the registered replication. Two seeds (three where the rule added one) are few, and are stated as such.
 

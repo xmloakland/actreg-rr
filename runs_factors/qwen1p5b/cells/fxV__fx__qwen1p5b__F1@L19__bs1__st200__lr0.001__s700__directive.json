@@ -141,7 +141,7 @@
    "n_classes": 4,
    "test_pass": false,
    "raw_pass": false,
-   "test_err": "ImportError: cannot import name '_app' from 'typing' (C:\\Users\\yangx\\miniconda3\\envs\\actreg2\\Lib\\typing.py)",
+   "test_err": "ImportError: cannot import name '_app' from 'typing' (<home>\\miniconda3\\envs\\actreg2\\Lib\\typing.py)",
    "prim_red": 0.0,
    "mean_red": 0.75,
    "joint": false,

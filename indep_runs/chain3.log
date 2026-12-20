@@ -1,4 +1,4 @@
-[indep] output D:\actreg_rr\indep_runs
+[indep] output <root>\actreg_rr\indep_runs
 [indep] start 2026-11-20 00:22:28 commit 8515bf1
 [indep] took over the lock left by dead pid 66164
 [00:25:37] loading Qwen/Qwen2.5-Coder-3B-Instruct @ 488639f1ff808d1d3d0ba301aef8c11461451ec5

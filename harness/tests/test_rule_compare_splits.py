@@ -6,7 +6,7 @@ cases (read-only on the stored trees) check that the primary split reproduces th
 analysis pick for pick, pin the picks that change under the swapped and hard-V splits, and
 check that a second run is byte-identical.
 
-Run: cd D:/actreg_rr && C:/Users/yangx/miniconda3/envs/actreg2/python.exe -m pytest -q harness/tests/test_rule_compare_splits.py
+Run: cd <root>/actreg_rr && <home>/miniconda3/envs/actreg2/python.exe -m pytest -q harness/tests/test_rule_compare_splits.py
 """
 import json
 import os

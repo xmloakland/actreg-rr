@@ -18,7 +18,7 @@
   "test_timeout": 20,
   "oracle_runs": 2,
   "code_commit": "278f07734ad66d4dfed4720d328cdbdfa8439e75",
-  "tasks_file": "E:\\bench_data\\classeval\\derived\\classeval_extract_v1_tasks.json",
+  "tasks_file": "<root>\\bench_data\\classeval\\derived\\classeval_extract_v1_tasks.json",
   "tasks_file_sha256": "d6341d57f44e0781a570241ee17c3f5e7957f851f785d2176d8a991e2a96d890"
  },
  "counts": {

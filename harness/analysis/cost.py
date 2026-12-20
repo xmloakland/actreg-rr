@@ -15,7 +15,7 @@ training runs and evaluation cells, training and evaluation seconds, GPU hours
 (train + eval seconds / 3600; nothing else ran on the GPU) and the GPU hours of the
 selection step. The GPU is read from the pilot driver log, the only file that names it.
 
-Usage (from D:/actreg_rr): python harness/analysis/cost.py
+Usage (from <root>/actreg_rr): python harness/analysis/cost.py
 Writes harness/analysis/cost.{json,md} and paper/manuscript/sections/gen/cost.tex.
 """
 from __future__ import annotations
@@ -29,7 +29,7 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 LEDGERS = {"main": os.path.join(ROOT, "runs", "ledger.jsonl"),
            "confirm": os.path.join(ROOT, "runs_confirm", "ledger.jsonl"),
            "confirm2": os.path.join(ROOT, "runs_confirm2", "ledger.jsonl"),
-           "next": r"D:/actreg_rr_locus/runs_next/ledger.jsonl"}
+           "next": r"<root>/actreg_rr_locus/runs_next/ledger.jsonl"}
 GPU_LOG = os.path.join(ROOT, "runs", "pilot_driver_run1.out")
 OUT_JSON = os.path.join(HERE, "cost.json")
 OUT_MD = os.path.join(HERE, "cost.md")

@@ -3,7 +3,7 @@
 Status: FROZEN 2026-11-05 before any generation on the held-out split, after the methodology
 review (M1-M4, S1-S6 applied). Freeze = commit + tag `classeval-confirm-design-v1`; the runner
 refuses the held-out split until that tag exists and the frozen files (this file and
-`harness/actreg2/gap_classeval_{plan,stats,sens,confirm,report}.py`) are unchanged since it. Plan: `D:\actreg3\.claude\work\2026-11-04-gap-closing\round2\PLAN.md`, item G1.
+`harness/actreg2/gap_classeval_{plan,stats,sens,confirm,report}.py`) are unchanged since it. Plan: `<root>\actreg3\.claude\work\2026-11-04-gap-closing\round2\PLAN.md`, item G1.
 
 ## Why
 
@@ -70,7 +70,7 @@ it on the held-out split under this tag.
 
 ### Adapters (read only, sha256 checked against each sidecar, trained under frozen design 35cadee5e60feea6)
 
-Paper K, `D:\actreg_rr_locus\runs_confirm\<model>\adapters\<stem>__s{400,401,402}.pt`; picks
+Paper K, `<root>\actreg_rr_locus\runs_confirm\<model>\adapters\<stem>__s{400,401,402}.pt`; picks
 from `harness/analysis/rule_compare.json` (`confirm_oos`, sha256 b2e016c0..., commit 41f9a3f):
 
 | group | lowest safe lr (R-lowlr-safe) | joint-win objective (R-proposed) | here |
@@ -86,7 +86,7 @@ from `harness/analysis/rule_compare.json` (`confirm_oos`, sha256 b2e016c0..., co
 The differing rows are the paper's 6 "groups where the lowest safe lr and the proposed rule differ";
 `gap_classeval_plan.k_differing` derives them from rule_compare.json.
 
-Paper C, `D:\actreg3\runs\corpus_test\qwen3b\adapters\ct__qwen3b__{orig,facade}__F1@L25__task__lr0.001__s{600..605}.pt`
+Paper C, `<root>\actreg3\runs\corpus_test\qwen3b\adapters\ct__qwen3b__{orig,facade}__F1@L25__task__lr0.001__s{600..605}.pt`
 (the corpus test's plain one-layer edit at lr 1e-3, 200 steps; keys from `actreg3.corpus_test.key_of`, imported).
 
 Every adapter loads with the harness's own loaders (`nextexp.load_iv` for the replication's
@@ -113,7 +113,7 @@ adapters, `families.load` for the corpus test's); no actreg3 training code is ne
   for step (tested to give identical text) that also keeps the generated token ids of every task,
   so the budget sensitivity can cut them later without regenerating.
 * Records (raw text, generated token ids, extracted code, every score field) are ClassEval-derived (NC licence) and go to
-  `E:\actreg_gap\classeval\heldout\<model>\<arm>__neutral.json`; the repository keeps the log
+  `<root>\actreg_gap\classeval\heldout\<model>\<arm>__neutral.json`; the repository keeps the log
   (`runs_gap/classeval/heldout/run.log`: command, commit, environment, one line per cell, END exit
   code), the ledger of cell means (`ledger.jsonl`) and the report (`report.json`, `report.md`).
 
@@ -216,7 +216,7 @@ cell it needs is missing (never imputed).
 The names of all 75 ClassEval classes used in the 49 derived tasks, and the 49 task entry names
 (merged names included), were searched as whole words in the training data of every scored adapter:
 `harness/assets/train_corpus_bp.json` (all K stems are `syn`; also the corpus test's ORIG),
-`harness/assets/dev_corpus_bp.json` and `D:\actreg3\runs\corpus_test\facade_first.json`.
+`harness/assets/dev_corpus_bp.json` and `<root>\actreg3\runs\corpus_test\facade_first.json`.
 **0 hits in each.**
 
 ## Operating characteristics (simulated before the freeze, CPU)
@@ -224,7 +224,7 @@ The names of all 75 ClassEval classes used in the 49 derived tasks, and the 49 t
 `python -X utf8 -m actreg2.gap_classeval_sens --simulate` (`runs_gap/classeval/simulation.json`;
 400 replicates, seed 20261105), under the frozen statistics and verdict rules. Data: the v3 per-task
 neutral records of the very adapters in scope (K: `runs_s1b/qwen3b/cells`, seeds 400-402; C:
-`D:\actreg3\runs\corpus_test\qwen3b\cells`, seeds 600-605; 36 v3 T tasks). Each replicate draws
+`<root>\actreg3\runs\corpus_test\qwen3b\cells`, seeds 600-605; 36 v3 T tasks). Each replicate draws
 41 tasks with replacement from the 36 (one draw for every arm). "v3 effect" uses the records as
 they are (K +0.111 over 4 groups; C +0.542); "zero effect" swaps the two arms of each pair at
 random per (seed, task), which keeps the pairing and has mean difference 0.
@@ -273,7 +273,7 @@ re-read or re-framed by this study. Numbers enter the manuscripts only through t
 
 Command: `python -X utf8 -m actreg2.gap_classeval_confirm --split smoke --subset timing` (HEAD
 48264ac, the G1 files uncommitted), log `runs_gap/classeval/dryrun_smoke/run.log` (23:33 to 00:33,
-END exit_code=0), ledger `dryrun_smoke/ledger.jsonl`, records `E:\actreg_gap\classeval\smoke\`.
+END exit_code=0), ledger `dryrun_smoke/ledger.jsonl`, records `<root>\actreg_gap\classeval\smoke\`.
 24 cells on the 8 SMOKE tasks: per model the base model under both prompts, one tier-A one-edit
 adapter under both prompts, one LoRA adapter and one corpus-test original-order adapter under the
 neutral prompt (seed 400 / 600). (BUILD.md reserves the smoke split for base models in
@@ -317,7 +317,7 @@ stays 12).
 
 The frozen files changed after the dry run (token ids, truncation flag, statistics, verdicts). So
 the six Qwen-3B dry-run cells are re-run with the TAGGED code on the smoke split before the
-held-out run (`--split smoke --subset timing --models qwen3b --run-name smoke_tagged`, records `E:\actreg_gap\classeval\smoke_tagged`, log
+held-out run (`--split smoke --subset timing --models qwen3b --run-name smoke_tagged`, records `<root>\actreg_gap\classeval\smoke_tagged`, log
 `runs_gap/classeval/smoke_tagged/run.log`), and their outcomes are compared with the untagged
 dry run (same greedy outputs expected). Pipeline check only.
 
@@ -327,7 +327,7 @@ over all 6 differing groups alone: about 5 h).
 ## Run
 
 ```
-cd D:\actreg_rr\harness
+cd <root>\actreg_rr\harness
 python -X utf8 -m actreg2.gap_classeval_confirm --split smoke --subset timing --models qwen3b --run-name smoke_tagged
 python -X utf8 -m actreg2.gap_classeval_confirm --split heldout --max-hours 5    # after the tag
 python -X utf8 -m actreg2.gap_classeval_report --split heldout                  # CPU, after END exit_code=0
@@ -336,7 +336,7 @@ python -X utf8 -m actreg2.gap_classeval_sens --truncate 448                     
 
 The two GPU commands run one after the other in one detached job (`runs_gap/classeval/run_chain.cmd`).
 
-The runner takes the GPU lock (`mkdir E:\gpu_lock`, owner.txt with PID and purpose, retry every
+The runner takes the GPU lock (`mkdir <root>\gpu_lock`, owner.txt with PID and purpose, retry every
 3 minutes), writes one line per finished cell, skips cells already stored on a restart, and releases
 the lock at the end. Phase order: base (1), Paper C (2), Paper K (3). If the night's slot ends first,
 `--max-hours H` stops cleanly between cells; the run resumes later on the same frozen scope, and no

@@ -13,8 +13,8 @@ Built 2026-11-04 by `harness/actreg2/classeval_build.py` (merge logic in
 | Revision | `fef204b34e221f207f47904ee660bb920d4c5d1d` |
 | File | `data/test-00000-of-00001-5c45fa6e45572491.parquet` |
 | SHA-256 | `ac2f490a8fa0ca63d8b6d166821ca430a382dc04611209e2067a2714cc89df2a` (checked before every build and load) |
-| Local copy | `E:\bench_data\classeval\` (outside git) |
-| Derived tasks | `E:\bench_data\classeval\derived\classeval_extract_v1_tasks.json` (outside git; its SHA-256 and each task's source/test SHA-256 are in `manifest.json`) |
+| Local copy | `<root>\bench_data\classeval\` (outside git) |
+| Derived tasks | `<root>\bench_data\classeval\derived\classeval_extract_v1_tasks.json` (outside git; its SHA-256 and each task's source/test SHA-256 are in `manifest.json`) |
 
 Downloaded with `huggingface_hub.hf_hub_download` pinned to the revision (the `datasets`
 package is not used). Licence: see `LICENCE.md`.
@@ -120,7 +120,7 @@ public class.
 | Cohesive, no partner without a member-name collision | ClassEval_54, 71 |
 
 Per-class reasons are in `manifest.json` (`excluded_classeval`); the 293 rejected pair
-attempts are in `E:\bench_data\classeval\derived\pair_attempts.json`.
+attempts are in `<root>\bench_data\classeval\derived\pair_attempts.json`.
 
 ## Reproducing
 

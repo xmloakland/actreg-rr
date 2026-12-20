@@ -1,4 +1,4 @@
-D:\actreg3/src\actreg3\paths.py:59: UserWarning: actreg-rr is at d3a3b66, paper 3 was written against bdbf9b6
+<root>\actreg3/src\actreg3\paths.py:59: UserWarning: actreg-rr is at d3a3b66, paper 3 was written against bdbf9b6
   warnings.warn("actreg-rr is at %s, paper 3 was written against %s" % (c[:7], PINNED_COMMIT[:7]))
 # G1 ClassEval confirmatory report (split heldout)
 

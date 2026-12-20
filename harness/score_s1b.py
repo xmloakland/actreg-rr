@@ -2,7 +2,7 @@
 picked (rule_compare.json, confirm_oos.s1b_settings_to_score) on the 36 T tasks, both
 prompts, so that those picks get a test outcome comparable to the confirmatory tree's.
 
-    cd D:/actreg_rr/harness
+    cd <root>/actreg_rr/harness
     python -X utf8 score_s1b.py --dry-run                # the cells it would produce, counts, GPU-hours
     python -X utf8 score_s1b.py [--models qwen3b ...] [--max-hours H]
     python -X utf8 score_s1b.py --settings proposed [--dry-run]   # S1c: the proposed picks' own
@@ -11,7 +11,7 @@ prompts, so that those picks get a test outcome comparable to the confirmatory t
 
 Inputs (read-only): the confirm tree (adapters <model>/adapters/<stem>__s<seed>.pt with their
 sidecars, <model>/taus.json, ledger.jsonl for the timing estimate) and analysis/rule_compare.json.
-Output: a NEW tree (default D:/actreg_rr/runs_s1b, env ACTREG2_OUT; never an existing run tree):
+Output: a NEW tree (default <root>/actreg_rr/runs_s1b, env ACTREG2_OUT; never an existing run tree):
 <model>/cells/cfT__<stem>__s<seed>__<prompt>.json written by actreg2.confirm.ConfirmSession.eval_x
 (the same generation path, decoding guards, T part and cell schema as the confirmatory test
 stage, so the cells parse with rule_compare_oos.read_tree pointed at this tree), ledger.jsonl,
@@ -36,7 +36,7 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 DEFAULT_OUT = os.path.join(REPO, "runs_s1b")
-DEFAULT_CONFIRM = r"D:/actreg_rr_locus/runs_confirm"
+DEFAULT_CONFIRM = r"<root>/actreg_rr_locus/runs_confirm"
 RULE_JSON = os.path.join(HERE, "analysis", "rule_compare.json")
 FORBIDDEN = ("runs", "runs_next", "runs_confirm", "runs_confirm2")
 RE_STEM = re.compile(r"nx__(\w+?)__(F\d)@([\w.]+)__syn__(\w+)__(\w+)__lam([\d.]+)__lr([\d.]+)$")

@@ -1,8 +1,8 @@
 {
  "command": "python harness/analysis/rule_sensitivity.py",
  "inputs": {
-  "main_tree": "D:/actreg_rr/runs",
-  "next_tree": "D:/actreg_rr_locus/runs_next",
+  "main_tree": "<root>/actreg_rr/runs",
+  "next_tree": "<root>/actreg_rr_locus/runs_next",
   "n_settings": 64,
   "n_training_runs": 1194,
   "n_cells": 1914,

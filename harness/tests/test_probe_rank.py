@@ -80,7 +80,7 @@ def test_s6_keys_unique_and_paths_short():
     ev = [j for j in js if isinstance(j, J.FEval) and j.train]
     assert {(j.part, j.prompt) for j in ev} == {(p, q) for p in ("V", "T")
                                                  for q in ("neutral", "directive")}
-    # adapter and cell paths live under D:\actreg_rr\runs_factors\<model>\...; stay well
+    # adapter and cell paths live under <root>\actreg_rr\runs_factors\<model>\...; stay well
     # under the Windows 260-character limit
     assert max(len(k) for k in keys) <= 150
 

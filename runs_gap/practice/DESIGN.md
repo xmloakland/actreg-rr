@@ -84,8 +84,8 @@ agreement, rates picked) is reported descriptively, with coverage.
 ## GPU follow-up (designed, not run)
 
 P-valloss: for every stored adapter of the candidate sets (main tree `runs/<model>/adapters`,
-follow-up `D:\actreg_rr_locus\runs_next`, confirmatory selection stage
-`D:\actreg_rr_locus\runs_confirm`, 954 + 912 + 384 `.pt` files present on 2026-11-04), load the
+follow-up `<root>\actreg_rr_locus\runs_next`, confirmatory selection stage
+`<root>\actreg_rr_locus\runs_confirm`, 954 + 912 + 384 `.pt` files present on 2026-11-04), load the
 pinned base model, apply the adapter, and compute the teacher-forced task loss (the trainer's
 `PROMPT_TRAIN` formatting, labels on the after-code tokens only) on the 24 development pairs;
 one line per adapter in a resumable log; then P-valloss = lowest mean dev loss per candidate,

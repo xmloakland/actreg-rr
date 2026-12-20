@@ -5,7 +5,7 @@ no smoke cell has run: a GPU smoke was started on 2026-11-04 but never got the G
 stopped; its stdout and log held only lock-wait lines (checked: no TRAIN/EVAL/summary line) and were
 deleted (S1). Timing comes from the first rank-32 job of the run itself.
 
-Question (gap G3 of Paper K, D:\actreg3\.claude\work\2026-11-04-gap-closing\round2\PLAN.md): every LoRA
+Question (gap G3 of Paper K, <root>\actreg3\.claude\work\2026-11-04-gap-closing\round2\PLAN.md): every LoRA
 cell in K used rank 8 (alpha 16). Is K's selected rate still safe, and is rank a choice that matters, when
 the rank changes? A reviewer's version: "you never varied the most common LoRA knob; maybe your safe rate
 is only safe at r8". K's verdicts this extends: K3 held (the rate explains more variance than the other
@@ -121,7 +121,7 @@ alpha = 16 beyond the one scale arm, and rsLoRA; granite3b and qwen7b; task sets
 
 ## Budget and run
 `python -m actreg2.gap_rank --run --max-hours 3`: waits while runs_gap/classeval/RUN_PENDING exists (G1 has
-priority), then holds E:\gpu_lock; runs the gate once, then the study under the remaining budget, stopping
+priority), then holds <root>\gpu_lock; runs the gate once, then the study under the remaining budget, stopping
 cleanly before a job that would exceed it. Priors: medians of K's F2@all r8 jobs (training 85.2 s qwen3b /
 58.5 s sc2_3b; a T cell 156.2 / 111.0 s), guessed rank factors up to 1.15 at r32.
 
@@ -129,5 +129,5 @@ cleanly before a job that would exceed it. Priors: medians of K's F2@all r8 jobs
 Code: harness/actreg2/gap_rank.py (CLI, routing, runner, GPU lock), gap_rank_jobs.py (plan, cells, keys,
 costs), gap_rank_repro.py (gate), gap_rank_report.py (report), gap_rank_sim.py (R3 simulation); tests
 harness/tests/test_gap_rank.py. Small results: runs_gap/rank/<model>/cells/, <model>/sidecars/, repro/,
-ledger.jsonl, logs/, report.json/.md. Adapters: E:\actreg_gap\rank\. Never written: runs, runs_confirm*,
+ledger.jsonl, logs/, report.json/.md. Adapters: <root>\actreg_gap\rank\. Never written: runs, runs_confirm*,
 runs_s1b, runs_next, runs_factors.

@@ -858,7 +858,7 @@
   }
  },
  "inputs": {
-  "new_tree": "D:\\actreg_rr\\runs_gap\\rank",
+  "new_tree": "<root>\\actreg_rr\\runs_gap\\rank",
   "shared_tree": null,
   "plan": [
    [
@@ -1268,7 +1268,7 @@
     }
    }
   },
-  "old_report": "D:\\actreg_rr\\runs_gap\\rank\\report.json",
+  "old_report": "<root>\\actreg_rr\\runs_gap\\rank\\report.json",
   "comparison": {
    "combined": {
     "R2": {

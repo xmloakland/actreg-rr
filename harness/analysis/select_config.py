@@ -21,7 +21,7 @@ import sys
 
 from scipy import stats
 
-MAIN = r"D:/actreg_rr/runs"
+MAIN = r"<root>/actreg_rr/runs"
 NEXT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "runs_next")
 MODELS = ["qwen3b", "sc2_3b", "granite3b", "qwen7b"]
 PROBE = {"qwen3b": "L25", "qwen7b": "L25", "sc2_3b": "L25", "granite3b": "L15"}

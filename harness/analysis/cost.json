@@ -1,14 +1,14 @@
 {
  "command": "python harness/analysis/cost.py",
  "ledgers": {
-  "main": "D:\\actreg_rr\\runs\\ledger.jsonl",
-  "confirm": "D:\\actreg_rr\\runs_confirm\\ledger.jsonl",
-  "confirm2": "D:\\actreg_rr\\runs_confirm2\\ledger.jsonl",
-  "next": "D:/actreg_rr_locus/runs_next/ledger.jsonl"
+  "main": "<root>\\actreg_rr\\runs\\ledger.jsonl",
+  "confirm": "<root>\\actreg_rr\\runs_confirm\\ledger.jsonl",
+  "confirm2": "<root>\\actreg_rr\\runs_confirm2\\ledger.jsonl",
+  "next": "<root>/actreg_rr_locus/runs_next/ledger.jsonl"
  },
  "gpu": {
   "name": "NVIDIA GeForce RTX 3090",
-  "source": "D:\\actreg_rr\\runs\\pilot_driver_run1.out",
+  "source": "<root>\\actreg_rr\\runs\\pilot_driver_run1.out",
   "line": 386
  },
  "bodies": {

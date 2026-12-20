@@ -27,7 +27,7 @@ simulation below states what that implies before any new cell is generated.
 All under the neutral prompt, 41 held-out tasks, 1024 new tokens, the frozen decoding, the
 harness batch size (`config.MODELS`: 12 for the 3B models, 6 for Qwen-7B), tasks in manifest
 order, scoring `scoring.score_generation` unchanged. Adapters read only (sha256 against each
-sidecar, frozen design 35cadee5e60feea6) from `D:\actreg_rr_locus\runs_confirm\<model>\adapters\`;
+sidecar, frozen design 35cadee5e60feea6) from `<root>\actreg_rr_locus\runs_confirm\<model>\adapters\`;
 picks from `harness/analysis/rule_compare.json` (sha256 b2e016c0..., checked).
 
 | block | cells | what |
@@ -172,7 +172,7 @@ the j-th drawn v3 task in the bootstrap; it is an approximation.
 ## What is unchanged
 
 DESIGN.md's decoding, budget, batch sizes, task order, scoring, extractor (primary), statistics,
-margins, verdict functions, record root (`E:\actreg_gap\classeval\heldout\<model>\`, never in git),
+margins, verdict functions, record root (`<root>\actreg_gap\classeval\heldout\<model>\`, never in git),
 read-only adapter checks and forbidden write trees. The frozen run's files (`heldout/run.log`,
 `ledger.jsonl`, `report*.json/md`) are never rewritten: the extension writes `heldout/run_full.log`,
 `heldout/ledger_full.jsonl`, `heldout/report_full*.json/md` (the report writer refuses to overwrite).
@@ -181,14 +181,14 @@ Paper C: nothing added.
 ## Run
 
 ```
-cd D:\actreg_rr\harness
+cd <root>\actreg_rr\harness
 python -X utf8 -m actreg2.gap_classeval_confirm --split heldout --scope kfull --detach     # GPU, after the tag
 python -X utf8 -m actreg2.gap_classeval_full --report                                     # after END exit_code=0
 python -X utf8 -m actreg2.gap_classeval_full --report --altx
 python -X utf8 -m actreg2.gap_classeval_full --report --truncate 448
 ```
 
-GPU lock `E:\gpu_lock` (mkdir, owner.txt, retry every 3 min; another study's lock is waited for,
+GPU lock `<root>\gpu_lock` (mkdir, owner.txt, retry every 3 min; another study's lock is waited for,
 never broken). Log: command, commit, environment, one line per cell, END exit code; a restart skips
 stored cells.
 

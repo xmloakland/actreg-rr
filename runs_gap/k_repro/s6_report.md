@@ -1,6 +1,6 @@
 # s6: probe-ranked layer selection (DESIGN_s6.md v2, frozen 2026-10-31)
 
-Command: `python -m actreg2.s6_report --out ../runs_factors/s6_report.json` (CPU only). Harness HEAD at run time 08da0e918424eeea3343dc8a745e9612616075a2 (the report code is committed together with this report); inputs D:\actreg_rr\runs_factors; seeds [700, 701]; hierarchical bootstrap B = 10000, seed 20261103.
+Command: `python -m actreg2.s6_report --out ../runs_factors/s6_report.json` (CPU only). Harness HEAD at run time 08da0e918424eeea3343dc8a745e9612616075a2 (the report code is committed together with this report); inputs <root>\actreg_rr\runs_factors; seeds [700, 701]; hierarchical bootstrap B = 10000, seed 20261103.
 
 ## Verdicts (at the selected lr)
 

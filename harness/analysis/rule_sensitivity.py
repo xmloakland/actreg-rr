@@ -23,7 +23,7 @@ locates the follow-up tree at ../../runs_next, which has since moved to NEXT_TRE
 constant is set on the imported module before loading (select_config.json is reproduced
 exactly with it, see the cross-check printed by this script).
 
-Usage (from D:/actreg_rr): python harness/analysis/rule_sensitivity.py
+Usage (from <root>/actreg_rr): python harness/analysis/rule_sensitivity.py
 Writes harness/analysis/rule_sensitivity.{json,md} and
 paper/manuscript/sections/gen/rule_sensitivity.tex.
 """
@@ -41,7 +41,7 @@ sys.path.insert(0, HERE)
 import select_config as sc  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
-NEXT_TREE = r"D:/actreg_rr_locus/runs_next"
+NEXT_TREE = r"<root>/actreg_rr_locus/runs_next"
 REF_JSON = os.path.join(HERE, "select_config.json")
 OUT_JSON = os.path.join(HERE, "rule_sensitivity.json")
 OUT_MD = os.path.join(HERE, "rule_sensitivity.md")

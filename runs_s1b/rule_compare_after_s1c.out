@@ -40,4 +40,4 @@
   split swapped  picks changed: {'R-inherited': 0, 'R-proposed': 3, 'R-rewrite': 4, 'R-safety': 4, 'R-usefulness': 3, 'R-lowlr': 2, 'R-lowlr-safe': 4, 'R-loss': 0, 'oracle_pass': 4, 'oracle_joint': 2}
   split hardV    picks changed: {'R-inherited': 0, 'R-proposed': 4, 'R-rewrite': 4, 'R-safety': 4, 'R-usefulness': 3, 'R-lowlr': 2, 'R-lowlr-safe': 4, 'R-loss': 0, 'oracle_pass': 1, 'oracle_joint': 2}
   ties: in-sample changed 0 of 13; oos changed 4 of 16
-wrote D:\actreg_rr\harness\analysis\rule_compare.json D:\actreg_rr\harness\analysis\rule_compare.md tex bodies in D:\actreg_rr\paper\manuscript\sections\gen and curve CSVs in D:\actreg_rr\harness\analysis
+wrote <root>\actreg_rr\harness\analysis\rule_compare.json <root>\actreg_rr\harness\analysis\rule_compare.md tex bodies in <root>\actreg_rr\paper\manuscript\sections\gen and curve CSVs in <root>\actreg_rr\harness\analysis

@@ -26,8 +26,8 @@ import numpy as np
 
 from . import config as K
 
-CORPUS = r"D:\se_quality\artifacts\ist2026\paperA_cohesion\corpus_real\corpus.parquet"
-STAGE0 = r"D:\se_quality\paper_review\agent_systems\feasibility"
+CORPUS = r"<root>\se_quality\artifacts\ist2026\paperA_cohesion\corpus_real\corpus.parquet"
+STAGE0 = r"<root>\se_quality\paper_review\agent_systems\feasibility"
 STAGE0_JSON = {"qwen3b": "stage0_read_controls.json", "sc2_3b": "stage0_read_controls_sc2.json",
                "granite3b": "stage0_read_controls_granite.json",
                "qwen7b": "stage0_read_controls_q7b.json"}

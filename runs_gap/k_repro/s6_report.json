@@ -2583,7 +2583,7 @@
   }
  },
  "inputs": {
-  "out_dir": "D:\\actreg_rr\\runs_factors",
+  "out_dir": "<root>\\actreg_rr\\runs_factors",
   "seeds": [
    700,
    701

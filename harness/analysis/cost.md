@@ -1,9 +1,9 @@
 # Compute cost of the stored evidence
 
-Command: `python harness/analysis/cost.py` (run from `D:\actreg_rr`)
+Command: `python harness/analysis/cost.py` (run from `<root>\actreg_rr`)
 
-Inputs (read-only): main: `D:\actreg_rr\runs\ledger.jsonl` (2457 lines, kinds {"eval": 1332, "train": 912, "distinct": 213}, 0 smoke lines skipped); confirm: `D:\actreg_rr\runs_confirm\ledger.jsonl` (2876 lines, kinds {"nx_eval": 1916, "nx_train": 954, "nx_nonfinite": 2, "cf_selected": 4}, 0 smoke lines skipped); confirm2: `D:\actreg_rr\runs_confirm2\ledger.jsonl` (549 lines, kinds {"nx_eval": 366, "nx_train": 182, "cf2_selected": 1}, 0 smoke lines skipped); next: `D:/actreg_rr_locus/runs_next/ledger.jsonl` (1160 lines, kinds {"nx_eval": 776, "nx_train": 384}, 0 smoke lines skipped).
-GPU: NVIDIA GeForce RTX 3090 (from `D:\actreg_rr\runs\pilot_driver_run1.out`, line 386).
+Inputs (read-only): main: `<root>\actreg_rr\runs\ledger.jsonl` (2457 lines, kinds {"eval": 1332, "train": 912, "distinct": 213}, 0 smoke lines skipped); confirm: `<root>\actreg_rr\runs_confirm\ledger.jsonl` (2876 lines, kinds {"nx_eval": 1916, "nx_train": 954, "nx_nonfinite": 2, "cf_selected": 4}, 0 smoke lines skipped); confirm2: `<root>\actreg_rr\runs_confirm2\ledger.jsonl` (549 lines, kinds {"nx_eval": 366, "nx_train": 182, "cf2_selected": 1}, 0 smoke lines skipped); next: `<root>/actreg_rr_locus/runs_next/ledger.jsonl` (1160 lines, kinds {"nx_eval": 776, "nx_train": 384}, 0 smoke lines skipped).
+GPU: NVIDIA GeForce RTX 3090 (from `<root>\actreg_rr\runs\pilot_driver_run1.out`, line 386).
 GPU hours = (training seconds + evaluation seconds) / 3600 of the non-smoke training and evaluation ledger lines only; preflight checks, runs aborted with a non-finite loss (no 'sec' recorded) and anything not ledgered are not counted. Selection hours = cfV cells + the training runs they score (confirmatory trees); in the main and follow-up trees V is scored inside the 66-task cells and the selection step cannot be separated (NaN). Eval cells by task set: V = validation only, T = test only, A = all 66, dev = development cells of the main tree. Lines without a model in their key (next-tree base cells) are 'unattributed'. Duplicate keys in a ledger are counted as separate runs (see n_duplicate_keys).
 
 | model | body | train runs | eval cells (by set) | train h | eval h | GPU h | selection h | peak VRAM GB |
@@ -28,4 +28,4 @@ GPU hours = (training seconds + evaluation seconds) / 3600 of the non-smoke trai
 | all | next | 384 | 776 {"A": 776} | 4.77 | 53.75 | 58.51 | NaN | 18.5 |
 
 Grand total GPU hours over the four ledgers: 267.63.
-Outputs: `D:\actreg_rr\harness\analysis\cost.json`, `D:\actreg_rr\harness\analysis\cost.md`, `D:\actreg_rr\paper\manuscript\sections\gen\cost.tex`.
+Outputs: `<root>\actreg_rr\harness\analysis\cost.json`, `<root>\actreg_rr\harness\analysis\cost.md`, `<root>\actreg_rr\paper\manuscript\sections\gen\cost.tex`.

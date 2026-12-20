@@ -143,8 +143,8 @@ sc2_3b cfT__nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0001__s401__directi
 sc2_3b cfT__nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0001__s402__neutral  [LoRA plain / R-usefulness; LoRA plain / R-lowlr; LoRA plain / R-loss]
 sc2_3b cfT__nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0001__s402__directive  [LoRA plain / R-usefulness; LoRA plain / R-lowlr; LoRA plain / R-loss]
 {
- "out": "D:\\actreg_rr\\runs_s1b",
- "confirm": "D:/actreg_rr_locus/runs_confirm",
+ "out": "<root>\\actreg_rr\\runs_s1b",
+ "confirm": "<root>/actreg_rr_locus/runs_confirm",
  "n_settings": 24,
  "per_model": {
   "granite3b": {

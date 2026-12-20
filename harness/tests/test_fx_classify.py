@@ -1,6 +1,6 @@
 """The vendored classifiers (actreg2.fx_classify) give the same copy-excluded and strict refactor
 values as the classifier code the factor reports imported at run time, on stored records of
-runs_factors. Skipped when that code (ACTREG3_SRC, default D:\\actreg3\\src) or the stored
+runs_factors. Skipped when that code (ACTREG3_SRC, default <root>\\actreg3\\src) or the stored
 records are absent. CPU only; reads files, writes nothing."""
 import glob
 import json
@@ -14,7 +14,7 @@ import pytest
 from actreg2 import fx_cells as C
 from actreg2 import fx_classify as FC
 
-REF_SRC = os.environ.get("ACTREG3_SRC", r"D:\actreg3\src")
+REF_SRC = os.environ.get("ACTREG3_SRC", r"<root>\actreg3\src")
 RUNS = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "runs_factors")
 N_MIN = 200
 

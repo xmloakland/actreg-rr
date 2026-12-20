@@ -21,14 +21,14 @@ in the contrasts; K's r8 values are reported beside them, not in them; a failing
 base cells". The first run applied it per part (base rerun, r8 still read from K's tree). It is now applied
 literally: the 7 r8 trainings that were read from runs_factors (qwen3b 1e-4 s700/701, qwen3b 3e-4
 s700/701, sc2_3b 3e-4 s700/701/702) and their 14 T cells are trained and evaluated again in this study's
-trees under K's keys: adapters E:\actreg_gap\rank\<model>\, sidecars and cells runs_gap/rank/<model>/.
+trees under K's keys: adapters <root>\actreg_gap\rank\<model>\, sidecars and cells runs_gap/rank/<model>/.
 The gate's own reruns of seed 700 (in repro/) are not reused: the text says "rerun in this study's tree".
 The qwen3b r8 1e-4 s702 cell was already trained in this tree and is not rerun. The base cells were
 already rerun in this tree by the first run and are not rerun again. Command (after (A)):
 `python -m actreg2.gap_rank --run --rerun-r8 --max-hours 1.5`.
 
 Prior cost (`--status --rerun-r8`): 9 trainings and 18 T cells, about 0.96 GPU-hours for (A) and (B).
-GPU lock protocol of gap_rank.py (E:\gpu_lock, deferral to runs_gap/classeval/RUN_PENDING) unchanged.
+GPU lock protocol of gap_rank.py (<root>\gpu_lock, deferral to runs_gap/classeval/RUN_PENDING) unchanged.
 
 ## Analysis (unchanged rules; new reading)
 

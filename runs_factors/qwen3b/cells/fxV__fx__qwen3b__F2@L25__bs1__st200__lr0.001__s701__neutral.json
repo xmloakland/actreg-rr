@@ -561,7 +561,7 @@
    "n_classes": 2,
    "test_pass": false,
    "raw_pass": false,
-   "test_err": "ImportError: cannot import name 'Set' from 'collections' (C:\\Users\\yangx\\miniconda3\\envs\\actreg2\\Lib\\collections\\__init__.py)",
+   "test_err": "ImportError: cannot import name 'Set' from 'collections' (<home>\\miniconda3\\envs\\actreg2\\Lib\\collections\\__init__.py)",
    "prim_red": 0.0,
    "mean_red": 0.0,
    "joint": false,

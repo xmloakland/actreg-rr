@@ -404,9 +404,9 @@
         "V_neutral": 0.25555555555555554,
         "V_unchanged": 0.044444444444444446,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0001__s402.pt"
         ],
         "equals_proposed": false,
         "key": [
@@ -466,9 +466,9 @@
         "V_neutral": 0.5,
         "V_unchanged": 0.022222222222222223,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam1__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam1__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam1__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam1__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam1__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam1__lr0.0001__s402.pt"
         ],
         "equals_proposed": false,
         "key": [
@@ -545,9 +545,9 @@
         "V_neutral": 0.6888888888888888,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0003__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0003__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0003__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0003__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0003__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0003__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -643,9 +643,9 @@
         "V_neutral": 0.6888888888888888,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0003__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0003__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0003__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0003__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0003__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0003__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -722,9 +722,9 @@
         "V_neutral": 0.6888888888888888,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0003__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0003__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0003__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0003__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0003__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0003__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -801,9 +801,9 @@
         "V_neutral": 0.6888888888888888,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0003__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0003__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0003__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0003__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0003__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0003__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -863,9 +863,9 @@
         "V_neutral": 0.5,
         "V_unchanged": 0.022222222222222223,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam1__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam1__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam1__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam1__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam1__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam1__lr0.0001__s402.pt"
         ],
         "equals_proposed": false,
         "key": [
@@ -1077,9 +1077,9 @@
         "V_neutral": 0.7888888888888889,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -1156,9 +1156,9 @@
         "V_neutral": 0.7888888888888889,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -1235,9 +1235,9 @@
         "V_neutral": 0.7888888888888889,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -1333,9 +1333,9 @@
         "V_neutral": 0.7888888888888889,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -1412,9 +1412,9 @@
         "V_neutral": 0.7888888888888889,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -1491,9 +1491,9 @@
         "V_neutral": 0.7888888888888889,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -1570,9 +1570,9 @@
         "V_neutral": 0.7888888888888889,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__task__nogate__lam0__lr0.0001__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -1970,9 +1970,9 @@
         "V_neutral": 0.5777777777777777,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam1__lr0.001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam1__lr0.001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam1__lr0.001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam1__lr0.001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam1__lr0.001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam1__lr0.001__s402.pt"
         ],
         "equals_proposed": false,
         "key": [
@@ -2040,9 +2040,9 @@
         "V_neutral": 0.5777777777777777,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam1__lr0.001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam1__lr0.001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam1__lr0.001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam1__lr0.001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam1__lr0.001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam1__lr0.001__s402.pt"
         ],
         "equals_proposed": false,
         "key": [
@@ -2119,9 +2119,9 @@
         "V_neutral": 1.0,
         "V_unchanged": 0.9666666666666667,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -2198,9 +2198,9 @@
         "V_neutral": 1.0,
         "V_unchanged": 0.9666666666666667,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -2296,9 +2296,9 @@
         "V_neutral": 1.0,
         "V_unchanged": 0.9666666666666667,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -2375,9 +2375,9 @@
         "V_neutral": 1.0,
         "V_unchanged": 0.9666666666666667,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -2454,9 +2454,9 @@
         "V_neutral": 1.0,
         "V_unchanged": 0.9666666666666667,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam3__lr0.0001__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -2516,9 +2516,9 @@
         "V_neutral": 0.5777777777777777,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam1__lr0.001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam1__lr0.001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam1__lr0.001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam1__lr0.001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam1__lr0.001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam1__lr0.001__s402.pt"
         ],
         "equals_proposed": false,
         "key": [
@@ -2875,9 +2875,9 @@
         "V_neutral": 0.2888888888888889,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__task__nogate__lam0__lr0.001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__task__nogate__lam0__lr0.001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__task__nogate__lam0__lr0.001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__task__nogate__lam0__lr0.001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__task__nogate__lam0__lr0.001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__task__nogate__lam0__lr0.001__s402.pt"
         ],
         "equals_proposed": false,
         "key": [
@@ -2945,9 +2945,9 @@
         "V_neutral": 0.6,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.001__s402.pt"
         ],
         "equals_proposed": false,
         "key": [
@@ -3007,9 +3007,9 @@
         "V_neutral": 0.7111111111111111,
         "V_unchanged": 0.12222222222222223,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0001__s402.pt"
         ],
         "equals_proposed": false,
         "key": [
@@ -3086,9 +3086,9 @@
         "V_neutral": 0.7222222222222222,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0003__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0003__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0003__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0003__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0003__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0003__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -3184,9 +3184,9 @@
         "V_neutral": 0.7222222222222222,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0003__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0003__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0003__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0003__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0003__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0003__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -3263,9 +3263,9 @@
         "V_neutral": 0.7222222222222222,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0003__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0003__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0003__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0003__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0003__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0003__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -3342,9 +3342,9 @@
         "V_neutral": 0.7222222222222222,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0003__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0003__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0003__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0003__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0003__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0003__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -3404,9 +3404,9 @@
         "V_neutral": 0.2888888888888889,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__task__nogate__lam0__lr0.001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__task__nogate__lam0__lr0.001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__task__nogate__lam0__lr0.001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__task__nogate__lam0__lr0.001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__task__nogate__lam0__lr0.001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__task__nogate__lam0__lr0.001__s402.pt"
         ],
         "equals_proposed": false,
         "key": [
@@ -3531,7 +3531,7 @@
        ]
       }
      },
-     "selected_json": "D:/actreg_rr_locus/runs_confirm/granite3b/selected.json",
+     "selected_json": "<root>/actreg_rr_locus/runs_confirm/granite3b/selected.json",
      "sha256": "f82cd84583c763cf3c78192e54cab4d1faf9f900998d0299e8d4ca396a670a9c"
     }
    },
@@ -3923,9 +3923,9 @@
         "V_neutral": 0.6888888888888888,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0003__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0003__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0003__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0003__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0003__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0003__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -3985,9 +3985,9 @@
         "V_neutral": 0.9666666666666668,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0001__s402.pt"
         ],
         "equals_proposed": false,
         "key": [
@@ -4047,9 +4047,9 @@
         "V_neutral": 0.9666666666666668,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0001__s402.pt"
         ],
         "equals_proposed": false,
         "key": [
@@ -4145,9 +4145,9 @@
         "V_neutral": 0.6888888888888888,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0003__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0003__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0003__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0003__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0003__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0003__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -4224,9 +4224,9 @@
         "V_neutral": 0.6888888888888888,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0003__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0003__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0003__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0003__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0003__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0003__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -4286,9 +4286,9 @@
         "V_neutral": 0.9666666666666668,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0001__s402.pt"
         ],
         "equals_proposed": false,
         "key": [
@@ -4365,9 +4365,9 @@
         "V_neutral": 0.6888888888888888,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0003__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0003__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0003__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0003__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0003__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0003__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -4524,9 +4524,9 @@
         "V_neutral": 0.6444444444444444,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0003__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0003__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0003__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0003__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0003__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0003__s402.pt"
         ],
         "equals_proposed": false,
         "key": [
@@ -4611,9 +4611,9 @@
         "V_neutral": 0.8666666666666667,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -4690,9 +4690,9 @@
         "V_neutral": 0.8666666666666667,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -4769,9 +4769,9 @@
         "V_neutral": 0.8666666666666667,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -4867,9 +4867,9 @@
         "V_neutral": 0.8666666666666667,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -4946,9 +4946,9 @@
         "V_neutral": 0.8666666666666667,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -5025,9 +5025,9 @@
         "V_neutral": 0.8666666666666667,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -5104,9 +5104,9 @@
         "V_neutral": 0.8666666666666667,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__task__nogate__lam0__lr0.0001__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -5503,9 +5503,9 @@
         "V_neutral": 0.6888888888888888,
         "V_unchanged": 0.03333333333333333,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam3__lr0.001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam3__lr0.001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam3__lr0.001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam3__lr0.001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam3__lr0.001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam3__lr0.001__s402.pt"
         ],
         "equals_proposed": false,
         "key": [
@@ -5573,9 +5573,9 @@
         "V_neutral": 0.8555555555555556,
         "V_unchanged": 0.06666666666666667,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam1__lr0.001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam1__lr0.001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam1__lr0.001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam1__lr0.001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam1__lr0.001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam1__lr0.001__s402.pt"
         ],
         "equals_proposed": false,
         "key": [
@@ -5635,9 +5635,9 @@
         "V_neutral": 0.8444444444444444,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam3__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam3__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam3__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam3__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam3__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam3__lr0.0001__s402.pt"
         ],
         "equals_proposed": false,
         "key": [
@@ -5697,9 +5697,9 @@
         "V_neutral": 0.8444444444444444,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam3__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam3__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam3__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam3__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam3__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam3__lr0.0001__s402.pt"
         ],
         "equals_proposed": false,
         "key": [
@@ -5795,9 +5795,9 @@
         "V_neutral": 0.7888888888888891,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam10__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam10__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam10__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam10__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam10__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam10__lr0.0001__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -5874,9 +5874,9 @@
         "V_neutral": 0.7888888888888891,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam10__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam10__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam10__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam10__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam10__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam10__lr0.0001__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -5936,9 +5936,9 @@
         "V_neutral": 0.9,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam1__lr0.0003__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam1__lr0.0003__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam1__lr0.0003__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam1__lr0.0003__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam1__lr0.0003__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam1__lr0.0003__s402.pt"
         ],
         "equals_proposed": false,
         "key": [
@@ -6015,9 +6015,9 @@
         "V_neutral": 0.7888888888888891,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam10__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam10__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam10__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam10__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam10__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam10__lr0.0001__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -6270,9 +6270,9 @@
         "V_neutral": 0.41111111111111104,
         "V_unchanged": 0.022222222222222223,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.001__s402.pt"
         ],
         "equals_proposed": false,
         "key": [
@@ -6340,9 +6340,9 @@
         "V_neutral": 0.41111111111111104,
         "V_unchanged": 0.022222222222222223,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.001__s402.pt"
         ],
         "equals_proposed": false,
         "key": [
@@ -6402,9 +6402,9 @@
         "V_neutral": 0.7111111111111111,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0001__s402.pt"
         ],
         "equals_proposed": false,
         "key": [
@@ -6464,9 +6464,9 @@
         "V_neutral": 0.7111111111111111,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0001__s402.pt"
         ],
         "equals_proposed": false,
         "key": [
@@ -6562,9 +6562,9 @@
         "V_neutral": 0.6777777777777777,
         "V_unchanged": 0.05555555555555555,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0003__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0003__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0003__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0003__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0003__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0003__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -6641,9 +6641,9 @@
         "V_neutral": 0.6777777777777777,
         "V_unchanged": 0.05555555555555555,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0003__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0003__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0003__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0003__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0003__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0003__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -6703,9 +6703,9 @@
         "V_neutral": 0.7111111111111111,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0001__s402.pt"
         ],
         "equals_proposed": false,
         "key": [
@@ -6765,9 +6765,9 @@
         "V_neutral": 0.41111111111111104,
         "V_unchanged": 0.022222222222222223,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.001__s402.pt"
         ],
         "equals_proposed": false,
         "key": [
@@ -6888,7 +6888,7 @@
        ]
       }
      },
-     "selected_json": "D:/actreg_rr_locus/runs_confirm/qwen3b/selected.json",
+     "selected_json": "<root>/actreg_rr_locus/runs_confirm/qwen3b/selected.json",
      "sha256": "ebed0d1e679524717e405124bebc550c074e74b8a4315dbdae9028973ac55ae4"
     }
    },
@@ -7292,9 +7292,9 @@
         "V_neutral": 0.8222222222222223,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0003__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0003__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0003__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0003__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0003__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0003__s402.pt"
         ],
         "equals_proposed": false,
         "key": [
@@ -7354,9 +7354,9 @@
         "V_neutral": 0.8666666666666667,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam3__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam3__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam3__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam3__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam3__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam3__lr0.0001__s402.pt"
         ],
         "equals_proposed": false,
         "key": [
@@ -7416,9 +7416,9 @@
         "V_neutral": 0.8666666666666667,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam3__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam3__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam3__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam3__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam3__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam3__lr0.0001__s402.pt"
         ],
         "equals_proposed": false,
         "key": [
@@ -7514,9 +7514,9 @@
         "V_neutral": 0.5666666666666667,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0001__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -7593,9 +7593,9 @@
         "V_neutral": 0.5666666666666667,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0001__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -7655,9 +7655,9 @@
         "V_neutral": 0.8666666666666667,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam3__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam3__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam3__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam3__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam3__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam3__lr0.0001__s402.pt"
         ],
         "equals_proposed": false,
         "key": [
@@ -7734,9 +7734,9 @@
         "V_neutral": 0.5666666666666667,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0001__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -7963,9 +7963,9 @@
         "V_neutral": 0.8666666666666666,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0003__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0003__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0003__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0003__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0003__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0003__s402.pt"
         ],
         "equals_proposed": false,
         "key": [
@@ -8042,9 +8042,9 @@
         "V_neutral": 0.8000000000000002,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0001__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -8121,9 +8121,9 @@
         "V_neutral": 0.8000000000000002,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0001__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -8219,9 +8219,9 @@
         "V_neutral": 0.8000000000000002,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0001__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -8298,9 +8298,9 @@
         "V_neutral": 0.8000000000000002,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0001__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -8360,9 +8360,9 @@
         "V_neutral": 0.8666666666666666,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0003__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0003__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0003__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0003__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0003__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0003__s402.pt"
         ],
         "equals_proposed": false,
         "key": [
@@ -8439,9 +8439,9 @@
         "V_neutral": 0.8000000000000002,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0001__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -8806,9 +8806,9 @@
         "V_neutral": 0.022222222222222223,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam1__lr0.001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam1__lr0.001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam1__lr0.001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam1__lr0.001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam1__lr0.001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam1__lr0.001__s402.pt"
         ],
         "equals_proposed": false,
         "key": [
@@ -8876,9 +8876,9 @@
         "V_neutral": 0.022222222222222223,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam1__lr0.001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam1__lr0.001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam1__lr0.001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam1__lr0.001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam1__lr0.001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam1__lr0.001__s402.pt"
         ],
         "equals_proposed": false,
         "key": [
@@ -8955,9 +8955,9 @@
         "V_neutral": 0.19999999999999998,
         "V_unchanged": 0.24444444444444444,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -9034,9 +9034,9 @@
         "V_neutral": 0.19999999999999998,
         "V_unchanged": 0.24444444444444444,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -9132,9 +9132,9 @@
         "V_neutral": 0.19999999999999998,
         "V_unchanged": 0.24444444444444444,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -9211,9 +9211,9 @@
         "V_neutral": 0.19999999999999998,
         "V_unchanged": 0.24444444444444444,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -9290,9 +9290,9 @@
         "V_neutral": 0.19999999999999998,
         "V_unchanged": 0.24444444444444444,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam10__lr0.0001__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -9352,9 +9352,9 @@
         "V_neutral": 0.022222222222222223,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam1__lr0.001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam1__lr0.001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam1__lr0.001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam1__lr0.001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam1__lr0.001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam1__lr0.001__s402.pt"
         ],
         "equals_proposed": false,
         "key": [
@@ -9615,9 +9615,9 @@
         "V_neutral": 0.0,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__task__nogate__lam0__lr0.001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__task__nogate__lam0__lr0.001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__task__nogate__lam0__lr0.001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__task__nogate__lam0__lr0.001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__task__nogate__lam0__lr0.001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__task__nogate__lam0__lr0.001__s402.pt"
         ],
         "equals_proposed": false,
         "key": [
@@ -9685,9 +9685,9 @@
         "V_neutral": 0.5888888888888889,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.001__s402.pt"
         ],
         "equals_proposed": false,
         "key": [
@@ -9764,9 +9764,9 @@
         "V_neutral": 0.888888888888889,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -9843,9 +9843,9 @@
         "V_neutral": 0.888888888888889,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -9941,9 +9941,9 @@
         "V_neutral": 0.888888888888889,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -10020,9 +10020,9 @@
         "V_neutral": 0.888888888888889,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -10099,9 +10099,9 @@
         "V_neutral": 0.888888888888889,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -10178,9 +10178,9 @@
         "V_neutral": 0.888888888888889,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.0001__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -10304,7 +10304,7 @@
        ]
       }
      },
-     "selected_json": "D:/actreg_rr_locus/runs_confirm/qwen7b/selected.json",
+     "selected_json": "<root>/actreg_rr_locus/runs_confirm/qwen7b/selected.json",
      "sha256": "109a83e4bb02a2e2f286415b3db3a589e183989237abc89b6408cb935562d842"
     }
    },
@@ -10708,9 +10708,9 @@
         "V_neutral": 0.6444444444444445,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam3__lr0.0003__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam3__lr0.0003__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam3__lr0.0003__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam3__lr0.0003__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam3__lr0.0003__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam3__lr0.0003__s402.pt"
         ],
         "equals_proposed": false,
         "key": [
@@ -10770,9 +10770,9 @@
         "V_neutral": 0.6888888888888888,
         "V_unchanged": 0.1111111111111111,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0001__s402.pt"
         ],
         "equals_proposed": false,
         "key": [
@@ -10832,9 +10832,9 @@
         "V_neutral": 0.6888888888888888,
         "V_unchanged": 0.1111111111111111,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0001__s402.pt"
         ],
         "equals_proposed": false,
         "key": [
@@ -10930,9 +10930,9 @@
         "V_neutral": 0.7000000000000001,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0003__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0003__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0003__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0003__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0003__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0003__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -11009,9 +11009,9 @@
         "V_neutral": 0.7000000000000001,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0003__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0003__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0003__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0003__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0003__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0003__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -11088,9 +11088,9 @@
         "V_neutral": 0.7000000000000001,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0003__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0003__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0003__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0003__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0003__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0003__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -11150,9 +11150,9 @@
         "V_neutral": 0.6444444444444445,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam3__lr0.0003__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam3__lr0.0003__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam3__lr0.0003__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam3__lr0.0003__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam3__lr0.0003__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam3__lr0.0003__s402.pt"
         ],
         "equals_proposed": false,
         "key": [
@@ -11379,9 +11379,9 @@
         "V_neutral": 0.5777777777777778,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0001__s402.pt"
         ],
         "equals_proposed": false,
         "key": [
@@ -11441,9 +11441,9 @@
         "V_neutral": 0.5777777777777778,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0001__s402.pt"
         ],
         "equals_proposed": false,
         "key": [
@@ -11520,9 +11520,9 @@
         "V_neutral": 0.7222222222222223,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0003__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0003__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0003__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0003__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0003__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0003__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -11618,9 +11618,9 @@
         "V_neutral": 0.7222222222222223,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0003__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0003__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0003__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0003__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0003__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0003__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -11697,9 +11697,9 @@
         "V_neutral": 0.7222222222222223,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0003__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0003__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0003__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0003__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0003__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0003__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -11776,9 +11776,9 @@
         "V_neutral": 0.7222222222222223,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0003__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0003__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0003__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0003__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0003__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0003__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -11838,9 +11838,9 @@
         "V_neutral": 0.5777777777777778,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0001__s402.pt"
         ],
         "equals_proposed": false,
         "key": [
@@ -12279,9 +12279,9 @@
         "V_neutral": 0.3,
         "V_unchanged": 0.03333333333333333,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam1__lr0.001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam1__lr0.001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam1__lr0.001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam1__lr0.001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam1__lr0.001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam1__lr0.001__s402.pt"
         ],
         "equals_proposed": false,
         "key": [
@@ -12341,9 +12341,9 @@
         "V_neutral": 0.8444444444444446,
         "V_unchanged": 0.8888888888888888,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam1__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam1__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam1__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam1__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam1__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam1__lr0.0001__s402.pt"
         ],
         "equals_proposed": false,
         "key": [
@@ -12403,9 +12403,9 @@
         "V_neutral": 0.8444444444444446,
         "V_unchanged": 0.8888888888888888,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam1__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam1__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam1__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam1__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam1__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam1__lr0.0001__s402.pt"
         ],
         "equals_proposed": false,
         "key": [
@@ -12501,9 +12501,9 @@
         "V_neutral": 0.8333333333333334,
         "V_unchanged": 0.8000000000000002,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam10__lr0.0003__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam10__lr0.0003__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam10__lr0.0003__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam10__lr0.0003__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam10__lr0.0003__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam10__lr0.0003__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -12580,9 +12580,9 @@
         "V_neutral": 0.8333333333333334,
         "V_unchanged": 0.8000000000000002,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam10__lr0.0003__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam10__lr0.0003__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam10__lr0.0003__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam10__lr0.0003__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam10__lr0.0003__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam10__lr0.0003__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -12642,9 +12642,9 @@
         "V_neutral": 0.8444444444444446,
         "V_unchanged": 0.8888888888888888,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam1__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam1__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam1__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam1__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam1__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam1__lr0.0001__s402.pt"
         ],
         "equals_proposed": false,
         "key": [
@@ -12721,9 +12721,9 @@
         "V_neutral": 0.8333333333333334,
         "V_unchanged": 0.8000000000000002,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam10__lr0.0003__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam10__lr0.0003__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam10__lr0.0003__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam10__lr0.0003__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam10__lr0.0003__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam10__lr0.0003__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -13048,9 +13048,9 @@
         "V_neutral": 0.15555555555555556,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__task__nogate__lam0__lr0.001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__task__nogate__lam0__lr0.001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__task__nogate__lam0__lr0.001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__task__nogate__lam0__lr0.001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__task__nogate__lam0__lr0.001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__task__nogate__lam0__lr0.001__s402.pt"
         ],
         "equals_proposed": false,
         "key": [
@@ -13118,9 +13118,9 @@
         "V_neutral": 0.24444444444444444,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.001__s402.pt"
         ],
         "equals_proposed": false,
         "key": [
@@ -13197,9 +13197,9 @@
         "V_neutral": 0.5666666666666665,
         "V_unchanged": 0.06666666666666667,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.0001__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -13276,9 +13276,9 @@
         "V_neutral": 0.5666666666666665,
         "V_unchanged": 0.06666666666666667,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.0001__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -13374,9 +13374,9 @@
         "V_neutral": 0.5666666666666665,
         "V_unchanged": 0.06666666666666667,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.0001__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -13453,9 +13453,9 @@
         "V_neutral": 0.5666666666666665,
         "V_unchanged": 0.06666666666666667,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.0001__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -13532,9 +13532,9 @@
         "V_neutral": 0.5666666666666665,
         "V_unchanged": 0.06666666666666667,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.0001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.0001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.0001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.0001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.0001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.0001__s402.pt"
         ],
         "equals_proposed": true,
         "key": [
@@ -13594,9 +13594,9 @@
         "V_neutral": 0.15555555555555556,
         "V_unchanged": 0.0,
         "adapters": [
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__task__nogate__lam0__lr0.001__s400.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__task__nogate__lam0__lr0.001__s401.pt",
-         "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__task__nogate__lam0__lr0.001__s402.pt"
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__task__nogate__lam0__lr0.001__s400.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__task__nogate__lam0__lr0.001__s401.pt",
+         "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__task__nogate__lam0__lr0.001__s402.pt"
         ],
         "equals_proposed": false,
         "key": [
@@ -13722,7 +13722,7 @@
        ]
       }
      },
-     "selected_json": "D:/actreg_rr_locus/runs_confirm/sc2_3b/selected.json",
+     "selected_json": "<root>/actreg_rr_locus/runs_confirm/sc2_3b/selected.json",
      "sha256": "c5576e98c612b066616d2343ee96f66e7ee50d515c5a6aa7140ceddaf6a5aaff"
     }
    }
@@ -23515,9 +23515,9 @@
   "s1b_settings_to_score": [
    {
     "adapters": [
-     "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam1__lr0.001__s400.pt",
-     "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam1__lr0.001__s401.pt",
-     "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam1__lr0.001__s402.pt"
+     "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam1__lr0.001__s400.pt",
+     "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam1__lr0.001__s401.pt",
+     "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__probe__sel__lam1__lr0.001__s402.pt"
     ],
     "lam": 1.0,
     "layers": "15",
@@ -23533,9 +23533,9 @@
    },
    {
     "adapters": [
-     "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__task__nogate__lam0__lr0.001__s400.pt",
-     "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__task__nogate__lam0__lr0.001__s401.pt",
-     "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__task__nogate__lam0__lr0.001__s402.pt"
+     "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__task__nogate__lam0__lr0.001__s400.pt",
+     "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__task__nogate__lam0__lr0.001__s401.pt",
+     "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L15__syn__task__nogate__lam0__lr0.001__s402.pt"
     ],
     "lam": 0.0,
     "layers": "15",
@@ -23550,9 +23550,9 @@
    },
    {
     "adapters": [
-     "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0001__s400.pt",
-     "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0001__s401.pt",
-     "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0001__s402.pt"
+     "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0001__s400.pt",
+     "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0001__s401.pt",
+     "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.0001__s402.pt"
     ],
     "lam": 0.0,
     "layers": "5, 10, 15",
@@ -23567,9 +23567,9 @@
    },
    {
     "adapters": [
-     "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.001__s400.pt",
-     "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.001__s401.pt",
-     "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.001__s402.pt"
+     "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.001__s400.pt",
+     "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.001__s401.pt",
+     "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F1@L5.10.15__syn__task__nogate__lam0__lr0.001__s402.pt"
     ],
     "lam": 0.0,
     "layers": "5, 10, 15",
@@ -23584,9 +23584,9 @@
    },
    {
     "adapters": [
-     "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam1__lr0.0001__s400.pt",
-     "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam1__lr0.0001__s401.pt",
-     "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam1__lr0.0001__s402.pt"
+     "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam1__lr0.0001__s400.pt",
+     "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam1__lr0.0001__s401.pt",
+     "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam1__lr0.0001__s402.pt"
     ],
     "lam": 1.0,
     "layers": "all (LoRA)",
@@ -23602,9 +23602,9 @@
    },
    {
     "adapters": [
-     "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0001__s400.pt",
-     "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0001__s401.pt",
-     "D:/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0001__s402.pt"
+     "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0001__s400.pt",
+     "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0001__s401.pt",
+     "<root>/actreg_rr_locus/runs_confirm/granite3b/adapters/nx__granite3b__F2@all__syn__probe__sel__lam3__lr0.0001__s402.pt"
     ],
     "lam": 3.0,
     "layers": "all (LoRA)",
@@ -23619,9 +23619,9 @@
    },
    {
     "adapters": [
-     "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam1__lr0.0003__s400.pt",
-     "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam1__lr0.0003__s401.pt",
-     "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam1__lr0.0003__s402.pt"
+     "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam1__lr0.0003__s400.pt",
+     "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam1__lr0.0003__s401.pt",
+     "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam1__lr0.0003__s402.pt"
     ],
     "lam": 1.0,
     "layers": "25",
@@ -23636,9 +23636,9 @@
    },
    {
     "adapters": [
-     "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam1__lr0.001__s400.pt",
-     "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam1__lr0.001__s401.pt",
-     "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam1__lr0.001__s402.pt"
+     "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam1__lr0.001__s400.pt",
+     "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam1__lr0.001__s401.pt",
+     "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam1__lr0.001__s402.pt"
     ],
     "lam": 1.0,
     "layers": "25",
@@ -23653,9 +23653,9 @@
    },
    {
     "adapters": [
-     "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam3__lr0.0001__s400.pt",
-     "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam3__lr0.0001__s401.pt",
-     "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam3__lr0.0001__s402.pt"
+     "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam3__lr0.0001__s400.pt",
+     "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam3__lr0.0001__s401.pt",
+     "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__probe__sel__lam3__lr0.0001__s402.pt"
     ],
     "lam": 3.0,
     "layers": "25",
@@ -23671,9 +23671,9 @@
    },
    {
     "adapters": [
-     "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0001__s400.pt",
-     "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0001__s401.pt",
-     "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0001__s402.pt"
+     "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0001__s400.pt",
+     "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0001__s401.pt",
+     "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.0001__s402.pt"
     ],
     "lam": 0.0,
     "layers": "25",
@@ -23690,9 +23690,9 @@
    },
    {
     "adapters": [
-     "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.001__s400.pt",
-     "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.001__s401.pt",
-     "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.001__s402.pt"
+     "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.001__s400.pt",
+     "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.001__s401.pt",
+     "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F1@L25__syn__task__nogate__lam0__lr0.001__s402.pt"
     ],
     "lam": 0.0,
     "layers": "25",
@@ -23708,9 +23708,9 @@
    },
    {
     "adapters": [
-     "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0001__s400.pt",
-     "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0001__s401.pt",
-     "D:/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0001__s402.pt"
+     "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0001__s400.pt",
+     "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0001__s401.pt",
+     "<root>/actreg_rr_locus/runs_confirm/qwen3b/adapters/nx__qwen3b__F2@all__syn__probe__sel__lam1__lr0.0001__s402.pt"
     ],
     "lam": 1.0,
     "layers": "all (LoRA)",
@@ -23727,9 +23727,9 @@
    },
    {
     "adapters": [
-     "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.001__s400.pt",
-     "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.001__s401.pt",
-     "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.001__s402.pt"
+     "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.001__s400.pt",
+     "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.001__s401.pt",
+     "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L13.19.25__syn__task__nogate__lam0__lr0.001__s402.pt"
     ],
     "lam": 0.0,
     "layers": "13, 19, 25",
@@ -23744,9 +23744,9 @@
    },
    {
     "adapters": [
-     "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam1__lr0.001__s400.pt",
-     "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam1__lr0.001__s401.pt",
-     "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam1__lr0.001__s402.pt"
+     "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam1__lr0.001__s400.pt",
+     "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam1__lr0.001__s401.pt",
+     "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F1@L25__syn__probe__sel__lam1__lr0.001__s402.pt"
     ],
     "lam": 1.0,
     "layers": "25",
@@ -23762,9 +23762,9 @@
    },
    {
     "adapters": [
-     "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0003__s400.pt",
-     "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0003__s401.pt",
-     "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0003__s402.pt"
+     "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0003__s400.pt",
+     "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0003__s401.pt",
+     "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam10__lr0.0003__s402.pt"
     ],
     "lam": 10.0,
     "layers": "all (LoRA)",
@@ -23779,9 +23779,9 @@
    },
    {
     "adapters": [
-     "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam3__lr0.0001__s400.pt",
-     "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam3__lr0.0001__s401.pt",
-     "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam3__lr0.0001__s402.pt"
+     "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam3__lr0.0001__s400.pt",
+     "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam3__lr0.0001__s401.pt",
+     "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__probe__sel__lam3__lr0.0001__s402.pt"
     ],
     "lam": 3.0,
     "layers": "all (LoRA)",
@@ -23798,9 +23798,9 @@
    },
    {
     "adapters": [
-     "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0003__s400.pt",
-     "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0003__s401.pt",
-     "D:/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0003__s402.pt"
+     "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0003__s400.pt",
+     "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0003__s401.pt",
+     "<root>/actreg_rr_locus/runs_confirm/qwen7b/adapters/nx__qwen7b__F2@all__syn__task__nogate__lam0__lr0.0003__s402.pt"
     ],
     "lam": 0.0,
     "layers": "all (LoRA)",
@@ -23816,9 +23816,9 @@
    },
    {
     "adapters": [
-     "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.001__s400.pt",
-     "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.001__s401.pt",
-     "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.001__s402.pt"
+     "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.001__s400.pt",
+     "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.001__s401.pt",
+     "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L15.21.25__syn__task__nogate__lam0__lr0.001__s402.pt"
     ],
     "lam": 0.0,
     "layers": "15, 21, 25",
@@ -23833,9 +23833,9 @@
    },
    {
     "adapters": [
-     "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam1__lr0.0001__s400.pt",
-     "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam1__lr0.0001__s401.pt",
-     "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam1__lr0.0001__s402.pt"
+     "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam1__lr0.0001__s400.pt",
+     "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam1__lr0.0001__s401.pt",
+     "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam1__lr0.0001__s402.pt"
     ],
     "lam": 1.0,
     "layers": "25",
@@ -23852,9 +23852,9 @@
    },
    {
     "adapters": [
-     "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam1__lr0.001__s400.pt",
-     "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam1__lr0.001__s401.pt",
-     "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam1__lr0.001__s402.pt"
+     "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam1__lr0.001__s400.pt",
+     "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam1__lr0.001__s401.pt",
+     "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__probe__sel__lam1__lr0.001__s402.pt"
     ],
     "lam": 1.0,
     "layers": "25",
@@ -23869,9 +23869,9 @@
    },
    {
     "adapters": [
-     "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__task__nogate__lam0__lr0.001__s400.pt",
-     "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__task__nogate__lam0__lr0.001__s401.pt",
-     "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__task__nogate__lam0__lr0.001__s402.pt"
+     "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__task__nogate__lam0__lr0.001__s400.pt",
+     "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__task__nogate__lam0__lr0.001__s401.pt",
+     "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F1@L25__syn__task__nogate__lam0__lr0.001__s402.pt"
     ],
     "lam": 0.0,
     "layers": "25",
@@ -23886,9 +23886,9 @@
    },
    {
     "adapters": [
-     "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0001__s400.pt",
-     "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0001__s401.pt",
-     "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0001__s402.pt"
+     "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0001__s400.pt",
+     "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0001__s401.pt",
+     "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam10__lr0.0001__s402.pt"
     ],
     "lam": 10.0,
     "layers": "all (LoRA)",
@@ -23904,9 +23904,9 @@
    },
    {
     "adapters": [
-     "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam3__lr0.0003__s400.pt",
-     "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam3__lr0.0003__s401.pt",
-     "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam3__lr0.0003__s402.pt"
+     "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam3__lr0.0003__s400.pt",
+     "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam3__lr0.0003__s401.pt",
+     "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__probe__sel__lam3__lr0.0003__s402.pt"
     ],
     "lam": 3.0,
     "layers": "all (LoRA)",
@@ -23922,9 +23922,9 @@
    },
    {
     "adapters": [
-     "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0001__s400.pt",
-     "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0001__s401.pt",
-     "D:/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0001__s402.pt"
+     "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0001__s400.pt",
+     "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0001__s401.pt",
+     "<root>/actreg_rr_locus/runs_confirm/sc2_3b/adapters/nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0001__s402.pt"
     ],
     "lam": 0.0,
     "layers": "all (LoRA)",
@@ -23940,7 +23940,7 @@
     "stem": "nx__sc2_3b__F2@all__syn__task__nogate__lam0__lr0.0001"
    }
   ],
-  "s1b_tree": "D:/actreg_rr/runs_s1b",
+  "s1b_tree": "<root>/actreg_rr/runs_s1b",
   "s1c_cells": {
    "granite3b": 24,
    "qwen3b": 24,
@@ -23982,7 +23982,7 @@
   "sha256_CONFIRM_RESULTS": "c0dd2005732d553fb8e0f240df1ca586ca9a07294554bde215917caf728e9909",
   "sha256_s1b_ledger": "1b1e25f38c61f2e7c539a99d6ddcfa589ccc3f12ccb65f27f4729bbd4f5ce903",
   "statement": "The proposed rule was fixed before these runs (actreg2.confirm, prospective); the other rules are applied to the same selection-stage cells after the fact. Only the settings the proposed rule selected (and the supplement settings) were scored on T in the confirmatory tree (20 new test seeds, 500-519); every other pick's T outcome is S1b's: the pick's 3 stored selection-stage adapters (seeds 400-402) scored on the same 36 T tasks. The two sources are aggregated identically but are not the same number of runs, and the S1b adapters are the ones whose V outcome the rule read; n and source are reported with every outcome.",
-  "tree": "D:/actreg_rr_locus/runs_confirm"
+  "tree": "<root>/actreg_rr_locus/runs_confirm"
  },
  "design": {
   "V": "V: first 30 benchmark tasks; T: the remaining 36",
@@ -24067,10 +24067,10 @@
   },
   "run_inclusion": "a run enters a candidate only with both prompt cells stored",
   "trees": {
-   "confirm": "D:/actreg_rr_locus/runs_confirm",
-   "main": "D:/actreg_rr/runs",
-   "next": "D:/actreg_rr_locus/runs_next",
-   "s1b": "D:/actreg_rr/runs_s1b"
+   "confirm": "<root>/actreg_rr_locus/runs_confirm",
+   "main": "<root>/actreg_rr/runs",
+   "next": "<root>/actreg_rr_locus/runs_next",
+   "s1b": "<root>/actreg_rr/runs_s1b"
   },
   "unit": "(model, approach) group of select_config.GROUPS; groups with one candidate are listed and excluded from every aggregate; '(escalated)' groups are reported separately and excluded from aggregates"
  },
@@ -25826,9 +25826,9 @@
  },
  "manifest": {
   "hashes": {
-   "D:/actreg_rr/runs/RESULTS.json": "5962e793157f271606c4c167a8c4440ea863151870364140c9eeb125404c79aa",
-   "D:/actreg_rr/runs/ledger.jsonl": "64d0525580a97ed27bf7fc2cc125f36d01ad1bda80c2c91b29c57a5f5293c1d2",
-   "D:/actreg_rr_locus/runs_next/NEXT_RESULTS.json": "b30d25c041920fd6bad09c3e69fba868020eb997c3f1b8358abb5e21ca9295fd"
+   "<root>/actreg_rr/runs/RESULTS.json": "5962e793157f271606c4c167a8c4440ea863151870364140c9eeb125404c79aa",
+   "<root>/actreg_rr/runs/ledger.jsonl": "64d0525580a97ed27bf7fc2cc125f36d01ad1bda80c2c91b29c57a5f5293c1d2",
+   "<root>/actreg_rr_locus/runs_next/NEXT_RESULTS.json": "b30d25c041920fd6bad09c3e69fba868020eb997c3f1b8358abb5e21ca9295fd"
   },
   "models": {
    "granite3b": {
@@ -25959,7 +25959,7 @@
      ],
      "n_cells": 122,
      "n_skipped": 0,
-     "root": "D:/actreg_rr/runs"
+     "root": "<root>/actreg_rr/runs"
     },
     "next": {
      "cells": [
@@ -26048,7 +26048,7 @@
      ],
      "n_cells": 82,
      "n_skipped": 0,
-     "root": "D:/actreg_rr_locus/runs_next"
+     "root": "<root>/actreg_rr_locus/runs_next"
     }
    },
    "qwen3b": {
@@ -26989,7 +26989,7 @@
      ],
      "n_cells": 932,
      "n_skipped": 2,
-     "root": "D:/actreg_rr/runs"
+     "root": "<root>/actreg_rr/runs"
     },
     "next": {
      "cells": [
@@ -27302,7 +27302,7 @@
      ],
      "n_cells": 306,
      "n_skipped": 144,
-     "root": "D:/actreg_rr_locus/runs_next"
+     "root": "<root>/actreg_rr_locus/runs_next"
     }
    },
    "qwen7b": {
@@ -27433,7 +27433,7 @@
      ],
      "n_cells": 122,
      "n_skipped": 0,
-     "root": "D:/actreg_rr/runs"
+     "root": "<root>/actreg_rr/runs"
     },
     "next": {
      "cells": [
@@ -27562,7 +27562,7 @@
      ],
      "n_cells": 122,
      "n_skipped": 0,
-     "root": "D:/actreg_rr_locus/runs_next"
+     "root": "<root>/actreg_rr_locus/runs_next"
     }
    },
    "sc2_3b": {
@@ -27693,7 +27693,7 @@
      ],
      "n_cells": 122,
      "n_skipped": 0,
-     "root": "D:/actreg_rr/runs"
+     "root": "<root>/actreg_rr/runs"
     },
     "next": {
      "cells": [
@@ -27822,7 +27822,7 @@
      ],
      "n_cells": 122,
      "n_skipped": 0,
-     "root": "D:/actreg_rr_locus/runs_next"
+     "root": "<root>/actreg_rr_locus/runs_next"
     }
    }
   },
@@ -27895,8 +27895,8 @@
    "book_press"
   ],
   "trees": {
-   "main": "D:/actreg_rr/runs",
-   "next": "D:/actreg_rr_locus/runs_next"
+   "main": "<root>/actreg_rr/runs",
+   "next": "<root>/actreg_rr_locus/runs_next"
   }
  },
  "models": {

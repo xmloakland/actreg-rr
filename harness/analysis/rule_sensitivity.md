@@ -1,8 +1,8 @@
 # Rule sensitivity (configuration paper, RQ1)
 
-Command: `python harness/analysis/rule_sensitivity.py` (run from `D:\actreg_rr`)
+Command: `python harness/analysis/rule_sensitivity.py` (run from `<root>\actreg_rr`)
 
-Inputs (read-only): cells `D:/actreg_rr/runs/<model>/cells/bench__*.json` and `D:/actreg_rr_locus/runs_next/<model>/cells/nxbench__*.json`; reference `D:\actreg_rr\harness\analysis\select_config.json`.
+Inputs (read-only): cells `<root>/actreg_rr/runs/<model>/cells/bench__*.json` and `<root>/actreg_rr_locus/runs_next/<model>/cells/nxbench__*.json`; reference `<root>\actreg_rr\harness\analysis\select_config.json`.
 Loaded 64 settings, 1194 training runs, 1914 cells (+8 base cells); per model: {"qwen3b": 1234, "sc2_3b": 240, "granite3b": 200, "qwen7b": 240}.
 Paper configuration: DELTA 0.05, |V| 30, objective directive joint-win. Subsets: sizes [10, 15, 20, 25], 50 resamples each, numpy default_rng seed 20261018, the same subsets for every model; the base model's safety reference is recomputed on the subset. Safety comparison uses a 1e-09 tolerance (relevant only at DELTA 0).
 Cross-check against select_config.json: all picks match.
@@ -64,4 +64,4 @@ Cell: share of resamples selecting the paper's setting; median [p10, p90] of the
 | qwen7b | 20 | 0.72; 0.16 [0.05, 0.16] | 0.34; 0.26 [0.21, 0.28] | -- | -- | 1.00; 0.44 [0.44, 0.44] | 1.00; 0.45 [0.45, 0.45] |
 | qwen7b | 25 | 0.84; 0.16 [0.05, 0.16] | 0.56; 0.21 [0.21, 0.28] | -- | -- | 1.00; 0.44 [0.44, 0.44] | 1.00; 0.45 [0.45, 0.45] |
 
-Outputs: `D:\actreg_rr\harness\analysis\rule_sensitivity.json`, `D:\actreg_rr\harness\analysis\rule_sensitivity.md`, `D:\actreg_rr\paper\manuscript\sections\gen\rule_sensitivity.tex`.
+Outputs: `<root>\actreg_rr\harness\analysis\rule_sensitivity.json`, `<root>\actreg_rr\harness\analysis\rule_sensitivity.md`, `<root>\actreg_rr\paper\manuscript\sections\gen\rule_sensitivity.tex`.

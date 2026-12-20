@@ -1,8 +1,8 @@
 """Collapsed-run counts of the configuration paper under the absolute and the relative line.
 
-    C:/Users/yangx/miniconda3/envs/actreg2/python.exe -X utf8 harness/analysis/collapse_rel50_k.py
+    <home>/miniconda3/envs/actreg2/python.exe -X utf8 harness/analysis/collapse_rel50_k.py
 
-Run from D:/actreg_rr. CPU only; reads stored cells and result files, never writes a run tree.
+Run from <root>/actreg_rr. CPU only; reads stored cells and result files, never writes a run tree.
 Writes paper/manuscript/collapse_rel50_k.json and prints one line per count.
 
 Definitions (as in the companion paper's actreg3.collapse_def):
@@ -14,11 +14,11 @@ Definitions (as in the companion paper's actreg3.collapse_def):
 The base rates come from the main tree's base cell (bench__base__neutral.json) of each model.
 
 Sources:
-  main study (66 tasks)         D:/actreg_rr/runs/<model>/cells, loaded with actreg2.analysis.load_cells
+  main study (66 tasks)         <root>/actreg_rr/runs/<model>/cells, loaded with actreg2.analysis.load_cells
                                 (the frozen design's seeds), so the counts match RESULTS.json's runs;
   extraction upper bound        the same cells with every empty-extraction record counted as a pass
                                 (actreg2.gap_extract_bounds.flip_upper, applied in memory);
-  follow-up experiments (66)    D:/actreg_rr_locus/runs_next/<model>/cells/nxbench*__neutral.json,
+  follow-up experiments (66)    <root>/actreg_rr_locus/runs_next/<model>/cells/nxbench*__neutral.json,
                                 grouped by meta.job.cell (D1, D3, REF1, L1@5, E2.<model>.*, ...);
   replication (T, 36 tasks)     runs_confirm/CONFIRM_RESULTS.json, test.<condition>.runs.neutral_pass,
                                 base = selected.base.T_neutral_pass; abs30 also checked against the
@@ -47,7 +47,7 @@ from actreg2 import design as DS  # noqa: E402
 from actreg2 import gap_extract_audit as GA  # noqa: E402
 
 MAIN = os.path.join(ROOT, "runs")
-NEXT = os.environ.get("ACTREG_RR_NEXT", r"D:/actreg_rr_locus/runs_next")
+NEXT = os.environ.get("ACTREG_RR_NEXT", r"<root>/actreg_rr_locus/runs_next")
 CONFIRM = os.path.join(ROOT, "runs_confirm", "CONFIRM_RESULTS.json")
 CONFIRM2 = os.path.join(ROOT, "runs_confirm2", "CONFIRM2_RESULTS.json")
 OUT = os.path.join(ROOT, "paper", "manuscript", "collapse_rel50_k.json")

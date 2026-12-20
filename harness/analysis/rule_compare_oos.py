@@ -31,8 +31,8 @@ import rule_compare_oos_table as OT
 import rule_compare_rules as R
 import select_config as sc
 
-CONFIRM_TREE = os.environ.get("ACTREG_RR_CONFIRM", r"D:/actreg_rr_locus/runs_confirm")
-S1B_TREE = os.environ.get("ACTREG_RR_S1B", r"D:/actreg_rr/runs_s1b")
+CONFIRM_TREE = os.environ.get("ACTREG_RR_CONFIRM", r"<root>/actreg_rr_locus/runs_confirm")
+S1B_TREE = os.environ.get("ACTREG_RR_S1B", r"<root>/actreg_rr/runs_s1b")
 MIN_SEEDS = 2                 # confirm.MIN_SEEDS
 SEEDS_SEL, SEEDS_TEST = [400, 401, 402], list(range(500, 520))
 SEEDS_S1B = list(SEEDS_SEL)   # S1b scores the stored selection-stage adapters

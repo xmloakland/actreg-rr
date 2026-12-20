@@ -1,7 +1,7 @@
-[2026-11-02 15:28:52] START command: C:\Users\yangx\miniconda3\envs\actreg2\python.exe -m actreg2.factors --study fullft --seeds 702 --cells-from ../runs_factors/third_seed/fullft_cells.json
+[2026-11-02 15:28:52] START command: <home>\miniconda3\envs\actreg2\python.exe -m actreg2.factors --study fullft --seeds 702 --cells-from ../runs_factors/third_seed/fullft_cells.json
 [2026-11-02 15:28:52] commit: d9c38025971495a7e9c341d18d8e27d8556336a2 (harness has uncommitted changes)
 [2026-11-02 15:28:56] env: {"python": "3.11.16", "platform": "Windows-10-10.0.26300-SP0", "torch": "2.6.0+cu124", "transformers": "5.5.4", "cuda": "12.4", "gpu": "NVIDIA GeForce RTX 3090", "bitsandbytes": "0.50.2"}
-[2026-11-02 15:28:56] output: D:\actreg_rr\runs_factors
+[2026-11-02 15:28:56] output: <root>\actreg_rr\runs_factors
 [2026-11-02 15:28:56] study fullft seeds [702]: 37 jobs, 35 remaining (7 train, 28 eval), about 0.9 GPU-h
 [2026-11-02 15:31:55] EVAL fxV__fx__qwen1p5b__full@all__bs1__st200__lr3e-06__s702__neutral sec 63.9 pass 0.767 joint 0.733 n 30
 [2026-11-02 15:32:53] EVAL fxV__fx__qwen1p5b__full@all__bs1__st200__lr3e-06__s702__directive sec 57.5 pass 0.467 joint 0.467 n 30

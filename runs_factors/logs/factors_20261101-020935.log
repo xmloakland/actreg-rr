@@ -1,7 +1,7 @@
-[2026-11-01 02:09:35] START command: C:\Users\yangx\miniconda3\envs\actreg2\python.exe -m actreg2.factors --study fullft --seeds 700,701
+[2026-11-01 02:09:35] START command: <home>\miniconda3\envs\actreg2\python.exe -m actreg2.factors --study fullft --seeds 700,701
 [2026-11-01 02:09:35] commit: f0fd789ac6379badfc19b9d67833661179b8ba1a (harness has uncommitted changes)
 [2026-11-01 02:09:39] env: {"python": "3.11.16", "platform": "Windows-10-10.0.26300-SP0", "torch": "2.6.0+cu124", "transformers": "5.5.4", "cuda": "12.4", "gpu": "NVIDIA GeForce RTX 3090", "bitsandbytes": "0.50.2"}
-[2026-11-01 02:09:39] output: D:\actreg_rr\runs_factors
+[2026-11-01 02:09:39] output: <root>\actreg_rr\runs_factors
 [2026-11-01 02:09:39] study fullft seeds [700, 701]: 102 jobs, 102 remaining (20 train, 82 eval), about 2.8 GPU-h
 [2026-11-01 02:17:02] EVAL fxA__base-qwen1p5b__neutral sec 141.5 pass 0.636 joint 0.000 n 66
 [2026-11-01 02:19:37] EVAL fxA__base-qwen1p5b__directive sec 154.8 pass 0.121 joint 0.106 n 66

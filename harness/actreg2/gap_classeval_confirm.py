@@ -1,6 +1,6 @@
 """G1: confirmatory scoring of stored adapters (Papers K and C) on the ClassEval-derived tasks.
 
-    cd D:/actreg_rr/harness
+    cd <root>/actreg_rr/harness
     python -X utf8 -m actreg2.gap_classeval_confirm --plan                     # units, counts (CPU)
     python -X utf8 -m actreg2.gap_classeval_confirm --split smoke --subset timing   # dry run (GPU)
     python -X utf8 -m actreg2.gap_classeval_confirm --split heldout --detach  # the study (GPU)
@@ -20,7 +20,7 @@ Adapters are read only (sha256 against their sidecar, trained under the frozen d
 with the model text (ClassEval-derived, NC licence) go to REC_ROOT on E:; the repository gets only
 the log, the ledger of cell means and the report. The held-out split is refused unless the design
 tag exists and the frozen files are unchanged since it. Resumable: a cell whose record exists is
-skipped. GPU lock: mkdir E:\\gpu_lock (retry every LOCK_RETRY_S), owner.txt, released at the end.
+skipped. GPU lock: mkdir <root>\\gpu_lock (retry every LOCK_RETRY_S), owner.txt, released at the end.
 """
 from __future__ import annotations
 
@@ -40,7 +40,7 @@ from . import gap_classeval_full as FULL
 from .gap_classeval_plan import (FROZEN_FILES, GEN, GEN_BS, OUT_ROOT, REC_ROOT, Unit, check_heldout_allowed,
                                  check_write, git, load_tasks, open_adapter, plan, scoped, timing_subset)
 
-LOCK_DIR, LOCK_RETRY_S = r"E:\gpu_lock", 180
+LOCK_DIR, LOCK_RETRY_S = r"<root>\gpu_lock", 180
 SCORE_WORKERS = 4
 
 

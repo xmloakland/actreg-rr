@@ -39,7 +39,7 @@ SHARE_BASE = True                   # read K's base cells (off if the gate's bas
 
 GAP_OUT = os.path.join(K.REPO, "runs_gap", "rank")
 SHARED_OUT = os.path.join(K.REPO, "runs_factors")
-ADAPTER_ROOT = os.environ.get("ACTREG2_GAP_ADAPTERS", r"E:\actreg_gap\rank")
+ADAPTER_ROOT = os.environ.get("ACTREG2_GAP_ADAPTERS", r"<root>\actreg_gap\rank")
 FORBIDDEN = ("runs", "runs_confirm", "runs_confirm2", "runs_s1b", "runs_next", "runs_factors")
 
 

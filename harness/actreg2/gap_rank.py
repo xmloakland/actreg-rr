@@ -13,13 +13,13 @@ functions at this study's trees for the duration of a run:
 
   results (small)  runs_gap/rank/<model>/cells/<eval key>.json, <model>/sidecars/<train key>.json,
                    ledger.jsonl, logs/gap_rank_<time>.log, repro/ (the gate)   (ACTREG2_OUT)
-  adapters         E:\\actreg_gap\\rank\\<model>\\<train key>.pt               (ACTREG2_GAP_ADAPTERS)
+  adapters         <root>\\actreg_gap\\rank\\<model>\\<train key>.pt               (ACTREG2_GAP_ADAPTERS)
   shared (read)    runs_factors/<model>/{adapters,cells}: K's rank-8 trainings and T cells and the
                    base cells, while the gate passes (gap_rank_jobs.SHARE). Jobs found there are
                    never rerun; every write into runs_factors (or an earlier run tree) is refused.
 
 `--run` first waits while runs_gap/classeval/RUN_PENDING exists (G1 has priority), then holds
-E:\\gpu_lock (mkdir is atomic; owner.txt names the PID and purpose; released by removing owner.txt,
+<root>\\gpu_lock (mkdir is atomic; owner.txt names the PID and purpose; released by removing owner.txt,
 then the directory), retrying every --lock-wait seconds. Inside the lock: the reproduction gate
 (once; its record repro/gate.json), then the study under what is left of --max-hours. The log has
 the command, commit, environment, one line per finished unit, END with the exit code (0 all
@@ -45,7 +45,7 @@ from . import factors_jobs as J
 from . import factors_run as FR
 from . import gap_rank_jobs as G
 
-LOCK_DIR = os.environ.get("ACTREG2_GPU_LOCK", r"E:\gpu_lock")
+LOCK_DIR = os.environ.get("ACTREG2_GPU_LOCK", r"<root>\gpu_lock")
 PENDING = os.environ.get("ACTREG2_DEFER_TO", os.path.join(K.REPO, "runs_gap", "classeval", "RUN_PENDING"))
 
 

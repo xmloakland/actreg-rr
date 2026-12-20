@@ -1,4 +1,4 @@
-# python -X utf8 harness/analysis/rule_compare.py; inputs D:/actreg_rr/runs and D:/actreg_rr_locus/runs_next; model sc2_3b; budget curve: k candidates drawn without replacement, 2000 draws, seed 0
+# python -X utf8 harness/analysis/rule_compare.py; inputs <root>/actreg_rr/runs and <root>/actreg_rr_locus/runs_next; model sc2_3b; budget curve: k candidates drawn without replacement, 2000 draws, seed 0
 group,k,rule,n_draws,n_valid,E_T_neutral,E_T_directive
 edit plain,1,R-inherited,2000,975,0.133142,0.335249
 edit plain,1,R-proposed,2000,2000,0.264212,0.334267

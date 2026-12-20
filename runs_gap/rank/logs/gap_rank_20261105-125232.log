@@ -1,9 +1,9 @@
-[2026-11-05 12:52:32] START command: C:\Users\yangx\miniconda3\envs\actreg2\python.exe -m actreg2.gap_rank --run --cells-from ../runs_gap/rank/completion_cells_A.json --max-hours 1.5
+[2026-11-05 12:52:32] START command: <home>\miniconda3\envs\actreg2\python.exe -m actreg2.gap_rank --run --cells-from ../runs_gap/rank/completion_cells_A.json --max-hours 1.5
 [2026-11-05 12:52:32] commit: 83ca9920bfa8668bcf494a75f80c1cc278435adb (harness has uncommitted changes)
 [2026-11-05 12:52:38] env: {"python": "3.11.16", "platform": "Windows-10-10.0.26300-SP0", "torch": "2.6.0+cu124", "transformers": "5.5.4", "cuda": "12.4", "gpu": "NVIDIA GeForce RTX 3090", "bitsandbytes": "0.50.2"}
-[2026-11-05 12:52:38] output: D:\actreg_rr\runs_gap\rank adapters: E:\actreg_gap\rank shared (read only): D:\actreg_rr\runs_factors
-[2026-11-05 12:52:38] GPU lock acquired: E:\gpu_lock
-[2026-11-05 12:52:38] GATE record exists (D:\actreg_rr\runs_gap\rank\repro\gate.json): passed False
+[2026-11-05 12:52:38] output: <root>\actreg_rr\runs_gap\rank adapters: <root>\actreg_gap\rank shared (read only): <root>\actreg_rr\runs_factors
+[2026-11-05 12:52:38] GPU lock acquired: <root>\gpu_lock
+[2026-11-05 12:52:38] GATE record exists (<root>\actreg_rr\runs_gap\rank\repro\gate.json): passed False
 [2026-11-05 12:52:38] GATE FAILED; K's r8 cells shared; K's base cells rerun in this tree (fail action)
 [2026-11-05 12:52:38] rank study seeds [700, 701, 702]: 14 jobs, 0 shared (read from runs_factors), 6 to run (2 train, 4 eval), about 0.3 GPU-h, budget left 1.50 h
 [2026-11-05 12:54:56] TRAIN fx__qwen3b__F2r4@all__bs1__st200__lr0.0003__s701 sec 123.7 vram 11.54 loss 0.1085->0.0000 n_params 7483392 edit_norm 6.953

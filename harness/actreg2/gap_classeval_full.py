@@ -1,6 +1,6 @@
 """G1 extension: Paper K over all four models on the ClassEval held-out split (ADDENDUM_full.md).
 
-    cd D:/actreg_rr/harness
+    cd <root>/actreg_rr/harness
     python -X utf8 -m actreg2.gap_classeval_full --plan            # the extension's cells (CPU)
     python -X utf8 -m actreg2.gap_classeval_full --v3              # v3 counterparts (CPU, before the run)
     python -X utf8 -m actreg2.gap_classeval_full --simulate        # operating characteristics (CPU)

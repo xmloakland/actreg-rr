@@ -5,7 +5,7 @@ Output tree: `indep_runs/` (new; no earlier tree is read for outcomes or written
 
 ## Why
 
-Dr. Kim's documents of 2026-11-10/13 (`D:\se_quality\feedback`) ask:
+Dr. Kim's documents of 2026-11-10/13 (`<root>\se_quality\feedback`) ask:
 
 1. Revised proposal, sections 3 and 5: the three-edit approach is tried only when one edit has no safe
    setting (an approach-transition policy). "Alternatively, configure each approach independently before
@@ -84,7 +84,7 @@ The run must finish within one night (about 10 GPU-hours); the design above need
 - The number-of-edits sweep (phase 3) runs last, on seeds 800 and 801: 1, 2 and 4 edits at the
   setting the objective picks for each three-edit group, scored on V and T; 3 edits on the same two seeds
   come from phases 1-2. If the night ends first, the sweep is reported as incomplete for those models.
-- Execution: two processes share the GPU for the 3B models (one holds E:\gpu_lock, the other runs with
+- Execution: two processes share the GPU for the 3B models (one holds <root>\gpu_lock, the other runs with
   --no-lock); Qwen-7B runs alone. Everything else (grid, seeds 800-802, rules, hypotheses, tests) is
   unchanged.
 
@@ -112,7 +112,7 @@ At 03:01 a CUDA "unknown error" stopped the qwen3b validation stage, and the dri
 evaluation, no other model. Nothing has been read for a decision. After a reboot the study resumes
 where it stopped (finished jobs are never repeated):
 
-    D:\actreg_rr\harness\run_indep.cmd    (order of amendment A3, each step retried up to 3 times)
+    <root>\actreg_rr\harness\run_indep.cmd    (order of amendment A3, each step retried up to 3 times)
 
 Estimated remaining GPU time at the October rates: qwen3b and qwen7b about 5 hours, all four models
 and the sweeps about 13 hours.

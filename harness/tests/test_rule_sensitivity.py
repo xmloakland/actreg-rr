@@ -17,7 +17,7 @@ import cost as C  # noqa: E402
 import rule_sensitivity as RS  # noqa: E402
 import select_config as sc  # noqa: E402
 
-PY = r"C:\Users\yangx\miniconda3\envs\actreg2\python.exe"
+PY = r"<home>\miniconda3\envs\actreg2\python.exe"
 HAVE_RUNS = os.path.isdir(os.path.join(sc.MAIN, "qwen3b", "cells")) and os.path.isdir(RS.NEXT_TREE)
 CONFIRM_LEDGER = C.LEDGERS["confirm"]
 

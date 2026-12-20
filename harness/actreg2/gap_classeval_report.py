@@ -1,6 +1,6 @@
 """G1 report: analysis of the ClassEval confirmatory cells under runs_gap/classeval/DESIGN.md (CPU).
 
-    cd D:/actreg_rr/harness
+    cd <root>/actreg_rr/harness
     python -X utf8 -m actreg2.gap_classeval_report --split heldout     # or --split smoke (dry run)
 
 Reads the records on REC_ROOT (model text stays there) and writes only aggregates:

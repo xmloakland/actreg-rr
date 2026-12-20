@@ -1,11 +1,11 @@
 {
  "roots": {
-  "runs": "D:\\actreg_rr\\runs",
-  "runs_confirm": "D:\\actreg_rr\\runs_confirm",
-  "runs_confirm2": "D:\\actreg_rr\\runs_confirm2",
-  "runs_s1b": "D:\\actreg_rr\\runs_s1b",
-  "runs_factors": "D:\\actreg_rr\\runs_factors",
-  "runs_next": "D:\\actreg_rr_locus\\runs_next"
+  "runs": "<root>\\actreg_rr\\runs",
+  "runs_confirm": "<root>\\actreg_rr\\runs_confirm",
+  "runs_confirm2": "<root>\\actreg_rr\\runs_confirm2",
+  "runs_s1b": "<root>\\actreg_rr\\runs_s1b",
+  "runs_factors": "<root>\\actreg_rr\\runs_factors",
+  "runs_next": "<root>\\actreg_rr_locus\\runs_next"
  },
  "per_study": {
   "runs": {

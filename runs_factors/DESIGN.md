@@ -4,7 +4,7 @@ Questions (round 3): Q4 how does the learning rate change the joint (pass AND re
 route? Q5 do other configuration choices matter once the learning rate is chosen: batch size, training
 length, where the edit sits (probe layer, neighbours, last layer), LoRA on all layers vs one layer,
 fine-tuning a whole layer, fine-tuning all weights? Board minutes:
-D:\actreg3\.claude\work\2026-10-30-depth-round3\MINUTES.md. Code: harness/actreg2/factors*.py, tests
+<root>\actreg3\.claude\work\2026-10-30-depth-round3\MINUTES.md. Code: harness/actreg2/factors*.py, tests
 harness/tests/test_factors.py (144 suite tests pass). Everything is EXPLORATORY with respect to the
 registered replication; it is a new study with its own frozen predictions.
 

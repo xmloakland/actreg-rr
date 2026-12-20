@@ -93,7 +93,7 @@
    "n_classes": 2,
    "test_pass": false,
    "raw_pass": false,
-   "test_err": "ImportError: cannot import name 'Pool' from '_multiprocessing' (C:\\Users\\xuemei\\miniconda3\\envs\\actreg2\\DLLs\\_multiprocessing.pyd)",
+   "test_err": "ImportError: cannot import name 'Pool' from '_multiprocessing' (<home>\\miniconda3\\envs\\actreg2\\DLLs\\_multiprocessing.pyd)",
    "prim_red": -4.0,
    "mean_red": -1.5,
    "joint": false,

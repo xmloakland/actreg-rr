@@ -1,7 +1,7 @@
 """Render the five pre-registered hypotheses of the main study as a LaTeX table body.
 
-Reads D:/actreg_rr/runs/RESULTS.json (read-only; written by harness/actreg2/analysis.py)
-and writes D:/actreg_rr/paper/manuscript/sections/gen/hypotheses.tex (CRLF, like the
+Reads <root>/actreg_rr/runs/RESULTS.json (read-only; written by harness/actreg2/analysis.py)
+and writes <root>/actreg_rr/paper/manuscript/sections/gen/hypotheses.tex (CRLF, like the
 other generated bodies). Every number in the body is rounded from the JSON here; nothing
 is typed by hand except the hypothesis statements, which paraphrase the docstring of
 analysis.py (F1 = small edit, F2 = LoRA, probe@sel = ActReg at gate rate 0.19,
@@ -10,8 +10,8 @@ probe@sat = ActReg at gate rate 0.93, task-only = plain, anchor = protection).
 import json
 import sys
 
-SRC = r"D:\actreg_rr\runs\RESULTS.json"
-DST = r"D:\actreg_rr\paper\manuscript\sections\gen\hypotheses.tex"
+SRC = r"<root>\actreg_rr\runs\RESULTS.json"
+DST = r"<root>\actreg_rr\paper\manuscript\sections\gen\hypotheses.tex"
 
 STATEMENTS = {
     "H1": r"LoRA with the alignment term minus plain LoRA $>0$, neutral pass ($n=60$)",

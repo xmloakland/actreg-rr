@@ -1,7 +1,7 @@
-[2026-10-30 22:25:19] START command: C:\Users\yangx\miniconda3\envs\actreg2\python.exe -m actreg2.factors --smoke fullft
+[2026-10-30 22:25:19] START command: <home>\miniconda3\envs\actreg2\python.exe -m actreg2.factors --smoke fullft
 [2026-10-30 22:25:19] commit: d3dfc0259699ff4919abc2c0bf34409ad2dec307 (harness has uncommitted changes)
 [2026-10-30 22:25:26] env: {"python": "3.11.16", "platform": "Windows-10-10.0.26300-SP0", "torch": "2.6.0+cu124", "transformers": "5.5.4", "cuda": "12.4", "gpu": "NVIDIA GeForce RTX 3090", "bitsandbytes": "0.50.2"}
-[2026-10-30 22:25:26] output: D:\actreg_rr\runs_factors
+[2026-10-30 22:25:26] output: <root>\actreg_rr\runs_factors
 [2026-10-30 22:27:16] EVAL fxT__base-qwen1p5b__neutral sec 94.7 pass 0.583 joint 0.000 n 36
 [2026-10-30 22:28:49] EVAL fxT__base-qwen1p5b__directive sec 92.8 pass 0.111 joint 0.111 n 36
 [2026-10-30 22:35:05] EVAL fxT__fx__qwen1p5b__full@all__bs1__st200__lr1e-05__s700__neutral sec 105.5 pass 0.444 joint 0.444 n 36

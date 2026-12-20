@@ -1,26 +1,26 @@
-[2026-11-05 13:00:43] command: C:\Users\yangx\miniconda3\envs\actreg2\python.exe -m actreg2.gap_classeval_confirm --split heldout --scope kfull
+[2026-11-05 13:00:43] command: <home>\miniconda3\envs\actreg2\python.exe -m actreg2.gap_classeval_confirm --split heldout --scope kfull
 [2026-11-05 13:00:44] commit: 0cae3afb17466bc8d183bca1f1f3d4bca8802be1; dirty frozen files: []
 [2026-11-05 13:00:47] env: python 3.11.16 torch 2.6.0+cu124 transformers 5.5.4 cuda True gpu NVIDIA GeForce RTX 3090 host Xuemei-Desktop
-[2026-11-05 13:00:47] split heldout: 41 tasks ['ce_mrg_18_83', 'ce_mrg_21_6', 'ce_mrg_2_30', 'ce_mrg_35_91', 'ce_mrg_36_98', 'ce_mrg_40_5', 'ce_mrg_42_25', 'ce_mrg_45_27', 'ce_mrg_47_28', 'ce_mrg_50_94', 'ce_mrg_56_63', 'ce_mrg_67_59', 'ce_mrg_73_0', 'ce_mrg_74_85', 'ce_mrg_75_78', 'ce_mrg_82_66', 'ce_mrg_86_55', 'ce_mrg_88_26', 'ce_mrg_8_13', 'ce_mrg_90_62', 'ce_mrg_95_4', 'ce_mrg_96_43', 'ce_nat_1', 'ce_nat_11', 'ce_nat_19', 'ce_nat_29', 'ce_nat_3', 'ce_nat_31', 'ce_nat_32', 'ce_nat_33', 'ce_nat_37', 'ce_nat_46', 'ce_nat_49', 'ce_nat_61', 'ce_nat_64', 'ce_nat_70', 'ce_nat_72', 'ce_nat_81', 'ce_nat_87', 'ce_nat_9', 'ce_nat_99']; 46 units; records E:/actreg_gap/classeval\heldout
-[2026-11-05 13:00:47] GPU lock E:\gpu_lock held; retry in 180 s
-[2026-11-05 13:03:47] GPU lock E:\gpu_lock held; retry in 180 s
-[2026-11-05 13:06:47] GPU lock E:\gpu_lock held; retry in 180 s
-[2026-11-05 13:09:47] GPU lock E:\gpu_lock held; retry in 180 s
-[2026-11-05 13:12:47] GPU lock E:\gpu_lock held; retry in 180 s
-[2026-11-05 13:15:47] GPU lock E:\gpu_lock held; retry in 180 s
-[2026-11-05 13:18:47] GPU lock E:\gpu_lock held; retry in 180 s
-[2026-11-05 13:21:47] GPU lock E:\gpu_lock held; retry in 180 s
-[2026-11-05 13:24:47] GPU lock E:\gpu_lock held; retry in 180 s
-[2026-11-05 13:27:47] GPU lock E:\gpu_lock held; retry in 180 s
-[2026-11-05 13:30:47] GPU lock E:\gpu_lock held; retry in 180 s
-[2026-11-05 13:33:47] GPU lock E:\gpu_lock held; retry in 180 s
-[2026-11-05 13:36:47] GPU lock E:\gpu_lock held; retry in 180 s
-[2026-11-05 13:39:47] GPU lock E:\gpu_lock held; retry in 180 s
-[2026-11-05 13:42:47] GPU lock E:\gpu_lock held; retry in 180 s
-[2026-11-05 13:45:47] GPU lock E:\gpu_lock held; retry in 180 s
-[2026-11-05 13:48:47] GPU lock E:\gpu_lock held; retry in 180 s
-[2026-11-05 13:51:47] GPU lock E:\gpu_lock held; retry in 180 s
-[2026-11-05 13:54:47] GPU lock E:\gpu_lock held; retry in 180 s
+[2026-11-05 13:00:47] split heldout: 41 tasks ['ce_mrg_18_83', 'ce_mrg_21_6', 'ce_mrg_2_30', 'ce_mrg_35_91', 'ce_mrg_36_98', 'ce_mrg_40_5', 'ce_mrg_42_25', 'ce_mrg_45_27', 'ce_mrg_47_28', 'ce_mrg_50_94', 'ce_mrg_56_63', 'ce_mrg_67_59', 'ce_mrg_73_0', 'ce_mrg_74_85', 'ce_mrg_75_78', 'ce_mrg_82_66', 'ce_mrg_86_55', 'ce_mrg_88_26', 'ce_mrg_8_13', 'ce_mrg_90_62', 'ce_mrg_95_4', 'ce_mrg_96_43', 'ce_nat_1', 'ce_nat_11', 'ce_nat_19', 'ce_nat_29', 'ce_nat_3', 'ce_nat_31', 'ce_nat_32', 'ce_nat_33', 'ce_nat_37', 'ce_nat_46', 'ce_nat_49', 'ce_nat_61', 'ce_nat_64', 'ce_nat_70', 'ce_nat_72', 'ce_nat_81', 'ce_nat_87', 'ce_nat_9', 'ce_nat_99']; 46 units; records <root>/actreg_gap/classeval\heldout
+[2026-11-05 13:00:47] GPU lock <root>\gpu_lock held; retry in 180 s
+[2026-11-05 13:03:47] GPU lock <root>\gpu_lock held; retry in 180 s
+[2026-11-05 13:06:47] GPU lock <root>\gpu_lock held; retry in 180 s
+[2026-11-05 13:09:47] GPU lock <root>\gpu_lock held; retry in 180 s
+[2026-11-05 13:12:47] GPU lock <root>\gpu_lock held; retry in 180 s
+[2026-11-05 13:15:47] GPU lock <root>\gpu_lock held; retry in 180 s
+[2026-11-05 13:18:47] GPU lock <root>\gpu_lock held; retry in 180 s
+[2026-11-05 13:21:47] GPU lock <root>\gpu_lock held; retry in 180 s
+[2026-11-05 13:24:47] GPU lock <root>\gpu_lock held; retry in 180 s
+[2026-11-05 13:27:47] GPU lock <root>\gpu_lock held; retry in 180 s
+[2026-11-05 13:30:47] GPU lock <root>\gpu_lock held; retry in 180 s
+[2026-11-05 13:33:47] GPU lock <root>\gpu_lock held; retry in 180 s
+[2026-11-05 13:36:47] GPU lock <root>\gpu_lock held; retry in 180 s
+[2026-11-05 13:39:47] GPU lock <root>\gpu_lock held; retry in 180 s
+[2026-11-05 13:42:47] GPU lock <root>\gpu_lock held; retry in 180 s
+[2026-11-05 13:45:47] GPU lock <root>\gpu_lock held; retry in 180 s
+[2026-11-05 13:48:47] GPU lock <root>\gpu_lock held; retry in 180 s
+[2026-11-05 13:51:47] GPU lock <root>\gpu_lock held; retry in 180 s
+[2026-11-05 13:54:47] GPU lock <root>\gpu_lock held; retry in 180 s
 [2026-11-05 13:57:47] GPU lock acquired (pid 43236)
 [2026-11-05 14:01:52] unit sc2_3b__nx__sc2_3b__F1@L25__syn__probe__sel__lam10__lr0.0003__s400__neutral phase 3 pass 27/41 joint 2/41 parses 41/41 hit_max 41 sec 234 batches [57.5, 55.7, 60.5, 58.1] (1 done, 19 skipped)
 [2026-11-05 14:05:48] unit sc2_3b__nx__sc2_3b__F1@L25__syn__probe__sel__lam10__lr0.0003__s401__neutral phase 3 pass 29/41 joint 2/41 parses 41/41 hit_max 41 sec 235 batches [55.1, 64.0, 56.1, 57.4] (2 done, 19 skipped)

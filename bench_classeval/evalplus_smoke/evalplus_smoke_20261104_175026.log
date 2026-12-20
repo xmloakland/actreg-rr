@@ -1,4 +1,4 @@
-[2026-11-04 17:50:31] command: C:\Users\yangx\miniconda3\envs\actreg2\python.exe D:\actreg_rr\harness\actreg2\evalplus_smoke.py
+[2026-11-04 17:50:31] command: <home>\miniconda3\envs\actreg2\python.exe <root>\actreg_rr\harness\actreg2\evalplus_smoke.py
 [2026-11-04 17:50:31] commit: 278f07734ad66d4dfed4720d328cdbdfa8439e75 (working tree may hold the uncommitted evalplus_smoke.py)
 [2026-11-04 17:50:32] env: python 3.11.16 torch 2.6.0+cu124 transformers 5.5.4 gpu NVIDIA GeForce RTX 3090 host Xuemei-Desktop
 [2026-11-04 17:51:02] unit base/HumanEval/0 pass=1 
@@ -43,5 +43,5 @@
 [2026-11-04 17:56:43] unit adapter/HumanEval/18 pass=1 
 [2026-11-04 17:56:43] unit adapter/HumanEval/19 pass=1 
 [2026-11-04 17:56:43] summary: {"base": {"n": 20, "pass": 1.0}, "adapter": {"n": 20, "pass": 1.0}, "discordant": {"base_only": [], "adapter_only": []}}
-[2026-11-04 17:56:43] wrote D:\actreg_rr\bench_classeval\evalplus_smoke\evalplus_smoke_20261104_175026.json
+[2026-11-04 17:56:43] wrote <root>\actreg_rr\bench_classeval\evalplus_smoke\evalplus_smoke_20261104_175026.json
 [2026-11-04 17:56:43] END exit_code=0

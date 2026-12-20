@@ -1,4 +1,4 @@
-# K-A log (commands in order; per-report logs: D:\actreg_gap_sb\{frozen,upper}\_out\*.log)
+# K-A log (commands in order; per-report logs: <root>\actreg_gap_sb\{frozen,upper}\_out\*.log)
 python -X utf8 -m actreg2.gap_extract_audit
 runs           records   85800 empty   985 noclass   67 short  100 raw_text 0
 runs_confirm   records   63768 empty   221 noclass   24 short  138 raw_text 0
@@ -26,7 +26,7 @@ python -X utf8 -m actreg2.gap_extract_bounds build | reports | reports effective
  "upper/decide": 0,
  "upper/main_table": 0
 }CUDA_VISIBLE_DEVICES=-1 python -X utf8 -m actreg2.gap_extract_regen
-[2026-11-04 23:50:28] START D:\actreg_rr\harness\actreg2\gap_extract_regen.py; python 3.11.16; torch 2.6.0+cu124; AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD; cell runs\qwen3b\cells\bench__base__directive.json (commit b57ebe413ce2db22c6e54ceb3f109223ce394da4, revision 488639f1ff808d1d3d0ba301aef8c11461451ec5)
+[2026-11-04 23:50:28] START <root>\actreg_rr\harness\actreg2\gap_extract_regen.py; python 3.11.16; torch 2.6.0+cu124; AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD; cell runs\qwen3b\cells\bench__base__directive.json (commit b57ebe413ce2db22c6e54ceb3f109223ce394da4, revision 488639f1ff808d1d3d0ba301aef8c11461451ec5)
 [2026-11-05 00:02:16] generated 8 outputs in 692 s
 [2026-11-05 00:02:16] unit outbox_and_backoff role=empty reproduces=True frozen_pass=False alt_pass=False alt_joint=False
 [2026-11-05 00:02:16] unit grades_and_rooms role=empty reproduces=True frozen_pass=False alt_pass=False alt_joint=False

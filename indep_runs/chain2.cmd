@@ -4,9 +4,9 @@ REM process (qwen3b, sc2_3b), then qwen7b core, the sweeps (qwen7b, qwen3b, sc2_
 :wait
 tasklist /FI "PID eq 28064" | find "28064" >NUL
 if not errorlevel 1 (timeout /t 60 /nobreak >NUL & goto wait)
-cd /d D:\actreg_rr\harness
-python -u -m actreg2.indep --run --models qwen7b >> D:\actreg_rr\indep_runs\chain2.log 2>&1
-python -u -m actreg2.indep --run --phase ksweep --models qwen7b qwen3b sc2_3b >> D:\actreg_rr\indep_runs\chain2.log 2>&1
-python -u -m actreg2.indep --run --models granite3b >> D:\actreg_rr\indep_runs\chain2.log 2>&1
-python -u -m actreg2.indep --run --phase ksweep --models granite3b >> D:\actreg_rr\indep_runs\chain2.log 2>&1
-echo chain2 finished >> D:\actreg_rr\indep_runs\chain2.log
+cd /d <root>\actreg_rr\harness
+python -u -m actreg2.indep --run --models qwen7b >> <root>\actreg_rr\indep_runs\chain2.log 2>&1
+python -u -m actreg2.indep --run --phase ksweep --models qwen7b qwen3b sc2_3b >> <root>\actreg_rr\indep_runs\chain2.log 2>&1
+python -u -m actreg2.indep --run --models granite3b >> <root>\actreg_rr\indep_runs\chain2.log 2>&1
+python -u -m actreg2.indep --run --phase ksweep --models granite3b >> <root>\actreg_rr\indep_runs\chain2.log 2>&1
+echo chain2 finished >> <root>\actreg_rr\indep_runs\chain2.log

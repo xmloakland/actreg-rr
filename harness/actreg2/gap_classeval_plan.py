@@ -26,18 +26,18 @@ from . import config as K  # noqa: E402
 
 DESIGN_TAG = "classeval-confirm-design-v1"
 OUT_ROOT = os.path.join(K.REPO, "runs_gap", "classeval")
-REC_ROOT = os.environ.get("GAP_CLASSEVAL_REC", "E:/actreg_gap/classeval")
+REC_ROOT = os.environ.get("GAP_CLASSEVAL_REC", "<root>/actreg_gap/classeval")
 FROZEN_FILES = ("runs_gap/classeval/DESIGN.md", "harness/actreg2/gap_classeval_plan.py",
                 "harness/actreg2/gap_classeval_stats.py", "harness/actreg2/gap_classeval_sens.py",
                 "harness/actreg2/gap_classeval_confirm.py", "harness/actreg2/gap_classeval_report.py")
 RULE_JSON = os.path.join(K.HARNESS, "analysis", "rule_compare.json")
 RULE_JSON_SHA256 = "b2e016c062bc7e1de1381d6b47c238e91e17c206c65df624db7dfe3aaf500851"   # at 41f9a3f
-K_TREE = r"D:/actreg_rr_locus/runs_confirm"
-C_TREE = r"D:/actreg3/runs/corpus_test"
-ACTREG3_SRC = r"D:/actreg3/src"
+K_TREE = r"<root>/actreg_rr_locus/runs_confirm"
+C_TREE = r"<root>/actreg3/runs/corpus_test"
+ACTREG3_SRC = r"<root>/actreg3/src"
 FORBIDDEN_WRITE = tuple(os.path.join(K.REPO, d) for d in (
     "runs", "runs_confirm", "runs_confirm2", "runs_s1b", "runs_next", "runs_factors")) + (
-    "D:/actreg_rr_locus", "D:/actreg3/runs")
+    "<root>/actreg_rr_locus", "<root>/actreg3/runs")
 MODELS = ("qwen3b", "sc2_3b", "granite3b", "qwen7b")
 PROMPTS = ("neutral", "directive")
 K_RULES = ("R-proposed", "R-rewrite", "R-safety", "R-usefulness", "R-lowlr", "R-lowlr-safe", "R-loss")

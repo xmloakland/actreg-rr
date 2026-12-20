@@ -1,4 +1,4 @@
-[indep] output D:\actreg_rr\indep_runs
+[indep] output <root>\actreg_rr\indep_runs
 [indep] start 2026-11-19 23:45:27 commit e20873e
 [indep] took over the lock left by dead pid 38888
 [23:45:44] loading ibm-granite/granite-3b-code-instruct-2k @ 7bba6a5cc837e53ded2c92209e256d48f4c25f00

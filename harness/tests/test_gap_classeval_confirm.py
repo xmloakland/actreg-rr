@@ -57,8 +57,8 @@ def test_family_of():
 @pytest.mark.parametrize("path", [os.path.join(P.K.REPO, "runs", "x.json"),
                                   os.path.join(P.K.REPO, "runs_confirm", "a", "b.json"),
                                   os.path.join(P.K.REPO, "runs_s1b", "ledger.jsonl"),
-                                  "D:/actreg_rr_locus/runs_confirm/qwen3b/x.json",
-                                  "D:/actreg3/runs/corpus_test/qwen3b/adapters/x.pt"])
+                                  "<root>/actreg_rr_locus/runs_confirm/qwen3b/x.json",
+                                  "<root>/actreg3/runs/corpus_test/qwen3b/adapters/x.pt"])
 def test_check_write_refuses_stored_trees(path):
     with pytest.raises(SystemExit, match="REFUSING"):
         P.check_write(path)

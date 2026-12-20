@@ -112,7 +112,7 @@
   "changed_files": [
    "harness/actreg2/factors_jobs.py"
   ],
-  "patch": "D:\\actreg_rr\\runs_gap\\rank\\repro\\code_diff.json"
+  "patch": "<root>\\actreg_rr\\runs_gap\\rank\\repro\\code_diff.json"
  },
  "exec": {
   "done": 10,

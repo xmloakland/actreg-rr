@@ -34,7 +34,7 @@ import select_config as sc  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 MAIN_TREE = os.environ.get("ACTREG_RR_MAIN", sc.MAIN)
-NEXT_TREE = os.environ.get("ACTREG_RR_NEXT", r"D:/actreg_rr_locus/runs_next")
+NEXT_TREE = os.environ.get("ACTREG_RR_NEXT", r"<root>/actreg_rr_locus/runs_next")
 HASHED = [os.path.join(MAIN_TREE, "RESULTS.json"), os.path.join(MAIN_TREE, "ledger.jsonl"),
           os.path.join(NEXT_TREE, "NEXT_RESULTS.json")]
 DELTA = sc.DELTA                                  # 0.05 safety margin, V and T alike

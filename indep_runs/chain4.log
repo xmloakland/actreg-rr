@@ -1,4 +1,4 @@
-[indep] output D:\actreg_rr\indep_runs
+[indep] output <root>\actreg_rr\indep_runs
 [indep] start 2026-11-20 00:44:04 commit 35bcc7f
 [indep] took over the lock left by dead pid 77564
 [00:44:17] loading Qwen/Qwen2.5-Coder-3B-Instruct @ 488639f1ff808d1d3d0ba301aef8c11461451ec5
@@ -65,47 +65,47 @@ Passing `generation_config` together with generation-related arguments=({'max_ne
 Traceback (most recent call last):
   File "<frozen runpy>", line 198, in _run_module_as_main
   File "<frozen runpy>", line 88, in _run_code
-  File "D:\actreg_rr\harness\actreg2\indep.py", line 314, in <module>
+  File "<root>\actreg_rr\harness\actreg2\indep.py", line 314, in <module>
     main()
-  File "D:\actreg_rr\harness\actreg2\indep.py", line 302, in main
+  File "<root>\actreg_rr\harness\actreg2\indep.py", line 302, in main
     rc = run_all(frozen, a.max_hours, models, a.phase)
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "D:\actreg_rr\harness\actreg2\indep.py", line 225, in run_all
+  File "<root>\actreg_rr\harness\actreg2\indep.py", line 225, in run_all
     if not run_model(m, session, budget, phase):
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "D:\actreg_rr\harness\actreg2\indep.py", line 209, in run_model
+  File "<root>\actreg_rr\harness\actreg2\indep.py", line 209, in run_model
     if not C.execute(C.stage_jobs(model, all_cells(model), SEEDS, "V"), session, budget):
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "D:\actreg_rr\harness\actreg2\confirm.py", line 352, in execute
+  File "<root>\actreg_rr\harness\actreg2\confirm.py", line 352, in execute
     session.eval_x(j)
-  File "D:\actreg_rr\harness\actreg2\confirm.py", line 278, in eval_x
+  File "<root>\actreg_rr\harness\actreg2\confirm.py", line 278, in eval_x
     return super().eval_x(job)
            ^^^^^^^^^^^^^^^^^^^
-  File "D:\actreg_rr\harness\actreg2\nextexp.py", line 978, in eval_x
+  File "<root>\actreg_rr\harness\actreg2\nextexp.py", line 978, in eval_x
     recs = eval_bench(self.tok, self.model, self.tasks, self.prompts[job.prompt], iv=iv,
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "D:\actreg_rr\harness\actreg2\evaluate.py", line 37, in eval_bench
+  File "<root>\actreg_rr\harness\actreg2\evaluate.py", line 37, in eval_bench
     texts = _gen(tok, model, prompts, max_new, bs, iv, max_len=max_len, decoding=decoding)
             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "D:\actreg_rr\harness\actreg2\evaluate.py", line 29, in _gen
+  File "<root>\actreg_rr\harness\actreg2\evaluate.py", line 29, in _gen
     outs += generate_batch(tok, model, chunk, max_new, **kw)
             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\yangx\miniconda3\Lib\site-packages\torch\utils\_contextlib.py", line 116, in decorate_context
+  File "<home>\miniconda3\Lib\site-packages\torch\utils\_contextlib.py", line 116, in decorate_context
     return func(*args, **kwargs)
            ^^^^^^^^^^^^^^^^^^^^^
-  File "D:\actreg_rr\harness\actreg2\modeling.py", line 154, in generate_batch
+  File "<root>\actreg_rr\harness\actreg2\modeling.py", line 154, in generate_batch
     out = model.generate(**enc, max_new_tokens=max_new,
           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\yangx\miniconda3\Lib\site-packages\torch\utils\_contextlib.py", line 116, in decorate_context
+  File "<home>\miniconda3\Lib\site-packages\torch\utils\_contextlib.py", line 116, in decorate_context
     return func(*args, **kwargs)
            ^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\yangx\miniconda3\Lib\site-packages\transformers\generation\utils.py", line 2543, in generate
+  File "<home>\miniconda3\Lib\site-packages\transformers\generation\utils.py", line 2543, in generate
     result = decoding_method(
              ^^^^^^^^^^^^^^^^
-  File "C:\Users\yangx\miniconda3\Lib\site-packages\transformers\generation\utils.py", line 2746, in _sample
+  File "<home>\miniconda3\Lib\site-packages\transformers\generation\utils.py", line 2746, in _sample
     model_inputs = self.prepare_inputs_for_generation(
                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\yangx\miniconda3\Lib\site-packages\transformers\generation\utils.py", line 545, in prepare_inputs_for_generation
+  File "<home>\miniconda3\Lib\site-packages\transformers\generation\utils.py", line 545, in prepare_inputs_for_generation
     model_input = model_input[..., -sequence_length:].clone(memory_format=torch.contiguous_format)
                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 RuntimeError: CUDA error: unknown error
@@ -113,14 +113,14 @@ CUDA kernel errors might be asynchronously reported at some other API call, so t
 For debugging consider passing CUDA_LAUNCH_BLOCKING=1
 Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
 
-[indep] output D:\actreg_rr\indep_runs
+[indep] output <root>\actreg_rr\indep_runs
 [indep] start 2026-11-20 03:01:37 commit 35bcc7f
 [indep] qwen3b: no decision yet; sweep skipped
 [indep] ALL DONE
 === end 2026-11-20 03:01:37 exit 0
-[indep] output D:\actreg_rr\indep_runs
+[indep] output <root>\actreg_rr\indep_runs
 [indep] start 2026-11-20 03:01:44 commit 35bcc7f
 [03:02:05] loading Qwen/Qwen2.5-Coder-7B-Instruct @ c03e6d358207e414f1eca0bb1891e29f1db0e242
-C:\Users\yangx\miniconda3\Lib\site-packages\torch\cuda\__init__.py:129: UserWarning: CUDA initialization: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 1: invalid argument (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\c10\cuda\CUDAFunctions.cpp:109.)
+<home>\miniconda3\Lib\site-packages\torch\cuda\__init__.py:129: UserWarning: CUDA initialization: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 1: invalid argument (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\c10\cuda\CUDAFunctions.cpp:109.)
   return torch._C._cuda_getDeviceCount() > 0
 Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]

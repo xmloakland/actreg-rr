@@ -845,8 +845,8 @@
   }
  },
  "inputs": {
-  "new_tree": "D:\\actreg_rr\\runs_gap\\rank",
-  "shared_tree": "D:\\actreg_rr\\runs_factors",
+  "new_tree": "<root>\\actreg_rr\\runs_gap\\rank",
+  "shared_tree": "<root>\\actreg_rr\\runs_factors",
   "plan": [
    [
     "qwen3b",
